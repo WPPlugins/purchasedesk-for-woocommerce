@@ -1,0 +1,579 @@
+/**
+ * PurchaseDesk admin styles.
+ *
+ * Deliberately small: the screens use core WordPress admin markup (wrap,
+ * wp-list-table, form-table), so they inherit core's responsive behaviour and
+ * stay legible on a phone without a layout of our own to maintain.
+ */
+
+.pdwc-wrap .pdwc-inline-form {
+	margin: 1em 0;
+	padding: 12px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+}
+
+.pdwc-wrap .pdwc-card {
+	margin: 1em 0;
+	padding: 4px 16px 16px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+}
+
+.pdwc-wrap .pdwc-hidden-form {
+	display: none;
+}
+
+.pdwc-wrap .pdwc-danger {
+	margin-top: 2em;
+}
+
+.pdwc-status {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 10px;
+	font-size: 12px;
+	line-height: 1.6;
+	white-space: nowrap;
+	background: #f0f0f1;
+	color: #3c434a;
+}
+
+.pdwc-status--ordered {
+	background: #e5f0fb;
+	color: #0a4b78;
+}
+
+.pdwc-status--partial {
+	background: #fcf3e4;
+	color: #8a5700;
+}
+
+.pdwc-status--received {
+	background: #e6f4ea;
+	color: #1c6b34;
+}
+
+.pdwc-status--cancelled {
+	background: #f6e7e7;
+	color: #8a2424;
+}
+
+.pdwc-complete {
+	color: #1c6b34;
+}
+
+/* The lines table carries number inputs; keep them from collapsing, and let the
+   table scroll rather than clip on a phone (~390px). */
+.pdwc-wrap .wp-list-table input[type="number"],
+.pdwc-wrap .wp-list-table input[type="text"] {
+	min-width: 5em;
+}
+
+@media screen and (max-width: 782px) {
+	.pdwc-wrap .wp-list-table {
+		display: block;
+		overflow-x: auto;
+	}
+}
+
+/* --- list filters ------------------------------------------------------- */
+
+.pdwc-wrap .pdwc-filters {
+	margin: 1em 0 0.5em;
+}
+
+.pdwc-wrap .pdwc-filters input[type="search"],
+.pdwc-wrap .pdwc-filters select {
+	vertical-align: middle;
+}
+
+/* --- product picker ----------------------------------------------------- */
+
+/* The results list is positioned against its field, so the field's container
+   must establish the containing block. td already does in practice; the
+   explicit rule keeps it true inside the settings form too. */
+.pdwc-wrap .pdwc-inline-form,
+.pdwc-wrap .pdwc-card td,
+.pdwc-wrap td {
+	position: relative;
+}
+
+.pdwc-search-results {
+	position: absolute;
+	z-index: 20;
+	left: 0;
+	min-width: 22em;
+	max-width: 34em;
+	max-height: 18em;
+	overflow-y: auto;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	box-shadow: 0 4px 14px rgba( 0, 0, 0, 0.12 );
+}
+
+.pdwc-search-hit {
+	display: block;
+	width: 100%;
+	padding: 8px 10px;
+	border: 0;
+	border-bottom: 1px solid #f0f0f1;
+	background: none;
+	text-align: left;
+	cursor: pointer;
+}
+
+.pdwc-search-hit:last-child {
+	border-bottom: 0;
+}
+
+.pdwc-search-hit:hover,
+.pdwc-search-hit:focus {
+	background: #f0f6fc;
+}
+
+.pdwc-search-hit strong {
+	display: block;
+	line-height: 1.4;
+}
+
+.pdwc-search-hit span {
+	color: #646970;
+	font-size: 12px;
+}
+
+.pdwc-search-empty {
+	padding: 8px 10px;
+	color: #646970;
+}
+
+/* --- scan to receive ---------------------------------------------------- */
+
+.pdwc-wrap .pdwc-scan {
+	margin: 1em 0;
+}
+
+.pdwc-wrap .pdwc-scan label {
+	margin-right: 6px;
+	font-weight: 600;
+}
+
+.pdwc-wrap .pdwc-scan input {
+	width: 18em;
+}
+
+.pdwc-scan-ok {
+	margin-left: 8px;
+	color: #1c6b34;
+}
+
+.pdwc-scan-bad {
+	margin-left: 8px;
+	color: #8a2424;
+}
+
+/* Flash the row a scan just landed on. Reduced-motion users get the colour
+   without the transition. */
+.pdwc-wrap tr.pdwc-scanned > td {
+	background: #e6f4ea;
+	transition: background 0.6s ease-out;
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+	.pdwc-wrap tr.pdwc-scanned > td {
+		transition: none;
+	}
+}
+
+/* --- cost history (product screen) -------------------------------------- */
+
+/* This panel renders inside WooCommerce's product data metabox, which has its
+   own tight typography — hence the scoped sizing rather than page defaults. */
+.pdwc-cost-history {
+	padding: 9px 12px 12px;
+}
+
+.pdwc-cost-history h4 {
+	margin: 0 0 8px;
+}
+
+.pdwc-cost-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 12px;
+}
+
+.pdwc-cost-table th,
+.pdwc-cost-table td {
+	padding: 5px 8px;
+	text-align: left;
+	border-bottom: 1px solid #f0f0f1;
+	vertical-align: top;
+}
+
+.pdwc-cost-table thead th {
+	color: #646970;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.pdwc-cost-table tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+/* --- adjustments -------------------------------------------------------- */
+
+.pdwc-wrap .pdwc-neg {
+	color: #8a2424;
+}
+
+.pdwc-wrap .pdwc-pos {
+	color: #1c6b34;
+}
+
+/* --- dashboard ---------------------------------------------------------- */
+
+.pdwc-dash {
+	--pdwc-line: #dcdcde;
+	--pdwc-muted: #646970;
+	--pdwc-accent: #2271b1;
+}
+
+/* KPI tiles. auto-fit rather than a fixed column count, so Pro's extra money
+   row and the free operational row both look deliberate. */
+.pdwc-tiles {
+	display: grid;
+	grid-template-columns: repeat( auto-fit, minmax( 190px, 1fr ) );
+	gap: 12px;
+	margin: 1.2em 0;
+}
+
+.pdwc-tile {
+	display: block;
+	padding: 16px 18px;
+	background: #fff;
+	border: 1px solid var( --pdwc-line );
+	border-left: 4px solid #c3c4c7;
+	border-radius: 4px;
+	color: inherit;
+	text-decoration: none;
+}
+
+a.pdwc-tile:hover,
+a.pdwc-tile:focus {
+	border-color: var( --pdwc-accent );
+	box-shadow: 0 1px 6px rgba( 0, 0, 0, 0.08 );
+}
+
+.pdwc-tile--good {
+	border-left-color: #1c6b34;
+}
+
+.pdwc-tile--warn {
+	border-left-color: #b26200;
+}
+
+.pdwc-tile--bad {
+	border-left-color: #8a2424;
+}
+
+.pdwc-tile-label {
+	display: block;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var( --pdwc-muted );
+}
+
+.pdwc-tile-value {
+	display: block;
+	margin: 4px 0 2px;
+	font-size: 26px;
+	font-weight: 400;
+	line-height: 1.2;
+}
+
+.pdwc-tile-value .woocommerce-Price-amount {
+	font-size: inherit;
+}
+
+.pdwc-tile-hint {
+	display: block;
+	font-size: 12px;
+	color: var( --pdwc-muted );
+}
+
+/* Two-column body. Collapses to one column well before the WP admin breakpoint
+   so the panels never get squeezed into unreadable slivers. */
+.pdwc-cols {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px;
+	margin: 1.2em 0;
+}
+
+@media screen and ( max-width: 1100px ) {
+	.pdwc-cols {
+		grid-template-columns: 1fr;
+	}
+}
+
+.pdwc-col {
+	min-width: 0; /* let long product names ellipsize instead of pushing the grid */
+}
+
+.pdwc-panel {
+	margin-bottom: 16px;
+	padding: 4px 18px 14px;
+	background: #fff;
+	border: 1px solid var( --pdwc-line );
+	border-radius: 4px;
+}
+
+.pdwc-panel h2 {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1em;
+	margin: 14px 0 8px;
+	font-size: 14px;
+}
+
+.pdwc-panel-link {
+	font-size: 12px;
+	font-weight: 400;
+	text-decoration: none;
+}
+
+.pdwc-empty {
+	margin: 6px 0 10px;
+	color: var( --pdwc-muted );
+}
+
+.pdwc-sub {
+	font-size: 12px;
+	color: var( --pdwc-muted );
+}
+
+.pdwc-right {
+	text-align: right;
+}
+
+/* Compact tables inside panels: no zebra, just rules. */
+.pdwc-mini {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.pdwc-mini td {
+	padding: 8px 0;
+	border-top: 1px solid #f0f0f1;
+	vertical-align: top;
+}
+
+.pdwc-mini tr:first-child td {
+	border-top: 0;
+}
+
+.pdwc-badge {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 10px;
+	font-size: 12px;
+	background: #f0f0f1;
+}
+
+.pdwc-badge--bad {
+	background: #f6e7e7;
+	color: #8a2424;
+}
+
+/* Activity feed */
+.pdwc-feed {
+	margin: 0;
+}
+
+.pdwc-feed li {
+	display: flex;
+	gap: 12px;
+	align-items: baseline;
+	margin: 0;
+	padding: 8px 0;
+	border-top: 1px solid #f0f0f1;
+}
+
+.pdwc-feed li:first-child {
+	border-top: 0;
+}
+
+.pdwc-feed-qty {
+	flex: 0 0 3.5em;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	text-align: right;
+}
+
+.pdwc-feed-body {
+	min-width: 0;
+}
+
+/* Charts */
+.pdwc-chart {
+	width: 100%;
+	height: 160px;
+	margin-top: 6px;
+}
+
+.pdwc-chart rect {
+	fill: #2271b1;
+}
+
+.pdwc-chart rect:hover {
+	fill: #135e96;
+}
+
+.pdwc-chart-foot {
+	display: flex;
+	justify-content: space-between;
+	margin: 2px 0 0;
+	font-size: 11px;
+	color: var( --pdwc-muted );
+}
+
+.pdwc-bars {
+	margin: 6px 0 0;
+}
+
+.pdwc-bars li {
+	margin: 0 0 10px;
+}
+
+.pdwc-bars-label {
+	font-weight: 600;
+}
+
+.pdwc-bars-value {
+	float: right;
+	color: var( --pdwc-muted );
+}
+
+.pdwc-bars-track {
+	display: block;
+	clear: both;
+	height: 6px;
+	margin-top: 4px;
+	background: #f0f0f1;
+	border-radius: 3px;
+	overflow: hidden;
+}
+
+.pdwc-bars-fill {
+	display: block;
+	height: 100%;
+	background: #2271b1;
+}
+
+@media screen and ( max-width: 782px ) {
+	.pdwc-tile-value {
+		font-size: 22px;
+	}
+}
+
+/* A receiving failure, shown against the line it happened to rather than as a
+   sentence somewhere above the table. */
+.pdwc-wrap .pdwc-row-error {
+	color: #8a2424;
+	font-size: 12px;
+}
+
+/* --- reorder grouping + picker thumbnails ------------------------------- */
+
+/* A supplier header inside the reorder table: a buyer works one supplier at a
+   time, so the grouping has to be visible rather than implied by sort order. */
+.pdwc-wrap tr.pdwc-group td {
+	padding-top: 14px;
+	background: #f6f7f7;
+	border-top: 1px solid #dcdcde;
+}
+
+.pdwc-search-hit {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+}
+
+.pdwc-search-hit img,
+.pdwc-hit-nothumb {
+	flex: 0 0 32px;
+	width: 32px;
+	height: 32px;
+	border-radius: 3px;
+	object-fit: cover;
+	background: #f0f0f1;
+}
+
+.pdwc-hit-body {
+	min-width: 0;
+}
+
+/* --- import ------------------------------------------------------------- */
+
+/* The required-column marker on the mapping form. */
+.pdwc-req {
+	color: #8a2424;
+}
+
+/* Commit and Discard are two forms (two nonces, two actions) that have to read
+   as one row of buttons. */
+.pdwc-wrap .pdwc-inline-form.pdwc-inline {
+	display: inline-block;
+	margin-right: 8px;
+	vertical-align: middle;
+}
+
+
+/* Import progress. A real bar rather than a spinner: a chunked run over 5,000
+   rows takes long enough that "how far along" is the only useful information. */
+.pdwc-wrap .pdwc-progress {
+	height: 8px;
+	margin: 8px 0 4px;
+	background: #f0f0f1;
+	border-radius: 4px;
+	overflow: hidden;
+}
+
+.pdwc-wrap .pdwc-progress-fill {
+	display: block;
+	height: 100%;
+	background: #2271b1;
+	transition: width 0.3s ease-out;
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+	.pdwc-wrap .pdwc-progress-fill {
+		transition: none;
+	}
+}
+
+/* --- first run ---------------------------------------------------------- */
+
+/* Numbered steps, not a wall of prose: a new install needs an order of
+   operations more than it needs an explanation. */
+.pdwc-wrap .pdwc-firstrun {
+	max-width: 46em;
+}
+
+.pdwc-wrap .pdwc-steps {
+	margin: 0 0 8px 1.4em;
+	padding: 0;
+}
+
+.pdwc-wrap .pdwc-steps li {
+	margin: 0 0 14px;
+	padding-left: 4px;
+	line-height: 1.6;
+}

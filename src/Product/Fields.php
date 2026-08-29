@@ -1,0 +1,495 @@
+<?php
+/**
+ * The cost and supplier fields on the product screen.
+ *
+ * This is the ecosystem contract made visible: the merchant types a number into
+ * ONE field, and Stocktake's valuation, SalesDesk's margin report and
+ * WooCommerce's own Cost of Goods Sold all read that same number. Nothing here
+ * writes a private key — see docs/ECOSYSTEM.md and Hakki\WooCore\Ecosystem\Cost.
+ *
+ * @package ErenLabs\PurchaseDesk
+ */
+
+namespace ErenLabs\PurchaseDesk\Product;
+
+use ErenLabs\PurchaseDesk\Data\Insights;
+use ErenLabs\PurchaseDesk\Data\Suppliers;
+use ErenLabs\PurchaseDesk\Vendor\Hakki\WooCore\Core;
+use ErenLabs\PurchaseDesk\Vendor\Hakki\WooCore\Ecosystem\Cost;
+use ErenLabs\PurchaseDesk\Vendor\Hakki\WooCore\Ecosystem\Suite;
+
+defined( 'ABSPATH' ) || exit;
+
+final class Fields {
+
+	/** Form field names. Four-char prefix — wp.org rejects three. */
+	private const F_COST         = 'pdwc_cost';
+	private const F_SUPPLIER     = 'pdwc_supplier_id';
+	private const F_SUPPLIER_SKU = 'pdwc_supplier_sku';
+	private const F_REORDER      = 'pdwc_reorder_point';
+	private const F_MIN_ORDER    = 'pdwc_min_order_qty';
+
+	/** Product meta for the reorder planning fields (read by the Pro reorder engine). */
+	public const META_REORDER   = '_pdwc_reorder_point';
+	public const META_MIN_ORDER = '_pdwc_min_order_qty';
+
+	/** @var Core */
+	private $core;
+
+	public function __construct( Core $core ) {
+		$this->core = $core;
+	}
+
+	public function register(): void {
+		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
+
+		add_action( 'woocommerce_product_options_inventory_product_data', array( $this, 'product_fields' ) );
+		add_action( 'woocommerce_admin_process_product_object', array( $this, 'save_product' ) );
+
+		add_action( 'woocommerce_variation_options_inventory', array( $this, 'variation_fields' ), 10, 3 );
+		add_action( 'woocommerce_save_product_variation', array( $this, 'save_variation' ), 10, 2 );
+	}
+
+	/**
+	 * Our fields render inside WooCommerce's product metabox, which is not one
+	 * of our own screens — so the plugin stylesheet has to be loaded here too,
+	 * or the cost-history panel arrives unstyled.
+	 */
+	public function assets( string $hook ): void {
+		if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
+			return;
+		}
+
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || 'product' !== $screen->post_type ) {
+			return;
+		}
+
+		$this->core->assets()->style( 'admin', 'assets/admin.css' );
+	}
+
+	/**
+	 * Only one plugin in the suite should render a cost input, or the merchant
+	 * sees two boxes that write the same value. PurchaseDesk owns purchasing, so
+	 * it claims the field; a sibling defers by returning another slug.
+	 */
+	private function owns_cost_field(): bool {
+		return $this->core->slug() === apply_filters( 'erenlabs_cost_field_owner', $this->core->slug() );
+	}
+
+	public function product_fields(): void {
+		global $post;
+
+		$product = $post ? wc_get_product( $post->ID ) : null;
+		if ( ! $product instanceof \WC_Product ) {
+			return;
+		}
+
+		echo '<div class="options_group">';
+
+		if ( $this->owns_cost_field() ) {
+			$cost = Cost::get( $product );
+
+			woocommerce_wp_text_input(
+				array(
+					'id'          => self::F_COST,
+					'value'       => null === $cost ? '' : wc_format_localized_price( $cost ),
+					'label'       => sprintf(
+						/* translators: %s: currency symbol. */
+						__( 'Cost per unit (%s)', 'purchasedesk-for-woocommerce' ),
+						get_woocommerce_currency_symbol()
+					),
+					'data_type'   => 'price',
+					'desc_tip'    => true,
+					'description' => $this->cost_description(),
+				)
+			);
+		}
+
+		$linked_supplier = Suppliers::for_product( $product->get_id() );
+
+		woocommerce_wp_select(
+			array(
+				'id'          => self::F_SUPPLIER,
+				'value'       => (string) $linked_supplier,
+				'label'       => __( 'Supplier', 'purchasedesk-for-woocommerce' ),
+				// Includes a trashed-but-linked supplier, so saving the product
+				// does not silently drop the link.
+				'options'     => Suppliers::options( $linked_supplier ),
+				'desc_tip'    => true,
+				'description' => __( 'Who you buy this product from. Used to pre-fill purchase orders.', 'purchasedesk-for-woocommerce' ),
+			)
+		);
+
+		woocommerce_wp_text_input(
+			array(
+				'id'          => self::F_SUPPLIER_SKU,
+				'value'       => (string) get_post_meta( $product->get_id(), Suite::SUPPLIER_SKU_META, true ),
+				'label'       => __( "Supplier's SKU", 'purchasedesk-for-woocommerce' ),
+				'desc_tip'    => true,
+				'description' => __( 'The code your supplier uses for this product, if it differs from yours.', 'purchasedesk-for-woocommerce' ),
+			)
+		);
+
+		woocommerce_wp_text_input(
+			array(
+				'id'                => self::F_REORDER,
+				'value'             => $this->meta_number( $product->get_id(), self::META_REORDER ),
+				'label'             => __( 'Reorder point', 'purchasedesk-for-woocommerce' ),
+				'type'              => 'number',
+				'custom_attributes' => array(
+					'step' => 'any',
+					'min'  => '0',
+				),
+				'desc_tip'          => true,
+				'description'       => __( 'When stock reaches this level, the product appears on the reorder list.', 'purchasedesk-for-woocommerce' ),
+			)
+		);
+
+		woocommerce_wp_text_input(
+			array(
+				'id'                => self::F_MIN_ORDER,
+				'value'             => $this->meta_number( $product->get_id(), self::META_MIN_ORDER ),
+				'label'             => __( 'Default order quantity', 'purchasedesk-for-woocommerce' ),
+				'type'              => 'number',
+				'custom_attributes' => array(
+					'step' => 'any',
+					'min'  => '0',
+				),
+				'desc_tip'          => true,
+				'description'       => __( 'How many you usually buy at once. Pre-fills a new purchase-order line.', 'purchasedesk-for-woocommerce' ),
+			)
+		);
+
+		echo '</div>';
+
+		$this->cost_history( $product->get_id() );
+	}
+
+	/**
+	 * What every delivery of this product cost.
+	 *
+	 * Free shows the receipts. Pro adds the arithmetic line, because otherwise
+	 * weighted-average costing is a number that silently appears in a field and
+	 * is indistinguishable from last-cost to the person deciding whether to buy
+	 * Pro. Nothing here is locked in free — the panel is simply shorter, which
+	 * keeps it clear of Guideline 5.
+	 */
+	private function cost_history( int $product_id ): void {
+		$rows = Insights::cost_history( $product_id, 10 );
+
+		if ( ! $rows ) {
+			return;
+		}
+
+		echo '<div class="options_group pdwc-cost-history">';
+		printf( '<h4>%s</h4>', esc_html__( 'Cost history', 'purchasedesk-for-woocommerce' ) );
+
+		echo '<table class="pdwc-cost-table"><thead><tr>';
+		printf( '<th>%s</th>', esc_html__( 'When', 'purchasedesk-for-woocommerce' ) );
+		printf( '<th>%s</th>', esc_html__( 'Order', 'purchasedesk-for-woocommerce' ) );
+		printf( '<th>%s</th>', esc_html__( 'Qty', 'purchasedesk-for-woocommerce' ) );
+		printf( '<th>%s</th>', esc_html__( 'Paid', 'purchasedesk-for-woocommerce' ) );
+		printf( '<th>%s</th>', esc_html__( 'Cost became', 'purchasedesk-for-woocommerce' ) );
+		echo '</tr></thead><tbody>';
+
+		foreach ( $rows as $row ) {
+			echo '<tr>';
+			printf( '<td>%s</td>', esc_html( mysql2date( get_option( 'date_format' ), $row->created_at ) ) );
+			printf( '<td>%s</td>', esc_html( (string) ( $row->reference ?? '—' ) ) );
+
+			// A negative row is a reversal. Left as a bare "-8" it reads like a
+			// data error; named, it is the audit trail doing its job.
+			$reversal = (float) $row->qty < 0;
+
+			printf(
+				'<td>%s%s</td>',
+				esc_html( (string) (float) $row->qty ),
+				$reversal
+					? '<br /><span class="pdwc-sub">' . esc_html__( 'reversal', 'purchasedesk-for-woocommerce' ) . '</span>'
+					: ''
+			);
+			printf( '<td>%s</td>', wp_kses_post( wc_price( (float) $row->unit_cost ) ) );
+
+			if ( $reversal ) {
+				printf(
+					'<td><span class="pdwc-sub">%s</span></td>',
+					esc_html__( 'unchanged — reversing returns the stock, not the cost', 'purchasedesk-for-woocommerce' )
+				);
+			} elseif ( null === $row->cost_after ) {
+				printf( '<td><span class="pdwc-sub">%s</span></td>', esc_html__( 'not recorded', 'purchasedesk-for-woocommerce' ) );
+			} else {
+				printf(
+					'<td>%s%s</td>',
+					wp_kses_post( wc_price( (float) $row->cost_after ) ),
+					wp_kses(
+						$this->blend_note( $row ),
+						array(
+							'br'   => array(),
+							'span' => array( 'class' => array() ),
+						)
+					)
+				);
+			}
+
+			echo '</tr>';
+		}
+
+		echo '</tbody></table>';
+		echo '<p class="description">' . esc_html__( 'Recorded automatically each time goods are received.', 'purchasedesk-for-woocommerce' ) . '</p>';
+		echo '</div>';
+	}
+
+	/**
+	 * The arithmetic behind a blended cost, when the result is not simply what
+	 * this delivery cost. Returns escaped markup or an empty string.
+	 */
+	private function blend_note( object $row ): string {
+		$after = (float) $row->cost_after;
+		$paid  = (float) $row->unit_cost;
+
+		// Last-cost tiers land exactly on what was paid, so there is nothing to
+		// explain; a blended figure is the one that looks arbitrary without it.
+		if ( abs( $after - $paid ) < 0.005 ) {
+			return '';
+		}
+
+		$held = (float) $row->stock_before;
+		$qty  = (float) $row->qty;
+
+		if ( $held <= 0 || $qty <= 0 ) {
+			return '';
+		}
+
+		// Recover the pre-receipt cost from the blend so the sum shown is the
+		// one that actually produced the stored figure.
+		$before_cost = ( ( $after * ( $held + $qty ) ) - ( $paid * $qty ) ) / $held;
+
+		return sprintf(
+			'<br /><span class="pdwc-sub">%s</span>',
+			esc_html(
+				sprintf(
+					/* translators: 1: units held, 2: previous cost, 3: units received, 4: price paid, 5: total units. */
+					__( '%1$s × %2$s + %3$s × %4$s ÷ %5$s', 'purchasedesk-for-woocommerce' ),
+					(string) $held,
+					wc_format_localized_price( $before_cost ),
+					(string) $qty,
+					wc_format_localized_price( $paid ),
+					(string) ( $held + $qty )
+				)
+			)
+		);
+	}
+
+	/** A numeric meta value as a display string, or '' when unset. */
+	private function meta_number( int $product_id, string $key ): string {
+		$raw = get_post_meta( $product_id, $key, true );
+
+		return ( '' === $raw || null === $raw ) ? '' : (string) (float) $raw;
+	}
+
+	/** Say WHERE the number goes — merchants ask, and the honest answer is short. */
+	private function cost_description(): string {
+		if ( Cost::wc_cogs_active() ) {
+			return __( "Saved to WooCommerce's built-in Cost of Goods Sold, and mirrored where other cost plugins read it.", 'purchasedesk-for-woocommerce' );
+		}
+
+		return __( 'Saved where WooCommerce cost-of-goods plugins read it, so reports across your store agree.', 'purchasedesk-for-woocommerce' );
+	}
+
+	public function save_product( \WC_Product $product ): void {
+		if ( ! current_user_can( 'edit_product', $product->get_id() ) ) {
+			return;
+		}
+
+		// WooCommerce verified the product-save nonce before this hook runs.
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- inside woocommerce_admin_process_product_object; core already checked the nonce.
+		if ( $this->owns_cost_field() && isset( $_POST[ self::F_COST ] ) ) {
+			$raw  = sanitize_text_field( wp_unslash( $_POST[ self::F_COST ] ) );
+			$cost = '' === $raw ? null : (float) wc_format_decimal( $raw );
+
+			// apply(), not set(): we are inside the product's own save.
+			Cost::apply( $product, $cost );
+		}
+
+		if ( isset( $_POST[ self::F_SUPPLIER ] ) || isset( $_POST[ self::F_SUPPLIER_SKU ] ) ) {
+			$supplier = isset( $_POST[ self::F_SUPPLIER ] ) ? absint( wp_unslash( $_POST[ self::F_SUPPLIER ] ) ) : 0;
+			$sku      = isset( $_POST[ self::F_SUPPLIER_SKU ] ) ? sanitize_text_field( wp_unslash( $_POST[ self::F_SUPPLIER_SKU ] ) ) : '';
+
+			// A supplier that no longer exists at all must not linger as a
+			// dangling id — but a TRASHED one is kept: the merchant may restore
+			// it, and silently dropping the link on an unrelated product save is
+			// data loss they never asked for.
+			if ( $supplier && ! Suppliers::exists_any( $supplier ) ) {
+				$supplier = 0;
+			}
+
+			if ( $supplier ) {
+				$product->update_meta_data( Suite::SUPPLIER_META, $supplier );
+			} else {
+				$product->delete_meta_data( Suite::SUPPLIER_META );
+			}
+
+			if ( '' !== $sku ) {
+				$product->update_meta_data( Suite::SUPPLIER_SKU_META, $sku );
+			} else {
+				$product->delete_meta_data( Suite::SUPPLIER_SKU_META );
+			}
+		}
+
+		foreach ( array(
+			self::F_REORDER   => self::META_REORDER,
+			self::F_MIN_ORDER => self::META_MIN_ORDER,
+		) as $field => $meta ) {
+			if ( ! isset( $_POST[ $field ] ) ) {
+				continue;
+			}
+			$raw = sanitize_text_field( wp_unslash( $_POST[ $field ] ) );
+			if ( '' === $raw ) {
+				$product->delete_meta_data( $meta );
+			} else {
+				$product->update_meta_data( $meta, (float) wc_format_decimal( $raw ) );
+			}
+		}
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+	}
+
+	/**
+	 * @param int    $loop
+	 * @param array  $variation_data
+	 * @param object $variation
+	 */
+	public function variation_fields( $loop, $variation_data, $variation ): void {
+		$product = wc_get_product( $variation->ID );
+		if ( ! $product instanceof \WC_Product ) {
+			return;
+		}
+
+		$id = $product->get_id();
+
+		if ( $this->owns_cost_field() ) {
+			$cost = Cost::get( $product );
+
+			woocommerce_wp_text_input(
+				array(
+					'id'            => self::F_COST . '[' . $loop . ']',
+					'name'          => self::F_COST . '[' . $loop . ']',
+					'value'         => null === $cost ? '' : wc_format_localized_price( $cost ),
+					'label'         => sprintf(
+						/* translators: %s: currency symbol. */
+						__( 'Cost per unit (%s)', 'purchasedesk-for-woocommerce' ),
+						get_woocommerce_currency_symbol()
+					),
+					'data_type'     => 'price',
+					'wrapper_class' => 'form-row form-row-first',
+				)
+			);
+		}
+
+		// Every variation has its own SKU, so it needs its own SUPPLIER SKU —
+		// this was the single most-requested missing field across the competing
+		// plugins. The reorder engine already reads a per-variation reorder
+		// point with a parent fallback; until now the UI never let anyone set
+		// one, which made the feature half-built rather than absent.
+		woocommerce_wp_text_input(
+			array(
+				'id'            => self::F_SUPPLIER_SKU . '[' . $loop . ']',
+				'name'          => self::F_SUPPLIER_SKU . '[' . $loop . ']',
+				'value'         => (string) get_post_meta( $id, Suite::SUPPLIER_SKU_META, true ),
+				'label'         => __( "Supplier's SKU", 'purchasedesk-for-woocommerce' ),
+				'wrapper_class' => 'form-row form-row-last',
+			)
+		);
+
+		woocommerce_wp_text_input(
+			array(
+				'id'                => self::F_REORDER . '[' . $loop . ']',
+				'name'              => self::F_REORDER . '[' . $loop . ']',
+				'value'             => $this->meta_number( $id, self::META_REORDER ),
+				'label'             => __( 'Reorder point', 'purchasedesk-for-woocommerce' ),
+				'type'              => 'number',
+				'custom_attributes' => array(
+					'step' => 'any',
+					'min'  => '0',
+				),
+				'description'       => __( 'Leave empty to inherit the parent product value.', 'purchasedesk-for-woocommerce' ),
+				'wrapper_class'     => 'form-row form-row-first',
+			)
+		);
+
+		woocommerce_wp_text_input(
+			array(
+				'id'                => self::F_MIN_ORDER . '[' . $loop . ']',
+				'name'              => self::F_MIN_ORDER . '[' . $loop . ']',
+				'value'             => $this->meta_number( $id, self::META_MIN_ORDER ),
+				'label'             => __( 'Default order quantity', 'purchasedesk-for-woocommerce' ),
+				'type'              => 'number',
+				'custom_attributes' => array(
+					'step' => 'any',
+					'min'  => '0',
+				),
+				'wrapper_class'     => 'form-row form-row-last',
+			)
+		);
+	}
+
+	/**
+	 * @param int $variation_id
+	 * @param int $i
+	 */
+	public function save_variation( $variation_id, $i ): void {
+		if ( ! current_user_can( 'edit_product', $variation_id ) ) {
+			return;
+		}
+
+		$product = wc_get_product( $variation_id );
+		if ( ! $product instanceof \WC_Product ) {
+			return;
+		}
+
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- inside woocommerce_save_product_variation; core already checked the nonce.
+		if ( $this->owns_cost_field() && isset( $_POST[ self::F_COST ][ $i ] ) ) {
+			$posted = sanitize_text_field( wp_unslash( $_POST[ self::F_COST ][ $i ] ) );
+
+			Cost::set(
+				$product,
+				'' === $posted ? null : (float) wc_format_decimal( $posted ),
+				array(
+					'source' => $this->core->slug(),
+					'reason' => 'product_edit',
+					'ref'    => $variation_id,
+				)
+			);
+		}
+
+		if ( isset( $_POST[ self::F_SUPPLIER_SKU ][ $i ] ) ) {
+			$sku = sanitize_text_field( wp_unslash( $_POST[ self::F_SUPPLIER_SKU ][ $i ] ) );
+
+			if ( '' === $sku ) {
+				delete_post_meta( $variation_id, Suite::SUPPLIER_SKU_META );
+			} else {
+				update_post_meta( $variation_id, Suite::SUPPLIER_SKU_META, $sku );
+			}
+		}
+
+		foreach ( array(
+			self::F_REORDER   => self::META_REORDER,
+			self::F_MIN_ORDER => self::META_MIN_ORDER,
+		) as $field => $meta ) {
+			if ( ! isset( $_POST[ $field ][ $i ] ) ) {
+				continue;
+			}
+
+			$raw = sanitize_text_field( wp_unslash( $_POST[ $field ][ $i ] ) );
+
+			// Empty means "inherit the parent", which the reorder engine already
+			// implements as a fallback — so clear rather than store a zero.
+			if ( '' === $raw ) {
+				delete_post_meta( $variation_id, $meta );
+			} else {
+				update_post_meta( $variation_id, $meta, (float) wc_format_decimal( $raw ) );
+			}
+		}
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+	}
+}

@@ -1,0 +1,36 @@
+/**
+ * Brand menu icon + Upgrade highlight.
+ *
+ * Two hard-won rules are encoded here:
+ *
+ * 1. This is an ENQUEUED stylesheet, never inline `admin_head` output —
+ *    wp.org rejects inline <style> (assert-free-clean check 7).
+ * 2. The data-URI is URL-ENCODED, not base64. WordPress core's svg-painter.js
+ *    repaints base64 menu icons to the admin colour scheme and flattens a
+ *    gradient into a solid square; URL-encoded ones it leaves alone.
+ *
+ * The icon is a clipboard with a down arrow — goods arriving against a list.
+ */
+
+#adminmenu .toplevel_page_purchasedesk-for-woocommerce .wp-menu-image {
+	background-image: url( "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23a7aaad' d='M13 2h-1.2a2 2 0 0 0-3.6 0H7a1 1 0 0 0-1 1v1h8V3a1 1 0 0 0-1-1z'/%3E%3Cpath fill='%23a7aaad' d='M15 3.5V5H5V3.5H4A1.5 1.5 0 0 0 2.5 5v11A1.5 1.5 0 0 0 4 17.5h12A1.5 1.5 0 0 0 17.5 16V5A1.5 1.5 0 0 0 16 3.5h-1zM10.75 8.5v3.19l1.22-1.22 1.06 1.06L10 14.56l-3.03-3.03 1.06-1.06 1.22 1.22V8.5h1.5z'/%3E%3C/svg%3E" ) !important;
+	background-position: center center;
+	background-repeat: no-repeat;
+	background-size: 20px 20px;
+}
+
+#adminmenu .toplevel_page_purchasedesk-for-woocommerce:hover .wp-menu-image,
+#adminmenu .toplevel_page_purchasedesk-for-woocommerce.current .wp-menu-image,
+#adminmenu .toplevel_page_purchasedesk-for-woocommerce.wp-has-current-submenu .wp-menu-image {
+	background-image: url( "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23ffffff' d='M13 2h-1.2a2 2 0 0 0-3.6 0H7a1 1 0 0 0-1 1v1h8V3a1 1 0 0 0-1-1z'/%3E%3Cpath fill='%23ffffff' d='M15 3.5V5H5V3.5H4A1.5 1.5 0 0 0 2.5 5v11A1.5 1.5 0 0 0 4 17.5h12A1.5 1.5 0 0 0 17.5 16V5A1.5 1.5 0 0 0 16 3.5h-1zM10.75 8.5v3.19l1.22-1.22 1.06 1.06L10 14.56l-3.03-3.03 1.06-1.06 1.22 1.22V8.5h1.5z'/%3E%3C/svg%3E" ) !important;
+}
+
+/* The Upgrade item should stand out on the dark sidebar without shouting. */
+#adminmenu .toplevel_page_purchasedesk-for-woocommerce a[href*="view=upgrade"] {
+	color: #f0b849;
+	font-weight: 600;
+}
+
+#adminmenu .toplevel_page_purchasedesk-for-woocommerce a[href*="view=upgrade"]:hover {
+	color: #f7c66a;
+}

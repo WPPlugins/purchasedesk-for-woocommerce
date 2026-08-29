@@ -1,0 +1,185 @@
+<?php
+/**
+ * Sending a purchase order to the supplier.
+ *
+ * A purchase order you cannot send is a document, not a workflow — every
+ * competitor in this space ships this, and without it the merchant retypes the
+ * order into their mail client.
+ *
+ * Uses the site's own `wp_mail`, so nothing leaves for a third-party service
+ * and the plugin needs no `== External services ==` disclosure.
+ *
+ * @package ErenLabs\PurchaseDesk
+ */
+
+namespace ErenLabs\PurchaseDesk\Mail;
+
+use ErenLabs\PurchaseDesk\Data\Orders;
+use ErenLabs\PurchaseDesk\Data\Suppliers;
+
+defined( 'ABSPATH' ) || exit;
+
+final class OrderMail {
+
+	/** Order meta-ish option key prefix is avoided: the log lives on the order row. */
+	public const SENT_NOTE = '[sent]';
+
+	/**
+	 * Send one purchase order.
+	 *
+	 * @param int    $order_id
+	 * @param string $to       Override recipient; empty uses the supplier's email.
+	 * @param string $message  Optional note from the buyer, shown above the table.
+	 * @return true|\WP_Error
+	 */
+	public static function send( int $order_id, string $to = '', string $message = '' ) {
+		$order = Orders::get( $order_id );
+
+		if ( ! $order ) {
+			return new \WP_Error( 'pdwc_no_order', __( 'That purchase order no longer exists.', 'purchasedesk-for-woocommerce' ) );
+		}
+
+		$lines = Orders::lines( $order_id );
+
+		if ( ! $lines ) {
+			return new \WP_Error( 'pdwc_no_lines', __( 'Add at least one product before sending this order.', 'purchasedesk-for-woocommerce' ) );
+		}
+
+		$supplier_id = (int) $order->supplier_id;
+
+		if ( '' === $to ) {
+			$fields = $supplier_id ? Suppliers::fields( $supplier_id ) : array();
+			$to     = (string) ( $fields['_pdwc_email'] ?? '' );
+		}
+
+		$to = sanitize_email( $to );
+
+		if ( ! is_email( $to ) ) {
+			return new \WP_Error(
+				'pdwc_no_email',
+				__( 'This supplier has no email address. Add one on the supplier, or type an address to send to.', 'purchasedesk-for-woocommerce' )
+			);
+		}
+
+		$subject = sprintf(
+			/* translators: 1: purchase order reference, 2: store name. */
+			__( 'Purchase order %1$s from %2$s', 'purchasedesk-for-woocommerce' ),
+			$order->reference,
+			get_bloginfo( 'name' )
+		);
+
+		$sent = wp_mail(
+			$to,
+			apply_filters( 'purchasedesk_order_email_subject', $subject, $order ),
+			self::body( $order, $lines, $message ),
+			array( 'Content-Type: text/html; charset=UTF-8' )
+		);
+
+		if ( ! $sent ) {
+			// wp_mail returning false means the site's mail transport refused it;
+			// say so plainly rather than claiming success.
+			return new \WP_Error(
+				'pdwc_mail_failed',
+				__( 'WordPress could not send the email. Check your site\'s email settings — an SMTP plugin usually fixes this.', 'purchasedesk-for-woocommerce' )
+			);
+		}
+
+		self::log_sent( $order, $to );
+
+		/**
+		 * Fires after a purchase order has been emailed.
+		 *
+		 * @param int    $order_id
+		 * @param string $to
+		 */
+		do_action( 'purchasedesk_order_emailed', $order_id, $to );
+
+		return true;
+	}
+
+	/**
+	 * Record that it went, and where. Appended to the order's own notes so the
+	 * history travels with the order rather than living in a separate table
+	 * nobody thinks to look in.
+	 */
+	private static function log_sent( object $order, string $to ): void {
+		$stamp = sprintf(
+			/* translators: 1: date and time, 2: email address. */
+			__( 'Emailed %1$s to %2$s', 'purchasedesk-for-woocommerce' ),
+			date_i18n( get_option( 'date_format' ) . ' H:i' ),
+			$to
+		);
+
+		$notes = trim( (string) $order->notes );
+		$notes = '' === $notes ? $stamp : $notes . "\n" . $stamp;
+
+		Orders::update( (int) $order->id, array( 'notes' => $notes ) );
+	}
+
+	/**
+	 * The email body.
+	 *
+	 * Deliberately plain HTML with inline styles: purchasing email lands in
+	 * Outlook and webmail clients that strip stylesheets, and a supplier needs
+	 * to read the quantities, not admire the layout.
+	 *
+	 * @param object   $order
+	 * @param object[] $lines
+	 */
+	private static function body( object $order, array $lines, string $message ): string {
+		$supplier = Suppliers::name( (int) $order->supplier_id );
+
+		$out  = '<div style="font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;font-size:14px;color:#1d2327;">';
+		$out .= '<h2 style="margin:0 0 4px;">' . esc_html(
+			sprintf(
+				/* translators: %s: purchase order reference. */
+				__( 'Purchase order %s', 'purchasedesk-for-woocommerce' ),
+				$order->reference
+			)
+		) . '</h2>';
+
+		$out .= '<p style="margin:0 0 16px;color:#50575e;">' . esc_html( get_bloginfo( 'name' ) ) . '</p>';
+
+		if ( '' !== $supplier ) {
+			$out .= '<p style="margin:0 0 4px;"><strong>' . esc_html__( 'To:', 'purchasedesk-for-woocommerce' ) . '</strong> ' . esc_html( $supplier ) . '</p>';
+		}
+
+		if ( $order->expected_date ) {
+			$out .= '<p style="margin:0 0 16px;"><strong>' . esc_html__( 'Requested delivery:', 'purchasedesk-for-woocommerce' ) . '</strong> '
+				. esc_html( mysql2date( get_option( 'date_format' ), $order->expected_date ) ) . '</p>';
+		}
+
+		if ( '' !== trim( $message ) ) {
+			$out .= '<p style="margin:0 0 16px;white-space:pre-wrap;">' . esc_html( $message ) . '</p>';
+		}
+
+		$out .= '<table cellpadding="6" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;">';
+		$out .= '<tr style="border-bottom:2px solid #1d2327;text-align:left;">';
+		$out .= '<th style="text-align:left;">' . esc_html__( 'Product', 'purchasedesk-for-woocommerce' ) . '</th>';
+		$out .= '<th style="text-align:left;">' . esc_html__( 'SKU', 'purchasedesk-for-woocommerce' ) . '</th>';
+		$out .= '<th style="text-align:right;">' . esc_html__( 'Quantity', 'purchasedesk-for-woocommerce' ) . '</th>';
+		$out .= '<th style="text-align:right;">' . esc_html__( 'Unit cost', 'purchasedesk-for-woocommerce' ) . '</th>';
+		$out .= '<th style="text-align:right;">' . esc_html__( 'Total', 'purchasedesk-for-woocommerce' ) . '</th>';
+		$out .= '</tr>';
+
+		foreach ( $lines as $line ) {
+			$out .= '<tr style="border-bottom:1px solid #dcdcde;">';
+			$out .= '<td>' . esc_html( $line->name ) . '</td>';
+			$out .= '<td>' . esc_html( (string) $line->sku ) . '</td>';
+			$out .= '<td style="text-align:right;">' . esc_html( (string) (float) $line->qty_ordered ) . '</td>';
+			$out .= '<td style="text-align:right;">' . wp_strip_all_tags( wc_price( (float) $line->unit_cost ) ) . '</td>';
+			$out .= '<td style="text-align:right;">' . wp_strip_all_tags( wc_price( (float) $line->line_total ) ) . '</td>';
+			$out .= '</tr>';
+		}
+
+		$out .= '<tr><td colspan="4" style="text-align:right;font-weight:700;padding-top:10px;">'
+			. esc_html__( 'Order total', 'purchasedesk-for-woocommerce' ) . '</td>';
+		$out .= '<td style="text-align:right;font-weight:700;padding-top:10px;">'
+			. wp_strip_all_tags( wc_price( (float) $order->total ) ) . '</td></tr>';
+
+		$out .= '</table>';
+		$out .= '</div>';
+
+		return apply_filters( 'purchasedesk_order_email_body', $out, $order, $lines );
+	}
+}

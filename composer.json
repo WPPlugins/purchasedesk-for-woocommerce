@@ -1,0 +1,20 @@
+{
+    "name": "hakki/purchasedesk-for-woocommerce",
+    "description": "Raise purchase orders, keep supplier records, receive goods and let WooCommerce stock and product cost update in one step.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=8.1"
+    },
+    "autoload": {
+        "files": [
+            "vendor-prefixed/autoload.php"
+        ],
+        "psr-4": {
+            "ErenLabs\\PurchaseDesk\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": false
+    }
+}
