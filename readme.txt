@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -138,6 +138,15 @@ supplier records. Export first if you want to keep the history — purchase orde
 goods received and every stock movement export as CSV for free, at any time. If
 you have both the free and the paid build on disk, removing one leaves the
 other’s data alone.
+= Is this what we call goods inwards? =
+
+Yes. Goods inwards, goods receipt, a goods received note (GRN), booking in a
+delivery — the same job under different names. You raise a purchase order for a
+supplier, and when the boxes turn up you receive against that order, in full or
+a few units at a time. Stock goes up, the product cost is updated where the rest
+of your store can read it, and the receipt is logged with who booked it in, when,
+and at what price.
+
 == Screenshots ==
 
 1. The dashboard: what is open, what is late, what needs reordering, and every stock movement as it happens.
@@ -152,6 +161,9 @@ other’s data alone.
 
 == Changelog ==
 
+
+= 1.0.4 =
+* The plugin's home link now opens the PurchaseDesk page instead of the Eren Labs home page.
 
 = 1.0.3 =
 * Fixed: the stock-movements CSV export produced an empty file. It queried a column the table does not have, so the download contained only its header row.

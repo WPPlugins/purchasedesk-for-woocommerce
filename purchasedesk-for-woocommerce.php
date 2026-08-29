@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name:       PurchaseDesk – Suppliers, Purchase Orders & Cost of Goods for WooCommerce
- * Plugin URI:        https://erenlabs.net/
+ * Plugin URI:        https://erenlabs.net/plugins/purchasedesk/
  * Description:       Buy stock the way you sell it. Raise purchase orders, keep supplier records, receive goods (fully or partially) and let WooCommerce stock and product cost update in one step. Pro adds weighted-average costing, reorder automation, purchase reports and a printable order.
- * Version:           1.0.3
+ * Version:           1.0.4
  * Requires at least: 6.4
  * Requires PHP:      8.1
  * Requires Plugins:  woocommerce
@@ -28,7 +28,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PURCHASEDESK_VERSION', '1.0.3' );
+define( 'PURCHASEDESK_VERSION', '1.0.4' );
 define( 'PURCHASEDESK_FILE', __FILE__ );
 define( 'PURCHASEDESK_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PURCHASEDESK_URL', plugin_dir_url( __FILE__ ) );
