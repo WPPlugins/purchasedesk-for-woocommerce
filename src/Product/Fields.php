@@ -115,6 +115,36 @@ final class Fields {
 		return $this->core->slug() === apply_filters( 'erenlabs_cost_field_owner', $this->core->slug() );
 	}
 
+	/**
+	 * Does this screen draw AND read the cost input at all?
+	 *
+	 * The owner filter arbitrates between siblings, but WooCommerce core is not
+	 * a sibling and never asks. Once its Cost of Goods Sold feature is on, core
+	 * draws its own "Cost of goods" box on the General tab (and one per
+	 * variation row), and docs/ECOSYSTEM.md makes it the store of truth. Ours
+	 * beside it was two boxes for one number -- and worse than clutter: the
+	 * save hooks run AFTER core has already taken its box, so whatever ours
+	 * posted won. A browser posts '' for an untouched field, and that wiped a
+	 * cost the merchant had just typed next door (measured on the live stack:
+	 * core 7 + ours '' -> null; core 7 + ours 5 -> 5). So while core COGS is on
+	 * the input is neither drawn nor read; the shared mirror still follows core
+	 * through Cost::sync_mirror (Plugin.php). Render and save share this one
+	 * answer on purpose: a box that is drawn but not read, or read but not
+	 * drawn, is exactly how the deletion happened.
+	 */
+	private function handles_cost_input(): bool {
+		return ! Cost::wc_cogs_active() && $this->owns_cost_field();
+	}
+
+	/** The one label the cost input and its stand-in share. */
+	private function cost_label(): string {
+		return sprintf(
+			/* translators: %s: currency symbol. */
+			__( 'Cost per unit (%s)', 'purchasedesk-for-woocommerce' ),
+			get_woocommerce_currency_symbol()
+		);
+	}
+
 	public function product_fields(): void {
 		global $post;
 
@@ -125,22 +155,27 @@ final class Fields {
 
 		echo '<div class="options_group">';
 
-		if ( $this->owns_cost_field() ) {
+		if ( $this->handles_cost_input() ) {
 			$cost = Cost::get( $product );
 
 			woocommerce_wp_text_input(
 				array(
 					'id'          => self::F_COST,
 					'value'       => null === $cost ? '' : wc_format_localized_price( $cost ),
-					'label'       => sprintf(
-						/* translators: %s: currency symbol. */
-						__( 'Cost per unit (%s)', 'purchasedesk-for-woocommerce' ),
-						get_woocommerce_currency_symbol()
-					),
+					'label'       => $this->cost_label(),
 					'data_type'   => 'price',
 					'desc_tip'    => true,
 					'description' => $this->cost_description(),
 				)
+			);
+		} elseif ( $this->owns_cost_field() ) {
+			// Core COGS has the box now, on another tab. A merchant who came here
+			// for it (this is where it used to be) gets told where it went rather
+			// than an unexplained gap. Same words the box itself carried.
+			printf(
+				'<p class="form-field"><label>%s</label><span class="description">%s</span></p>',
+				esc_html( $this->cost_label() ),
+				esc_html( $this->cost_description() )
 			);
 		}
 
@@ -342,7 +377,7 @@ final class Fields {
 
 		// WooCommerce verified the product-save nonce before this hook runs.
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- inside woocommerce_admin_process_product_object; core already checked the nonce.
-		if ( $this->owns_cost_field() && isset( $_POST[ self::F_COST ] ) ) {
+		if ( $this->handles_cost_input() && isset( $_POST[ self::F_COST ] ) ) {
 			$raw  = sanitize_text_field( wp_unslash( $_POST[ self::F_COST ] ) );
 			$cost = '' === $raw ? null : (float) wc_format_decimal( $raw );
 			$old  = Cost::get( $product );
@@ -453,7 +488,9 @@ final class Fields {
 
 		$id = $product->get_id();
 
-		if ( $this->owns_cost_field() ) {
+		// No stand-in note here: core's own cost box sits a few rows up in this
+		// same variation panel, so there is nothing to point at.
+		if ( $this->handles_cost_input() ) {
 			$cost = Cost::get( $product );
 
 			woocommerce_wp_text_input(
@@ -461,11 +498,7 @@ final class Fields {
 					'id'            => self::F_COST . '[' . $loop . ']',
 					'name'          => self::F_COST . '[' . $loop . ']',
 					'value'         => null === $cost ? '' : wc_format_localized_price( $cost ),
-					'label'         => sprintf(
-						/* translators: %s: currency symbol. */
-						__( 'Cost per unit (%s)', 'purchasedesk-for-woocommerce' ),
-						get_woocommerce_currency_symbol()
-					),
+					'label'         => $this->cost_label(),
 					'data_type'     => 'price',
 					'wrapper_class' => 'form-row form-row-first',
 				)
@@ -534,7 +567,7 @@ final class Fields {
 		}
 
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- inside woocommerce_save_product_variation; core already checked the nonce.
-		if ( $this->owns_cost_field() && isset( $_POST[ self::F_COST ][ $i ] ) ) {
+		if ( $this->handles_cost_input() && isset( $_POST[ self::F_COST ][ $i ] ) ) {
 			$posted = sanitize_text_field( wp_unslash( $_POST[ self::F_COST ][ $i ] ) );
 
 			Cost::set(

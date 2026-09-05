@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -161,6 +161,9 @@ and at what price.
 9. Settings: order numbering, whether receiving updates cost, and who is allowed to change stock.
 
 == Changelog ==
+
+= 1.0.7 =
+* Fixed: with WooCommerce's Cost of Goods Sold feature on, the product screen showed two cost boxes and saving could wipe or overwrite the cost typed in WooCommerce's own box. PurchaseDesk now defers to the core field and only draws its own when core's is off.
 
 = 1.0.6 =
 * Now installs on PHP 7.4 and 8.0 (was 8.1 or later); verified with PHPCompatibilityWP.
