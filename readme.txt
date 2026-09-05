@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -160,7 +160,17 @@ and at what price.
 8. Cost history on the product itself — see whether a supplier's price is creeping.
 9. Settings: order numbering, whether receiving updates cost, and who is allowed to change stock.
 
+== External services ==
+
+This plugin can connect to Freemius (freemius.com) to power the optional Pro upgrade: licence activation, automatic updates for the paid version, and the checkout/upgrade screens. **Nothing is sent unless you opt in.** If you click "Allow & Continue" during the optional opt-in, non-sensitive environment data (site URL, WordPress and PHP versions, active theme/plugins and your admin email) is sent to Freemius to enable licensing and updates; if you skip it, no data is transmitted. Freemius is only contacted for these upgrade/licensing actions.
+
+* Freemius Terms of Use: https://freemius.com/terms/
+* Freemius Privacy Policy: https://freemius.com/privacy/
+
 == Changelog ==
+
+= 1.0.8 =
+* New: Pro licensing through Freemius — licence activation, automatic updates for the paid version and the in-admin checkout. The free version bundles the Freemius SDK (opt-in only; see External services) and works exactly as before.
 
 = 1.0.7 =
 * Fixed: with WooCommerce's Cost of Goods Sold feature on, the product screen showed two cost boxes and saving could wipe or overwrite the cost typed in WooCommerce's own box. PurchaseDesk now defers to the core field and only draws its own when core's is off.
