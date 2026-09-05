@@ -61,19 +61,43 @@ final class OrderMail {
 			);
 		}
 
-		$subject = sprintf(
-			/* translators: 1: purchase order reference, 2: store name. */
-			__( 'Purchase order %1$s from %2$s', 'purchasedesk-for-woocommerce' ),
-			$order->reference,
-			get_bloginfo( 'name' )
-		);
+		// The SUPPLIER reads this, not the buyer who pressed Send. The only send
+		// path is an admin action, and in wp-admin determine_locale() returns the
+		// ACTING USER's language -- so the same purchase order went out in two
+		// languages depending on who sent it. Measured on the test shop: with the
+		// buyer browsing wp-admin in Turkish, PO-00001's requested delivery read
+		// "Subat 12, 2026" where the shop renders "February 12, 2026". The plugin
+		// ships no translations yet, but mysql2date() is locale-aware on its own,
+		// so this bit without one.
+		//
+		// Same rule as RPSW_Order::in_site_locale() and PriceVeil's quote mail:
+		// the document represents the shop, not the person who pressed the button.
+		// Switched HERE rather than at the top of the method so the WP_Errors
+		// above -- which the buyer reads on screen -- stay in the buyer's language.
+		$pdwc_switched = function_exists( 'wc_switch_to_site_locale' );
+		if ( $pdwc_switched ) {
+			wc_switch_to_site_locale();
+		}
 
-		$sent = wp_mail(
-			$to,
-			apply_filters( 'purchasedesk_order_email_subject', $subject, $order ),
-			self::body( $order, $lines, $message ),
-			array( 'Content-Type: text/html; charset=UTF-8' )
-		);
+		try {
+			$subject = sprintf(
+				/* translators: 1: purchase order reference, 2: store name. */
+				__( 'Purchase order %1$s from %2$s', 'purchasedesk-for-woocommerce' ),
+				$order->reference,
+				get_bloginfo( 'name' )
+			);
+
+			$sent = wp_mail(
+				$to,
+				apply_filters( 'purchasedesk_order_email_subject', $subject, $order ),
+				self::body( $order, $lines, $message ),
+				array( 'Content-Type: text/html; charset=UTF-8' )
+			);
+		} finally {
+			if ( $pdwc_switched && function_exists( 'wc_restore_locale' ) ) {
+				wc_restore_locale();
+			}
+		}
 
 		if ( ! $sent ) {
 			// wp_mail returning false means the site's mail transport refused it;

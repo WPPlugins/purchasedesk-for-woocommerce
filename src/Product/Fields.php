@@ -36,6 +36,20 @@ final class Fields {
 	/** @var Core */
 	private $core;
 
+	/**
+	 * Cost changes waiting for WooCommerce to persist the product.
+	 *
+	 * save_product() runs inside the product's own save, so it uses Cost::apply()
+	 * -- which deliberately fires nothing, because at that moment the value is
+	 * not stored yet and a listener reading the product back would see the old
+	 * figure. The event still has to happen: the suite contract promises one for
+	 * every successful write, and the variation screen already sends one. So the
+	 * figures are parked here and announced once the save has landed.
+	 *
+	 * @var array<int, array{cost: float|null, old: float|null}>
+	 */
+	private $pending_cost = array();
+
 	public function __construct( Core $core ) {
 		$this->core = $core;
 	}
@@ -43,8 +57,20 @@ final class Fields {
 	public function register(): void {
 		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
 
+		// Claim the cost input. owns_cost_field() compares against this filter, and
+		// its default is our own slug - so without actually ANSWERING it, the
+		// protocol never happens: every sibling asks, every sibling gets its own
+		// slug back, and every sibling renders. The contract in docs/ECOSYSTEM.md
+		// puts the input here ("purchasing is where cost comes from"), so say so
+		// out loud, early enough that a sibling asking later hears it.
+		add_filter( 'erenlabs_cost_field_owner', array( $this, 'claim_cost_field' ), 5 );
+
 		add_action( 'woocommerce_product_options_inventory_product_data', array( $this, 'product_fields' ) );
 		add_action( 'woocommerce_admin_process_product_object', array( $this, 'save_product' ) );
+
+		// After Cost::sync_mirror (priority 20 in Plugin.php), so the shared keys
+		// are already in step with core COGS by the time the suite is told.
+		add_action( 'woocommerce_update_product', array( $this, 'announce_cost' ), 99 );
 
 		add_action( 'woocommerce_variation_options_inventory', array( $this, 'variation_fields' ), 10, 3 );
 		add_action( 'woocommerce_save_product_variation', array( $this, 'save_variation' ), 10, 2 );
@@ -73,6 +99,18 @@ final class Fields {
 	 * sees two boxes that write the same value. PurchaseDesk owns purchasing, so
 	 * it claims the field; a sibling defers by returning another slug.
 	 */
+	/**
+	 * Answer the ownership filter with our slug. A sibling that wants the input
+	 * instead can outrank this at a later priority.
+	 *
+	 * @param string $slug Current claimant.
+	 * @return string
+	 */
+	// phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter -- filter callback: erenlabs_cost_field_owner passes the current owner and this one claims regardless.
+	public function claim_cost_field( $slug ): string {
+		return $this->core->slug();
+	}
+
 	private function owns_cost_field(): bool {
 		return $this->core->slug() === apply_filters( 'erenlabs_cost_field_owner', $this->core->slug() );
 	}
@@ -307,9 +345,22 @@ final class Fields {
 		if ( $this->owns_cost_field() && isset( $_POST[ self::F_COST ] ) ) {
 			$raw  = sanitize_text_field( wp_unslash( $_POST[ self::F_COST ] ) );
 			$cost = '' === $raw ? null : (float) wc_format_decimal( $raw );
+			$old  = Cost::get( $product );
 
 			// apply(), not set(): we are inside the product's own save.
 			Cost::apply( $product, $cost );
+
+			// Measured before this line existed: changing the cost on the PRODUCT
+			// screen fired erenlabs_product_cost_updated zero times, while the
+			// same change on a VARIATION fired it once -- Cost::set() announces,
+			// Cost::apply() states in its own docblock that it deliberately does
+			// not. Stocktake's valuation and SalesDesk's margin report therefore
+			// never heard about a cost typed into the one field this whole class
+			// exists to own.
+			$this->pending_cost[ $product->get_id() ] = array(
+				'cost' => $cost,
+				'old'  => $old,
+			);
 		}
 
 		if ( isset( $_POST[ self::F_SUPPLIER ] ) || isset( $_POST[ self::F_SUPPLIER_SKU ] ) ) {
@@ -352,6 +403,41 @@ final class Fields {
 			}
 		}
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
+	}
+
+	/**
+	 * Tell the suite about a cost the product screen changed, once it is stored.
+	 *
+	 * Cost::announce() is a no-op when nothing actually moved, so an ordinary
+	 * product save that did not touch the cost stays silent.
+	 *
+	 * @param int|\WC_Product $product_id
+	 */
+	public function announce_cost( $product_id ): void {
+		$id = (int) ( $product_id instanceof \WC_Product ? $product_id->get_id() : $product_id );
+
+		if ( ! isset( $this->pending_cost[ $id ] ) ) {
+			return;
+		}
+
+		$pending = $this->pending_cost[ $id ];
+		unset( $this->pending_cost[ $id ] );
+
+		$product = wc_get_product( $id );
+		if ( ! $product instanceof \WC_Product ) {
+			return;
+		}
+
+		Cost::announce(
+			$product,
+			$pending['cost'],
+			$pending['old'],
+			array(
+				'source' => $this->core->slug(),
+				'reason' => 'product_edit',
+				'ref'    => $id,
+			)
+		);
 	}
 
 	/**

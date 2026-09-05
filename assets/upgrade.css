@@ -131,7 +131,11 @@
 }
 
 .pdwc-up-no {
-	color: #a7aaad;
+	/* The "not included" marker in the Free/Pro table. Muted is right; invisible
+	   is not -- the old value measured 2.33:1 on white, below even the 3:1 floor,
+	   so the cell read as empty. This is still clearly lighter than the body
+	   text beside it, at 5.53:1. */
+	color: #646970;
 }
 
 /* --- FAQ -------------------------------------------------------------- */

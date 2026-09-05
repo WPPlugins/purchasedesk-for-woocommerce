@@ -74,7 +74,12 @@ final class Dashboard {
 			$this->url(
 				array(
 					'view'   => 'orders',
-					'status' => Orders::STATUS_ORDERED,
+					// The number above is ordered + part-received and the line
+					// under it says so; linking to STATUS_ORDERED alone sent the
+					// merchant to a shorter list, dropping exactly the orders
+					// that are half-delivered and need chasing. Measured: the
+					// tile said 2, the list it opened showed 1.
+					'status' => Orders::STATUS_OPEN,
 				)
 			),
 			'neutral'

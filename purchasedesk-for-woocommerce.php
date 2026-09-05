@@ -3,10 +3,12 @@
  * Plugin Name:       PurchaseDesk – Suppliers, Purchase Orders & Cost of Goods for WooCommerce
  * Plugin URI:        https://erenlabs.net/plugins/purchasedesk/
  * Description:       Buy stock the way you sell it. Raise purchase orders, keep supplier records, receive goods (fully or partially) and let WooCommerce stock and product cost update in one step. Pro adds weighted-average costing, reorder automation, purchase reports and a printable order.
- * Version:           1.0.4
+ * Version:           1.0.6
  * Requires at least: 6.4
- * Requires PHP:      8.1
+ * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
+ * WC requires at least: 8.0
+ * WC tested up to:   11.0
  * Author:            Eren Labs
  * Author URI:        https://erenlabs.net
  * License:           GPL-2.0-or-later
@@ -28,10 +30,18 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PURCHASEDESK_VERSION', '1.0.4' );
-define( 'PURCHASEDESK_FILE', __FILE__ );
-define( 'PURCHASEDESK_DIR', plugin_dir_path( __FILE__ ) );
-define( 'PURCHASEDESK_URL', plugin_dir_url( __FILE__ ) );
+// defined() guards: the free and Pro builds are separate installable artifacts
+// of the SAME plugin. Freemius leaves both installed while it switches a site
+// over, and a merchant can install both by hand — WordPress then loads both main
+// files in one process, at FILE LOAD, long before the plugins_loaded yield
+// (Core::should_boot) can decide which one wins. Held by
+// tools/assert-coactivation-safe.sh.
+if ( ! defined( 'PURCHASEDESK_VERSION' ) ) {
+	define( 'PURCHASEDESK_VERSION', '1.0.6' );
+	define( 'PURCHASEDESK_FILE', __FILE__ );
+	define( 'PURCHASEDESK_DIR', plugin_dir_path( __FILE__ ) );
+	define( 'PURCHASEDESK_URL', plugin_dir_url( __FILE__ ) );
+}
 
 // Pro artifact marker: defined at FILE LOAD (before plugins_loaded) so a
 // co-installed free build yields via Core::should_boot(). The value is this

@@ -11,6 +11,7 @@ return array(
     'ErenLabs\\PurchaseDesk\\Admin\\Dashboard' => $baseDir . '/src/Admin/Dashboard.php',
     'ErenLabs\\PurchaseDesk\\Admin\\ImportScreen' => $baseDir . '/src/Admin/ImportScreen.php',
     'ErenLabs\\PurchaseDesk\\Admin\\PlanningScreen' => $baseDir . '/src/Admin/PlanningScreen.php',
+    'ErenLabs\\PurchaseDesk\\Admin\\Review' => $baseDir . '/src/Admin/Review.php',
     'ErenLabs\\PurchaseDesk\\Admin\\Screens' => $baseDir . '/src/Admin/Screens.php',
     'ErenLabs\\PurchaseDesk\\Bootstrap' => $baseDir . '/src/Bootstrap.php',
     'ErenLabs\\PurchaseDesk\\Data\\Catalog' => $baseDir . '/src/Data/Catalog.php',

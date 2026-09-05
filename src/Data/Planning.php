@@ -113,7 +113,16 @@ final class Planning {
 		list( $where, $params )         = self::where( $args );
 		list( $join_sql, $join_params ) = self::joins();
 
-		$sql = 'SELECT COUNT(*) ' . $join_sql . ' WHERE ' . $where;
+		// COUNT(DISTINCT p.ID), not COUNT(*): the joins multiply rows. A product
+		// carrying two _manage_stock meta rows -- which a careless importer or a
+		// plugin using add_post_meta() instead of update_post_meta() leaves behind
+		// -- satisfies the INNER JOIN twice and was counted twice. Measured by
+		// adding one duplicate row on this shop: the grid total and the
+		// "needs planning" badge each went up by one, and the product appeared in
+		// the grid TWICE. Reorder::due() is immune only because get_posts() with a
+		// meta_query de-duplicates for us; this hand-written SQL is the path that
+		// had to say so itself.
+		$sql = 'SELECT COUNT(DISTINCT p.ID) ' . $join_sql . ' WHERE ' . $where;
 
 		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- literals + placeholders only; every table and value is bound, in traversal order.
 		return (int) $wpdb->get_var( $wpdb->prepare( $sql, array_merge( $join_params, $params ) ) );
@@ -137,8 +146,14 @@ final class Planning {
 		$per_page = max( 1, min( 200, (int) ( $args['per_page'] ?? 50 ) ) );
 		$offset   = max( 0, (int) ( $args['offset'] ?? 0 ) );
 
+		// GROUP BY p.ID for the same reason count() uses COUNT(DISTINCT): a
+		// duplicated meta row made the join return the product once per row, and
+		// the grid then rendered that product once per id in the list. GROUP BY
+		// rather than DISTINCT because the ORDER BY is on a column that is not
+		// selected, and p.post_title is functionally dependent on the grouped
+		// primary key.
 		$sql = 'SELECT p.ID ' . $join_sql . ' WHERE ' . $where
-			. ' ORDER BY p.post_title ASC, p.ID ASC LIMIT %d OFFSET %d';
+			. ' GROUP BY p.ID ORDER BY p.post_title ASC, p.ID ASC LIMIT %d OFFSET %d';
 
 		$bound   = array_merge( $join_params, $params );
 		$bound[] = $per_page;

@@ -41,7 +41,11 @@ final class Insights {
 			$counts[ $row->status ] = (int) $row->n;
 		}
 
-		$counts['open'] = ( $counts[ Orders::STATUS_ORDERED ] ?? 0 ) + ( $counts[ Orders::STATUS_PARTIAL ] ?? 0 );
+		// Through the one definition, so this cannot drift from count_by_status().
+		$counts[ Orders::STATUS_OPEN ] = 0;
+		foreach ( Orders::open_statuses() as $open_status ) {
+			$counts[ Orders::STATUS_OPEN ] += (int) ( $counts[ $open_status ] ?? 0 );
+		}
 
 		return $counts;
 	}
@@ -91,7 +95,8 @@ final class Insights {
 			$wpdb->prepare(
 				'SELECT COUNT(*) FROM %i WHERE created_at >= %s',
 				Tables::receipts(),
-				gmdate( 'Y-m-d H:i:s', time() - ( max( 1, $days ) * DAY_IN_SECONDS ) )
+				// Local clock: created_at is written by current_time( 'mysql' ).
+				wp_date( 'Y-m-d H:i:s', time() - ( max( 1, $days ) * DAY_IN_SECONDS ) )
 			)
 		);
 	}

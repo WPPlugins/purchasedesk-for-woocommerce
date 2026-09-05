@@ -115,6 +115,23 @@ final class Receiver {
 				return new \WP_Error( 'pdwc_no_product', __( 'The product on this line no longer exists.', 'purchasedesk-for-woocommerce' ) );
 			}
 
+			// The same rule Adjuster states: a variable parent holds no stock of its
+			// own. Receiving against one turned its stock management ON and wrote a
+			// pool figure nobody counted, which is a silent change to how the whole
+			// product is stocked — not just a wrong number.
+			//
+			// That rationale stops exactly where the parent ALREADY manages stock.
+			// stocked_product() routes a variation that defers to its parent here on
+			// purpose: the parent is then the native WooCommerce stock pool, the one
+			// figure the shop does count, and refusing it told a merchant to "pick a
+			// specific variation" when they already had. Nothing is switched on and
+			// no uncounted figure is invented — the delivery lands in the pool.
+			// Adjuster gets this right by testing the product the LINE names; this
+			// tested the product the routing found.
+			if ( $stocked->is_type( 'variable' ) && ! $stocked->managing_stock() ) {
+				return new \WP_Error( 'pdwc_variable', __( 'Pick a specific variation — a variable product does not hold stock itself.', 'purchasedesk-for-woocommerce' ) );
+			}
+
 			$before = $stocked->get_stock_quantity();
 			if ( ! $stocked->managing_stock() ) {
 				$stocked->set_manage_stock( true );
@@ -270,7 +287,10 @@ final class Receiver {
 		);
 
 		if ( $undone ) {
-			return new \WP_Error( 'pdwc_already_reversed', __( 'That receipt has already been reversed.', 'purchasedesk-for-woocommerce' ) );
+			// NOT 'pdwc_already_reversed': that code is the screen's way of saying
+			// "the row you clicked is itself a reversal", which is a different
+			// thing and a false statement about this row.
+			return new \WP_Error( 'pdwc_receipt_undone', __( 'That receipt has already been reversed.', 'purchasedesk-for-woocommerce' ) );
 		}
 
 		$line = Orders::get_line( (int) $receipt->line_id );

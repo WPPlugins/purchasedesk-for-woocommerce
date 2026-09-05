@@ -43,6 +43,7 @@ final class Bootstrap {
 	/**
 	 * Entry point called from the main plugin file.
 	 */
+	// phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter -- the main plugin file's entry contract passes __FILE__; dropping it would break that call.
 	public static function init( string $file ): void {
 		$core = self::core();
 
@@ -65,6 +66,11 @@ final class Bootstrap {
 	public static function activate(): void {
 		$core = self::core();
 		$core->caps()->grant( array( $core->id( 'manage' ) ) );
+		// When this shop started using the plugin. The review engine measures days
+		// of use against it, and an install that predates the stamp backfills it
+		// from its first purchase order rather than starting the clock again.
+		// add_option, not update_option: re-activating must not restart the clock.
+		add_option( $core->id( 'activated_at' ), time(), '', false );
 		self::migrations( $core )->run();
 	}
 

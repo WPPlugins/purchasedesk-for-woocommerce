@@ -41,10 +41,29 @@ final class Export {
 	}
 
 	/**
+	 * How many rows one query pulls before the next page.
+	 *
+	 * The whole point of the loop below: get_results() materialises its ENTIRE
+	 * result set as a PHP array, so a single unbounded query held the whole
+	 * table in memory at once. Measured on the receipts export shape, the widest
+	 * set here: ~734 bytes per row, so a ledger past roughly 57k rows exceeds
+	 * WP_MEMORY_LIMIT (40M) on its own -- and a busy store's movement ledger is
+	 * exactly the table this file names as its largest.
+	 */
+	public const CHUNK = 1000;
+
+	/**
 	 * Stream one record set as CSV and exit.
 	 *
 	 * Streamed rather than built in memory: the receipts ledger of a busy store
-	 * is the largest table here and there is no reason to hold it twice.
+	 * is the largest table here and there is no reason to hold it twice. That
+	 * claim was only half true -- the WRITING streamed, but the READING pulled
+	 * every row in one get_results() first, which is where the memory went. Read
+	 * a page at a time instead, and push each page out rather than letting the
+	 * output buffer accumulate the file the array used to.
+	 *
+	 * Every query in query() carries a deterministic ORDER BY on a primary key,
+	 * so paging it returns each row exactly once.
 	 */
 	public static function stream( string $set ): void {
 		global $wpdb;
@@ -52,9 +71,6 @@ final class Export {
 		$set = self::sanitize_set( $set );
 
 		list( $headers, $sql, $args ) = self::query( $set );
-
-		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- literals + placeholders only; every table is a bound %i.
-		$rows = (array) $wpdb->get_results( $wpdb->prepare( $sql, $args ), ARRAY_A );
 
 		nocache_headers();
 		header( 'Content-Type: text/csv; charset=utf-8' );
@@ -71,9 +87,42 @@ final class Export {
 
 		fputcsv( $out, $headers );
 
-		foreach ( $rows as $row ) {
-			fputcsv( $out, array_map( array( __CLASS__, 'safe' ), array_values( $row ) ) );
-		}
+		$offset = 0;
+
+		do {
+			// The call runs over several lines and phpcs:ignore covers only the
+			// ONE after it, so the acknowledgement never reached the errors it
+			// was written for. The query is literals + placeholders only: every
+			// table is a bound %i and the page is two bound %d. prepare() takes
+			// its replacements as an ARRAY here, which the placeholder counter
+			// reads as a single argument.
+			// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
+			$rows = (array) $wpdb->get_results(
+				$wpdb->prepare(
+					$sql . ' LIMIT %d OFFSET %d',
+					array_merge( $args, array( self::CHUNK, $offset ) )
+				),
+				ARRAY_A
+			);
+			// phpcs:enable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
+
+			foreach ( $rows as $row ) {
+				fputcsv( $out, array_map( array( __CLASS__, 'safe' ), array_values( $row ) ) );
+			}
+
+			// Hand the page to the client. Without this the rows simply move from
+			// the result array into PHP's output buffer and the memory is still
+			// held -- the fix would read as done while changing nothing.
+			if ( ob_get_level() > 0 ) {
+				ob_flush();
+			}
+			flush();
+
+			$offset += self::CHUNK;
+			// Hoisted: phpcs forbids count() in a loop condition. A short page
+			// still ends the walk, exactly as before.
+			$pdwc_page = count( $rows );
+		} while ( self::CHUNK === $pdwc_page );
 
 		fclose( $out );
 		// phpcs:enable WordPress.WP.AlternativeFunctions

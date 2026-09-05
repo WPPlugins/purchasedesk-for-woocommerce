@@ -191,13 +191,16 @@ final class Reorder {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom-table aggregate; a cached figure here would re-create the duplicate ordering this prevents.
 		$rows = (array) $wpdb->get_results(
 			$wpdb->prepare(
-				'SELECT l.product_id, l.variation_id,
+				'SELECT l.product_id, l.variation_id, ms.meta_value AS variation_manages,
 				        SUM( l.qty_ordered - l.qty_received ) AS outstanding
 				 FROM %i l INNER JOIN %i o ON o.id = l.order_id
+				 LEFT JOIN %i ms ON ms.post_id = l.variation_id AND ms.meta_key = %s
 				 WHERE o.status IN (%s, %s) AND ( l.qty_ordered - l.qty_received ) > 0
-				 GROUP BY l.product_id, l.variation_id',
+				 GROUP BY l.product_id, l.variation_id, ms.meta_value',
 				Tables::lines(),
 				Tables::orders(),
+				$wpdb->postmeta,
+				'_manage_stock',
 				Orders::STATUS_ORDERED,
 				Orders::STATUS_PARTIAL
 			)
@@ -205,7 +208,15 @@ final class Reorder {
 
 		$map = array();
 		foreach ( $rows as $row ) {
-			$key         = $row->variation_id ? (int) $row->variation_id : (int) $row->product_id;
+			// Key by whatever holds the STOCK, because that is the product the
+			// reorder walk looks up. A line carries both ids, and a variation that
+			// defers to its parent's pool keeps no stock of its own - its receipts
+			// are routed to the parent too (Receiver::stocked_product). Keying such
+			// a line by the variation left a hundred units on the water invisible to
+			// the list, which then kept asking for them: the duplicate purchasing
+			// this map exists to prevent.
+			$own_stock   = $row->variation_id && 'yes' === (string) $row->variation_manages;
+			$key         = $own_stock ? (int) $row->variation_id : (int) $row->product_id;
 			$map[ $key ] = ( $map[ $key ] ?? 0.0 ) + (float) $row->outstanding;
 		}
 
@@ -298,6 +309,10 @@ final class Reorder {
 			'reorder_point' => $point,
 			'on_order'      => $incoming,
 			'suggested_qty' => (float) wc_stock_amount( $suggested ),
+			// Which branch produced suggested_qty. The screen has to explain the
+			// number it prints, and re-deriving this from the other columns would
+			// only be guessing at it.
+			'min_order_qty' => (float) wc_stock_amount( $default_qty ),
 			'supplier_id'   => $supplier_id,
 			'supplier'      => Suite::supplier_name( $supplier_id ),
 			'cost'          => Cost::get( $product ),

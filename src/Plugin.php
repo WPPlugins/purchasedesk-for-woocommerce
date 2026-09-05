@@ -13,6 +13,7 @@ use ErenLabs\PurchaseDesk\Admin\Dashboard;
 use ErenLabs\PurchaseDesk\Admin\ImportScreen;
 use ErenLabs\PurchaseDesk\Admin\PlanningScreen;
 use ErenLabs\PurchaseDesk\Admin\Screens;
+use ErenLabs\PurchaseDesk\Admin\Review;
 use ErenLabs\PurchaseDesk\Data\Suppliers;
 use ErenLabs\PurchaseDesk\Product\Fields;
 use ErenLabs\PurchaseDesk\Vendor\Hakki\WooCore\Core;
@@ -54,6 +55,12 @@ final class Plugin {
 
 		( new Fields( $this->core ) )->register();
 		( new Actions( $this->core ) )->register();
+
+		// The review ask lives behind its own behavioural gate; wiring it here
+		// keeps it out of the front end entirely.
+		if ( is_admin() ) {
+			new Review( $this->core );
+		}
 
 		add_action( 'admin_menu', array( $this, 'menu' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );

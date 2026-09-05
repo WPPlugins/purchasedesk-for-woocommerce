@@ -38,6 +38,13 @@ final class Cost {
 	public const MIRROR = '_cost';
 
 	/**
+	 * The value this class last mirrored into PRIMARY/MIRROR. Lets the unattended
+	 * sync tell its own number from one another plugin owns, so it can clean up
+	 * after itself without deleting a cost it never wrote.
+	 */
+	public const MIRRORED = '_erenlabs_cost_mirrored';
+
+	/**
 	 * Keys we READ so a store that already has costs sees them immediately.
 	 * Never written: writing into another plugin's key makes us responsible for
 	 * its semantics (ATUM syncs from its own table; Booster has variation rules).
@@ -159,6 +166,14 @@ final class Cost {
 				update_post_meta( $id, $key, wc_format_decimal( $cost ) );
 			}
 		}
+		// Record what we put there. This path is an explicit instruction from a
+		// user - clearing here is theirs to ask for - but sync_mirror() runs
+		// unattended and needs to know which number is ours.
+		if ( null === $cost ) {
+			delete_post_meta( $id, self::MIRRORED );
+		} else {
+			update_post_meta( $id, self::MIRRORED, wc_format_decimal( $cost ) );
+		}
 
 		/**
 		 * Fires after any suite plugin changes a product's cost.
@@ -252,13 +267,34 @@ final class Cost {
 		$value = $product->get_cogs_value();
 		$id    = $product->get_id();
 
+		if ( is_numeric( $value ) && (float) $value > 0 ) {
+			$formatted = wc_format_decimal( $value );
+			foreach ( self::mirror_keys() as $key ) {
+				update_post_meta( $id, $key, $formatted );
+			}
+			update_post_meta( $id, self::MIRRORED, $formatted );
+			return;
+		}
+
+		// Core holds no cost. That is NOT permission to delete the shared keys.
+		// This runs on EVERY product save, unattended, and PRIMARY/MIRROR are the
+		// ecosystem's common ground: a POS, a stock tool or a third-party cost
+		// plugin may own the number sitting there and may never populate core COGS
+		// at all - SalesDesk writes both keys and never calls set_cogs_value().
+		// Deleting would wipe a cost nobody asked us to touch, and this class's own
+		// contract already says that writing into another plugin's key makes us
+		// responsible for its semantics; destroying one is further still.
+		// So clear only what this class itself put there.
+		$ours = (string) get_post_meta( $id, self::MIRRORED, true );
+		if ( '' === $ours ) {
+			return;
+		}
 		foreach ( self::mirror_keys() as $key ) {
-			if ( is_numeric( $value ) && (float) $value > 0 ) {
-				update_post_meta( $id, $key, wc_format_decimal( $value ) );
-			} else {
+			if ( (string) get_post_meta( $id, $key, true ) === $ours ) {
 				delete_post_meta( $id, $key );
 			}
 		}
+		delete_post_meta( $id, self::MIRRORED );
 	}
 
 	/**

@@ -61,7 +61,12 @@ final class Screens {
 			'orderby'     => $orderby,
 			'order'       => $order,
 		);
-		if ( '' !== $f_status && array_key_exists( $f_status, $statuses ) ) {
+		// 'open' is a filter value, not a stored status, so it is not in
+		// $statuses -- without this the guard dropped it and the list came back
+		// UNFILTERED. It stays a STRING here on purpose: $filters['status'] also
+		// builds the paging and sorting links, and an array there would lose the
+		// filter on the second page. Orders::query() expands it.
+		if ( '' !== $f_status && ( array_key_exists( $f_status, $statuses ) || Orders::STATUS_OPEN === $f_status ) ) {
 			$filters['status'] = $f_status;
 		}
 
@@ -113,7 +118,12 @@ final class Screens {
 		// A buyer's day is "what still needs ordering" then "what is arriving",
 		// so the two states that matter get one click, with the count visible
 		// before the click rather than after it.
-		$counts = Insights::order_counts();
+		// Counted under the SAME filters the links carry. A whole-table count here
+		// described a different set from the one clicking a tab produces: with a
+		// supplier filtered, the list showed three orders while the tabs said
+		// All (8). Insights::order_counts() is still right for the dashboard,
+		// which really does mean the whole shop.
+		$counts = Orders::count_by_status( $filters );
 		$views  = array( '' => __( 'All', 'purchasedesk-for-woocommerce' ) ) + $statuses;
 
 		echo '<ul class="subsubsub">';
@@ -157,6 +167,15 @@ final class Screens {
 		echo ' <label class="screen-reader-text" for="pdwc-f-status">' . esc_html__( 'Status', 'purchasedesk-for-woocommerce' ) . '</label>';
 		echo '<select name="status" id="pdwc-f-status">';
 		printf( '<option value="">%s</option>', esc_html__( 'All statuses', 'purchasedesk-for-woocommerce' ) );
+		// The dashboard's "Open orders" tile links here with status=open. Without
+		// a matching option the select would read "All statuses" over a list that
+		// is filtered, and pressing Filter would silently widen it.
+		printf(
+			'<option value="%s"%s>%s</option>',
+			esc_attr( Orders::STATUS_OPEN ),
+			selected( $f_status, Orders::STATUS_OPEN, false ),
+			esc_html__( 'Open (ordered or part-received)', 'purchasedesk-for-woocommerce' )
+		);
 		foreach ( $statuses as $key => $label ) {
 			printf( '<option value="%s"%s>%s</option>', esc_attr( $key ), selected( $f_status, $key, false ), esc_html( $label ) );
 		}
@@ -318,9 +337,8 @@ final class Screens {
 			return;
 		}
 
-		$lines     = Orders::lines( $id );
-		$suppliers = Suppliers::all();
-		$statuses  = Orders::statuses();
+		$lines    = Orders::lines( $id );
+		$statuses = Orders::statuses();
 
 		// A receiving attempt that partly failed leaves a report behind; show it
 		// against the actual rows rather than as a vague sentence.
@@ -736,6 +754,18 @@ final class Screens {
 
 		$reversible = array();
 
+		// Which receipts have already been undone. A reversal always carries a
+		// higher id than the row it corrects, and this list is ordered id DESC, so
+		// whenever the original is inside the window its reversal is inside it too
+		// — the set can be built from the rows already in hand, with no second
+		// query.
+		$undone = array();
+		foreach ( $rows as $row ) {
+			if ( (int) $row->reverses_id > 0 ) {
+				$undone[ (int) $row->reverses_id ] = true;
+			}
+		}
+
 		foreach ( $rows as $row ) {
 			$target  = $row->variation_id ? (int) $row->variation_id : (int) $row->product_id;
 			$product = wc_get_product( $target );
@@ -759,10 +789,15 @@ final class Screens {
 			);
 			printf( '<td>%s</td>', esc_html( $user ? $user->display_name : '—' ) );
 
-			// A reversal is itself a row, so it has nothing to undo. The note on
-			// it points back at what it corrected.
+			// Two kinds of row carry no Undo button, for different reasons. A
+			// reversal is itself a row and has nothing to undo — the note on it
+			// points back at what it corrected. A receipt that has ALREADY been
+			// undone would simply be refused by the server, and offering a button
+			// that cannot work sends the shopkeeper hunting for a fault that is
+			// not there.
 			echo '<td>';
-			if ( $qty > 0 ) {
+			$was_undone = isset( $undone[ (int) $row->id ] );
+			if ( $qty > 0 && ! $was_undone ) {
 				$reversible[] = (int) $row->id;
 				printf(
 					'<button type="submit" form="pdwc-reverse-%d" class="button-link delete" data-pdwc-confirm="%s">%s</button>',
@@ -770,6 +805,8 @@ final class Screens {
 					esc_attr__( 'Undo this receipt? Stock and the order line go back, and a reversal row is added to the history. The cost on the product is NOT recalculated.', 'purchasedesk-for-woocommerce' ),
 					esc_html__( 'Reverse', 'purchasedesk-for-woocommerce' )
 				);
+			} elseif ( $was_undone ) {
+				printf( '<span class="pdwc-sub">%s</span>', esc_html__( 'Already reversed', 'purchasedesk-for-woocommerce' ) );
 			} else {
 				printf( '<span class="pdwc-sub">%s</span>', esc_html( (string) $row->note ) );
 			}
@@ -1101,18 +1138,32 @@ final class Screens {
 					: '<span class="pdwc-sub">—</span>'
 			);
 			printf( '<td>%s</td>', esc_html( (string) $row['reorder_point'] ) );
+			// The caption sits directly under the suggested quantity and reads as
+			// its derivation, so it has to describe the branch that produced it.
+			// It used to print the shortfall sum for every row -- and a product
+			// with a default order quantity is ordered by that quantity, not by
+			// the shortfall. Point 5, stock 1, nothing incoming, default 12 showed
+			// a bold 12 over a line that adds up to 4.
+			$pdwc_short = (float) $row['reorder_point'] - ( (float) $row['stock'] + (float) $row['on_order'] );
+			$pdwc_moq   = isset( $row['min_order_qty'] ) ? (float) $row['min_order_qty'] : 0.0;
+			$pdwc_why   = $pdwc_moq > 0
+				? sprintf(
+					/* translators: 1: how many units short, 2: the default order quantity. */
+					__( 'short %1$s − default order quantity %2$s', 'purchasedesk-for-woocommerce' ),
+					(string) wc_stock_amount( max( 0, $pdwc_short ) ),
+					(string) wc_stock_amount( $pdwc_moq )
+				)
+				: sprintf(
+					/* translators: 1: reorder point, 2: stock, 3: quantity already on order. */
+					__( 'point %1$s − stock %2$s − on order %3$s', 'purchasedesk-for-woocommerce' ),
+					(string) $row['reorder_point'],
+					(string) $row['stock'],
+					(string) $row['on_order']
+				);
 			printf(
 				'<td><strong>%s</strong><br /><span class="pdwc-sub">%s</span></td>',
 				esc_html( (string) $row['suggested_qty'] ),
-				esc_html(
-					sprintf(
-						/* translators: 1: reorder point, 2: stock, 3: quantity already on order. */
-						__( 'point %1$s − stock %2$s − on order %3$s', 'purchasedesk-for-woocommerce' ),
-						(string) $row['reorder_point'],
-						(string) $row['stock'],
-						(string) $row['on_order']
-					)
-				)
+				esc_html( $pdwc_why )
 			);
 
 			echo '<td>';
@@ -1340,8 +1391,14 @@ final class Screens {
 		}
 		echo '</select></td></tr>';
 
+		// The hidden field carries the OFF value. An unchecked box sends nothing,
+		// and the save path only copies keys that arrived, so the setting fell
+		// back to its default and re-saved itself as 'yes' — the merchant could
+		// never turn it off, while the description invites them to do exactly
+		// that when another system owns their cost figures. Ordered hidden-first
+		// so a checked box overwrites it.
 		printf(
-			'<tr><th scope="row">%s</th><td><label><input type="checkbox" name="update_cost" value="yes"%s /> %s</label>
+			'<tr><th scope="row">%s</th><td><input type="hidden" name="update_cost" value="no" /><label><input type="checkbox" name="update_cost" value="yes"%s /> %s</label>
 			<p class="description">%s</p></td></tr>',
 			esc_html__( 'Product cost', 'purchasedesk-for-woocommerce' ),
 			checked( $values['update_cost'], 'yes', false ),
@@ -1685,13 +1742,15 @@ final class Screens {
 	private function upgrade_url(): string {
 		return (string) apply_filters(
 			'purchasedesk_upgrade_url',
-			// The per-plugin landing page does not exist yet and a header or a CTA
-			// that 404s is a documented wp.org rejection cause (ledger row Q1-2 —
-			// it pended Quick Variable Products). The brand domain returns 200, so
-			// it is the honest destination until the product page is live; the
-			// Freemius init replaces this with the real checkout the moment the
-			// SDK is present.
-			'https://erenlabs.net/'
+			// The per-plugin landing page is live -- measured, 200 with no redirect
+			// -- and it is what wp.org has listed as this plugin's homepage since
+			// 1.0.4. The comment that used to sit here said the page did not exist
+			// yet and sent the merchant to the studio homepage, a hop away from the
+			// page they asked for. A CTA that 404s is a documented wp.org rejection
+			// cause (ledger row Q1-2, it pended Quick Variable Products), which is
+			// why this is measured rather than assumed. The Freemius init still
+			// replaces it with the real checkout the moment the SDK is present.
+			'https://erenlabs.net/plugins/purchasedesk/'
 		);
 	}
 
@@ -1865,6 +1924,11 @@ final class Screens {
 			'receipt_reversed'       => array( 'success', __( 'The receipt was reversed. Stock and the order line are back where they were — the product cost is not, because unwinding it honestly would mean replaying every later receipt. Set it by hand if this delivery moved it.', 'purchasedesk-for-woocommerce' ) ),
 			'no_receipt'             => array( 'error', __( 'That receipt no longer exists.', 'purchasedesk-for-woocommerce' ) ),
 			'already_reversed'       => array( 'warning', __( 'That row is itself a reversal, so there is nothing to undo.', 'purchasedesk-for-woocommerce' ) ),
+			// A DIFFERENT case, and it used to borrow the message above: the row
+			// clicked is a real receipt that has already been undone. Telling the
+			// shopkeeper it "is itself a reversal" is simply untrue, and sends
+			// them looking for a reversal row that is not the one they clicked.
+			'receipt_already_undone' => array( 'warning', __( 'That receipt has already been reversed — its stock went back at the time. The reversal is the row above it in the history.', 'purchasedesk-for-woocommerce' ) ),
 			'no_receipt_line'        => array( 'error', __( 'The order line for that receipt was removed, so the receipt can no longer be reversed. The stock it added is still in WooCommerce — correct it with a stock adjustment.', 'purchasedesk-for-woocommerce' ) ),
 			'no_receipt_order'       => array( 'error', __( 'The purchase order for that receipt no longer exists.', 'purchasedesk-for-woocommerce' ) ),
 			'planning_saved'         => array( 'success', __( 'Planning saved.', 'purchasedesk-for-woocommerce' ) ),
@@ -1878,6 +1942,12 @@ final class Screens {
 			'import_unreadable'      => array( 'error', __( 'Nothing could be read from that file. It needs a header row and at least one data row.', 'purchasedesk-for-woocommerce' ) ),
 			'import_expired'         => array( 'warning', __( 'That file is no longer waiting to be imported. Upload it again.', 'purchasedesk-for-woocommerce' ) ),
 			'import_no_match_column' => array( 'error', __( 'Point the "SKU or barcode" row at a column first — that is how each line finds its product.', 'purchasedesk-for-woocommerce' ) ),
+			// 'import_ready' is emitted twice (Actions.php:282 and :329) and had no
+			// entry here, so the redirect after an upload -- and after every re-check
+			// of the column mapping -- rendered no notice at all. The preview table
+			// still appeared, so nothing was blocked; the confirmation the flow was
+			// written to give was simply dropped.
+			'import_ready'           => array( 'info', __( 'File read — check the columns below, then start the import.', 'purchasedesk-for-woocommerce' ) ),
 			'import_running'         => array( 'info', __( 'Importing — this page carries on by itself.', 'purchasedesk-for-woocommerce' ) ),
 			'import_discarded'       => array( 'success', __( 'The file was discarded. Nothing was changed.', 'purchasedesk-for-woocommerce' ) ),
 			'error'                  => array( 'error', __( 'That did not work. Please try again.', 'purchasedesk-for-woocommerce' ) ),

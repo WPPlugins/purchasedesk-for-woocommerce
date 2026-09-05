@@ -1898,3 +1898,7 @@ msgstr ""
 #: src/Admin/ImportScreen.php:243
 msgid "— not in this file —"
 msgstr ""
+
+#: src/Admin/Screens.php:1963
+msgid "File read — check the columns below, then start the import."
+msgstr ""

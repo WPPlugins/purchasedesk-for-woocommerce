@@ -37,6 +37,11 @@ final class Orders {
 	public const STATUS_RECEIVED  = 'received';
 	public const STATUS_CANCELLED = 'cancelled';
 
+	// Not a stored status: a FILTER value meaning "still owes us goods". Six call
+	// sites already spell this out as ORDERED + PARTIAL in SQL; naming it keeps a
+	// seventh from drifting, which is exactly what the dashboard tile did.
+	public const STATUS_OPEN = 'open';
+
 	/** Statuses the FREE build knows. Pro adds its own inside a premium region. */
 	public static function statuses(): array {
 		return array(
@@ -46,6 +51,17 @@ final class Orders {
 			self::STATUS_RECEIVED  => __( 'Received', 'purchasedesk-for-woocommerce' ),
 			self::STATUS_CANCELLED => __( 'Cancelled', 'purchasedesk-for-woocommerce' ),
 		);
+	}
+
+	/**
+	 * The statuses an OPEN order can be in: ordered, or part-received.
+	 *
+	 * The single definition every derived count and filter must go through.
+	 * Kept out of statuses() on purpose -- that list is what a row may be SET to,
+	 * and nothing is ever stored as 'open'.
+	 */
+	public static function open_statuses(): array {
+		return array( self::STATUS_ORDERED, self::STATUS_PARTIAL );
 	}
 
 	/* --------------------------------------------------------------------- *
@@ -172,6 +188,41 @@ final class Orders {
 	}
 
 	/**
+	 * How many orders sit in each status, under the SAME filters as query().
+	 *
+	 * The status tabs need this rather than a whole-table count: their links
+	 * carry the active search and supplier forward, so a count taken over
+	 * everything describes a different set from the one the click produces. The
+	 * pager learned this already — see count() — and the tabs had not.
+	 *
+	 * Any 'status' in $args is dropped: the point is to count every status under
+	 * the OTHER filters.
+	 *
+	 * @param array $args Same shape as query().
+	 * @return array<string,int> Status key => count, plus the derived 'open'.
+	 */
+	public static function count_by_status( array $args = array() ): array {
+		global $wpdb;
+
+		unset( $args['status'] );
+		list( $where, $params ) = self::where_clause( $args );
+
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- literals + placeholders only; every value is bound.
+		$rows = (array) $wpdb->get_results( $wpdb->prepare( 'SELECT o.status, COUNT(*) AS n FROM %i o WHERE ' . $where . ' GROUP BY o.status', $params ) );
+
+		$counts = array_fill_keys( array_keys( self::statuses() ), 0 );
+		foreach ( $rows as $row ) {
+			$counts[ $row->status ] = (int) $row->n;
+		}
+		$counts[ self::STATUS_OPEN ] = 0;
+		foreach ( self::open_statuses() as $open_status ) {
+			$counts[ self::STATUS_OPEN ] += (int) ( $counts[ $open_status ] ?? 0 );
+		}
+
+		return $counts;
+	}
+
+	/**
 	 * Build the shared WHERE clause for query() and count().
 	 *
 	 * Args are pushed in PLACEHOLDER TRAVERSAL order — the %i table first, then
@@ -192,7 +243,18 @@ final class Orders {
 		$params = array( Tables::orders() );
 
 		if ( ! empty( $args['status'] ) ) {
-			$statuses = array_values( array_filter( array_map( array( self::class, 'sanitize_status' ), (array) $args['status'] ) ) );
+			// 'open' has to be expanded BEFORE sanitize_status() sees it: that
+			// method degrades anything it does not recognise to draft, so an
+			// unexpanded 'open' would silently list the drafts instead.
+			$requested = array();
+			foreach ( (array) $args['status'] as $wanted ) {
+				if ( self::STATUS_OPEN === sanitize_key( (string) $wanted ) ) {
+					$requested = array_merge( $requested, self::open_statuses() );
+					continue;
+				}
+				$requested[] = $wanted;
+			}
+			$statuses = array_values( array_unique( array_filter( array_map( array( self::class, 'sanitize_status' ), $requested ) ) ) );
 			if ( $statuses ) {
 				$where[] = 'o.status IN (' . implode( ', ', array_fill( 0, count( $statuses ), '%s' ) ) . ')';
 				$params  = array_merge( $params, $statuses );
@@ -418,6 +480,27 @@ final class Orders {
 				return 'done';
 
 			case 'delete':
+				// The same rule as the three above, and for a stronger reason:
+				// this is the only one of them that cannot be undone. $arrived is
+				// already computed for them; the most destructive branch was the
+				// one that never consulted it.
+				//
+				// The single-order screen states the blast radius before it
+				// happens -- delete_impact() names the lines, the receipts, and
+				// the units of stock that STAY in WooCommerce. The bulk bar has
+				// no confirmation at all: one dropdown and one Apply. Measured on
+				// the test shop, the same part-received order was DECLINED for
+				// 'cancelled' and DELETED for 'delete', leaving 2 units of stock
+				// with no order to explain them.
+				//
+				// The bulk notice already knows how to report this: its skipped
+				// line reads "left alone because stock has already been received
+				// against them", and it is written for every action including
+				// this one. It simply could never fire.
+				if ( $arrived ) {
+					return 'skipped';
+				}
+
 				return self::delete( $id ) ? 'done' : 'missing';
 		}
 
@@ -543,6 +626,15 @@ final class Orders {
 
 		$product = wc_get_product( $target );
 		if ( ! $product instanceof \WC_Product ) {
+			return 0;
+		}
+
+		// A variable PARENT cannot be bought — its variations can. Catalog::search()
+		// already refuses to offer one and Adjuster refuses to move stock on one, but
+		// the line could still arrive from an import or a direct call, and receiving
+		// it switched the parent's stock management ON and wrote a pool figure that
+		// matched no shelf, leaving the per-variation numbers unreachable.
+		if ( $product->is_type( 'variable' ) ) {
 			return 0;
 		}
 

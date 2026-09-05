@@ -48,11 +48,26 @@ final class Catalog {
 
 		// wc_get_products' 's' searches name, SKU and excerpt via WooCommerce's
 		// own product query, which already handles variations sensibly.
+		//
+		// Ask it for what row() will actually accept. A variable PARENT cannot be
+		// bought, so row() returns null for one, and including them here spent the
+		// limit on rows that were about to be thrown away. Measured on the test
+		// shop: "Tee" with a limit of 5 fetched FIVE variable parents and returned
+		// nothing at all, while the same term at a wider limit listed four buyable
+		// products. resolve() runs exactly that five-row search, so typing "Tee"
+		// and submitting answered "no product matched" while the picker sitting
+		// beside it was showing them.
+		//
+		// Derived from the registered types rather than hard-coded, so a custom
+		// product type from another plugin stays searchable.
+		$buyable_types = array_values( array_diff( array_keys( wc_get_product_types() ), array( 'variable' ) ) );
+
 		$found = wc_get_products(
 			array(
 				'status'  => array( 'publish', 'private' ),
 				'limit'   => $limit,
 				's'       => $term,
+				'type'    => $buyable_types,
 				'orderby' => 'title',
 				'order'   => 'ASC',
 				'return'  => 'ids',
@@ -69,13 +84,14 @@ final class Catalog {
 		}
 
 		$ids = array_values( array_unique( array_filter( $ids ) ) );
-		$ids = array_slice( $ids, 0, $limit );
 
 		if ( ! $ids ) {
 			return array();
 		}
 
-		// One prime and one on-order query for the whole page, not per row.
+		// One prime and one on-order query for the whole page, not per row. The
+		// candidate set is bounded by the two queries above plus the exact match,
+		// so this is at most 2 x $limit + 1 ids.
 		_prime_post_caches( $ids, false, true );
 		$on_order = Reorder::on_order();
 
@@ -83,8 +99,19 @@ final class Catalog {
 
 		foreach ( $ids as $id ) {
 			$row = self::row( (int) $id, $on_order );
-			if ( $row ) {
-				$out[] = $row;
+
+			// Cut to $limit on rows that SURVIVED, not on candidates. by_code()
+			// can still hand us a parent by its SKU, and a post can disappear
+			// between the query and here; slicing before this point turned both
+			// into missing results rather than into the next result down.
+			if ( ! $row ) {
+				continue;
+			}
+
+			$out[] = $row;
+
+			if ( count( $out ) >= $limit ) {
+				break;
 			}
 		}
 

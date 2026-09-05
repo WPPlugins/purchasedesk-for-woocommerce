@@ -468,8 +468,25 @@ final class Actions {
 					$supplier = 0;
 				}
 				$sku = isset( $skus[ $id ] ) ? sanitize_text_field( (string) $skus[ $id ] ) : '';
-				Suppliers::link_product( $id, $supplier, $sku );
-				$changed = true;
+
+				// Only write when it actually differs -- the same rule the cost
+				// branch below follows, and for the same reason. This used to set
+				// $changed unconditionally, and since PlanningScreen renders the
+				// supplier <select> on EVERY row, every row posted a value and
+				// every row counted as changed. So "N products updated" was the
+				// page's row count on every save ("44 products updated." after a
+				// save that touched nothing, measured on the test shop), and the
+				// warning planning_notice() carries for the commonest mistake --
+				// a bulk box filled with no rows ticked -- could never fire,
+				// because $touched < 1 was unreachable on a non-empty page.
+				//
+				// It also stopped link_product() rewriting two meta rows per
+				// product per save: fifty no-op writes is exactly what the cost
+				// branch says it is avoiding.
+				if ( Suppliers::for_product( $id ) !== $supplier || Suppliers::sku_for_product( $id ) !== $sku ) {
+					Suppliers::link_product( $id, $supplier, $sku );
+					$changed = true;
+				}
 			}
 
 			if ( isset( $costs[ $id ] ) ) {
@@ -685,6 +702,7 @@ final class Actions {
 			'pdwc_not_recorded'     => 'error',
 			'pdwc_no_receipt'       => 'no_receipt',
 			'pdwc_already_reversed' => 'already_reversed',
+			'pdwc_receipt_undone'   => 'receipt_already_undone',
 			// Receiver writes a precise, translated message for these; without a
 			// mapping it was thrown away and replaced with "That did not work."
 			'pdwc_no_line'          => 'no_receipt_line',

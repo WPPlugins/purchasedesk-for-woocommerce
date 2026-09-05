@@ -34,9 +34,20 @@ final class Guard {
 			}
 		};
 
-		// Booted late (after Woo already initialised)? Declare immediately —
-		// hooking a fired action would silently never run.
-		if ( did_action( 'before_woocommerce_init' ) ) {
+		// doing_action(), NOT did_action(). WooCommerce only accepts a
+		// declaration WHILE 'before_woocommerce_init' is running; called at any
+		// other moment FeaturesUtil raises _doing_it_wrong(). did_action() is true
+		// forever once the hook has fired, so activating a plugin AFTER Woo had
+		// already booted — which is exactly what happens when a user clicks
+		// Activate on the Plugins screen — declared out of turn and printed the
+		// notice into the activation response. wp-admin then showed "The plugin
+		// generated N characters of unexpected output during activation", which a
+		// reviewer sees on any WP_DEBUG site.
+		//
+		// Missing the window is the safe failure: the declaration is an
+		// advisory compatibility flag, and the next page load re-runs this on the
+		// hook proper.
+		if ( doing_action( 'before_woocommerce_init' ) ) {
 			$declare();
 			return;
 		}

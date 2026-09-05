@@ -1,15 +1,15 @@
 === PurchaseDesk – Suppliers, Purchase Orders & Cost of Goods for WooCommerce ===
 Contributors: erenlabs
-Tags: purchase orders, suppliers, goods receipt, reorder, cost of goods
+Tags: supplier, purchase orders, purchase desk
 Requires at least: 6.4
 Tested up to: 7.1
-Requires PHP: 8.1
+Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.4
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Raise purchase orders, keep supplier records, receive goods and let WooCommerce stock and product cost update in one step.
+Purchase desk for WooCommerce: supplier records, purchase orders, goods receipt and cost of goods updated in one step.
 
 == Description ==
 
@@ -147,6 +147,7 @@ a few units at a time. Stock goes up, the product cost is updated where the rest
 of your store can read it, and the receipt is logged with who booked it in, when,
 and at what price.
 
+
 == Screenshots ==
 
 1. The dashboard: what is open, what is late, what needs reordering, and every stock movement as it happens.
@@ -161,9 +162,27 @@ and at what price.
 
 == Changelog ==
 
+= 1.0.6 =
+* Now installs on PHP 7.4 and 8.0 (was 8.1 or later); verified with PHPCompatibilityWP.
+* Listing: summary and tags now say purchase desk and supplier.
+* New: ships in seven languages — Arabic, German, Spanish, French, Italian, Brazilian Portuguese and Turkish.
+* Fixed: the CSV import confirms the file was read before you start; the supplier select lists every supplier, not the first 200.
+* Improved: the Free vs Pro table meets WCAG AA contrast.
+
+= 1.0.5 =
+* Fixed: a purchase order was emailed in the language of whoever pressed Send,
+  not the shop's. Two buyers with different profile languages sent the same
+  supplier the same order in two languages. The email now always goes in the
+  shop's language; the messages on screen stay in the buyer's.
+* The free and Pro builds can now be installed at the same time without one
+  overwriting the other's constants at file load.
+* Declared the WooCommerce versions this plugin is built and tested against, so
+  WooCommerce can tell a merchant whether it fits their install.
 
 = 1.0.4 =
-* The plugin's home link now opens the PurchaseDesk page instead of the Eren Labs home page.
+* The plugin's home link now opens the PurchaseDesk page instead of the Eren
+  Labs home page.
+
 
 = 1.0.3 =
 * Fixed: the stock-movements CSV export produced an empty file. It queried a column the table does not have, so the download contained only its header row.

@@ -146,6 +146,7 @@ final class Suppliers {
 				array(
 					'post_type'      => self::POST_TYPE,
 					'post_status'    => 'publish',
+					// phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_posts_per_page -- a deliberate ceiling, not an unbounded query: a shop with more suppliers than this pages through the list screen instead.
 					'posts_per_page' => 200,
 					'orderby'        => 'title',
 					'order'          => 'ASC',
@@ -193,7 +194,14 @@ final class Suppliers {
 	public static function options( int $selected = 0 ): array {
 		$options = array( '' => __( '— None —', 'purchasedesk-for-woocommerce' ) );
 
-		foreach ( self::all() as $supplier ) {
+		// Import::supplier_index() states the rule beside its own call: "Suppliers::all()
+		// defaults to 200 for screen listings. Inheriting that here would silently make
+		// supplier 201 unmatchable." This list is not a screen listing -- it IS the
+		// <select> on the product panel, the purchase-order screen and the planning
+		// screen, so a shop past 200 suppliers simply could not assign the ones above
+		// the cap. Worse, the trash-safety branch below then misread a LIVE supplier as
+		// trashed, because it is missing from $options for a different reason.
+		foreach ( self::all( array( 'posts_per_page' => -1 ) ) as $supplier ) {
 			$options[ (string) $supplier->ID ] = $supplier->post_title;
 		}
 
@@ -252,6 +260,20 @@ final class Suppliers {
 
 	public static function for_product( int $product_id ): int {
 		return Suite::supplier_of( $product_id );
+	}
+
+	/**
+	 * The supplier SKU recorded against a product.
+	 *
+	 * The planning grid has to know whether a posted SKU differs from the stored
+	 * one before it writes, and the meta key belongs beside the writer rather
+	 * than being spelled out again at the call site.
+	 *
+	 * @param int $product_id Product.
+	 * @return string Empty string when none is set.
+	 */
+	public static function sku_for_product( int $product_id ): string {
+		return (string) get_post_meta( $product_id, Suite::SUPPLIER_SKU_META, true );
 	}
 
 	/**
