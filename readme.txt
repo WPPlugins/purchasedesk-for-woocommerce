@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.8
+Stable tag: 1.0.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -168,6 +168,10 @@ This plugin can connect to Freemius (freemius.com) to power the optional Pro upg
 * Freemius Privacy Policy: https://freemius.com/privacy/
 
 == Changelog ==
+
+= 1.0.9 =
+* Compatibility: tested up to WooCommerce 11.1.
+* Translations: the free package now bundles the Arabic, German, Spanish, French, Italian, Brazilian Portuguese and Turkish catalogs, so the admin screens follow your site language without waiting for translate.wordpress.org.
 
 = 1.0.8 =
 * New: Pro licensing through Freemius — licence activation, automatic updates for the paid version and the in-admin checkout. The free version bundles the Freemius SDK (opt-in only; see External services) and works exactly as before.

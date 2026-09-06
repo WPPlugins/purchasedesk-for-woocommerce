@@ -3,12 +3,12 @@
  * Plugin Name:       PurchaseDesk – Suppliers, Purchase Orders & Cost of Goods for WooCommerce
  * Plugin URI:        https://erenlabs.net/plugins/purchasedesk/
  * Description:       Buy stock the way you sell it. Raise purchase orders, keep supplier records, receive goods (fully or partially) and let WooCommerce stock and product cost update in one step. Pro adds weighted-average costing, reorder automation, purchase reports and a printable order.
- * Version:           1.0.8
+ * Version:           1.0.9
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
  * WC requires at least: 8.0
- * WC tested up to:   11.0
+ * WC tested up to:   11.1
  * Author:            Eren Labs
  * Author URI:        https://erenlabs.net
  * License:           GPL-2.0-or-later
@@ -37,7 +37,7 @@ defined( 'ABSPATH' ) || exit;
 // (Core::should_boot) can decide which one wins. Held by
 // tools/assert-coactivation-safe.sh.
 if ( ! defined( 'PURCHASEDESK_VERSION' ) ) {
-	define( 'PURCHASEDESK_VERSION', '1.0.8' );
+	define( 'PURCHASEDESK_VERSION', '1.0.9' );
 	define( 'PURCHASEDESK_FILE', __FILE__ );
 	define( 'PURCHASEDESK_DIR', plugin_dir_path( __FILE__ ) );
 	define( 'PURCHASEDESK_URL', plugin_dir_url( __FILE__ ) );
@@ -90,8 +90,32 @@ if ( function_exists( 'purchasedesk_fs' ) ) {
 	unset( $purchasedesk_fs_instance );
 }
 
-// Load translations (wp.org auto-loads since WP 4.6; explicit for completeness).
-// Only this plugin's own namespace is referenced here, so the scoper never has to
+// Translations. WordPress serves directory language packs just in time, but the
+// catalogs bundled under /languages (see .keep-bundled-catalogs) need one explicit
+// load: WP_LANG_DIR/plugins/ first so an official pack always wins, filed under the
+// current locale key (WP 6.5+ stores translations per locale). load_plugin_textdomain()
+// is deliberately not used (wp.org discourages it; ledger R1-3).
+add_action(
+	'init',
+	static function () {
+		$domain = 'purchasedesk-for-woocommerce';
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- 'plugin_locale' is a core hook, re-applied here because the core loader is not called.
+		$locale = apply_filters( 'plugin_locale', determine_locale(), $domain );
+		if ( 'en_US' === $locale ) {
+			return; // English is the source text; there is no catalog to load.
+		}
+		foreach ( array( WP_LANG_DIR . '/plugins/', PURCHASEDESK_DIR . 'languages/' ) as $dir ) {
+			$mofile = $dir . $domain . '-' . $locale . '.mo';
+			if ( file_exists( $mofile ) ) {
+				load_textdomain( $domain, $mofile, determine_locale() );
+				return;
+			}
+		}
+	},
+	0
+);
+
+// Boot. Only this plugin's own namespace is referenced here, so the scoper never has to
 // touch the main file. All core references live under src/ (which Strauss rewrites).
 if ( class_exists( '\\ErenLabs\\PurchaseDesk\\Bootstrap' ) ) {
 	register_activation_hook( __FILE__, array( '\\ErenLabs\\PurchaseDesk\\Bootstrap', 'activate' ) );

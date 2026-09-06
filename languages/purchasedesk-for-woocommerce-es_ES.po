@@ -1,0 +1,1908 @@
+# Spanish translation for purchasedesk-for-woocommerce.
+# Copyright (C) 2026 Eren Labs
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: PurchaseDesk for WooCommerce\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/purchasedesk-for-woocommerce\n"
+"Last-Translator: Eren Labs <hakkieren@gmail.com>\n"
+"Language-Team: Spanish <es_ES@li.org>\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: 2026-09-04 21:00+0000\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: purchasedesk-for-woocommerce\n"
+
+#. translators: %s: formatted price per site, e.g. $49.80.
+#: src/Admin/Screens.php:1609
+msgid "$%s per site, billed annually"
+msgstr "$%s por sitio, facturación anual"
+
+#. translators: 1: column label, 2: the value from the file.
+#: src/Data/Import.php:441
+msgid "%1$s \"%2$s\" is not a number."
+msgstr "%1$s \"%2$s\" no es un número."
+
+#. translators: 1: current page, 2: total pages.
+#: src/Admin/PlanningScreen.php:376 src/Admin/Screens.php:1767
+msgid "%1$s of %2$s"
+msgstr "%1$s de %2$s"
+
+#. translators: 1: lines received, 2: lines attempted.
+#: src/Admin/Screens.php:439
+msgid "%1$s of %2$s lines were received. The ones that failed are marked below."
+msgstr "Se han recibido %1$s de %2$s líneas. Las que fallaron están marcadas abajo."
+
+#. translators: 1: rows done, 2: total rows.
+#: src/Admin/ImportScreen.php:385
+msgid "%1$s of %2$s rows."
+msgstr "%1$s de %2$s filas."
+
+#. translators: 1: number of products, 2: link to the unplanned filter.
+#: src/Admin/PlanningScreen.php:139
+msgid "%1$s stock-managed product has no reorder point yet, so it can never appear on the reorder list. %2$s"
+msgid_plural "%1$s stock-managed products have no reorder point yet, so they can never appear on the reorder list. %2$s"
+msgstr[0] "%1$s producto con gestión de inventario aún no tiene punto de pedido, así que nunca puede aparecer en la lista de reposición. %2$s"
+msgstr[1] "%1$s productos con gestión de inventario aún no tienen punto de pedido, así que nunca pueden aparecer en la lista de reposición. %2$s"
+
+#. translators: 1: units held, 2: previous cost, 3: units received, 4: price paid, 5: total units.
+#: src/Product/Fields.php:273
+msgid "%1$s × %2$s + %3$s × %4$s ÷ %5$s"
+msgstr "%1$s × %2$s + %3$s × %4$s ÷ %5$s"
+
+#. translators: %d: number of days.
+#: src/Admin/Screens.php:889
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] "%d día"
+msgstr[1] "%d días"
+
+#: src/Admin/Screens.php:1538 src/Admin/Screens.php:1549
+msgid "%d sites"
+msgstr "%d sitios"
+
+#. translators: %s: supplier name.
+#: src/Data/Suppliers.php:203
+msgid "%s (in trash)"
+msgstr "%s (en la papelera)"
+
+#. translators: %s: number of stock adjustments.
+#: src/Admin/Screens.php:1730
+msgid "%s adjustment"
+msgid_plural "%s adjustments"
+msgstr[0] "%s ajuste"
+msgstr[1] "%s ajustes"
+
+#. translators: %s: number of days.
+#: src/Admin/Dashboard.php:292
+msgid "%s day late"
+msgid_plural "%s days late"
+msgstr[0] "%s día de retraso"
+msgstr[1] "%s días de retraso"
+
+#. translators: %s: number of products.
+#: src/Admin/PlanningScreen.php:350
+msgid "%s product"
+msgid_plural "%s products"
+msgstr[0] "%s producto"
+msgstr[1] "%s productos"
+
+#: src/Admin/ImportScreen.php:392
+msgid "%s product updated so far."
+msgid_plural "%s products updated so far."
+msgstr[0] "%s producto actualizado hasta ahora."
+msgstr[1] "%s productos actualizados hasta ahora."
+
+#. translators: %s: number of products.
+#: src/Admin/Screens.php:1975 src/Admin/Screens.php:2001
+msgid "%s product updated."
+msgid_plural "%s products updated."
+msgstr[0] "%s producto actualizado."
+msgstr[1] "%s productos actualizados."
+
+#. translators: %s: number of purchase orders.
+#: src/Admin/Screens.php:1735
+msgid "%s purchase order"
+msgid_plural "%s purchase orders"
+msgstr[0] "%s pedido de compra"
+msgstr[1] "%s pedidos de compra"
+
+#: src/Admin/Screens.php:2062
+msgid "%s purchase order cancelled."
+msgid_plural "%s purchase orders cancelled."
+msgstr[0] "%s pedido de compra cancelado."
+msgstr[1] "%s pedidos de compra cancelados."
+
+#: src/Admin/Screens.php:2050
+msgid "%s purchase order deleted."
+msgid_plural "%s purchase orders deleted."
+msgstr[0] "%s pedido de compra eliminado."
+msgstr[1] "%s pedidos de compra eliminados."
+
+#: src/Admin/Screens.php:2054
+msgid "%s purchase order marked as ordered."
+msgid_plural "%s purchase orders marked as ordered."
+msgstr[0] "%s pedido de compra marcado como pedido."
+msgstr[1] "%s pedidos de compra marcados como pedidos."
+
+#: src/Admin/Screens.php:2058
+msgid "%s purchase order moved back to draft."
+msgid_plural "%s purchase orders moved back to draft."
+msgstr[0] "%s pedido de compra devuelto a borrador."
+msgstr[1] "%s pedidos de compra devueltos a borrador."
+
+#: src/Admin/Screens.php:2066
+msgid "%s purchase order updated."
+msgid_plural "%s purchase orders updated."
+msgstr[0] "%s pedido de compra actualizado."
+msgstr[1] "%s pedidos de compra actualizados."
+
+#. translators: %s: number of rows.
+#: src/Admin/Screens.php:2025
+msgid "%s row could not be imported."
+msgid_plural "%s rows could not be imported."
+msgstr[0] "No se pudo importar %s fila."
+msgstr[1] "No se pudieron importar %s filas."
+
+#. translators: %s: number of rows.
+#: src/Admin/Screens.php:2017
+msgid "%s row had nothing to change."
+msgid_plural "%s rows had nothing to change."
+msgstr[0] "%s fila no tenía nada que cambiar."
+msgstr[1] "%s filas no tenían nada que cambiar."
+
+#. translators: %s: number of suppliers.
+#: src/Admin/Screens.php:2009
+msgid "%s supplier created."
+msgid_plural "%s suppliers created."
+msgstr[0] "%s proveedor creado."
+msgstr[1] "%s proveedores creados."
+
+#. translators: %s: number of purchase orders.
+#: src/Admin/Screens.php:2076
+msgid "%s was left alone because stock has already been received against it."
+msgid_plural "%s were left alone because stock has already been received against them."
+msgstr[0] "No se ha tocado %s porque ya se ha recibido stock contra él."
+msgstr[1] "No se han tocado %s porque ya se ha recibido stock contra ellos."
+
+#: src/Data/Import.php:228
+msgid "1,234.56 — dot is the decimal point"
+msgstr "1,234.56 — el punto es el separador decimal"
+
+#: src/Data/Import.php:229
+msgid "1.234,56 — comma is the decimal point"
+msgstr "1.234,56 — la coma es el separador decimal"
+
+#: src/Admin/Screens.php:1645
+msgid "14-day money-back guarantee"
+msgstr "Garantía de devolución de 14 días"
+
+#: src/Admin/Screens.php:1416
+msgid "A clean document to send your supplier. Print it, or save it as a PDF straight from your browser."
+msgstr "Un documento limpio para enviar a su proveedor. Imprímalo o guárdelo como PDF directamente desde el navegador."
+
+#: src/Admin/Screens.php:1416
+msgid "A printable purchase order"
+msgstr "Un pedido de compra imprimible"
+
+#: src/Admin/Screens.php:1891
+msgid "A supplier needs a name."
+msgstr "Un proveedor necesita un nombre."
+
+#. translators: %s: link to the suppliers screen.
+#: src/Admin/Screens.php:106
+msgid "Add a supplier first — %s."
+msgstr "Añada primero un proveedor — %s."
+
+#: src/Admin/Screens.php:1881 src/Mail/OrderMail.php:45
+msgid "Add at least one product before sending this order."
+msgstr "Añada al menos un producto antes de enviar este pedido."
+
+#: src/Admin/Screens.php:418
+msgid "Add line"
+msgstr "Añadir línea"
+
+#: src/Admin/Screens.php:835 src/Admin/Screens.php:905
+msgid "Add supplier"
+msgstr "Añadir proveedor"
+
+#: src/Admin/Screens.php:1225
+msgid "Add to stock"
+msgstr "Añadir al stock"
+
+#: src/Admin/Dashboard.php:163 src/Admin/Screens.php:861
+msgid "Add your first supplier"
+msgstr "Añada su primer proveedor"
+
+#: src/Admin/Screens.php:941
+msgid "Address"
+msgstr "Dirección"
+
+#: src/Admin/Dashboard.php:202
+msgid "Adjust stock"
+msgstr "Ajustar inventario"
+
+#: src/Plugin.php:144
+msgid "Adjustments"
+msgstr "Ajustes"
+
+#: src/Support/Settings.php:162
+msgid "Administrators only"
+msgstr "Solo administradores"
+
+#: src/Admin/Screens.php:117
+msgid "All"
+msgstr "Todos"
+
+#: src/Admin/Screens.php:314 src/Admin/Screens.php:340
+msgid "All orders"
+msgstr "Todos los pedidos"
+
+#: src/Plugin.php:232
+msgid "All rows on this page selected."
+msgstr "Todas las filas de esta página están seleccionadas."
+
+#: src/Admin/Screens.php:159
+msgid "All statuses"
+msgstr "Todos los estados"
+
+#: src/Admin/PlanningScreen.php:185 src/Admin/Screens.php:167
+msgid "All suppliers"
+msgstr "Todos los proveedores"
+
+#: src/Stock/Receiver.php:88
+msgid "Another receipt for this product is still being posted. Try again in a moment."
+msgstr "Todavía se está registrando otra recepción de este producto. Inténtelo de nuevo en un momento."
+
+#: src/Admin/Screens.php:1876
+msgid "Another stock change for that product was still being written. Nothing was lost — try again."
+msgstr "Todavía se estaba escribiendo otro cambio de inventario de ese producto. No se ha perdido nada — inténtelo de nuevo."
+
+#: src/Stock/Adjuster.php:84 src/Stock/Receiver.php:293
+msgid "Another stock change for this product is still being written. Try again in a moment."
+msgstr "Todavía se está escribiendo otro cambio de inventario de este producto. Inténtelo de nuevo en un momento."
+
+#: src/Admin/Screens.php:715
+msgid "Anything they should know about this order."
+msgstr "Cualquier cosa que el proveedor deba saber sobre este pedido."
+
+#: src/Admin/Screens.php:205
+msgid "Apply"
+msgstr "Aplicar"
+
+#: src/Admin/PlanningScreen.php:217
+msgid "Apply to ticked rows:"
+msgstr "Aplicar a las filas marcadas:"
+
+#: src/Admin/Screens.php:957
+msgid "Back"
+msgstr "Volver"
+
+#: src/Admin/Screens.php:1890
+msgid "Back on the reorder list."
+msgstr "De nuevo en la lista de reposición."
+
+#: src/Admin/Screens.php:1617
+msgid "Billed annually"
+msgstr "Facturación anual"
+
+#: src/Admin/Screens.php:1413
+msgid "Blend the cost of what you already hold with what just arrived — the number every honest margin report needs."
+msgstr "Combine el coste de lo que ya tiene con el de lo que acaba de llegar — la cifra que necesita todo informe de margen honesto."
+
+#: src/Admin/ImportScreen.php:65
+msgid "Bring cost, supplier and reorder settings in from a spreadsheet. Nothing is written until you have seen exactly what will change."
+msgstr "Importe los ajustes de coste, proveedor y reposición desde una hoja de cálculo. No se escribe nada hasta que haya visto exactamente qué va a cambiar."
+
+#: src/Admin/Screens.php:197
+msgid "Bulk action"
+msgstr "Acción en lote"
+
+#: src/Admin/Screens.php:200
+msgid "Bulk actions"
+msgstr "Acciones en lote"
+
+#: src/Admin/Screens.php:1446
+msgid "Bulk actions & duplicate an order"
+msgstr "Acciones en lote & duplicar un pedido"
+
+#: src/Admin/Screens.php:751 src/Admin/Screens.php:1274
+msgid "By"
+msgstr "Por"
+
+#: src/Admin/Screens.php:1418
+msgid "CSV export"
+msgstr "Exportación CSV"
+
+#: src/Admin/ImportScreen.php:80
+msgid "CSV file"
+msgstr "Archivo CSV"
+
+#: src/Admin/Screens.php:1444
+msgid "CSV import with a dry run"
+msgstr "Importación CSV con simulación"
+
+#: src/Admin/Screens.php:1659
+msgid "Camera scan-to-receive"
+msgstr "Recepción escaneando con la cámara"
+
+#: src/Data/Orders.php:346
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: src/Data/Orders.php:47
+msgid "Cancelled"
+msgstr "Cancelado"
+
+#: src/Admin/ImportScreen.php:219
+msgid "Cannot import"
+msgstr "No se puede importar"
+
+#: src/Admin/Screens.php:1271
+msgid "Change"
+msgstr "Cambio"
+
+#: src/Admin/ImportScreen.php:108
+msgid "Check the file"
+msgstr "Comprobar el archivo"
+
+#. translators: 1: file name, 2: human-readable time difference, e.g. "12 minutes".
+#: src/Admin/ImportScreen.php:197
+msgid "Checking %1$s, uploaded %2$s ago."
+msgstr "Comprobando %1$s, subido hace %2$s."
+
+#: src/Admin/Screens.php:1893
+msgid "Choose a CSV file first."
+msgstr "Elija primero un archivo CSV."
+
+#: src/Admin/PlanningScreen.php:202 src/Admin/Screens.php:179
+msgid "Clear"
+msgstr "Vaciar"
+
+#. translators: %d: column number.
+#: src/Admin/ImportScreen.php:249
+msgid "Column %d"
+msgstr "Columna %d"
+
+#: src/Admin/ImportScreen.php:227
+msgid "Columns"
+msgstr "Columnas"
+
+#: src/Admin/Screens.php:543
+msgid "Complete"
+msgstr "Completado"
+
+#: src/Admin/Screens.php:841
+msgid "Contact"
+msgstr "Contacto"
+
+#: src/Admin/Screens.php:923
+msgid "Contact person"
+msgstr "Persona de contacto"
+
+#: src/Admin/ImportScreen.php:412
+msgid "Continue"
+msgstr "Continuar"
+
+#: src/Admin/Screens.php:1864
+msgid "Copied. This is the new draft — the original is untouched."
+msgstr "Copiado. Este es el nuevo borrador — el original no se ha modificado."
+
+#: src/Admin/PlanningScreen.php:254 src/Data/Import.php:47
+msgid "Cost"
+msgstr "Coste"
+
+#: src/Data/Import.php:399
+msgid "Cost \"%s\" is not a number."
+msgstr "El coste \"%s\" no es un número."
+
+#: src/Product/Fields.php:193
+msgid "Cost became"
+msgstr "Coste resultante"
+
+#: src/Product/Fields.php:186
+msgid "Cost history"
+msgstr "Historial de costes"
+
+#: src/Admin/PlanningScreen.php:333
+msgid "Cost per unit"
+msgstr "Coste por unidad"
+
+#. translators: %s: currency symbol.
+#: src/Product/Fields.php:99 src/Product/Fields.php:380
+msgid "Cost per unit (%s)"
+msgstr "Coste por unidad (%s)"
+
+#: src/Admin/ImportScreen.php:92 src/Admin/ImportScreen.php:259
+msgid "Create suppliers named in the file that do not exist yet"
+msgstr "Crear los proveedores nombrados en el archivo que aún no existen"
+
+#: src/Admin/Screens.php:218
+msgid "Created"
+msgstr "Creado"
+
+#. translators: %s: number of lines.
+#: src/Admin/Screens.php:619
+msgid "Creates a new draft with the same supplier and the same %s line, at its last cost."
+msgid_plural "Creates a new draft with the same supplier and the same %s lines, at their last costs."
+msgstr[0] "Crea un nuevo borrador con el mismo proveedor y la misma %s línea, a su último coste."
+msgstr[1] "Crea un nuevo borrador con el mismo proveedor y las mismas %s líneas, a sus últimos costes."
+
+#: src/Stock/Adjuster.php:39
+msgid "Customer return (back into stock)"
+msgstr "Devolución de cliente (vuelve al inventario)"
+
+#: src/Stock/Adjuster.php:37
+msgid "Damaged"
+msgstr "Dañado"
+
+#: src/Plugin.php:98 src/Plugin.php:99
+msgid "Dashboard"
+msgstr "Panel"
+
+#: src/Data/Import.php:51
+msgid "Default order qty"
+msgstr "Cant. pedido predet."
+
+#: src/Admin/PlanningScreen.php:303 src/Product/Fields.php:153 src/Product/Fields.php:425
+msgid "Default order quantity"
+msgstr "Cantidad de pedido predeterminada"
+
+#: src/Data/Orders.php:347
+msgid "Delete"
+msgstr "Eliminar"
+
+#. translators: 1: order reference, 2: number of lines.
+#: src/Admin/Screens.php:656
+msgid "Delete %1$s and its %2$s lines? Nothing has been received against it. This cannot be undone."
+msgstr "¿Eliminar %1$s y sus %2$s líneas? No se ha recibido nada de este pedido. Esta acción no se puede deshacer."
+
+#. translators: 1: order reference, 2: number of lines, 3: number of receipts, 4: units of stock.
+#: src/Admin/Screens.php:648
+msgid "Delete %1$s? Its %2$s lines go. %3$s receipts already added %4$s units to WooCommerce stock — that stock STAYS, and the receipt history is kept but detached. This cannot be undone."
+msgstr "¿Eliminar %1$s? Sus %2$s líneas se borrarán. %3$s recepciones ya añadieron %4$s unidades al inventario de WooCommerce — ese inventario SE MANTIENE y el historial de recepciones se conserva, pero desvinculado. Esta acción no se puede deshacer."
+
+#. translators: %s: order reference — the verb names its object.
+#: src/Admin/Screens.php:667
+msgid "Delete %s permanently"
+msgstr "Eliminar %s permanentemente"
+
+#: src/Plugin.php:242
+msgid "Delete %s purchase orders? Receipts already recorded against them are kept."
+msgstr "¿Eliminar %s pedidos de compra? Las recepciones ya registradas se conservan."
+
+#. translators: %d: product id.
+#: src/Data/Insights.php:221
+msgid "Deleted product (#%d)"
+msgstr "Producto eliminado (#%d)"
+
+#: src/Data/Import.php:227
+msgid "Detect automatically"
+msgstr "Detectar automáticamente"
+
+#: src/Admin/Screens.php:1222
+msgid "Direction"
+msgstr "Dirección"
+
+#: src/Admin/ImportScreen.php:361
+msgid "Discard this file and upload a different one"
+msgstr "Descartar este archivo y subir otro"
+
+#: src/Admin/Screens.php:1477
+msgid "Do you offer a refund?"
+msgstr "¿Ofrecen reembolso?"
+
+#: src/Admin/Screens.php:1478
+msgid "Does Pro replace the free plugin?"
+msgstr "¿Pro sustituye al plugin gratuito?"
+
+#: src/Admin/ImportScreen.php:166
+msgid "Download CSV"
+msgstr "Descargar CSV"
+
+#: src/Data/Orders.php:43
+msgid "Draft"
+msgstr "Borrador"
+
+#: src/Admin/Screens.php:266
+msgid "Duplicate"
+msgstr "Duplicar"
+
+#: src/Admin/Screens.php:615
+msgid "Duplicate this order"
+msgstr "Duplicar este pedido"
+
+#: src/Admin/Screens.php:905
+msgid "Edit supplier"
+msgstr "Editar proveedor"
+
+#: src/Admin/Screens.php:842 src/Admin/Screens.php:924
+msgid "Email"
+msgstr "Correo electrónico"
+
+#: src/Admin/Screens.php:1421
+msgid "Email support answered on weekdays by the person who wrote the plugin — not a queue."
+msgstr "Soporte por correo electrónico atendido en días laborables por la persona que escribió el plugin — no una cola de tickets."
+
+#: src/Admin/Screens.php:1448
+msgid "Email the order to your supplier"
+msgstr "Envíe el pedido por correo electrónico a su proveedor"
+
+#: src/Admin/Screens.php:718
+msgid "Email this order"
+msgstr "Enviar este pedido por correo electrónico"
+
+#. translators: 1: date and time, 2: email address.
+#: src/Mail/OrderMail.php:108
+msgid "Emailed %1$s to %2$s"
+msgstr "Enviado por correo electrónico el %1$s a %2$s"
+
+#: src/Admin/Screens.php:1870
+msgid "Enter a quantity against at least one line first."
+msgstr "Introduzca primero una cantidad en al menos una línea."
+
+#: src/Stock/Receiver.php:65
+msgid "Enter how many units arrived."
+msgstr "Introduzca cuántas unidades han llegado."
+
+#: src/Stock/Adjuster.php:73
+msgid "Enter how many units to add or remove."
+msgstr "Introduzca cuántas unidades añadir o quitar."
+
+#: src/Admin/Screens.php:1402
+msgid "Everything in the free plugin, plus the automation that turns purchasing from a chore into a system."
+msgstr "Todo lo del plugin gratuito, más la automatización que convierte las compras de una tarea pesada en un sistema."
+
+#: src/Admin/Screens.php:389
+msgid "Expected"
+msgstr "Esperado"
+
+#: src/Admin/Screens.php:1445
+msgid "Export your orders, receipts and movements"
+msgstr "Exporte sus pedidos, recepciones y movimientos"
+
+#: src/Admin/ImportScreen.php:145
+msgid "Export your records"
+msgstr "Exporte sus registros"
+
+#: src/Admin/Screens.php:1459
+msgid "Feature"
+msgstr "Función"
+
+#: src/Admin/Dashboard.php:172
+msgid "Fill them in on the planning grid"
+msgstr "Complételos en la cuadrícula de planificación"
+
+#: src/Admin/Screens.php:579
+msgid "Fill with everything outstanding"
+msgstr "Rellenar con todo lo pendiente"
+
+#: src/Admin/PlanningScreen.php:196 src/Admin/Screens.php:173
+msgid "Filter"
+msgstr "Filtro"
+
+#: src/Stock/Adjuster.php:41
+msgid "Found / recount"
+msgstr "Encontrado / recuento"
+
+#: src/Admin/Screens.php:1460
+msgid "Free"
+msgstr "Free"
+
+#: src/Admin/Screens.php:1437
+msgid "Goods receipt (full & partial)"
+msgstr "Recepción de mercancía (total & parcial)"
+
+#: src/Data/Insights.php:176
+msgid "Goods received"
+msgstr "Mercancía recibida"
+
+#: src/Data/Export.php:31
+msgid "Goods received (the movement ledger)"
+msgstr "Mercancía recibida (el libro de movimientos)"
+
+#: src/Admin/Screens.php:1418
+msgid "Hand the spend report for the period on screen to your accountant as a clean CSV."
+msgstr "Entregue a su contable el informe de gastos del periodo en pantalla como un CSV limpio."
+
+#: src/Admin/Screens.php:1889
+msgid "Hidden from the reorder list for 14 days."
+msgstr "Oculto de la lista de reposición durante 14 días."
+
+#: src/Admin/Screens.php:1015
+msgid "Hide snoozed products"
+msgstr "Ocultar productos pospuestos"
+
+#: src/Admin/Screens.php:1251
+msgid "History"
+msgstr "Historial"
+
+#: src/Product/Fields.php:160
+msgid "How many you usually buy at once. Pre-fills a new purchase-order line."
+msgstr "Cuántas unidades suele comprar de una vez. Rellena previamente una nueva línea del pedido de compra."
+
+#: src/Admin/Screens.php:1646
+msgid "If Pro does not do what this page says it does and we cannot put it right, we refund you in full."
+msgstr "Si Pro no hace lo que dice esta página y no podemos solucionarlo, le devolvemos el importe íntegro."
+
+#. translators: %s: number of products.
+#: src/Admin/ImportScreen.php:283
+msgid "Import %s product"
+msgid_plural "Import %s products"
+msgstr[0] "Importar %s producto"
+msgstr[1] "Importar %s productos"
+
+#: src/Plugin.php:153
+msgid "Import / Export"
+msgstr "Importar / Exportar"
+
+#: src/Admin/ImportScreen.php:40 src/Plugin.php:152
+msgid "Import and export"
+msgstr "Importar y exportar"
+
+#: src/Admin/PlanningScreen.php:82
+msgid "Import from CSV"
+msgstr "Importar desde CSV"
+
+#: src/Admin/Screens.php:1899
+msgid "Importing — this page carries on by itself."
+msgstr "Importando — esta página continúa por sí sola."
+
+#: src/Admin/ImportScreen.php:380
+msgid "Importing…"
+msgstr "Importando…"
+
+#: src/Admin/PlanningScreen.php:249 src/Admin/Screens.php:1061
+msgid "In stock"
+msgstr "En stock"
+
+#: src/Admin/Screens.php:1476
+msgid "Is my data locked in?"
+msgstr "¿Mis datos quedan bloqueados?"
+
+#: src/Admin/Screens.php:1441
+msgid "Last-cost update on receipt"
+msgstr "Actualizar el último coste al recibir"
+
+#: src/Admin/Dashboard.php:104 src/Admin/Dashboard.php:261
+msgid "Late deliveries"
+msgstr "Entregas con retraso"
+
+#: src/Admin/Screens.php:843
+msgid "Lead time"
+msgstr "Plazo de entrega"
+
+#: src/Admin/Screens.php:926
+msgid "Lead time (days)"
+msgstr "Plazo de entrega (días)"
+
+#: src/Admin/PlanningScreen.php:238
+msgid "Leave a box empty to leave that field alone. A bulk value overrides the row values below."
+msgstr "Deje una casilla vacía para no modificar ese campo. Un valor masivo prevalece sobre los valores de las filas de abajo."
+
+#: src/Product/Fields.php:415
+msgid "Leave empty to inherit the parent product value."
+msgstr "Déjelo vacío para heredar el valor del producto padre."
+
+#: src/Admin/ImportScreen.php:100
+msgid "Leave this on automatic unless a value comes out wrong in the preview — \"1.234\" alone cannot be told from \"1234\" without knowing the convention."
+msgstr "Déjelo en automático a menos que algún valor salga mal en la vista previa — \"1.234\" por sí solo no se puede distinguir de \"1234\" sin conocer la convención."
+
+#: src/Admin/ImportScreen.php:403
+msgid "Leave this page open. Nothing is lost if you close it — reopening Import carries on from here."
+msgstr "Deje esta página abierta. No se pierde nada si la cierra — al volver a abrir Importar se continúa desde aquí."
+
+#: src/Admin/ImportScreen.php:313
+msgid "Line"
+msgstr "Línea"
+
+#: src/Admin/Screens.php:1867
+msgid "Line removed."
+msgstr "Línea eliminada."
+
+#: src/Stock/Adjuster.php:38
+msgid "Lost or stolen"
+msgstr "Perdido o robado"
+
+#: src/Stock/Adjuster.php:42
+msgid "Manual correction"
+msgstr "Corrección manual"
+
+#: src/Data/Orders.php:344
+msgid "Mark as ordered"
+msgstr "Marcar como pedido"
+
+#: src/Admin/Screens.php:1587
+msgid "Most popular"
+msgstr "Más popular"
+
+#: src/Data/Orders.php:345
+msgid "Move back to draft"
+msgstr "Devolver a borrador"
+
+#: src/Admin/Screens.php:840 src/Admin/Screens.php:918
+msgid "Name"
+msgstr "Nombre"
+
+#: src/Admin/Dashboard.php:92
+msgid "Needs reordering"
+msgstr "Necesita reposición"
+
+#: src/Admin/Screens.php:1349
+msgid "New orders start as"
+msgstr "Los nuevos pedidos empiezan como"
+
+#: src/Admin/Screens.php:98
+msgid "New purchase order"
+msgstr "Nuevo pedido de compra"
+
+#: src/Admin/ImportScreen.php:221
+msgid "New suppliers"
+msgstr "Nuevos proveedores"
+
+#: src/Data/Import.php:368
+msgid "No SKU or barcode in this row."
+msgstr "No hay SKU ni código de barras en esta fila."
+
+#: src/Admin/Screens.php:1281
+msgid "No adjustments recorded yet. Use the form above when stock is damaged, lost, returned or miscounted — every change is kept here with its reason."
+msgstr "Aún no hay ajustes registrados. Use el formulario de arriba cuando el stock se dañe, se pierda, se devuelva o se cuente mal — cada cambio se guarda aquí con su motivo."
+
+#: src/Admin/Screens.php:1880
+msgid "No email address to send to. Add one on the supplier, or type an address above."
+msgstr "No hay ninguna dirección de correo electrónico a la que enviar. Añada una en el proveedor o escriba una dirección arriba."
+
+#: src/Admin/Screens.php:1871
+msgid "No product matched that name, SKU or barcode."
+msgstr "Ningún producto coincide con ese nombre, SKU o código de barras."
+
+#: src/Plugin.php:225
+msgid "No product matched."
+msgstr "Ningún producto coincide."
+
+#: src/Data/Import.php:384
+msgid "No product matches %s."
+msgstr "Ningún producto coincide con %s."
+
+#: src/Admin/Screens.php:489
+msgid "No products on this order yet. Search for one above by name, SKU or barcode."
+msgstr "Todavía no hay productos en este pedido. Busque uno arriba por nombre, SKU o código de barras."
+
+#: src/Admin/Screens.php:226
+msgid "No purchase orders match those filters."
+msgstr "Ningún pedido de compra coincide con esos filtros."
+
+#. translators: %s: link to the suppliers screen.
+#: src/Admin/Screens.php:229
+msgid "No purchase orders yet. Pick a supplier above and create your first one — or %s."
+msgstr "Aún no hay pedidos de compra. Elija un proveedor arriba y cree el primero — o %s."
+
+#: src/Admin/Screens.php:1077
+msgid "No reorder points set yet. Open a product, go to the Inventory tab, and set \"Reorder point\" — products at or below it appear here."
+msgstr "Aún no hay puntos de pedido definidos. Abra un producto, vaya a la pestaña Inventario y defina \"Punto de pedido\" — aquí aparecen los productos que estén en ese nivel o por debajo."
+
+#: src/Admin/PlanningScreen.php:260
+msgid "No stock-managed products match. Turn on Manage stock on a product and it appears here."
+msgstr "No hay productos con inventario gestionado que coincidan. Active Gestionar inventario en un producto y aparecerá aquí."
+
+#: src/Data/Import.php:420
+msgid "No supplier named \"%s\". Tick \"create missing suppliers\" or add it first."
+msgstr "No existe ningún proveedor llamado \"%s\". Marque \"crear proveedores que faltan\" o añádalo primero."
+
+#: src/Admin/Dashboard.php:323 src/Admin/Screens.php:1089
+msgid "No supplier set"
+msgstr "Sin proveedor asignado"
+
+#. translators: %s: link that opens the new-supplier form.
+#: src/Admin/Screens.php:852
+msgid "No suppliers yet. %s to start buying — a supplier is who a purchase order is addressed to."
+msgstr "Aún no hay proveedores. %s para empezar a comprar — un proveedor es a quien se dirige un pedido de compra."
+
+#: src/Admin/Screens.php:1476
+msgid "No. Everything lives in your own WooCommerce database, and product cost is written where the whole ecosystem reads it. Cancel any time and your purchasing history stays put."
+msgstr "No. Todo permanece en su propia base de datos de WooCommerce, y el coste del producto se guarda donde lo lee todo el ecosistema. Cancele cuando quiera y su historial de compras se mantiene."
+
+#: src/Admin/Actions.php:82
+msgid "Not allowed."
+msgstr "No permitido."
+
+#: src/Admin/Screens.php:1242 src/Admin/Screens.php:1275
+msgid "Note"
+msgstr "Nota"
+
+#: src/Admin/Screens.php:714
+msgid "Note to the supplier (optional)"
+msgstr "Nota para el proveedor (opcional)"
+
+#: src/Admin/Screens.php:395 src/Admin/Screens.php:942
+msgid "Notes"
+msgstr "Notas"
+
+#: src/Admin/Screens.php:1964
+msgid "Nothing changed. To apply a bulk value, tick the rows you want it applied to first."
+msgstr "No ha cambiado nada. Para aplicar un valor en lote, marque primero las filas a las que aplicarlo."
+
+#: src/Admin/Screens.php:1896
+msgid "Nothing could be read from that file. It needs a header row and at least one data row."
+msgstr "No se ha podido leer nada de ese archivo. Necesita una fila de encabezado y al menos una fila de datos."
+
+#: src/Admin/Dashboard.php:348
+msgid "Nothing has moved yet."
+msgstr "Todavía no hay movimientos."
+
+#: src/Admin/Dashboard.php:312
+msgid "Nothing has reached its reorder point."
+msgstr "Nada ha alcanzado su punto de pedido."
+
+#: src/Admin/Dashboard.php:264
+msgid "Nothing is overdue. "
+msgstr "No hay nada vencido. "
+
+#: src/Admin/Screens.php:1076
+msgid "Nothing needs reordering right now — anything low is already on its way."
+msgstr "Ahora mismo no hay nada que reponer — lo que está bajo ya está en camino."
+
+#: src/Admin/ImportScreen.php:218 src/Admin/ImportScreen.php:337
+msgid "Nothing to change"
+msgstr "Nada que cambiar"
+
+#: src/Admin/ImportScreen.php:97 src/Admin/ImportScreen.php:264
+msgid "Numbers"
+msgstr "Números"
+
+#: src/Admin/Screens.php:1417
+msgid "On its way"
+msgstr "En camino"
+
+#: src/Admin/Screens.php:1656
+msgid "On its way — outstanding per product"
+msgstr "En camino — pendiente por producto"
+
+#: src/Admin/Screens.php:1062
+msgid "On order"
+msgstr "En pedido"
+
+#: src/Admin/Screens.php:1450
+msgid "One-click reorder → purchase orders"
+msgstr "Reposición con un clic → pedidos de compra"
+
+#: src/Admin/ImportScreen.php:119
+msgid "Only the SKU column is required. Leave out any column you do not want to change; an empty cell is left alone, never cleared."
+msgstr "Solo la columna SKU es obligatoria. Omita cualquier columna que no quiera cambiar; una celda vacía se deja tal cual, nunca se borra."
+
+#: src/Admin/PlanningScreen.php:107
+msgid "Only the rows shown here are saved."
+msgstr "Solo se guardan las filas que se muestran aquí."
+
+#: src/Admin/Dashboard.php:71
+msgid "Open orders"
+msgstr "Pedidos abiertos"
+
+#: src/Admin/Screens.php:1243
+msgid "Optional — what happened"
+msgstr "Opcional — qué ha pasado"
+
+#: src/Product/Fields.php:190
+msgid "Order"
+msgstr "Pedido"
+
+#: src/Data/Export.php:30
+msgid "Order lines"
+msgstr "Líneas del pedido"
+
+#: src/Admin/Screens.php:1866
+msgid "Order lines saved."
+msgstr "Líneas del pedido guardadas."
+
+#: src/Admin/PlanningScreen.php:225 src/Admin/PlanningScreen.php:251
+msgid "Order qty"
+msgstr "Cant. pedido"
+
+#: src/Mail/OrderMail.php:176
+msgid "Order total"
+msgstr "Total del pedido"
+
+#: src/Admin/Screens.php:573
+msgid "Order value:"
+msgstr "Valor del pedido:"
+
+#: src/Admin/Screens.php:480 src/Data/Orders.php:44
+msgid "Ordered"
+msgstr "Pedido"
+
+#: src/Admin/Screens.php:1379
+msgid "Orders per page"
+msgstr "Pedidos por página"
+
+#: src/Product/Fields.php:192
+msgid "Paid"
+msgstr "Pagado"
+
+#: src/Data/Orders.php:45
+msgid "Partially received"
+msgstr "Recibido parcialmente"
+
+#: src/Admin/Screens.php:925
+msgid "Phone"
+msgstr "Teléfono"
+
+#: src/Admin/Screens.php:1875 src/Stock/Adjuster.php:68
+msgid "Pick a specific variation — a variable product does not hold stock itself."
+msgstr "Elija una variación concreta — un producto variable no gestiona stock por sí mismo."
+
+#: src/Admin/PlanningScreen.php:67 src/Plugin.php:125 src/Plugin.php:126
+msgid "Planning"
+msgstr "Planificación"
+
+#: src/Admin/Screens.php:1443
+msgid "Planning grid (bulk reorder points & suppliers)"
+msgstr "Cuadrícula de planificación (puntos de pedido & proveedores en lote)"
+
+#: src/Admin/Screens.php:1888 src/Admin/Screens.php:1953
+msgid "Planning saved."
+msgstr "Planificación guardada."
+
+#: src/Admin/ImportScreen.php:294
+msgid "Point the \"SKU or barcode\" row at a column before importing — that is how each line finds its product."
+msgstr "Asigne una columna a la fila \"SKU o código de barras\" antes de importar — así es como cada línea encuentra su producto."
+
+#: src/Admin/Screens.php:1898
+msgid "Point the \"SKU or barcode\" row at a column first — that is how each line finds its product."
+msgstr "Asigne primero una columna a la fila \"SKU o código de barras\" — así es como cada línea encuentra su producto."
+
+#. translators: %s: an example reference.
+#: src/Admin/Screens.php:1343
+msgid "Prefix and how many digits. Existing orders keep their number. Example: %s"
+msgstr "Prefijo y número de dígitos. Los pedidos existentes conservan su número. Ejemplo: %s"
+
+#. translators: 1: number of rows shown, 2: total rows.
+#: src/Admin/ImportScreen.php:305
+msgid "Preview — first %1$s of %2$s rows"
+msgstr "Vista previa — primeras %1$s de %2$s filas"
+
+#: src/Admin/Screens.php:1453 src/Admin/Screens.php:1657
+msgid "Printable purchase order"
+msgstr "Orden de compra imprimible"
+
+#: src/Admin/Screens.php:1461
+msgid "Pro"
+msgstr "Pro"
+
+#: src/Admin/Screens.php:1478
+msgid "Pro is the same plugin with the paid features unlocked. You keep everything you already set up."
+msgstr "Pro es el mismo plugin con las funciones de pago desbloqueadas. Conserva todo lo que ya haya configurado."
+
+#: src/Admin/ImportScreen.php:314 src/Admin/PlanningScreen.php:248 src/Admin/Screens.php:479
+#: src/Admin/Screens.php:747 src/Admin/Screens.php:1059 src/Admin/Screens.php:1218
+#: src/Admin/Screens.php:1270 src/Mail/OrderMail.php:158
+msgid "Product"
+msgstr "Producto"
+
+#: src/Admin/Screens.php:1865
+msgid "Product added to the order."
+msgstr "Producto añadido al pedido."
+
+#: src/Admin/Screens.php:1364
+msgid "Product cost"
+msgstr "Coste del producto"
+
+#: src/Admin/PlanningScreen.php:178
+msgid "Product name or SKU"
+msgstr "Nombre del producto o SKU"
+
+#: src/Admin/Screens.php:1436
+msgid "Product search by name, SKU or barcode"
+msgstr "Búsqueda de productos por nombre, SKU o código de barras"
+
+#: src/Admin/Screens.php:1007
+msgid "Products that have reached the reorder point you set on the product, minus anything already on its way. Set a reorder point under a product's Inventory tab."
+msgstr "Productos que han alcanzado el punto de pedido que fijó en el producto, menos lo que ya está en camino. Fije un punto de pedido en la pestaña Inventario del producto."
+
+#: src/Admin/Screens.php:312
+msgid "Purchase order"
+msgstr "Orden de compra"
+
+#. translators: 1: purchase order reference, 2: store name.
+#: src/Mail/OrderMail.php:66
+msgid "Purchase order %1$s from %2$s"
+msgstr "Orden de compra %1$s de %2$s"
+
+#. translators: %s: purchase order reference.
+#: src/Mail/OrderMail.php:136
+msgid "Purchase order %s"
+msgstr "Orden de compra %s"
+
+#: src/Admin/Screens.php:1861
+msgid "Purchase order created."
+msgstr "Orden de compra creada."
+
+#: src/Admin/Screens.php:1863
+msgid "Purchase order deleted."
+msgstr "Orden de compra eliminada."
+
+#: src/Admin/Screens.php:1337
+msgid "Purchase order numbers"
+msgstr "Números de orden de compra"
+
+#: src/Admin/Screens.php:1862
+msgid "Purchase order saved."
+msgstr "Orden de compra guardada."
+
+#: src/Admin/Dashboard.php:192 src/Admin/Screens.php:82 src/Data/Export.php:29
+#: src/Plugin.php:107 src/Plugin.php:108
+msgid "Purchase orders"
+msgstr "Órdenes de compra"
+
+#: src/Admin/Screens.php:1415 src/Admin/Screens.php:1452
+msgid "Purchase reports"
+msgstr "Informes de compras"
+
+#: src/Admin/Dashboard.php:50 src/Plugin.php:87 src/Plugin.php:88
+msgid "PurchaseDesk"
+msgstr "PurchaseDesk"
+
+#: src/Admin/Screens.php:1399
+msgid "PurchaseDesk Pro"
+msgstr "PurchaseDesk Pro"
+
+#: purchasedesk-for-woocommerce.php:57
+msgid "PurchaseDesk for WooCommerce: vendor/autoload.php is missing — this is an incomplete build. Reinstall the plugin from a release zip (or run composer install in development)."
+msgstr "PurchaseDesk for WooCommerce: falta vendor/autoload.php — esta es una compilación incompleta. Reinstale el plugin desde un zip de la versión (o ejecute composer install en desarrollo)."
+
+#: src/Admin/Screens.php:1323
+msgid "PurchaseDesk settings"
+msgstr "Ajustes de PurchaseDesk"
+
+#: src/Admin/Screens.php:1420
+msgid "Purchasing dashboard"
+msgstr "Escritorio de compras"
+
+#: src/Admin/Screens.php:1451
+msgid "Purchasing dashboard (stock value, spend, trend)"
+msgstr "Escritorio de compras (valor del stock, gasto, tendencia)"
+
+#: src/Admin/Screens.php:1655
+msgid "Purchasing dashboard and purchase reports"
+msgstr "Escritorio de compras e informes de compras"
+
+#: src/Product/Fields.php:191
+msgid "Qty"
+msgstr "Cant."
+
+#: src/Admin/Screens.php:416 src/Admin/Screens.php:748 src/Admin/Screens.php:1230
+#: src/Mail/OrderMail.php:160
+msgid "Quantity"
+msgstr "Cantidad"
+
+#: src/Admin/Screens.php:540
+msgid "Quantity arriving now"
+msgstr "Cantidad que llega ahora"
+
+#: src/Admin/Screens.php:520
+msgid "Quantity ordered"
+msgstr "Cantidad pedida"
+
+#: src/Admin/Screens.php:1482
+msgid "Questions"
+msgstr "Preguntas"
+
+#: src/Admin/Dashboard.php:180
+msgid "Raise your first purchase order"
+msgstr "Cree su primera orden de compra"
+
+#: src/Admin/ImportScreen.php:273
+msgid "Re-check with these columns"
+msgstr "Volver a comprobar con estas columnas"
+
+#: src/Admin/ImportScreen.php:339
+msgid "Ready"
+msgstr "Listo"
+
+#: src/Admin/Screens.php:1233 src/Admin/Screens.php:1272
+msgid "Reason"
+msgstr "Motivo"
+
+#: src/Admin/Screens.php:744
+msgid "Receipt history"
+msgstr "Historial de recepciones"
+
+#: src/Stock/Receiver.php:352
+msgid "Receipt reversed"
+msgstr "Recepción revertida"
+
+#: src/Admin/Screens.php:1419
+msgid "Receive a delivery with the phone in your pocket — no scanner, no app, and no frame ever leaves the device. Needs a browser that provides the Barcode Detection API: Chrome or Edge on Android, and Chrome on macOS. Windows, Linux and iOS browsers do not offer it today — there a USB or Bluetooth scanner works instead, and that is free."
+msgstr "Reciba una entrega con el teléfono que lleva en el bolsillo — sin escáner, sin aplicación y sin que ningún fotograma salga del dispositivo. Necesita un navegador que ofrezca la Barcode Detection API: Chrome o Edge en Android, y Chrome en macOS. Los navegadores de Windows, Linux e iOS no la ofrecen hoy — allí funciona en su lugar un escáner USB o Bluetooth, y eso es gratis."
+
+#: src/Admin/Screens.php:578
+msgid "Receive entered quantities"
+msgstr "Recibir las cantidades introducidas"
+
+#: src/Admin/Screens.php:483
+msgid "Receive now"
+msgstr "Recibir ahora"
+
+#: src/Admin/Screens.php:481 src/Data/Orders.php:46
+msgid "Received"
+msgstr "Recibido"
+
+#. translators: %s: purchase order reference.
+#: src/Data/Insights.php:173
+msgid "Received on %s"
+msgstr "Recibido en %s"
+
+#: src/Admin/Screens.php:582
+msgid "Receiving adds stock in WooCommerce and records what the units cost. Receiving the same delivery twice cannot double-count."
+msgstr "La recepción añade stock en WooCommerce y registra lo que costaron las unidades. Recibir la misma entrega dos veces no puede contar doble."
+
+#: src/Admin/Screens.php:385
+msgid "Receiving updates this automatically."
+msgstr "La recepción actualiza esto automáticamente."
+
+#: src/Admin/Dashboard.php:345
+msgid "Recent stock movements"
+msgstr "Movimientos de stock recientes"
+
+#: src/Admin/Screens.php:1247
+msgid "Record adjustment"
+msgstr "Registrar ajuste"
+
+#: src/Admin/Screens.php:1203
+msgid "Record stock that was damaged, lost, returned or miscounted. The change is written to WooCommerce and kept here with a reason, so the movement is never a mystery later."
+msgstr "Registre el stock dañado, perdido, devuelto o mal contado. El cambio se escribe en WooCommerce y se conserva aquí con un motivo, para que el movimiento nunca sea un misterio después."
+
+#: src/Product/Fields.php:239
+msgid "Recorded automatically each time goods are received."
+msgstr "Se registra automáticamente cada vez que se reciben mercancías."
+
+#: src/Admin/Screens.php:214
+msgid "Reference"
+msgstr "Referencia"
+
+#: src/Admin/Screens.php:154
+msgid "Reference or note…"
+msgstr "Referencia o nota…"
+
+#: src/Admin/Screens.php:563
+msgid "Remove"
+msgstr "Quitar"
+
+#. translators: 1: supplier name, 2: number of purchase orders, 3: number of products.
+#: src/Admin/Screens.php:978
+msgid "Remove %1$s? %2$s purchase orders and %3$s products stay linked to it and will show it as missing. There is no supplier trash screen, so this cannot be undone from the admin."
+msgstr "¿Eliminar %1$s? %2$s pedidos de compra y %3$s productos siguen vinculados a él y lo mostrarán como ausente. No hay pantalla de papelera de proveedores, así que esto no se puede deshacer desde la administración."
+
+#. translators: 1: product name, 2: units already received.
+#: src/Admin/Screens.php:553
+msgid "Remove %1$s? %2$s units have already been received against this line. That stock STAYS in WooCommerce, and the receipts can no longer be reversed once the line is gone."
+msgstr "¿Eliminar %1$s? Ya se han recibido %2$s unidades en esta línea. Ese stock PERMANECE en WooCommerce y las recepciones ya no se podrán revertir una vez eliminada la línea."
+
+#: src/Admin/Screens.php:1224
+msgid "Remove from stock"
+msgstr "Retirar del stock"
+
+#: src/Admin/Screens.php:984
+msgid "Remove this supplier"
+msgstr "Eliminar este proveedor"
+
+#: src/Plugin.php:223
+msgid "Remove this?"
+msgstr "¿Eliminar esto?"
+
+#: src/Plugin.php:134 src/Plugin.php:135
+msgid "Reorder"
+msgstr "Reponer"
+
+#: src/Admin/Screens.php:1414
+msgid "Reorder automation"
+msgstr "Automatización de reposición"
+
+#: src/Admin/Screens.php:1004 src/Admin/Screens.php:1442
+msgid "Reorder list"
+msgstr "Lista de reposición"
+
+#: src/Admin/Screens.php:1654
+msgid "Reorder list to draft orders in one click"
+msgstr "De la lista de reposición a pedidos en borrador con un clic"
+
+#: src/Admin/PlanningScreen.php:221 src/Admin/PlanningScreen.php:250 src/Admin/PlanningScreen.php:296
+#: src/Admin/Screens.php:1063 src/Data/Import.php:50 src/Product/Fields.php:138
+#: src/Product/Fields.php:409
+msgid "Reorder point"
+msgstr "Punto de pedido"
+
+#: src/Admin/Dashboard.php:170
+msgid "Reorder points and costs, so the reorder list can tell you what to buy."
+msgstr "Puntos de pedido y costes, para que la lista de reposición pueda indicarle qué comprar."
+
+#: src/Mail/OrderMail.php:148
+msgid "Requested delivery:"
+msgstr "Entrega solicitada:"
+
+#: src/Admin/ImportScreen.php:316
+msgid "Result"
+msgstr "Resultado"
+
+#: src/Stock/Adjuster.php:40
+msgid "Returned to supplier"
+msgstr "Devuelto al proveedor"
+
+#. translators: %d: the id of the receipt being reversed.
+#: src/Stock/Receiver.php:336
+msgid "Reversal of receipt #%d"
+msgstr "Reversión de la recepción #%d"
+
+#: src/Admin/Screens.php:789
+msgid "Reverse"
+msgstr "Revertir"
+
+#: src/Admin/Screens.php:1447
+msgid "Reverse a receipt"
+msgstr "Revertir una recepción"
+
+#: src/Admin/ImportScreen.php:349
+msgid "Rows further down the file may also have problems; the counts above cover every row, not just the ones shown."
+msgstr "Las filas situadas más abajo en el archivo también pueden tener problemas; los recuentos anteriores incluyen todas las filas, no solo las mostradas."
+
+#: src/Admin/ImportScreen.php:216
+msgid "Rows read"
+msgstr "Filas leídas"
+
+#: src/Admin/Dashboard.php:306
+msgid "Running low"
+msgstr "Stock bajo"
+
+#: src/Mail/OrderMail.php:159
+msgid "SKU"
+msgstr "SKU"
+
+#: src/Data/Import.php:46
+msgid "SKU or barcode"
+msgstr "SKU o código de barras"
+
+#: src/Admin/Screens.php:400
+msgid "Save order"
+msgstr "Guardar pedido"
+
+#: src/Admin/Screens.php:580
+msgid "Save quantities & costs"
+msgstr "Guardar cantidades & costes"
+
+#: src/Admin/Screens.php:1384
+msgid "Save settings"
+msgstr "Guardar ajustes"
+
+#: src/Admin/Screens.php:953
+msgid "Save supplier"
+msgstr "Guardar proveedor"
+
+#: src/Admin/PlanningScreen.php:106
+msgid "Save this page"
+msgstr "Guardar esta página"
+
+#: src/Product/Fields.php:294
+msgid "Saved to WooCommerce's built-in Cost of Goods Sold, and mirrored where other cost plugins read it."
+msgstr "Se guarda en el coste de los bienes vendidos integrado de WooCommerce y se replica donde lo leen otros plugins de costes."
+
+#: src/Product/Fields.php:297
+msgid "Saved where WooCommerce cost-of-goods plugins read it, so reports across your store agree."
+msgstr "Se guarda donde lo leen los plugins de coste de productos de WooCommerce, para que los informes de su tienda coincidan."
+
+#: src/Admin/Screens.php:454
+msgid "Scan a barcode to count it in:"
+msgstr "Escanee un código de barras para contarlo:"
+
+#: src/Admin/Screens.php:455
+msgid "Scan or type a code, then Enter"
+msgstr "Escanee o escriba un código y pulse Intro"
+
+#: src/Admin/Screens.php:1438
+msgid "Scan to receive (barcode scanner)"
+msgstr "Escanear para recibir (lector de códigos de barras)"
+
+#: src/Admin/Screens.php:1439
+msgid "Scan to receive with a phone camera (Android, and Chrome on macOS)"
+msgstr "Escanear para recibir con la cámara del móvil (Android y Chrome en macOS)"
+
+#: src/Admin/Screens.php:1419
+msgid "Scan with your phone camera"
+msgstr "Escanear con la cámara de su móvil"
+
+#: src/Plugin.php:230
+msgid "Scanned"
+msgstr "Escaneada"
+
+#: src/Admin/Screens.php:412 src/Admin/Screens.php:1219
+msgid "Search by name, SKU or barcode…"
+msgstr "Buscar por nombre, SKU o código de barras…"
+
+#: src/Admin/PlanningScreen.php:176
+msgid "Search products"
+msgstr "Buscar productos"
+
+#: src/Admin/Screens.php:152
+msgid "Search purchase orders"
+msgstr "Buscar órdenes de compra"
+
+#: src/Plugin.php:224
+msgid "Searching…"
+msgstr "Buscando…"
+
+#: src/Admin/Screens.php:1635
+msgid "Secure checkout — cards & PayPal"
+msgstr "Pago seguro: tarjetas y PayPal"
+
+#: src/Admin/Dashboard.php:308
+msgid "See all"
+msgstr "Ver todo"
+
+#: src/Admin/Screens.php:1417
+msgid "See what is still outstanding per product across every open order, so you never re-buy something already on a truck."
+msgstr "Vea lo que sigue pendiente por producto en todas las órdenes de compra abiertas, para no volver a comprar algo que ya está en camino."
+
+#. translators: %s: product name.
+#: src/Admin/PlanningScreen.php:275 src/Admin/Screens.php:248
+msgid "Select %s"
+msgstr "Seleccionar %s"
+
+#: src/Admin/Screens.php:212
+msgid "Select all purchase orders on this page"
+msgstr "Seleccionar todas las órdenes de compra de esta página"
+
+#: src/Admin/PlanningScreen.php:246
+msgid "Select all rows on this page"
+msgstr "Seleccionar todas las filas de esta página"
+
+#: src/Plugin.php:233
+msgid "Selection cleared."
+msgstr "Selección borrada."
+
+#: src/Admin/Screens.php:707
+msgid "Send to"
+msgstr "Enviar a"
+
+#: src/Admin/Screens.php:698
+msgid "Send to supplier"
+msgstr "Enviar al proveedor"
+
+#: src/Admin/Screens.php:721
+msgid "Sending also marks this order as Ordered."
+msgstr "Al enviarla, esta orden también se marca como «Pedida»."
+
+#: src/Admin/PlanningScreen.php:90
+msgid "Set reorder points, order quantities and suppliers for a whole page at once, and edit each product's cost and supplier SKU on its own row. This is the same data as the product screen."
+msgstr "Establezca puntos de pedido, cantidades de pedido y proveedores para toda una página a la vez, y edite el coste y el SKU del proveedor de cada producto en su propia fila. Son los mismos datos que en la pantalla del producto."
+
+#: src/Plugin.php:161 src/Plugin.php:162
+msgid "Settings"
+msgstr "Ajustes"
+
+#: src/Admin/Screens.php:1877
+msgid "Settings saved."
+msgstr "Ajustes guardados."
+
+#: src/Admin/Screens.php:1872
+msgid "Several products match that text. Pick one from the suggestions, or type its SKU or barcode."
+msgstr "Varios productos coinciden con ese texto. Elija uno de las sugerencias o escriba su SKU o código de barras."
+
+#: src/Support/Settings.php:161
+msgid "Shop managers and administrators"
+msgstr "Gerentes de tienda y administradores"
+
+#. translators: %s: number of snoozed products.
+#: src/Admin/Screens.php:1031
+msgid "Show %s snoozed product"
+msgid_plural "Show %s snoozed products"
+msgstr[0] "Mostrar %s producto pospuesto"
+msgstr[1] "Mostrar %s productos pospuestos"
+
+#: src/Admin/PlanningScreen.php:149
+msgid "Show just those"
+msgstr "Mostrar solo esos"
+
+#: src/Admin/Screens.php:1148
+msgid "Show now"
+msgstr "Mostrar ahora"
+
+#: src/Admin/Screens.php:1573
+msgid "Simple annual pricing"
+msgstr "Precios anuales sencillos"
+
+#: src/Admin/Screens.php:1530
+msgid "Single site"
+msgstr "Un sitio"
+
+#: src/Admin/Screens.php:1065
+msgid "Snooze"
+msgstr "Posponer"
+
+#: src/Admin/Screens.php:1154
+msgid "Snooze 14 days"
+msgstr "Posponer 14 días"
+
+#: src/Admin/Screens.php:1869
+msgid "Some lines were received; others could not be. Check the receipt history below."
+msgstr "Se recibieron algunas líneas; otras no. Consulte el historial de recepciones más abajo."
+
+#: src/Admin/Screens.php:1454 src/Admin/Screens.php:1658
+msgid "Spend report CSV export"
+msgstr "Exportación CSV del informe de gasto"
+
+#: src/Admin/Screens.php:157 src/Admin/Screens.php:216 src/Admin/Screens.php:375
+msgid "Status"
+msgstr "Estado"
+
+#: src/Admin/Screens.php:750 src/Admin/Screens.php:1273
+msgid "Stock"
+msgstr "Stock"
+
+#: src/Admin/Screens.php:1873
+msgid "Stock adjustment recorded."
+msgstr "Ajuste de inventario registrado."
+
+#: src/Admin/Screens.php:1201 src/Data/Export.php:32 src/Plugin.php:143
+msgid "Stock adjustments"
+msgstr "Ajustes de inventario"
+
+#: src/Admin/Screens.php:1440
+msgid "Stock adjustments (damage, loss, returns)"
+msgstr "Ajustes de inventario (daños, pérdidas, devoluciones)"
+
+#: src/Admin/Screens.php:1868
+msgid "Stock received and costs recorded."
+msgstr "Inventario recibido y costes registrados."
+
+#: src/Admin/Screens.php:1415
+msgid "Stock value at cost, spend by supplier, and the value still on order — the numbers you would otherwise rebuild in a spreadsheet."
+msgstr "Valor del inventario a coste, gasto por proveedor y el valor aún pedido — las cifras que de otro modo tendría que rehacer en una hoja de cálculo."
+
+#: src/Admin/Screens.php:1420
+msgid "Stock value at cost, what you spent against the period before, what is still on order, and a receipts trend."
+msgstr "Valor del inventario a coste, lo que gastó frente al periodo anterior, lo que sigue pedido y una tendencia de recepciones."
+
+#: src/Admin/Screens.php:1064
+msgid "Suggested"
+msgstr "Sugerido"
+
+#: src/Admin/PlanningScreen.php:183 src/Admin/PlanningScreen.php:230 src/Admin/PlanningScreen.php:252
+#: src/Admin/PlanningScreen.php:309 src/Admin/Screens.php:89 src/Admin/Screens.php:165
+#: src/Admin/Screens.php:215 src/Admin/Screens.php:361 src/Admin/Screens.php:1060
+#: src/Data/Suppliers.php:48 src/Product/Fields.php:115
+msgid "Supplier"
+msgstr "Proveedor"
+
+#: src/Admin/PlanningScreen.php:253 src/Admin/PlanningScreen.php:326 src/Data/Import.php:49
+msgid "Supplier SKU"
+msgstr "SKU del proveedor"
+
+#: src/Admin/Screens.php:1860
+msgid "Supplier moved to trash."
+msgstr "Proveedor movido a la papelera."
+
+#: src/Data/Import.php:48
+msgid "Supplier name"
+msgstr "Nombre del proveedor"
+
+#: src/Admin/Screens.php:1859
+msgid "Supplier saved."
+msgstr "Proveedor guardado."
+
+#: src/Product/Fields.php:128 src/Product/Fields.php:399
+msgid "Supplier's SKU"
+msgstr "SKU del proveedor"
+
+#: src/Admin/Dashboard.php:197 src/Admin/ImportScreen.php:90 src/Admin/ImportScreen.php:255
+#: src/Admin/Screens.php:107 src/Admin/Screens.php:826 src/Data/Suppliers.php:47
+#: src/Plugin.php:116 src/Plugin.php:117
+msgid "Suppliers"
+msgstr "Proveedores"
+
+#: src/Admin/Screens.php:1435
+msgid "Suppliers & purchase orders"
+msgstr "Proveedores & pedidos de compra"
+
+#: src/Admin/Screens.php:1455 src/Admin/Screens.php:1660
+msgid "Support direct from the developer"
+msgstr "Soporte directo del desarrollador"
+
+#: src/Admin/Screens.php:1421
+msgid "Support from the developer"
+msgstr "Soporte del desarrollador"
+
+#: src/Admin/Dashboard.php:169
+msgid "Tell PurchaseDesk what to watch"
+msgstr "Indique a PurchaseDesk qué debe vigilar"
+
+#: src/Plugin.php:229
+msgid "That code is not on this order."
+msgstr "Ese código no está en este pedido."
+
+#: src/Admin/Screens.php:1901
+msgid "That did not work. Please try again."
+msgstr "No ha funcionado. Vuelva a intentarlo."
+
+#: src/Admin/Screens.php:1895
+msgid "That does not look like a CSV file. Export your spreadsheet as CSV and try again."
+msgstr "Esto no parece un archivo CSV. Exporte su hoja de cálculo como CSV y vuelva a intentarlo."
+
+#: src/Data/Import.php:70
+msgid "That file is empty."
+msgstr "Ese archivo está vacío."
+
+#: src/Admin/Screens.php:1897
+msgid "That file is no longer waiting to be imported. Upload it again."
+msgstr "Ese archivo ya no está pendiente de importación. Vuelva a subirlo."
+
+#: src/Admin/Screens.php:1894
+msgid "That file is too large to preview in one go. Split it and import it in parts."
+msgstr "Ese archivo es demasiado grande para previsualizarlo de una vez. Divídalo e impórtelo por partes."
+
+#: src/Stock/Receiver.php:51 src/Stock/Receiver.php:98
+msgid "That order line no longer exists."
+msgstr "Esa línea del pedido ya no existe."
+
+#: src/Stock/Adjuster.php:64 src/Stock/Adjuster.php:90
+msgid "That product no longer exists."
+msgstr "Ese producto ya no existe."
+
+#: src/Mail/OrderMail.php:39 src/Stock/Receiver.php:56
+msgid "That purchase order no longer exists."
+msgstr "Ese pedido de compra ya no existe."
+
+#: src/Admin/Screens.php:316
+msgid "That purchase order no longer exists. It may have been deleted in another tab."
+msgstr "Ese pedido de compra ya no existe. Puede que se haya eliminado en otra pestaña."
+
+#: src/Stock/Receiver.php:273
+msgid "That receipt has already been reversed."
+msgstr "Esa recepción ya se ha revertido."
+
+#: src/Admin/Screens.php:1884 src/Stock/Receiver.php:246 src/Stock/Receiver.php:255
+msgid "That receipt no longer exists."
+msgstr "Esa recepción ya no existe."
+
+#: src/Admin/Screens.php:1885 src/Stock/Receiver.php:259
+msgid "That row is itself a reversal, so there is nothing to undo."
+msgstr "Esa fila es en sí misma una reversión, así que no hay nada que deshacer."
+
+#. translators: 1: requested quantity, 2: quantity in stock.
+#: src/Stock/Adjuster.php:109
+msgid "That would remove %1$s units but only %2$s are in stock."
+msgstr "Eso retiraría %1$s unidades, pero solo hay %2$s en inventario."
+
+#: src/Admin/Screens.php:1874
+msgid "That would take stock below zero. Check the quantity, or record a correction instead."
+msgstr "Eso dejaría el inventario por debajo de cero. Compruebe la cantidad o registre una corrección en su lugar."
+
+#: src/Product/Fields.php:130
+msgid "The code your supplier uses for this product, if it differs from yours."
+msgstr "El código que su proveedor usa para este producto, si difiere del suyo."
+
+#: src/Data/Import.php:79 src/Data/Import.php:104
+msgid "The file could not be read."
+msgstr "No se ha podido leer el archivo."
+
+#: src/Data/Import.php:172
+msgid "The file has a header row but no data rows."
+msgstr "El archivo tiene una fila de cabecera pero ninguna fila de datos."
+
+#. translators: %s: maximum number of rows.
+#: src/Admin/ImportScreen.php:208
+msgid "The file is longer than %s rows. Only the first rows were read — split the file and import it in parts."
+msgstr "El archivo tiene más de %s filas. Solo se han leído las primeras — divida el archivo e impórtelo por partes."
+
+#: src/Admin/Screens.php:1900
+msgid "The file was discarded. Nothing was changed."
+msgstr "El archivo se ha descartado. No se ha cambiado nada."
+
+#: src/Data/Import.php:137
+msgid "The first line could not be read as a header row."
+msgstr "No se ha podido leer la primera línea como fila de cabecera."
+
+#: src/Stock/Receiver.php:278
+msgid "The order line for that receipt no longer exists."
+msgstr "La línea del pedido de esa recepción ya no existe."
+
+#: src/Admin/Screens.php:1886
+msgid "The order line for that receipt was removed, so the receipt can no longer be reversed. The stock it added is still in WooCommerce — correct it with a stock adjustment."
+msgstr "La línea del pedido de esa recepción se ha eliminado, así que la recepción ya no se puede revertir. El inventario que añadió sigue en WooCommerce — corríjalo con un ajuste de inventario."
+
+#: src/Stock/Receiver.php:285 src/Stock/Receiver.php:299
+msgid "The product on that receipt no longer exists."
+msgstr "El producto de esa recepción ya no existe."
+
+#: src/Stock/Receiver.php:74 src/Stock/Receiver.php:115
+msgid "The product on this line no longer exists."
+msgstr "El producto de esta línea ya no existe."
+
+#: src/Admin/Screens.php:1887
+msgid "The purchase order for that receipt no longer exists."
+msgstr "El pedido de compra de esa recepción ya no existe."
+
+#: src/Admin/Screens.php:1879
+msgid "The purchase order was emailed to the supplier."
+msgstr "El pedido de compra se ha enviado por correo electrónico al proveedor."
+
+#: src/Admin/Screens.php:1883
+msgid "The receipt was reversed. Stock and the order line are back where they were — the product cost is not, because unwinding it honestly would mean replaying every later receipt. Set it by hand if this delivery moved it."
+msgstr "La recepción se ha revertido. El inventario y la línea del pedido vuelven a estar como estaban — el coste del producto no, porque deshacerlo con rigor obligaría a repetir todas las recepciones posteriores. Ajústelo a mano si esta entrega lo modificó."
+
+#: src/Stock/Receiver.php:319
+msgid "The reversal could not be recorded, so it was rolled back."
+msgstr "La reversión no se ha podido registrar, por lo que se ha deshecho."
+
+#: src/Stock/Adjuster.php:138
+msgid "The stock change could not be recorded, so it was rolled back."
+msgstr "El cambio de inventario no se ha podido registrar, por lo que se ha deshecho."
+
+#: src/Stock/Receiver.php:145
+msgid "The stock change could not be recorded, so it was rolled back. Nothing was received."
+msgstr "El cambio de inventario no se ha podido registrar, por lo que se ha deshecho. No se ha recibido nada."
+
+#: src/Admin/Dashboard.php:181
+msgid "Then receive it when the box arrives — stock and cost update in that one step."
+msgstr "Después regístrelo como recibido cuando llegue el paquete — el inventario y el coste se actualizan en ese mismo paso."
+
+#: src/Stock/Receiver.php:69 src/Stock/Receiver.php:103
+msgid "This line has already been received in full."
+msgstr "Esta línea ya se ha recibido por completo."
+
+#: src/Stock/Receiver.php:60
+msgid "This purchase order was cancelled, so nothing can be received against it."
+msgstr "Este pedido de compra se ha cancelado, por lo que no se puede recibir nada contra él."
+
+#: src/Mail/OrderMail.php:60
+msgid "This supplier has no email address. Add one on the supplier, or type an address to send to."
+msgstr "Este proveedor no tiene dirección de correo electrónico. Añada una en el proveedor o escriba una dirección de destino."
+
+#: src/Admin/Dashboard.php:156
+msgid "Three steps to get going"
+msgstr "Tres pasos para empezar"
+
+#: src/Admin/Screens.php:1892 src/Plugin.php:234
+msgid "Tick at least one purchase order and pick a bulk action first."
+msgstr "Marque al menos un pedido de compra y elija primero una acción en lote."
+
+#: src/Mail/OrderMail.php:144
+msgid "To:"
+msgstr "Para:"
+
+#: src/Admin/Screens.php:217 src/Mail/OrderMail.php:162
+msgid "Total"
+msgstr "Total"
+
+#: src/Admin/Screens.php:1414
+msgid "Turn the reorder list into draft purchase orders in one click, grouped by supplier."
+msgstr "Convierta la lista de reposición en pedidos de compra en borrador con un clic, agrupados por proveedor."
+
+#: src/Admin/Screens.php:1367
+msgid "Turn this off if another system owns your cost figures."
+msgstr "Desactive esto si otro sistema gestiona sus cifras de coste."
+
+#: src/Admin/Screens.php:752
+msgid "Undo"
+msgstr "Deshacer"
+
+#: src/Admin/Screens.php:788
+msgid "Undo this receipt? Stock and the order line go back, and a reversal row is added to the history. The cost on the product is NOT recalculated."
+msgstr "¿Deshacer esta recepción? El inventario y la línea del pedido vuelven atrás y se añade una fila de reversión al historial. El coste del producto NO se recalcula."
+
+#: src/Admin/Screens.php:482 src/Admin/Screens.php:531 src/Admin/Screens.php:749
+#: src/Mail/OrderMail.php:161
+msgid "Unit cost"
+msgstr "Coste unitario"
+
+#: src/Admin/Dashboard.php:84
+msgid "Units on the way"
+msgstr "Unidades en camino"
+
+#. translators: %s: maximum number of rows.
+#: src/Admin/ImportScreen.php:85
+msgid "Up to %s rows. The first line must be a header row; column names are matched automatically and you can correct them on the next screen."
+msgstr "Hasta %s filas. La primera línea debe ser una fila de encabezado; los nombres de las columnas se asignan automáticamente y podrá corregirlos en la pantalla siguiente."
+
+#: src/Admin/Screens.php:1366
+msgid "Update the product cost when goods are received"
+msgstr "Actualizar el coste del producto al recibir la mercancía"
+
+#: src/Plugin.php:177 src/Plugin.php:178
+msgid "Upgrade"
+msgstr "Mejorar"
+
+#: src/Admin/Screens.php:1630
+msgid "Upgrade now"
+msgstr "Mejorar ahora"
+
+#: src/Admin/Screens.php:1407
+msgid "Upgrade to Pro"
+msgstr "Actualizar a Pro"
+
+#: src/Admin/Screens.php:1494
+msgid "Upgrade to PurchaseDesk Pro"
+msgstr "Actualizar a PurchaseDesk Pro"
+
+#: src/Admin/Screens.php:1413 src/Admin/Screens.php:1449 src/Admin/Screens.php:1653
+msgid "Weighted-average costing"
+msgstr "Coste medio ponderado"
+
+#: src/Admin/ImportScreen.php:117
+msgid "What the file looks like"
+msgstr "Aspecto del archivo"
+
+#: src/Admin/ImportScreen.php:156
+msgid "What to export"
+msgstr "Qué exportar"
+
+#: src/Admin/Screens.php:746 src/Admin/Screens.php:1269 src/Product/Fields.php:189
+msgid "When"
+msgstr "Cuándo"
+
+#: src/Product/Fields.php:145
+msgid "When stock reaches this level, the product appears on the reorder list."
+msgstr "Cuando el inventario llegue a este nivel, el producto aparecerá en la lista de reposición."
+
+#: src/Admin/Screens.php:1370
+msgid "Who can receive stock"
+msgstr "Quién puede recibir mercancía"
+
+#: src/Admin/Dashboard.php:164
+msgid "Who you buy from. A purchase order belongs to one."
+msgstr "A quién le compra. Cada pedido de compra pertenece a uno."
+
+#: src/Product/Fields.php:120
+msgid "Who you buy this product from. Used to pre-fill purchase orders."
+msgstr "A quién le compra este producto. Se usa para rellenar previamente los pedidos de compra."
+
+#: src/Admin/ImportScreen.php:315
+msgid "Will be written"
+msgstr "Se escribirá"
+
+#: src/Admin/ImportScreen.php:217
+msgid "Will update"
+msgstr "Se actualizará"
+
+#: src/Admin/Screens.php:1882 src/Mail/OrderMail.php:83
+msgid "WordPress could not send the email. Check your site's email settings — an SMTP plugin usually fixes this."
+msgstr "WordPress no ha podido enviar el correo electrónico. Revise los ajustes de correo de su sitio — un plugin SMTP suele solucionarlo."
+
+#: src/Admin/Screens.php:1477
+msgid "Yes — a 14-day money-back guarantee, no questions asked."
+msgstr "Sí — garantía de devolución del dinero de 14 días, sin preguntas."
+
+#: src/Admin/Actions.php:1019
+msgid "You do not have permission to manage purchasing."
+msgstr "No tiene permisos para gestionar las compras."
+
+#: src/Admin/Screens.php:1878
+msgid "Your account is not allowed to change stock. An administrator sets this under PurchaseDesk → Settings."
+msgstr "Su cuenta no puede modificar el inventario. Un administrador lo configura en PurchaseDesk → Ajustes."
+
+#: src/Admin/ImportScreen.php:147
+msgid "Your purchase orders, what arrived and every stock movement, as CSV. These are your records — take them whenever you want, to a spreadsheet, an accountant, or another system."
+msgstr "Sus pedidos de compra, lo que llegó y cada movimiento de inventario, en CSV. Estos son sus registros — llévelos cuando quiera a una hoja de cálculo, a su contable o a otro sistema."
+
+#: src/Admin/Screens.php:231
+msgid "add a supplier first"
+msgstr "añada primero un proveedor"
+
+#: src/Plugin.php:228
+msgid "already on order"
+msgstr "ya pedido"
+
+#: src/Admin/Dashboard.php:95
+msgid "at or below their point"
+msgstr "en su punto o por debajo"
+
+#: src/Admin/ImportScreen.php:444
+msgid "cost %s"
+msgstr "coste %s"
+
+#. translators: %s: human-readable time until the row returns.
+#: src/Admin/Screens.php:1143
+msgid "hidden for %s"
+msgstr "oculto durante %s"
+
+#: src/Plugin.php:226
+msgid "in stock"
+msgstr "hay existencias"
+
+#: src/Admin/PlanningScreen.php:232
+msgid "leave as is"
+msgstr "dejar como está"
+
+#: src/Admin/Dashboard.php:96
+msgid "no reorder points set yet"
+msgstr "aún no hay puntos de pedido definidos"
+
+#: src/Product/Fields.php:220
+msgid "not recorded"
+msgstr "no registrado"
+
+#: src/Admin/Dashboard.php:174 src/Admin/PlanningScreen.php:159
+msgid "or import them from a spreadsheet"
+msgstr "o impórtelos desde una hoja de cálculo"
+
+#: src/Admin/ImportScreen.php:472
+msgid "order %s at a time"
+msgstr "pedir %s cada vez"
+
+#: src/Admin/Dashboard.php:73
+msgid "ordered or part-received"
+msgstr "pedido o recibido parcialmente"
+
+#: src/Admin/Dashboard.php:106
+msgid "past their expected date"
+msgstr "con la fecha prevista superada"
+
+#. translators: 1: reorder point, 2: stock, 3: quantity already on order.
+#: src/Admin/Screens.php:1128
+msgid "point %1$s − stock %2$s − on order %3$s"
+msgstr "punto %1$s − existencias %2$s − pedido %3$s"
+
+#. translators: %s: the reorder point.
+#: src/Admin/Dashboard.php:331
+msgid "point %s"
+msgstr "punto %s"
+
+#: src/Plugin.php:231
+msgid "products found"
+msgstr "productos encontrados"
+
+#: src/Admin/ImportScreen.php:467
+msgid "reorder at %s"
+msgstr "reponer en %s"
+
+#: src/Product/Fields.php:209
+msgid "reversal"
+msgstr "reversión"
+
+#: src/Admin/Dashboard.php:86
+msgid "still outstanding"
+msgstr "aún pendiente"
+
+#: src/Plugin.php:227
+msgid "stock not tracked"
+msgstr "existencias no gestionadas"
+
+#: src/Admin/ImportScreen.php:449
+msgid "supplier %s"
+msgstr "proveedor %s"
+
+#. translators: %s: supplier name.
+#: src/Admin/ImportScreen.php:455
+msgid "supplier %s (new)"
+msgstr "proveedor %s (nuevo)"
+
+#: src/Admin/ImportScreen.php:462
+msgid "supplier SKU %s"
+msgstr "SKU del proveedor %s"
+
+#: src/Admin/Screens.php:709
+msgid "supplier@example.com"
+msgstr "supplier@example.com"
+
+#: src/Product/Fields.php:217
+msgid "unchanged — reversing returns the stock, not the cost"
+msgstr "sin cambios — la reversión devuelve las existencias, no el coste"
+
+#: src/Admin/Screens.php:1596
+msgid "year"
+msgstr "año"
+
+#: src/Data/Suppliers.php:194
+msgid "— None —"
+msgstr "— Ninguno —"
+
+#: src/Admin/Screens.php:91
+msgid "— Supplier —"
+msgstr "— Proveedor —"
+
+#: src/Admin/ImportScreen.php:243
+msgid "— not in this file —"
+msgstr "— no está en este archivo —"
+
+#: src/Admin/Screens.php:1963
+msgid "File read — check the columns below, then start the import."
+msgstr "Archivo leído — revise las columnas de abajo y luego inicie la importación."
