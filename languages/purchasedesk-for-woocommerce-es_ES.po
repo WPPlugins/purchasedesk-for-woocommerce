@@ -996,10 +996,6 @@ msgstr "Nombre del producto o SKU"
 msgid "Product search by name, SKU or barcode"
 msgstr "Búsqueda de productos por nombre, SKU o código de barras"
 
-#: src/Admin/Screens.php:1007
-msgid "Products that have reached the reorder point you set on the product, minus anything already on its way. Set a reorder point under a product's Inventory tab."
-msgstr "Productos que han alcanzado el punto de pedido que fijó en el producto, menos lo que ya está en camino. Fije un punto de pedido en la pestaña Inventario del producto."
-
 #: src/Admin/Screens.php:312
 msgid "Purchase order"
 msgstr "Orden de compra"
@@ -1370,10 +1366,6 @@ msgstr "Enviar al proveedor"
 #: src/Admin/Screens.php:721
 msgid "Sending also marks this order as Ordered."
 msgstr "Al enviarla, esta orden también se marca como «Pedida»."
-
-#: src/Admin/PlanningScreen.php:90
-msgid "Set reorder points, order quantities and suppliers for a whole page at once, and edit each product's cost and supplier SKU on its own row. This is the same data as the product screen."
-msgstr "Establezca puntos de pedido, cantidades de pedido y proveedores para toda una página a la vez, y edite el coste y el SKU del proveedor de cada producto en su propia fila. Son los mismos datos que en la pantalla del producto."
 
 #: src/Plugin.php:161 src/Plugin.php:162
 msgid "Settings"
@@ -1763,10 +1755,6 @@ msgstr "Se escribirá"
 msgid "Will update"
 msgstr "Se actualizará"
 
-#: src/Admin/Screens.php:1882 src/Mail/OrderMail.php:83
-msgid "WordPress could not send the email. Check your site's email settings — an SMTP plugin usually fixes this."
-msgstr "WordPress no ha podido enviar el correo electrónico. Revise los ajustes de correo de su sitio — un plugin SMTP suele solucionarlo."
-
 #: src/Admin/Screens.php:1477
 msgid "Yes — a 14-day money-back guarantee, no questions asked."
 msgstr "Sí — garantía de devolución del dinero de 14 días, sin preguntas."
@@ -1906,3 +1894,47 @@ msgstr "— no está en este archivo —"
 #: src/Admin/Screens.php:1963
 msgid "File read — check the columns below, then start the import."
 msgstr "Archivo leído — revise las columnas de abajo y luego inicie la importación."
+
+#: src/Admin/Screens.php
+msgid "Eren Labs Store Suite"
+msgstr "Eren Labs Store Suite"
+
+#: src/Admin/Screens.php
+msgid "One licence, the whole back office. Every Eren Labs plugin — counting, purchasing, the till, variations, categories and quotes — activated by a single key."
+msgstr "Una licencia para toda la trastienda. Cada plugin de Eren Labs — recuento, compras, caja, variaciones, categorías y presupuestos — se activa con una sola clave."
+
+#: src/Admin/Screens.php
+msgid "$299 a year for all six, instead of $444 bought separately."
+msgstr "299 $ al año por los seis, en lugar de 444 $ comprados por separado."
+
+#: src/Admin/Screens.php
+msgid "Get the Store Suite"
+msgstr "Consigue el Store Suite"
+
+#: src/Admin/Screens.php
+msgid "You have this"
+msgstr "Ya lo tienes"
+
+#: src/Admin/Screens.php
+msgid "Stock counts that reconcile, with a full audit trail."
+msgstr "Recuentos de stock que cuadran, con auditoría completa."
+
+#: src/Admin/Screens.php
+msgid "Purchase orders, supplier prices and goods receipts."
+msgstr "Pedidos de compra, precios de proveedor y recepciones."
+
+#: src/Admin/Screens.php
+msgid "Sell at the counter, on the same stock and orders."
+msgstr "Vende en el mostrador, sobre el mismo stock y pedidos."
+
+#: src/Admin/Screens.php
+msgid "Build and bulk-edit variations in seconds."
+msgstr "Crea y edita variaciones en masa en segundos."
+
+#: src/Admin/Screens.php
+msgid "Categories that assign themselves by your rules."
+msgstr "Categorías que se asignan solas según tus reglas."
+
+#: src/Admin/Screens.php
+msgid "Hide prices and take quote requests instead."
+msgstr "Oculta precios y recibe solicitudes de presupuesto."

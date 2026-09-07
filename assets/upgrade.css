@@ -301,3 +301,48 @@
 	margin: 4px 0 0;
 	color: #646970;
 }
+
+/* ---------------------------------------------------------------------------
+   Eren Labs Store Suite \u2014 the one cross-sell on this page. Logical properties
+   throughout so it flips with the RTL locales we ship; no images and no
+   external requests, matching the rest of this stylesheet.
+   --------------------------------------------------------------------------- */
+.pdwc-up-suite {
+\tmargin: 40px 0 0;
+\tpadding: 28px;
+\tborder: 1px solid #dcdcde;
+\tborder-radius: 12px;
+\tbackground: #fbfbfc;
+}
+.pdwc-up-suite h2 { margin: 0 0 6px; font-size: 20px; }
+.pdwc-up-suite-sub { margin: 0 0 18px; max-width: 62ch; color: #50575e; }
+.pdwc-up-suite-grid {
+\tdisplay: grid;
+\tgrid-template-columns: repeat( auto-fit, minmax( 240px, 1fr ) );
+\tgap: 12px;
+\tmargin: 0 0 18px;
+\tpadding: 0;
+\tlist-style: none;
+}
+.pdwc-up-suite-item {
+\tmargin: 0;
+\tpadding: 12px 14px;
+\tborder: 1px solid #e6e7e9;
+\tborder-radius: 8px;
+\tbackground: #fff;
+}
+.pdwc-up-suite-item strong { display: block; font-size: 14px; }
+.pdwc-up-suite-item span { display: block; margin-block-start: 3px; font-size: 13px; color: #50575e; }
+.pdwc-up-suite-item.is-mine { border-color: #c3c4c7; background: #f6f7f7; }
+.pdwc-up-suite-have {
+\tdisplay: inline-block;
+\tmargin-block-start: 3px;
+\tpadding: 1px 7px;
+\tborder-radius: 999px;
+\tbackground: #e6f4ea;
+\tcolor: #1e6b3a;
+\tfont-size: 11px;
+\tfont-weight: 600;
+}
+.pdwc-up-suite-price { margin: 0 0 14px; font-weight: 600; }
+.pdwc-up-suite-cta { margin: 0; }

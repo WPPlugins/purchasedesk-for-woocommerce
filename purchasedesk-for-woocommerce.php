@@ -3,7 +3,7 @@
  * Plugin Name:       PurchaseDesk – Suppliers, Purchase Orders & Cost of Goods for WooCommerce
  * Plugin URI:        https://erenlabs.net/plugins/purchasedesk/
  * Description:       Buy stock the way you sell it. Raise purchase orders, keep supplier records, receive goods (fully or partially) and let WooCommerce stock and product cost update in one step. Pro adds weighted-average costing, reorder automation, purchase reports and a printable order.
- * Version:           1.0.9
+ * Version:           1.0.10
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -37,7 +37,7 @@ defined( 'ABSPATH' ) || exit;
 // (Core::should_boot) can decide which one wins. Held by
 // tools/assert-coactivation-safe.sh.
 if ( ! defined( 'PURCHASEDESK_VERSION' ) ) {
-	define( 'PURCHASEDESK_VERSION', '1.0.9' );
+	define( 'PURCHASEDESK_VERSION', '1.0.10' );
 	define( 'PURCHASEDESK_FILE', __FILE__ );
 	define( 'PURCHASEDESK_DIR', plugin_dir_path( __FILE__ ) );
 	define( 'PURCHASEDESK_URL', plugin_dir_url( __FILE__ ) );
@@ -46,7 +46,7 @@ if ( ! defined( 'PURCHASEDESK_VERSION' ) ) {
 // Pro artifact marker: defined at FILE LOAD (before plugins_loaded) so a
 // co-installed free build yields via Core::should_boot(). The value is this
 // file's path so the pro plugin recognises itself and still boots. The free
-// build ships without src/Premium, so it never defines the constant.
+// build ships without the premium folder, so it never defines the constant.
 if ( file_exists( __DIR__ . '/src/Premium/Loader__premium_only.php' ) && ! defined( 'PURCHASEDESK_FOR_WOOCOMMERCE_PRO_ACTIVE' ) ) {
 	define( 'PURCHASEDESK_FOR_WOOCOMMERCE_PRO_ACTIVE', __FILE__ );
 }

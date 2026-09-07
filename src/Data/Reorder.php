@@ -5,7 +5,7 @@
  * This is a FREE feature on purpose — visibility of what needs buying is the
  * hook that makes the plugin worth installing. Turning the list into purchase
  * orders in one click (grouped by supplier, optionally on a schedule) is the
- * Pro action, added by src/Premium and absent from the free build.
+ * Pro action, added by the premium loader and absent from the free build.
  *
  * @package ErenLabs\PurchaseDesk
  */

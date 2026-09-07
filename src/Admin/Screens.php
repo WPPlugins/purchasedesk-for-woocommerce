@@ -1430,6 +1430,11 @@ final class Screens {
 
 	public function upgrade(): void {
 		$checkout = $this->upgrade_url();
+		// Store Suite bundle checkout. Hardcoded rather than read off the SDK:
+		// this screen ships in the FREE build, where the bundle ids live in the
+		// init config but no licence context does. Filterable so the landing page
+		// can be swapped without a release.
+		$suite_url = (string) apply_filters( 'purchasedesk_suite_url', 'https://checkout.freemius.com/bundle/38966/plan/64757/' );
 
 		echo '<div class="wrap pdwc-wrap pdwc-upgrade">';
 
@@ -1533,6 +1538,40 @@ final class Screens {
 			esc_html__( 'Upgrade to PurchaseDesk Pro', 'purchasedesk-for-woocommerce' )
 		);
 		echo '</div>';
+		// --- Eren Labs Store Suite: the single cross-sell this screen carries. ---
+		echo '<section class="pdwc-up-suite">';
+		echo '<h2>' . esc_html__( 'Eren Labs Store Suite', 'purchasedesk-for-woocommerce' ) . '</h2>';
+		echo '<p class="pdwc-up-suite-sub">' . esc_html__( 'One licence, the whole back office. Every Eren Labs plugin — counting, purchasing, the till, variations, categories and quotes — activated by a single key.', 'purchasedesk-for-woocommerce' ) . '</p>';
+		echo '<ul class="pdwc-up-suite-grid">';
+		echo '<li class="pdwc-up-suite-item">';
+		echo '<strong>Stocktake</strong>';
+		echo '<span>' . esc_html__( 'Stock counts that reconcile, with a full audit trail.', 'purchasedesk-for-woocommerce' ) . '</span>';
+		echo '</li>';
+		echo '<li class="pdwc-up-suite-item is-mine">';
+		echo '<strong>PurchaseDesk</strong>';
+		echo '<span class="pdwc-up-suite-have">' . esc_html__( 'You have this', 'purchasedesk-for-woocommerce' ) . '</span>';
+		echo '<span>' . esc_html__( 'Purchase orders, supplier prices and goods receipts.', 'purchasedesk-for-woocommerce' ) . '</span>';
+		echo '</li>';
+		echo '<li class="pdwc-up-suite-item">';
+		echo '<strong>Retail POS</strong>';
+		echo '<span>' . esc_html__( 'Sell at the counter, on the same stock and orders.', 'purchasedesk-for-woocommerce' ) . '</span>';
+		echo '</li>';
+		echo '<li class="pdwc-up-suite-item">';
+		echo '<strong>Quick Variable Products</strong>';
+		echo '<span>' . esc_html__( 'Build and bulk-edit variations in seconds.', 'purchasedesk-for-woocommerce' ) . '</span>';
+		echo '</li>';
+		echo '<li class="pdwc-up-suite-item">';
+		echo '<strong>Smart Categories</strong>';
+		echo '<span>' . esc_html__( 'Categories that assign themselves by your rules.', 'purchasedesk-for-woocommerce' ) . '</span>';
+		echo '</li>';
+		echo '<li class="pdwc-up-suite-item">';
+		echo '<strong>PriceVeil</strong>';
+		echo '<span>' . esc_html__( 'Hide prices and take quote requests instead.', 'purchasedesk-for-woocommerce' ) . '</span>';
+		echo '</li>';
+		echo '</ul>';
+		echo '<p class="pdwc-up-suite-price">' . esc_html__( '$299 a year for all six, instead of $444 bought separately.', 'purchasedesk-for-woocommerce' ) . '</p>';
+		echo '<p class="pdwc-up-suite-cta"><a class="pdwc-up-cta" href="' . esc_url( $suite_url ) . '" target="_blank" rel="noopener">' . esc_html__( 'Get the Store Suite', 'purchasedesk-for-woocommerce' ) . '</a></p>';
+		echo '</section>';
 
 		echo '</div>';
 	}

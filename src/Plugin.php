@@ -67,7 +67,7 @@ final class Plugin {
 		add_action( 'admin_enqueue_scripts', array( $this, 'menu_icon' ) );
 
 		// Premium entry point — loaded by FILE PATH, never by class_exists on a
-		// namespace: the whole src/Premium folder is physically absent from the
+		// namespace: the whole premium folder is physically absent from the
 		// free build, and a path check degrades gracefully.
 		if ( is_readable( __DIR__ . '/Premium/Loader__premium_only.php' ) ) {
 			require __DIR__ . '/Premium/Loader__premium_only.php';
