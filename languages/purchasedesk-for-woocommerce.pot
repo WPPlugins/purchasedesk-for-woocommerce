@@ -992,6 +992,10 @@ msgstr ""
 msgid "Product search by name, SKU or barcode"
 msgstr ""
 
+#: src/Admin/Screens.php:1007
+msgid "Products that have reached the reorder point you set on the product, minus anything already on its way. Set a reorder point under a product's Inventory tab."
+msgstr ""
+
 #: src/Admin/Screens.php:312
 msgid "Purchase order"
 msgstr ""
@@ -1361,6 +1365,10 @@ msgstr ""
 
 #: src/Admin/Screens.php:721
 msgid "Sending also marks this order as Ordered."
+msgstr ""
+
+#: src/Admin/PlanningScreen.php:90
+msgid "Set reorder points, order quantities and suppliers for a whole page at once, and edit each product's cost and supplier SKU on its own row. This is the same data as the product screen."
 msgstr ""
 
 #: src/Plugin.php:161 src/Plugin.php:162
@@ -1751,6 +1759,10 @@ msgstr ""
 msgid "Will update"
 msgstr ""
 
+#: src/Admin/Screens.php:1882 src/Mail/OrderMail.php:83
+msgid "WordPress could not send the email. Check your site's email settings — an SMTP plugin usually fixes this."
+msgstr ""
+
 #: src/Admin/Screens.php:1477
 msgid "Yes — a 14-day money-back guarantee, no questions asked."
 msgstr ""
@@ -1896,14 +1908,6 @@ msgid "Eren Labs Store Suite"
 msgstr ""
 
 #: src/Admin/Screens.php
-msgid "One licence, the whole back office. Every Eren Labs plugin — counting, purchasing, the till, variations, categories and quotes — activated by a single key."
-msgstr ""
-
-#: src/Admin/Screens.php
-msgid "$299 a year for all six, instead of $444 bought separately."
-msgstr ""
-
-#: src/Admin/Screens.php
 msgid "Get the Store Suite"
 msgstr ""
 
@@ -1911,26 +1915,566 @@ msgstr ""
 msgid "You have this"
 msgstr ""
 
-#: src/Admin/Screens.php
-msgid "Stock counts that reconcile, with a full audit trail."
+msgid "%1$s a year, all six, one site. Bought separately: %2$s."
 msgstr ""
 
-#: src/Admin/Screens.php
-msgid "Purchase orders, supplier prices and goods receipts."
+msgid "%s on its own"
 msgstr ""
 
-#: src/Admin/Screens.php
-msgid "Sell at the counter, on the same stock and orders."
+msgid "14-day money-back guarantee. Cancel renewal any time."
 msgstr ""
 
-#: src/Admin/Screens.php
-msgid "Build and bulk-edit variations in seconds."
+msgid "14-day refund. Cancel any time."
 msgstr ""
 
-#: src/Admin/Screens.php
-msgid "Categories that assign themselves by your rules."
+msgid "2 orders open"
 msgstr ""
 
-#: src/Admin/Screens.php
-msgid "Hide prices and take quote requests instead."
+msgid "2 suppliers"
+msgstr ""
+
+msgid "3 counters"
+msgstr ""
+
+msgid "3 groups"
+msgstr ""
+
+msgid "32 of 214 variations match. A row a teammate changed after your run is skipped, never clobbered."
+msgstr ""
+
+msgid "4 lines"
+msgstr ""
+
+msgid "4 suppliers"
+msgstr ""
+
+msgid "A category you made yourself is never adopted or overwritten, and removing the generator leaves the pages as normal categories you own"
+msgstr ""
+
+msgid "A cloud till bills every month, per register, forever — and keeps your sales somewhere else. This one runs inside your own WordPress, and every sale is an ordinary WooCommerce order."
+msgstr ""
+
+msgid "A counter price separate from your website price, plus a library of ready-made discount campaigns"
+msgstr ""
+
+msgid "A margin report is only as honest as the cost behind it. Purchase orders, part deliveries and freight all move that number, and a spreadsheet loses track of it by the second delivery."
+msgstr ""
+
+msgid "A page for every combination worth ranking. Empty ones are skipped, so no thin page ever ships."
+msgstr ""
+
+msgid "A partial payment books the remainder to the customer’s account, with the balance, aging and reminders carried for you"
+msgstr ""
+
+msgid "A physical counter that should not need a second system."
+msgstr ""
+
+msgid "A real category page for every attribute combination worth ranking"
+msgstr ""
+
+msgid "AND"
+msgstr ""
+
+msgid "Action"
+msgstr ""
+
+msgid "Activate in WordPress"
+msgstr ""
+
+msgid "Add to cart"
+msgstr ""
+
+msgid "All six plugins, every Pro feature"
+msgstr ""
+
+msgid "Already reversed"
+msgstr ""
+
+msgid "Audience"
+msgstr ""
+
+msgid "Automatic updates and priority support"
+msgstr ""
+
+msgid "Before a single value is saved, the run snapshots every field it is about to touch"
+msgstr ""
+
+msgid "Blind count"
+msgstr ""
+
+msgid "Blue / M — edited by Ayşe"
+msgstr ""
+
+msgid "Blue / S"
+msgstr ""
+
+msgid "Bought separately"
+msgstr ""
+
+msgid "Build and bulk-edit variations without touching them one at a time."
+msgstr ""
+
+msgid "Buy once"
+msgstr ""
+
+msgid "Can I try the reporting before I buy?"
+msgstr ""
+
+msgid "Cash 50.00 + Card 29.97"
+msgstr ""
+
+msgid "Cash register with opening float, cash-ins and expenses; close the day against a counted total"
+msgstr ""
+
+msgid "Catalog Bulk Editor"
+msgstr ""
+
+msgid "Catalogues where one product means twenty rows."
+msgstr ""
+
+msgid "Catalogues with attributes people actually search by."
+msgstr ""
+
+msgid "Change price, cost, stock, tax, taxonomy and text across everything matching your filters, with an exact preview first"
+msgstr ""
+
+msgid "Changing four hundred variation prices by hand is a day of work and one wrong click from a disaster. The dangerous part is not making the edit — it is not being able to take it back."
+msgstr ""
+
+msgid "Colour is Red"
+msgstr ""
+
+msgid "Combinations with no products are skipped, so you never ship a thin page"
+msgstr ""
+
+msgid "Cotton Tee — S"
+msgstr ""
+
+msgid "Count box by box across several passes, or book a delivery straight into stock with receiving mode"
+msgstr ""
+
+msgid "Count your shelves and reconcile what you find against what WooCommerce thinks."
+msgstr ""
+
+msgid "Counted"
+msgstr ""
+
+msgid "Counter price"
+msgstr ""
+
+msgid "Customer groups with their own pricing, consistent across storefront, Store API, REST and GraphQL"
+msgstr ""
+
+msgid "Customers collect several products into one request instead of sending a form per product"
+msgstr ""
+
+msgid "Diff"
+msgstr ""
+
+msgid "Do I have to install all six?"
+msgstr ""
+
+msgid "Do I have to re-enter my suppliers and orders?"
+msgstr ""
+
+msgid "Does anything leave my server?"
+msgstr ""
+
+msgid "Dresses"
+msgstr ""
+
+msgid "Due 12 Sep"
+msgstr ""
+
+msgid "Each plugin activates itself"
+msgstr ""
+
+msgid "Each receipt re-blends the weighted-average cost, so margin is measured against what you really paid."
+msgstr ""
+
+msgid "Enter the key once. Every Suite plugin already installed activates itself from it, and so does the next one you install."
+msgstr ""
+
+msgid "Enter the key. Nothing is re-installed and no data moves: the plugin you already use unlocks."
+msgstr ""
+
+msgid "Every apply keeps a restore point: browse the whole history and roll back to any of them, not just the last one"
+msgstr ""
+
+msgid "Every one of them reads and writes WooCommerce’s own products, orders and stock. Nothing is copied into a second system, and nothing stops working if you switch one off."
+msgstr ""
+
+msgid "Every shop’s stock number drifts. The question is never whether it is wrong — it is by how much, on which shelf, and whether the correction can be undone when somebody counts the same box twice."
+msgstr ""
+
+msgid "Exchange and return at the counter without doing the arithmetic by hand"
+msgstr ""
+
+msgid "Generated page"
+msgstr ""
+
+msgid "Guest"
+msgstr ""
+
+msgid "Hidden for guests"
+msgstr ""
+
+msgid "Hide only chosen categories or products, or everything except them, and whitelist the roles that always see prices"
+msgstr ""
+
+msgid "Hide prices from the public and take quote requests instead."
+msgstr ""
+
+msgid "How it works"
+msgstr ""
+
+msgid "How many sites does one Suite key cover?"
+msgstr ""
+
+msgid "How they fit together"
+msgstr ""
+
+msgid "I already bought one of them. What now?"
+msgstr ""
+
+msgid "If a teammate edited a row after your run, undo skips exactly that row: nothing newer is ever lost"
+msgstr ""
+
+msgid "Install only what you need"
+msgstr ""
+
+msgid "Item"
+msgstr ""
+
+msgid "Let staff count without admin access, see who counted what, and require approval before anything touches live stock"
+msgstr ""
+
+msgid "Linen Shirt — L"
+msgstr ""
+
+msgid "Linen Shirt — M"
+msgstr ""
+
+msgid "Margin < 30%"
+msgstr ""
+
+msgid "Market group"
+msgstr ""
+
+msgid "New"
+msgstr ""
+
+msgid "No. Install what you need today; the licence already covers the rest, so adding one later costs nothing and needs no new key."
+msgstr ""
+
+msgid "No. Pro unlocks on top of the plugin you are already using: the same suppliers, the same purchase orders, the same history."
+msgstr ""
+
+msgid "No. Suppliers, orders, costs and receipts stay in your own database. The single exception is the licence check itself."
+msgstr ""
+
+msgid "Nothing is deleted and nothing is taken away from your data. The Pro features lock and the free plugins keep running, exactly as they do today."
+msgstr ""
+
+msgid "Nothing touches live stock until you apply — and the apply writes a restore point first."
+msgstr ""
+
+msgid "Now"
+msgstr ""
+
+msgid "On sale"
+msgstr ""
+
+msgid "One catalogue, four audiences — consistent on the storefront, the Store API, REST and GraphQL."
+msgstr ""
+
+msgid "One checkout for the whole Suite, not six."
+msgstr ""
+
+msgid "One key arrives"
+msgstr ""
+
+msgid "One key does all of it"
+msgstr ""
+
+msgid "One licence key activates them all"
+msgstr ""
+
+msgid "One sale, two tenders, each recorded separately — and it lands as an ordinary WooCommerce order."
+msgstr ""
+
+msgid "One shop, one back office, one key"
+msgstr ""
+
+msgid "One, five or twenty sites — every plan carries every Pro feature."
+msgstr ""
+
+msgid "Open (ordered or part-received)"
+msgstr ""
+
+msgid "Order from suppliers, receive the goods, and know what each item really cost."
+msgstr ""
+
+msgid "Paste it into any Suite plugin. The others pick it up on their own."
+msgstr ""
+
+msgid "Pick your licence"
+msgstr ""
+
+msgid "Price straight from cost and a target margin with charm endings, then save the recipe and re-run it"
+msgstr ""
+
+msgid "Product page — who sees what"
+msgstr ""
+
+msgid "Products"
+msgstr ""
+
+msgid "Products added to the Suite later included"
+msgstr ""
+
+msgid "Products flow in on their own: add a new colour and its page appears, filled and indexable"
+msgstr ""
+
+msgid "Purchase order PO-1042 — Anadolu Tekstil"
+msgstr ""
+
+msgid "Questions about the Suite"
+msgstr ""
+
+msgid "Quotes expire on the date you set, with a reminder 48 hours before, so no deal dies of silence"
+msgstr ""
+
+msgid "Quotes on"
+msgstr ""
+
+msgid "Receive a delivery with your phone camera: no scanner, no app, and no frame ever leaves the device"
+msgstr ""
+
+msgid "Red / M"
+msgstr ""
+
+msgid "Red / S"
+msgstr ""
+
+msgid "Red Dresses"
+msgstr ""
+
+msgid "Red Midi Dresses"
+msgstr ""
+
+msgid "Red Summer Dresses"
+msgstr ""
+
+msgid "Red XL Dresses"
+msgstr ""
+
+msgid "Request a quote"
+msgstr ""
+
+msgid "Retail customer"
+msgstr ""
+
+msgid "Rule → generated pages"
+msgstr ""
+
+msgid "Scan a product at the shelf, see the live per-variant breakdown, and fix a wrong quantity on the spot — audit-logged"
+msgstr ""
+
+msgid "Scanning"
+msgstr ""
+
+msgid "See the full page"
+msgstr ""
+
+msgid "See what is still outstanding per product across every open order, so you never re-buy something already on a truck"
+msgstr ""
+
+msgid "Sees"
+msgstr ""
+
+msgid "Sell at the counter on the same products, stock and orders as your shop."
+msgstr ""
+
+msgid "Set line prices in WooCommerce’s own editor, pick an expiry and send — the customer accepts from a secure link and it becomes a payable order"
+msgstr ""
+
+msgid "Settle one sale with several tenders, each recorded separately instead of forced into a single box"
+msgstr ""
+
+msgid "Shoppers do not search “dresses”. They search “red xl dress” and “beige summer dress”. Those long-tail queries convert — and building a page for each of them by hand is impossible."
+msgstr ""
+
+msgid "Shops that buy to resell and need a cost they can defend."
+msgstr ""
+
+msgid "Shops whose stock number has stopped matching the shelf."
+msgstr ""
+
+msgid "Single-site prices. The 5-site and 20-site tiers of each plugin work the same way — ask and we will quote the Suite at your tier."
+msgstr ""
+
+msgid "Six plugins that already know your WooCommerce data, for %s a year."
+msgstr ""
+
+msgid "Six plugins. One licence key."
+msgstr ""
+
+msgid "Six separate plugins. Install the ones you need, when you need them — the licence already covers all of them."
+msgstr ""
+
+msgid "Some catalogues should not show one price to everyone — trade pricing, project work, anything negotiated. The difficulty is doing it without breaking the shop for the customers who should see a price."
+msgstr ""
+
+msgid "Stock Pulse: total units and value, what is selling, what is about to run out, and what has sat still for months"
+msgstr ""
+
+msgid "Stock value at cost, spend by supplier and the value still on order — numbers you would otherwise rebuild by hand"
+msgstr ""
+
+msgid "Stocktake — Session #48"
+msgstr ""
+
+msgid "Store Suite"
+msgstr ""
+
+msgid "System"
+msgstr ""
+
+msgid "That receipt has already been reversed — its stock went back at the time. The reversal is the row above it in the history."
+msgstr ""
+
+msgid "The %s tier is one site, the same as each plugin’s single-site tier. Larger tiers exist; ask and we will quote them."
+msgstr ""
+
+msgid "The Pro screens appear"
+msgstr ""
+
+msgid "The arithmetic"
+msgstr ""
+
+msgid "The back office of a real shop is not one job. Counting, purchasing, the till, variations, categories and quotes are six of them, and every Eren Labs plugin does exactly one. The Suite is all six for less than half the price of four."
+msgstr ""
+
+msgid "The cost already written to your products stays written — it lives in WooCommerce, not in the plugin. New receipts simply stop recalculating it until the licence is active again."
+msgstr ""
+
+msgid "The free build already shows you the reorder list and your full receipt history, which is the data the Pro reports summarise. If it does not do what this page says, tell us within 14 days and you get a full refund."
+msgstr ""
+
+msgid "The numbers you would otherwise rebuild in a spreadsheet"
+msgstr ""
+
+msgid "The same licence key covers every product in the bundle."
+msgstr ""
+
+msgid "The template composer shows a live example and the exact page count before you commit"
+msgstr ""
+
+msgid "They are six separate plugins, not one big one. Activate the rest the day you need them — the licence already covers them."
+msgstr ""
+
+msgid "They run on your own shop data"
+msgstr ""
+
+msgid "Till — Register 1"
+msgstr ""
+
+msgid "Trade, B2B, and anything priced per deal."
+msgstr ""
+
+msgid "Turn one category into hundreds of self-updating landing pages."
+msgstr ""
+
+msgid "Turn the reorder list into draft purchase orders in one click, grouped by supplier"
+msgstr ""
+
+msgid "Type is Dress"
+msgstr ""
+
+msgid "Undo restores a field only if its current value still matches what the run wrote — verified with a hash"
+msgstr ""
+
+msgid "Upgrading takes a minute"
+msgstr ""
+
+msgid "Variation"
+msgstr ""
+
+msgid "Walk-in"
+msgstr ""
+
+msgid "Weighted-average cost"
+msgstr ""
+
+msgid "Weighted-average cost that blends what you already hold with what just arrived — the number an honest margin needs"
+msgstr ""
+
+msgid "Weighted-average costing, the purchasing dashboard, the reports and the inbound table join the same menu."
+msgstr ""
+
+msgid "What happens to weighted-average cost if the licence lapses?"
+msgstr ""
+
+msgid "What happens when the licence expires?"
+msgstr ""
+
+msgid "What you get"
+msgstr ""
+
+msgid "Wholesale group"
+msgstr ""
+
+msgid "Will products added to the Suite later be included?"
+msgstr ""
+
+msgid "Wool Scarf"
+msgstr ""
+
+msgid "Write to us before you buy the Suite and we will sort out what you already paid — the bundle checkout on its own cannot see your existing licence."
+msgstr ""
+
+msgid "Yes. The bundle is sold as a membership, so a plugin added to it after you buy becomes available to you at no extra cost."
+msgstr ""
+
+msgid "You keep"
+msgstr ""
+
+msgid "Zone A"
+msgstr ""
+
+msgid "indexable"
+msgstr ""
+
+msgid "per year, one site"
+msgstr ""
+
+msgid "short %1$s − default order quantity %2$s"
+msgstr ""
+
+msgid "skipped"
+msgstr ""
+
+msgid "updated on receipt"
+msgstr ""
+
+msgid "•••••"
+msgstr ""
+
+msgid "You have booked %d deliveries into stock with PurchaseDesk."
+msgstr ""
+
+msgid "If it has earned its place in your buying routine, a quick review on WordPress.org would help us a lot. Thank you!"
+msgstr ""
+
+msgid "⭐ Leave a review"
+msgstr ""
+
+msgid "Maybe later"
+msgstr ""
+
+msgid "Don&#8217;t ask again"
+msgstr ""
+
+msgid "Best for"
 msgstr ""

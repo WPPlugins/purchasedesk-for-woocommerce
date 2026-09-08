@@ -302,47 +302,972 @@
 	color: #646970;
 }
 
-/* ---------------------------------------------------------------------------
-   Eren Labs Store Suite \u2014 the one cross-sell on this page. Logical properties
-   throughout so it flips with the RTL locales we ship; no images and no
-   external requests, matching the rest of this stylesheet.
-   --------------------------------------------------------------------------- */
+/* ─────────────────────────────────────────────────────────── STORE SUITE ──
+ * The bundle's own landing section, appended to every plugin's upgrade screen.
+ *
+ * It deliberately does NOT borrow the host page's palette. The Suite is a
+ * different product from the plugin you are reading, and six differently
+ * branded pages carrying one recognisable Suite panel is the point: a merchant
+ * who has seen it once on Stocktake recognises it on Retail POS.
+ *
+ * Ink panel + amber accent, distinct from every plugin hero (all of which are
+ * blue/violet gradients). No images and no external requests: the "screenshots"
+ * are CSS mockups, the icons are inline SVG. All motion is behind
+ * prefers-reduced-motion.
+ */
+
+/* ── the seam ────────────────────────────────────────────────────────────────
+ * The Suite panel is not part of the page above it -- the plugin makes its own
+ * case first, and only then does this begin. The seam says so: the plugin's
+ * page ends on a hairline, and the amber marker is the first note of the panel
+ * that follows. It sits OUTSIDE .pdwc-up-suite, so it cannot read that block's
+ * custom properties and carries its own two colours.
+ */
+.pdwc-up-suite-seam {
+	position: relative;
+	clear: both;
+	height: 58px;
+	margin: 44px 0 0;
+}
+
+.pdwc-up-suite-seam::before {
+	content: "";
+	position: absolute;
+	inset-inline: 0;
+	top: 28px;
+	height: 1px;
+	background: linear-gradient(90deg,
+		rgba(20, 23, 46, 0), rgba(20, 23, 46, 0.22) 20%,
+		rgba(20, 23, 46, 0) 45%, rgba(20, 23, 46, 0) 55%,
+		rgba(20, 23, 46, 0.22) 80%, rgba(20, 23, 46, 0));
+}
+
+.pdwc-up-suite-seam::after {
+	content: "";
+	position: absolute;
+	inset-inline-start: calc(50% - 7px);
+	top: 21px;
+	width: 14px;
+	height: 14px;
+	border-radius: 4px;
+	background: linear-gradient(135deg, #f5b544, #d99420);
+	transform: rotate(45deg);
+	box-shadow: 0 6px 14px -6px rgba(15, 18, 38, 0.55);
+}
+
+.pdwc-up-suite-seam + .pdwc-up-suite { margin-top: 0; }
+
 .pdwc-up-suite {
-\tmargin: 40px 0 0;
-\tpadding: 28px;
-\tborder: 1px solid #dcdcde;
-\tborder-radius: 12px;
-\tbackground: #fbfbfc;
+	--pdwc-up-s-ink: #0f1226;
+	--pdwc-up-s-ink-2: #1b2040;
+	--pdwc-up-s-line: rgba(255, 255, 255, 0.12);
+	--pdwc-up-s-dim: rgba(255, 255, 255, 0.68);
+	--pdwc-up-s-amber: #f5b544;
+	--pdwc-up-s-amber-deep: #d99420;
+	--pdwc-up-s-paper: #fbfbfe;
+	--pdwc-up-s-paper-line: #e6e7f2;
+	--pdwc-up-s-body: #3a3f5c;
+	--pdwc-up-s-head: #14172e;
+	margin: 56px 0 0;
+	padding: 0;
+	border: 0;
+	color: var(--pdwc-up-s-body);
 }
-.pdwc-up-suite h2 { margin: 0 0 6px; font-size: 20px; }
-.pdwc-up-suite-sub { margin: 0 0 18px; max-width: 62ch; color: #50575e; }
-.pdwc-up-suite-grid {
-\tdisplay: grid;
-\tgrid-template-columns: repeat( auto-fit, minmax( 240px, 1fr ) );
-\tgap: 12px;
-\tmargin: 0 0 18px;
-\tpadding: 0;
-\tlist-style: none;
+
+.pdwc-up-suite * { box-sizing: border-box; }
+
+/* The block sizes its own icons. Four of the six host pages have no shared
+   icon class at all, so inheriting one would have rendered these SVGs at their
+   natural size -- caught in preview, not on a customer's screen. */
+.pdwc-up-suite svg {
+	width: 16px;
+	height: 16px;
+	flex: none;
+	vertical-align: middle;
 }
-.pdwc-up-suite-item {
-\tmargin: 0;
-\tpadding: 12px 14px;
-\tborder: 1px solid #e6e7e9;
-\tborder-radius: 8px;
-\tbackground: #fff;
+
+/* ── hero ────────────────────────────────────────────────────────────────── */
+.pdwc-up-suite-hero {
+	display: grid;
+	grid-template-columns: 1.15fr 0.85fr;
+	gap: 34px;
+	align-items: center;
+	background: linear-gradient(135deg, var(--pdwc-up-s-ink), var(--pdwc-up-s-ink-2));
+	border-radius: 20px;
+	padding: 40px 42px;
+	color: #fff;
+	position: relative;
+	overflow: hidden;
+	box-shadow: 0 20px 46px -20px rgba(15, 18, 38, 0.65);
 }
-.pdwc-up-suite-item strong { display: block; font-size: 14px; }
-.pdwc-up-suite-item span { display: block; margin-block-start: 3px; font-size: 13px; color: #50575e; }
-.pdwc-up-suite-item.is-mine { border-color: #c3c4c7; background: #f6f7f7; }
-.pdwc-up-suite-have {
-\tdisplay: inline-block;
-\tmargin-block-start: 3px;
-\tpadding: 1px 7px;
-\tborder-radius: 999px;
-\tbackground: #e6f4ea;
-\tcolor: #1e6b3a;
-\tfont-size: 11px;
-\tfont-weight: 600;
+
+.pdwc-up-suite-hero::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(560px 300px at 88% 6%, rgba(245, 181, 68, 0.18), transparent 62%);
+	pointer-events: none;
 }
-.pdwc-up-suite-price { margin: 0 0 14px; font-weight: 600; }
+
+.pdwc-up-suite-hero-copy { position: relative; z-index: 1; }
+
+.pdwc-up-suite-eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 14px;
+	padding: 5px 12px 5px 10px;
+	border: 1px solid var(--pdwc-up-s-line);
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.06);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--pdwc-up-s-amber);
+}
+
+.pdwc-up-suite-hero h2 {
+	margin: 0 0 12px;
+	font-size: 32px;
+	line-height: 1.15;
+	font-weight: 700;
+	color: #fff;
+	text-wrap: balance;
+}
+
+.pdwc-up-suite-lede {
+	margin: 0 0 18px;
+	max-width: 46em;
+	font-size: 15px;
+	line-height: 1.6;
+	color: var(--pdwc-up-s-dim);
+}
+
+.pdwc-up-suite-price {
+	margin: 0 0 20px;
+	font-size: 16px;
+	font-weight: 600;
+	color: #fff;
+}
+
 .pdwc-up-suite-cta { margin: 0; }
+
+.pdwc-up-suite-btn,
+.pdwc-up-suite .pdwc-up-suite-btn {
+	display: inline-block;
+	padding: 13px 26px;
+	border-radius: 10px;
+	background: var(--pdwc-up-s-amber);
+	color: #2a1c00;
+	font-size: 15px;
+	font-weight: 700;
+	text-decoration: none;
+	box-shadow: 0 10px 24px -10px rgba(245, 181, 68, 0.8);
+	transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.pdwc-up-suite .pdwc-up-suite-btn:hover,
+.pdwc-up-suite .pdwc-up-suite-btn:focus {
+	background: var(--pdwc-up-s-amber-deep);
+	color: #2a1c00;
+	transform: translateY(-1px);
+}
+
+.pdwc-up-suite .pdwc-up-suite-btn:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 3px;
+}
+
+.pdwc-up-suite-note {
+	margin: 12px 0 0;
+	font-size: 12px;
+	color: var(--pdwc-up-s-dim);
+}
+
+/* The same note on a LIGHT surface. --s-dim is white-at-68%, defined for the
+   hero; reusing it under the price table printed the line in near-invisible
+   grey on white. A colour is only readable against the surface it was chosen
+   for. */
+.pdwc-up-suite .pdwc-up-suite-fine {
+	margin: 10px 0 0;
+	max-width: 60ch;
+	font-size: 12px;
+	line-height: 1.5;
+	color: var(--pdwc-up-s-body);
+}
+
+/* one key → six plugins */
+.pdwc-up-suite-hero-art { position: relative; z-index: 1; }
+
+.pdwc-up-suite-key {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 auto 16px;
+	padding: 11px 16px;
+	width: fit-content;
+	border: 1px dashed var(--pdwc-up-s-amber);
+	border-radius: 10px;
+	background: rgba(245, 181, 68, 0.1);
+	color: var(--pdwc-up-s-amber);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 13px;
+	letter-spacing: 0.08em;
+}
+
+.pdwc-up-suite-fan {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	justify-content: center;
+}
+
+.pdwc-up-suite-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 7px 12px;
+	border: 1px solid var(--pdwc-up-s-line);
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.05);
+	font-size: 12px;
+	font-weight: 600;
+	color: rgba(255, 255, 255, 0.86);
+}
+
+.pdwc-up-suite-chip svg { width: 13px; height: 13px; color: var(--pdwc-up-s-amber); }
+
+.pdwc-up-suite-chip.is-mine {
+	border-color: var(--pdwc-up-s-amber);
+	background: rgba(245, 181, 68, 0.16);
+	color: #fff;
+}
+
+/* ── section headings ────────────────────────────────────────────────────── */
+.pdwc-up-suite .pdwc-up-suite-h {
+	margin: 40px 0 6px;
+	font-size: 20px;
+	font-weight: 700;
+	color: var(--pdwc-up-s-head);
+}
+
+.pdwc-up-suite .pdwc-up-suite-sub {
+	margin: 0 0 18px;
+	font-size: 14px;
+	color: var(--pdwc-up-s-body);
+}
+
+/* ── the screen that heads every block ──────────────────────────────────── */
+/* the window itself */
+.pdwc-up-suite-win {
+	border-radius: 12px;
+	background: linear-gradient(165deg, #151932, #222a52);
+	color: #fff;
+	overflow: hidden;
+	box-shadow: 0 14px 30px -16px rgba(15, 18, 38, 0.7);
+}
+
+.pdwc-up-suite-win-bar {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 9px 12px;
+	background: rgba(0, 0, 0, 0.22);
+	font-size: 11px;
+	color: rgba(255, 255, 255, 0.72);
+}
+
+.pdwc-up-suite-win-bar i {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.22);
+	flex: none;
+}
+
+.pdwc-up-suite-win-bar span {
+	margin-inline-start: 6px;
+	min-width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.pdwc-up-suite-win-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	padding: 12px 12px 4px;
+}
+
+.pdwc-up-suite-tag {
+	padding: 4px 9px;
+	border-radius: 999px;
+	border: 1px solid var(--pdwc-up-s-line);
+	background: rgba(255, 255, 255, 0.05);
+	font-size: 11px;
+	color: rgba(255, 255, 255, 0.82);
+}
+
+.pdwc-up-suite-tag.is-hot {
+	border-color: var(--pdwc-up-s-amber);
+	background: rgba(245, 181, 68, 0.16);
+	color: var(--pdwc-up-s-amber);
+}
+
+.pdwc-up-suite-tag.is-dim { opacity: 0.6; }
+
+/* One line per cell, and the label column is the one that gives.
+ *
+ * Nothing may wrap: six screens with different column counts and label lengths
+ * only stay the same height if every row is exactly one line. Auto layout sizes
+ * the number columns to their own headers -- so no header is ever clipped --
+ * and `max-width: 0` lets the first column absorb whatever is left and ellipsis
+ * the overflow, which is what a real data table does at a narrow width.
+ */
+.pdwc-up-suite-win-tbl {
+	width: 100%;
+	border-collapse: collapse;
+	margin: 8px 0 0;
+	font-size: 11.5px;
+}
+
+.pdwc-up-suite-win-tbl th,
+.pdwc-up-suite-win-tbl td { white-space: nowrap; }
+
+.pdwc-up-suite-win-tbl th:first-child,
+.pdwc-up-suite-win-tbl td:first-child {
+	width: 46%;
+	max-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.pdwc-up-suite-win-tbl th {
+	padding: 7px 10px;
+	text-align: start;
+	font-weight: 600;
+	font-size: 10.5px;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: rgba(255, 255, 255, 0.5);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pdwc-up-suite-win-tbl td {
+	padding: 8px 10px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+	color: rgba(255, 255, 255, 0.86);
+	font-variant-numeric: tabular-nums;
+}
+
+.pdwc-up-suite-win-tbl tbody tr:last-child td { border-bottom: 0; }
+.pdwc-up-suite-win-tbl td:not(:first-child) { text-align: end; }
+.pdwc-up-suite-win-tbl td.is-ok { color: #7fe0a8; }
+.pdwc-up-suite-win-tbl td.is-bad { color: #ff9b9b; }
+.pdwc-up-suite-win-tbl td.is-hot { color: var(--pdwc-up-s-amber); font-weight: 600; }
+.pdwc-up-suite-win-tbl td.is-dim { color: rgba(255, 255, 255, 0.45); }
+
+/* The till's first row IS the scanner: a full-width cell with a moving beam,
+   so Retail POS shows what it does without growing a fifth row nobody else
+   has. Every screen keeps four body rows. */
+.pdwc-up-suite-win-tbl td.is-scan {
+	position: relative;
+	padding: 8px 12px;
+	line-height: 15px;
+	text-align: center;
+	background: rgba(255, 255, 255, 0.05);
+	overflow: hidden;
+}
+
+.pdwc-up-suite-win-tbl td.is-scan em {
+	position: relative;
+	font-style: normal;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 11px;
+	line-height: 15px;
+	letter-spacing: 0.08em;
+	color: rgba(255, 255, 255, 0.82);
+}
+
+.pdwc-up-suite-beam {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	inset-inline-start: -30%;
+	width: 30%;
+	background: linear-gradient(90deg, rgba(245, 181, 68, 0), rgba(245, 181, 68, 0.45), rgba(245, 181, 68, 0));
+	animation: pdwc-up-suite-scan 2.8s linear infinite;
+}
+
+@keyframes pdwc-up-suite-scan {
+	from { transform: translateX(0); }
+	to { transform: translateX(430%); }
+}
+
+.pdwc-up-suite-shot { margin: 0; }
+
+.pdwc-up-suite-shot figcaption {
+	margin-top: 8px;
+	font-size: 12px;
+	line-height: 1.45;
+	color: var(--pdwc-up-s-body);
+}
+
+/* ── the six apps ────────────────────────────────────────────────────────── */
+/* One block per plugin, not a summary card: this section sits at the end of a
+   product's own landing page and has to carry the same depth. Mock on the left,
+   the argument on the right. */
+.pdwc-up-suite-grid {
+	display: grid;
+	gap: 14px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.pdwc-up-suite-item {
+	display: grid;
+	grid-template-columns: 360px minmax(0, 1fr);
+	gap: 26px;
+	align-items: start;
+	margin: 0;
+	padding: 20px;
+	border: 1px solid var(--pdwc-up-s-paper-line);
+	border-radius: 14px;
+	background: var(--pdwc-up-s-paper);
+}
+
+.pdwc-up-suite-item.is-mine {
+	border-color: var(--pdwc-up-s-amber);
+	box-shadow: 0 0 0 3px rgba(245, 181, 68, 0.18);
+}
+
+.pdwc-up-suite-body { min-width: 0; }
+
+/* Every screen is the same shape — three chips, four rows — so the six visuals
+   are the same height and the column edge stays straight down the page. Six
+   ragged heights read as broken, not as variety. */
+.pdwc-up-suite-visual { min-width: 0; }
+
+.pdwc-up-suite-head {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+	margin: 0 0 4px;
+	flex-wrap: wrap;
+}
+
+.pdwc-up-suite-head strong { font-size: 17px; color: var(--pdwc-up-s-head); }
+
+.pdwc-up-suite-have {
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: var(--pdwc-up-s-amber);
+	color: #2a1c00;
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.pdwc-up-suite .pdwc-up-suite-own {
+	margin-inline-start: auto;
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--pdwc-up-s-body);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.pdwc-up-suite .pdwc-up-suite-role {
+	margin: 0 0 8px;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.45;
+	color: var(--pdwc-up-s-head);
+}
+
+.pdwc-up-suite .pdwc-up-suite-story {
+	margin: 0 0 12px;
+	max-width: 70ch;
+	font-size: 13.5px;
+	line-height: 1.6;
+	color: var(--pdwc-up-s-body);
+}
+
+.pdwc-up-suite-does {
+	margin: 0 0 12px;
+	padding: 0;
+	list-style: none;
+}
+
+.pdwc-up-suite-does li {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin: 0 0 7px;
+	font-size: 13px;
+	line-height: 1.5;
+	color: var(--pdwc-up-s-body);
+}
+
+.pdwc-up-suite-does li:last-child { margin-bottom: 0; }
+
+.pdwc-up-suite-does svg {
+	width: 15px;
+	height: 15px;
+	margin-top: 2px;
+	flex: none;
+	color: var(--pdwc-up-s-amber-deep);
+}
+
+.pdwc-up-suite .pdwc-up-suite-for {
+	margin: 0;
+	padding-top: 10px;
+	border-top: 1px solid var(--pdwc-up-s-paper-line);
+	font-size: 12.5px;
+	color: var(--pdwc-up-s-body);
+}
+
+.pdwc-up-suite .pdwc-up-suite-for b { color: var(--pdwc-up-s-head); }
+
+.pdwc-up-suite .pdwc-up-suite-morerow { margin: 10px 0 0; }
+
+.pdwc-up-suite .pdwc-up-suite-more {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 7px 14px;
+	border: 1px solid var(--pdwc-up-s-amber-deep);
+	border-radius: 8px;
+	color: var(--pdwc-up-s-amber-deep);
+	background: rgba(245, 181, 68, 0.08);
+	font-size: 12.5px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.pdwc-up-suite .pdwc-up-suite-more::after { content: "→"; }
+
+.pdwc-up-suite .pdwc-up-suite-more:hover,
+.pdwc-up-suite .pdwc-up-suite-more:focus {
+	background: var(--pdwc-up-s-amber-deep);
+	color: #fff;
+}
+
+.pdwc-up-suite .pdwc-up-suite-more:focus-visible {
+	outline: 2px solid var(--pdwc-up-s-amber-deep);
+	outline-offset: 2px;
+}
+
+/* ── how they fit together ───────────────────────────────────────────────── */
+.pdwc-up-suite-together {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+}
+
+.pdwc-up-suite-tog {
+	padding: 18px;
+	border: 1px solid var(--pdwc-up-s-paper-line);
+	border-radius: 14px;
+	background: #fff;
+}
+
+.pdwc-up-suite-tog h4 {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 8px;
+	font-size: 14px;
+	color: var(--pdwc-up-s-head);
+}
+
+.pdwc-up-suite-tog h4 svg { width: 16px; height: 16px; flex: none; color: var(--pdwc-up-s-amber-deep); }
+
+.pdwc-up-suite-tog p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--pdwc-up-s-body); }
+
+/* ── the arithmetic + the box you buy from ───────────────────────────────── */
+/* The table alone sat left with empty space beside it, which read as a mistake
+   rather than a choice. Pairing it with the purchase box fixes the balance and
+   puts the price next to the button. */
+.pdwc-up-suite-money {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 340px;
+	gap: 20px;
+	align-items: start;
+}
+
+.pdwc-up-suite-money-col { min-width: 0; }
+
+.pdwc-up-suite-buy {
+	padding: 22px;
+	border: 1px solid var(--pdwc-up-s-amber);
+	border-radius: 16px;
+	background: linear-gradient(160deg, var(--pdwc-up-s-ink), var(--pdwc-up-s-ink-2));
+	color: #fff;
+	box-shadow: 0 16px 36px -18px rgba(15, 18, 38, 0.6);
+}
+
+.pdwc-up-suite-buy h4 {
+	margin: 0 0 6px;
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--pdwc-up-s-amber);
+}
+
+.pdwc-up-suite .pdwc-up-suite-buy-price {
+	margin: 0 0 14px;
+	color: #fff;
+	font-variant-numeric: tabular-nums;
+}
+
+.pdwc-up-suite .pdwc-up-suite-buy-price span { font-size: 34px; font-weight: 700; line-height: 1; }
+.pdwc-up-suite .pdwc-up-suite-buy-price em {
+	display: block;
+	margin-top: 4px;
+	font-style: normal;
+	font-size: 12px;
+	color: var(--pdwc-up-s-dim);
+}
+
+.pdwc-up-suite-buy-list { margin: 0 0 16px; padding: 0; list-style: none; }
+
+.pdwc-up-suite-buy-list li {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin: 0 0 7px;
+	font-size: 12.5px;
+	line-height: 1.45;
+	color: rgba(255, 255, 255, 0.86);
+}
+
+.pdwc-up-suite-buy-list svg { width: 14px; height: 14px; margin-top: 2px; color: var(--pdwc-up-s-amber); }
+
+.pdwc-up-suite-buy .pdwc-up-suite-btn { display: block; text-align: center; }
+
+.pdwc-up-suite .pdwc-up-suite-buy-note {
+	margin: 10px 0 0;
+	font-size: 11.5px;
+	line-height: 1.45;
+	color: var(--pdwc-up-s-dim);
+}
+
+/* ── the arithmetic ──────────────────────────────────────────────────────── */
+.pdwc-up-suite-maths {
+	width: 100%;
+	border-collapse: collapse;
+	border: 1px solid var(--pdwc-up-s-paper-line);
+	border-radius: 14px;
+	overflow: hidden;
+	background: #fff;
+	font-size: 13.5px;
+}
+
+.pdwc-up-suite-maths th,
+.pdwc-up-suite-maths td {
+	padding: 10px 14px;
+	text-align: left;
+	border-bottom: 1px solid var(--pdwc-up-s-paper-line);
+}
+
+.pdwc-up-suite-maths th { font-weight: 500; color: var(--pdwc-up-s-body); }
+
+.pdwc-up-suite-maths td {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+	color: var(--pdwc-up-s-head);
+}
+
+.pdwc-up-suite-maths tbody tr.is-mine th { font-weight: 700; color: var(--pdwc-up-s-head); }
+.pdwc-up-suite-maths tbody tr.is-mine { background: rgba(245, 181, 68, 0.08); }
+
+.pdwc-up-suite-maths tfoot th,
+.pdwc-up-suite-maths tfoot td { font-weight: 700; color: var(--pdwc-up-s-head); }
+
+.pdwc-up-suite-maths tfoot .pdwc-up-suite-sum td { text-decoration: line-through; opacity: 0.6; }
+.pdwc-up-suite-maths tfoot .pdwc-up-suite-total { background: var(--pdwc-up-s-ink); }
+.pdwc-up-suite-maths tfoot .pdwc-up-suite-total th,
+.pdwc-up-suite-maths tfoot .pdwc-up-suite-total td { color: #fff; }
+.pdwc-up-suite-maths tfoot .pdwc-up-suite-save th,
+.pdwc-up-suite-maths tfoot .pdwc-up-suite-save td { color: var(--pdwc-up-s-amber-deep); }
+.pdwc-up-suite-maths tfoot tr:last-child th,
+.pdwc-up-suite-maths tfoot tr:last-child td { border-bottom: 0; }
+
+/* ── how it works ────────────────────────────────────────────────────────── */
+.pdwc-up-suite-how {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: pdwc-up-suite-step;
+}
+
+.pdwc-up-suite-how li {
+	position: relative;
+	margin: 0;
+	padding: 18px 18px 18px 54px;
+	border: 1px solid var(--pdwc-up-s-paper-line);
+	border-radius: 14px;
+	background: #fff;
+}
+
+.pdwc-up-suite-how li::before {
+	counter-increment: pdwc-up-suite-step;
+	content: counter(pdwc-up-suite-step);
+	position: absolute;
+	inset-inline-start: 18px;
+	top: 17px;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	background: var(--pdwc-up-s-ink);
+	color: var(--pdwc-up-s-amber);
+	font-size: 12px;
+	font-weight: 700;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.pdwc-up-suite-how h4 { margin: 0 0 6px; font-size: 14px; color: var(--pdwc-up-s-head); }
+.pdwc-up-suite-how p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--pdwc-up-s-body); }
+
+/* ── FAQ ─────────────────────────────────────────────────────────────────── */
+.pdwc-up-suite-faq {
+	border: 1px solid var(--pdwc-up-s-paper-line);
+	border-radius: 14px;
+	background: #fff;
+	overflow: hidden;
+}
+
+.pdwc-up-suite-faq details { border-bottom: 1px solid var(--pdwc-up-s-paper-line); }
+.pdwc-up-suite-faq details:last-child { border-bottom: 0; }
+
+.pdwc-up-suite-faq summary {
+	padding: 14px 18px;
+	cursor: pointer;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--pdwc-up-s-head);
+	list-style: none;
+}
+
+.pdwc-up-suite-faq summary::-webkit-details-marker { display: none; }
+
+.pdwc-up-suite-faq summary::after {
+	content: "+";
+	float: inline-end;
+	color: var(--pdwc-up-s-amber-deep);
+	font-weight: 700;
+}
+
+.pdwc-up-suite-faq details[open] summary::after { content: "–"; }
+
+.pdwc-up-suite-faq summary:focus-visible { outline: 2px solid var(--pdwc-up-s-amber-deep); outline-offset: -2px; }
+
+.pdwc-up-suite-faq p {
+	margin: 0;
+	padding: 0 18px 16px;
+	font-size: 13px;
+	line-height: 1.6;
+	color: var(--pdwc-up-s-body);
+}
+
+/* ── closing band ────────────────────────────────────────────────────────── */
+.pdwc-up-suite-band {
+	margin-top: 32px;
+	padding: 30px 32px;
+	border-radius: 18px;
+	background: linear-gradient(135deg, var(--pdwc-up-s-ink), var(--pdwc-up-s-ink-2));
+	color: #fff;
+	text-align: center;
+}
+
+.pdwc-up-suite-band h3 { margin: 0 0 6px; font-size: 22px; font-weight: 700; color: #fff; }
+.pdwc-up-suite-band p { margin: 0 0 18px; font-size: 14px; color: var(--pdwc-up-s-dim); }
+
+/* ── responsive ──────────────────────────────────────────────────────────── */
+@media screen and (max-width: 960px) {
+	.pdwc-up-suite-together,
+	.pdwc-up-suite-how { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.pdwc-up-suite-item { grid-template-columns: 1fr; gap: 18px; }
+	.pdwc-up-suite-visual { max-width: 460px; }
+	.pdwc-up-suite-money { grid-template-columns: 1fr; }
+	.pdwc-up-suite-hero { grid-template-columns: 1fr; padding: 32px 26px; }
+	.pdwc-up-suite-hero h2 { font-size: 26px; }
+}
+
+@media screen and (max-width: 600px) {
+	.pdwc-up-suite-together,
+	.pdwc-up-suite-how { grid-template-columns: 1fr; }
+	.pdwc-up-suite-item { grid-template-columns: 1fr; gap: 14px; padding: 16px; }
+	.pdwc-up-suite-seam { height: 46px; margin-top: 34px; }
+	.pdwc-up-suite .pdwc-up-suite-own { margin-inline-start: 0; }
+	.pdwc-up-suite-hero { padding: 26px 20px; }
+	.pdwc-up-suite-hero h2 { font-size: 23px; }
+	.pdwc-up-suite-band { padding: 24px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.pdwc-up-suite-beam { animation: none; inset-inline-start: 34%; }
+	.pdwc-up-suite .pdwc-up-suite-btn { transition: none; }
+}
+
+/* ── Upgrading takes a minute ────────────────────────────────────────────────
+ * Four of the six upgrade pages had no "what happens after I pay" section at
+ * all. Retail POS and QVP already carried one, so this follows their shape: a
+ * numbered three-step list, on cards, in the page's own colours.
+ */
+.pdwc-up-upsteps-h {
+	margin: 40px 0 14px;
+	font-size: 20px;
+	font-weight: 700;
+}
+
+.pdwc-up-upsteps {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+	margin: 0 0 8px;
+	padding: 0;
+	list-style: none;
+	counter-reset: pdwc-up-upstep;
+}
+
+.pdwc-up-upsteps li {
+	position: relative;
+	margin: 0;
+	padding: 18px 18px 18px 54px;
+	border: 1px solid #e4e5ef;
+	border-radius: 14px;
+	background: #fff;
+}
+
+.pdwc-up-upsteps li::before {
+	counter-increment: pdwc-up-upstep;
+	content: counter(pdwc-up-upstep);
+	position: absolute;
+	inset-inline-start: 18px;
+	top: 17px;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	background: #14172e;
+	color: #f5b544;
+	font-size: 12px;
+	font-weight: 700;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.pdwc-up-upsteps h3 { margin: 0 0 6px; font-size: 14px; }
+.pdwc-up-upsteps p { margin: 0; font-size: 13px; line-height: 1.55; color: #4a4f6a; }
+
+@media screen and (max-width: 960px) {
+	.pdwc-up-upsteps { grid-template-columns: 1fr; }
+}
+
+/* ── PurchaseDesk hero visual ────────────────────────────────────────────────
+ * This was the only upgrade page in the family with no visual at all: heading,
+ * subtitle, button, then straight into a text grid. The screen below is drawn
+ * in the same vocabulary as the Store Suite gallery, so the page and the panel
+ * at its foot read as one product family. No image, no external request.
+ */
+.pdwc-up-hero {
+	display: grid;
+	grid-template-columns: 1.1fr 0.9fr;
+	gap: 28px;
+	align-items: center;
+}
+
+.pdwc-up-hero-copy { min-width: 0; }
+
+.pdwc-up-hero-art { min-width: 0; }
+
+.pdwc-up-win {
+	border-radius: 12px;
+	background: linear-gradient(165deg, #151932, #222a52);
+	color: #fff;
+	overflow: hidden;
+	box-shadow: 0 14px 30px -16px rgba(15, 18, 38, 0.7);
+}
+
+.pdwc-up-win-bar {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 9px 12px;
+	background: rgba(0, 0, 0, 0.22);
+	font-size: 11px;
+	color: rgba(255, 255, 255, 0.72);
+}
+
+.pdwc-up-win-bar i {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.22);
+	flex: none;
+}
+
+.pdwc-up-win-bar span { margin-inline-start: 6px; }
+
+.pdwc-up-win-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	padding: 12px 12px 2px;
+}
+
+.pdwc-up-win-tag {
+	padding: 4px 9px;
+	border-radius: 999px;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	background: rgba(255, 255, 255, 0.05);
+	font-size: 11px;
+	color: rgba(255, 255, 255, 0.82);
+}
+
+.pdwc-up-win-tag.is-hot {
+	border-color: #f5b544;
+	background: rgba(245, 181, 68, 0.16);
+	color: #f5b544;
+}
+
+.pdwc-up-win-tbl {
+	width: 100%;
+	border-collapse: collapse;
+	margin: 8px 0 0;
+	font-size: 11.5px;
+}
+
+.pdwc-up-win-tbl td {
+	padding: 9px 12px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+	color: rgba(255, 255, 255, 0.86);
+	font-variant-numeric: tabular-nums;
+}
+
+.pdwc-up-win-tbl tr:last-child td { border-bottom: 0; }
+.pdwc-up-win-tbl td:not(:first-child) { text-align: end; }
+.pdwc-up-win-tbl td.is-ok { color: #7fe0a8; }
+.pdwc-up-win-tbl td.is-hot { color: #f5b544; font-weight: 600; }
+.pdwc-up-win-tbl td.is-dim { color: rgba(255, 255, 255, 0.45); }
+
+.pdwc-up-win-cap {
+	margin: 8px 0 0;
+	font-size: 12px;
+	line-height: 1.45;
+	color: #4a4f6a;
+}
+
+@media screen and (max-width: 900px) {
+	.pdwc-up-hero { grid-template-columns: 1fr; }
+}

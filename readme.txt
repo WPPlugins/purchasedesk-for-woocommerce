@@ -1,15 +1,15 @@
-=== PurchaseDesk – Suppliers, Purchase Orders & Cost of Goods for WooCommerce ===
+=== PurchaseDesk – Purchase Orders, Cost of Goods (COGS) & Suppliers for WooCommerce ===
 Contributors: erenlabs
-Tags: supplier, purchase orders, purchase desk
+Tags: purchase order, cost of goods, cogs, goods received note, vendor management
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.10
+Stable tag: 1.0.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Purchase desk for WooCommerce: supplier records, purchase orders, goods receipt and cost of goods updated in one step.
+PurchaseDesk for WooCommerce: purchase orders, supplier records, goods receipt and cost of goods (COGS) updated in the same step.
 
 == Description ==
 
@@ -17,11 +17,41 @@ WooCommerce tracks what you sell. It has never tracked what you **buy** — so t
 purchasing side of a store ends up in a spreadsheet, and the cost of goods ends
 up out of date.
 
-PurchaseDesk closes that half of the loop. Create a purchase order for a
-supplier, send it, then receive the goods when the box arrives — in full or a
-few units at a time. Receiving is the only step you take: stock goes up, the
-product's cost is updated, and the receipt is logged so you can see exactly who
-received what, when, and at what price.
+PurchaseDesk closes that half of the loop: purchase order software for inventory
+purchasing that lives inside the store you already run. Raise a purchase order for a supplier, send it,
+then receive the goods when the box arrives — in full or a few units at a time.
+Receiving is the only step you take: stock goes up, the product's cost of goods
+(COGS) is updated, and the receipt is logged so you can see exactly who received
+what, when, and at what price.
+
+= Purchase orders, goods receipt and COGS in one pass =
+
+Purchasing is three jobs that most stores do in three places. PurchaseDesk does
+them in one:
+
+1. **Raise the purchase order.** Pick a supplier, search your catalogue by name,
+SKU or barcode, set quantity and unit cost per line, and send it. Track it
+through draft → ordered → partially received → received.
+2. **Book the goods in.** When the delivery lands, receive against the order —
+the whole thing or the eleven units that actually turned up. This is the goods
+received note step — stock receiving proper — and it is the only place stock moves.
+3. **Let the cost follow.** The unit cost you received at becomes the product's
+cost of goods, written where WooCommerce and the established COGS plugins read
+it — including WooCommerce core's own Cost of Goods Sold field when that feature
+is on.
+
+Because the receipt *is* the stock movement, there is nothing to reconcile
+afterwards: no second system, no CSV round-trip, no month-end guess about what
+you actually paid. That is the whole point of keeping purchase management inside
+WooCommerce rather than beside it.
+
+= Supplier management, and the reorder list that uses it =
+
+Supplier management here means real records — contact person, email, phone,
+address, lead time and notes — not a text field on an order. Set a default supplier and a
+supplier SKU per product, keep reorder points and default order quantities on
+the same screen, and the reorder list tells you what to buy next, with anything
+already on its way subtracted so you never order the same thing twice.
 
 = What it does =
 
@@ -74,6 +104,32 @@ A separate paid version is available from the plugin's home page and adds:
 WooCommerce must be installed and active.
 
 == Frequently Asked Questions ==
+
+= Is this a goods received note (GRN)? =
+
+That is exactly what the receiving step is. When a delivery arrives you receive
+against the purchase order — in full or line by line — and PurchaseDesk records
+the quantity, the unit cost, who received it and when, then moves the stock. The
+history keeps every receipt, so the goods received note is a record you can go
+back to rather than a slip of paper in a drawer.
+
+= Does PurchaseDesk calculate landed cost? =
+
+Not today, and it is worth being clear about it. PurchaseDesk records the **unit
+cost** you actually paid on each purchase order line and writes that through as
+the product's cost of goods. It does not spread freight, duty, insurance or
+customs handling across the lines, which is what landed cost means. If your
+margins depend on landed cost you can enter a unit cost that already includes
+your own allocation — the field is yours — but the plugin will not do the
+allocation for you.
+
+= Can I use it for vendor management, not just purchasing? =
+
+Yes, within reason. Suppliers are first-class records with contact details, lead
+time and notes, and every order, receipt and adjustment is filed against the
+vendor it belongs to — so you can see what you buy from whom, how often, and at
+what price. It is purchasing-side vendor management; it is not a contracts,
+onboarding or compliance system.
 
 = Does this change how WooCommerce stores stock? =
 
@@ -169,6 +225,11 @@ This plugin can connect to Freemius (freemius.com) to power the optional Pro upg
 
 == Changelog ==
 
+
+= 1.0.11 =
+* New: the upgrade screen carries a full Store Suite section - a sample screen per plugin, what it is for, five capabilities, who it suits, its own price and a button to its product page, with the bundle arithmetic beside the purchase box.
+* New: PurchaseDesk's own upgrade page gains a purchasing-dashboard preview, a three-step "Upgrading takes a minute" block, and four more questions - including what happens to weighted-average cost if the licence lapses.
+* Translations: all seven bundled languages updated for the whole upgrade screen, plus strings that had been English since earlier releases - the review request, the automatic-reordering notices, the reorder-list shortfall line and the "receipt already reversed" message.
 = 1.0.10 =
 * New: Eren Labs Store Suite — the upgrade screen now shows the six-plugin suite and its single-licence bundle.
 * New: the plugin accepts a Store Suite bundle licence; one key activates every Eren Labs plugin installed on the site.

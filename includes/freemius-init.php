@@ -54,28 +54,28 @@ if ( ! function_exists( 'purchasedesk_fs' ) ) {
 
 		$purchasedesk_fs = fs_dynamic_init(
 			array(
-				'id'                  => '37806',
-				'slug'                => 'purchasedesk-for-woocommerce',
-				'type'                => 'plugin',
-				'public_key'          => 'pk_173175faa19dbb13ded23f3f20120',
+				'id'                             => '37806',
+				'slug'                           => 'purchasedesk-for-woocommerce',
+				'type'                           => 'plugin',
+				'public_key'                     => 'pk_173175faa19dbb13ded23f3f20120',
 				// Driven by the pro marker constant, which only the pro build
 				// defines (see the main file's @premium-only block).
-				'is_premium'          => defined( 'PURCHASEDESK_FOR_WOOCOMMERCE_PRO_ACTIVE' ),
-				'premium_suffix'      => 'Pro',
-				'has_premium_version' => true,
-				'has_addons'          => false,
-				'has_paid_plans'      => true,
+				'is_premium'                     => false,
+				'premium_suffix'                 => 'Pro',
+				'has_premium_version'            => true,
+				'has_addons'                     => false,
+				'has_paid_plans'                 => true,
 				// We ship the free build to wp.org ourselves.
-				'is_org_compliant'    => true,
+				'is_org_compliant'               => true,
 				// Eren Labs Store Suite. One bundle licence activates every plugin in
 				// it: the SDK loops the bundle's products and applies the same key to
 				// each installed sibling (class-freemius.php activate_bundle_license).
 				// The auto-activation flag is read off the plugin the key was pasted
 				// INTO, which is why all six carry it, not just one.
-				'bundle_id'           => '38966',
-				'bundle_public_key'   => 'pk_ff75e90c07b2d247fd5d5efe26e16',
+				'bundle_id'                      => '38966',
+				'bundle_public_key'              => 'pk_ff75e90c07b2d247fd5d5efe26e16',
 				'bundle_license_auto_activation' => true,
-				'menu'                => array(
+				'menu'                           => array(
 					'slug'       => 'purchasedesk-for-woocommerce',
 					'first-path' => 'admin.php?page=purchasedesk-for-woocommerce',
 					'account'    => true,

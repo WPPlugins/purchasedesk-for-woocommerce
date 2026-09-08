@@ -996,6 +996,10 @@ msgstr "Ürün adı veya SKU"
 msgid "Product search by name, SKU or barcode"
 msgstr "Ada, SKU'ya veya barkoda göre ürün arama"
 
+#: src/Admin/Screens.php:1007
+msgid "Products that have reached the reorder point you set on the product, minus anything already on its way. Set a reorder point under a product's Inventory tab."
+msgstr "Üründe belirlediğiniz yeniden sipariş noktasına ulaşan ürünler, yolda olanlar düşülerek. Yeniden sipariş noktasını ürünün Envanter sekmesinde belirleyin."
+
 #: src/Admin/Screens.php:312
 msgid "Purchase order"
 msgstr "Satın alma siparişi"
@@ -1366,6 +1370,10 @@ msgstr "Tedarikçiye gönder"
 #: src/Admin/Screens.php:721
 msgid "Sending also marks this order as Ordered."
 msgstr "Gönderim, bu siparişi ayrıca “Sipariş edildi” olarak işaretler."
+
+#: src/Admin/PlanningScreen.php:90
+msgid "Set reorder points, order quantities and suppliers for a whole page at once, and edit each product's cost and supplier SKU on its own row. This is the same data as the product screen."
+msgstr "Yeniden sipariş noktalarını, sipariş miktarlarını ve tedarikçileri bir sayfanın tamamı için tek seferde ayarlayın; her ürünün maliyetini ve tedarikçi SKU'sunu kendi satırında düzenleyin. Bunlar ürün ekranındaki verilerin aynısıdır."
 
 #: src/Plugin.php:161 src/Plugin.php:162
 msgid "Settings"
@@ -1755,6 +1763,10 @@ msgstr "Yazılacak"
 msgid "Will update"
 msgstr "Güncellenecek"
 
+#: src/Admin/Screens.php:1882 src/Mail/OrderMail.php:83
+msgid "WordPress could not send the email. Check your site's email settings — an SMTP plugin usually fixes this."
+msgstr "WordPress e-postayı gönderemedi. Sitenizin e-posta ayarlarını kontrol edin — bunu genellikle bir SMTP eklentisi çözer."
+
 #: src/Admin/Screens.php:1477
 msgid "Yes — a 14-day money-back guarantee, no questions asked."
 msgstr "Evet — 14 gün içinde koşulsuz para iade garantisi."
@@ -1900,14 +1912,6 @@ msgid "Eren Labs Store Suite"
 msgstr "Eren Labs Mağaza Paketi"
 
 #: src/Admin/Screens.php
-msgid "One licence, the whole back office. Every Eren Labs plugin — counting, purchasing, the till, variations, categories and quotes — activated by a single key."
-msgstr "Tek lisans, tüm arka ofis. Her Eren Labs eklentisi — sayım, satın alma, kasa, varyasyonlar, kategoriler ve teklifler — tek anahtarla etkinleşir."
-
-#: src/Admin/Screens.php
-msgid "$299 a year for all six, instead of $444 bought separately."
-msgstr "Altısı birden yılda 299 $; ayrı ayrı alınsa 444 $."
-
-#: src/Admin/Screens.php
 msgid "Get the Store Suite"
 msgstr "Mağaza Paketini alın"
 
@@ -1915,26 +1919,566 @@ msgstr "Mağaza Paketini alın"
 msgid "You have this"
 msgstr "Bu sizde var"
 
-#: src/Admin/Screens.php
-msgid "Stock counts that reconcile, with a full audit trail."
-msgstr "Tutarlı stok sayımı ve tam denetim izi."
+msgid "%1$s a year, all six, one site. Bought separately: %2$s."
+msgstr "Yılda %1$s; altısı birden, tek site. Ayrı ayrı alınsa: %2$s."
 
-#: src/Admin/Screens.php
-msgid "Purchase orders, supplier prices and goods receipts."
-msgstr "Satın alma siparişleri, tedarikçi fiyatları ve mal kabul."
+msgid "%s on its own"
+msgstr "tek başına %s"
 
-#: src/Admin/Screens.php
-msgid "Sell at the counter, on the same stock and orders."
-msgstr "Aynı stok ve siparişler üzerinden kasada satış."
+msgid "14-day money-back guarantee. Cancel renewal any time."
+msgstr "14 gün koşulsuz iade garantisi. Yenilemeyi dilediğiniz zaman iptal edin."
 
-#: src/Admin/Screens.php
-msgid "Build and bulk-edit variations in seconds."
-msgstr "Varyasyonları saniyeler içinde oluşturun ve toplu düzenleyin."
+msgid "14-day refund. Cancel any time."
+msgstr "14 gün içinde iade. Dilediğiniz zaman iptal edin."
 
-#: src/Admin/Screens.php
-msgid "Categories that assign themselves by your rules."
-msgstr "Kurallarınıza göre kendini atayan kategoriler."
+msgid "2 orders open"
+msgstr "2 sipariş açık"
 
-#: src/Admin/Screens.php
-msgid "Hide prices and take quote requests instead."
-msgstr "Fiyatları gizleyin, yerine teklif talebi toplayın."
+msgid "2 suppliers"
+msgstr "2 tedarikçi"
+
+msgid "3 counters"
+msgstr "3 sayım görevlisi"
+
+msgid "3 groups"
+msgstr "3 grup"
+
+msgid "32 of 214 variations match. A row a teammate changed after your run is skipped, never clobbered."
+msgstr "214 varyasyonun 32’si eşleşiyor. Siz çalıştırdıktan sonra bir ekip arkadaşınızın değiştirdiği satır atlanır, asla ezilmez."
+
+msgid "4 lines"
+msgstr "4 satır"
+
+msgid "4 suppliers"
+msgstr "4 tedarikçi"
+
+msgid "A category you made yourself is never adopted or overwritten, and removing the generator leaves the pages as normal categories you own"
+msgstr "Kendi oluşturduğunuz bir kategori asla sahiplenilmez ya da üzerine yazılmaz; üreteci kaldırdığınızda sayfalar size ait normal kategoriler olarak kalır"
+
+msgid "A cloud till bills every month, per register, forever — and keeps your sales somewhere else. This one runs inside your own WordPress, and every sale is an ordinary WooCommerce order."
+msgstr "Bulut kasa her ay, her kasa başına, sonsuza kadar fatura keser — ve satışlarınızı başka bir yerde tutar. Bu kasa sizin WordPress’inizin içinde çalışır ve her satış sıradan bir WooCommerce siparişidir."
+
+msgid "A counter price separate from your website price, plus a library of ready-made discount campaigns"
+msgstr "Web sitesi fiyatınızdan ayrı bir kasa fiyatı ve hazır indirim kampanyalarından oluşan bir kitaplık"
+
+msgid "A margin report is only as honest as the cost behind it. Purchase orders, part deliveries and freight all move that number, and a spreadsheet loses track of it by the second delivery."
+msgstr "Bir kâr marjı raporu, arkasındaki maliyet kadar dürüsttür. Satın alma siparişleri, kısmi teslimatlar ve navlun bu sayıyı oynatır; bir hesap tablosu ikinci teslimatta izini kaybeder."
+
+msgid "A page for every combination worth ranking. Empty ones are skipped, so no thin page ever ships."
+msgstr "Sıralamaya değer her kombinasyon için bir sayfa. Boş olanlar atlanır, böylece içi boş bir sayfa asla yayına çıkmaz."
+
+msgid "A partial payment books the remainder to the customer’s account, with the balance, aging and reminders carried for you"
+msgstr "Kısmi ödeme, kalanı müşterinin hesabına yazar; bakiye, yaşlandırma ve hatırlatmalar sizin için takip edilir"
+
+msgid "A physical counter that should not need a second system."
+msgstr "İkinci bir sisteme ihtiyaç duymaması gereken fiziksel bir satış noktası."
+
+msgid "A real category page for every attribute combination worth ranking"
+msgstr "Sıralamaya değer her öznitelik kombinasyonu için gerçek bir kategori sayfası"
+
+msgid "AND"
+msgstr "VE"
+
+msgid "Action"
+msgstr "İşlem"
+
+msgid "Activate in WordPress"
+msgstr "WordPress’te etkinleştirin"
+
+msgid "Add to cart"
+msgstr "Sepete ekle"
+
+msgid "All six plugins, every Pro feature"
+msgstr "Altı eklentinin tamamı, her Pro özellik"
+
+msgid "Already reversed"
+msgstr "Zaten geri alınmış"
+
+msgid "Audience"
+msgstr "Kitle"
+
+msgid "Automatic updates and priority support"
+msgstr "Otomatik güncellemeler ve öncelikli destek"
+
+msgid "Before a single value is saved, the run snapshots every field it is about to touch"
+msgstr "Tek bir değer kaydedilmeden önce, çalışma dokunacağı her alanın anlık görüntüsünü alır"
+
+msgid "Blind count"
+msgstr "Kör sayım"
+
+msgid "Blue / M — edited by Ayşe"
+msgstr "Mavi / M — Ayşe düzenledi"
+
+msgid "Blue / S"
+msgstr "Mavi / S"
+
+msgid "Bought separately"
+msgstr "Ayrı ayrı alınsa"
+
+msgid "Build and bulk-edit variations without touching them one at a time."
+msgstr "Varyasyonları tek tek elle düzenlemeden oluşturun ve toplu düzenleyin."
+
+msgid "Buy once"
+msgstr "Bir kez satın alın"
+
+msgid "Can I try the reporting before I buy?"
+msgstr "Satın almadan önce raporlamayı deneyebilir miyim?"
+
+msgid "Cash 50.00 + Card 29.97"
+msgstr "Nakit 50,00 + Kart 29,97"
+
+msgid "Cash register with opening float, cash-ins and expenses; close the day against a counted total"
+msgstr "Açılış kasası, kasa girişleri ve giderleriyle kasa yönetimi; günü sayılan toplamla kapatın"
+
+msgid "Catalog Bulk Editor"
+msgstr "Katalog Toplu Düzenleyici"
+
+msgid "Catalogues where one product means twenty rows."
+msgstr "Bir ürünün yirmi satır demek olduğu kataloglar."
+
+msgid "Catalogues with attributes people actually search by."
+msgstr "İnsanların gerçekten arattığı özniteliklere sahip kataloglar."
+
+msgid "Change price, cost, stock, tax, taxonomy and text across everything matching your filters, with an exact preview first"
+msgstr "Filtrelerinize uyan her şeyde fiyatı, maliyeti, stoğu, vergiyi, taksonomiyi ve metni değiştirin — önce birebir önizlemeyle"
+
+msgid "Changing four hundred variation prices by hand is a day of work and one wrong click from a disaster. The dangerous part is not making the edit — it is not being able to take it back."
+msgstr "Dört yüz varyasyon fiyatını elle değiştirmek bir günlük iştir ve felakete tek yanlış tık uzaklıktadır. Tehlikeli olan düzenlemeyi yapmak değil — onu geri alamamaktır."
+
+msgid "Colour is Red"
+msgstr "Renk: Kırmızı"
+
+msgid "Combinations with no products are skipped, so you never ship a thin page"
+msgstr "Ürünü olmayan kombinasyonlar atlanır, böylece içi boş bir sayfa yayınlamazsınız"
+
+msgid "Cotton Tee — S"
+msgstr "Pamuklu Tişört — S"
+
+msgid "Count box by box across several passes, or book a delivery straight into stock with receiving mode"
+msgstr "Birkaç turda kutu kutu sayın ya da mal kabul kipiyle bir teslimatı doğrudan stoğa işleyin"
+
+msgid "Count your shelves and reconcile what you find against what WooCommerce thinks."
+msgstr "Raflarınızı sayın ve bulduğunuzu WooCommerce’in bildiğiyle karşılaştırın."
+
+msgid "Counted"
+msgstr "Sayılan"
+
+msgid "Counter price"
+msgstr "Kasa fiyatı"
+
+msgid "Customer groups with their own pricing, consistent across storefront, Store API, REST and GraphQL"
+msgstr "Kendi fiyatlandırması olan müşteri grupları; vitrinde, Store API’de, REST’te ve GraphQL’de tutarlı"
+
+msgid "Customers collect several products into one request instead of sending a form per product"
+msgstr "Müşteriler her ürün için ayrı form göndermek yerine birkaç ürünü tek bir talepte toplar"
+
+msgid "Diff"
+msgstr "Fark"
+
+msgid "Do I have to install all six?"
+msgstr "Altısını da kurmak zorunda mıyım?"
+
+msgid "Do I have to re-enter my suppliers and orders?"
+msgstr "Tedarikçilerimi ve siparişlerimi yeniden girmem gerekir mi?"
+
+msgid "Does anything leave my server?"
+msgstr "Sunucumdan dışarı bir şey çıkıyor mu?"
+
+msgid "Dresses"
+msgstr "Elbiseler"
+
+msgid "Due 12 Sep"
+msgstr "Termin 12 Eyl"
+
+msgid "Each plugin activates itself"
+msgstr "Her eklenti kendini etkinleştirir"
+
+msgid "Each receipt re-blends the weighted-average cost, so margin is measured against what you really paid."
+msgstr "Her mal kabul, ağırlıklı ortalama maliyeti yeniden harmanlar; böylece kâr marjı gerçekte ödediğinize göre ölçülür."
+
+msgid "Enter the key once. Every Suite plugin already installed activates itself from it, and so does the next one you install."
+msgstr "Anahtarı bir kez girin. Kurulu olan her Store Suite eklentisi kendini bu anahtarla etkinleştirir; sonra kuracağınız da öyle."
+
+msgid "Enter the key. Nothing is re-installed and no data moves: the plugin you already use unlocks."
+msgstr "Anahtarı girin. Hiçbir şey yeniden kurulmaz ve hiçbir veri taşınmaz: hâlihazırda kullandığınız eklentinin kilidi açılır."
+
+msgid "Every apply keeps a restore point: browse the whole history and roll back to any of them, not just the last one"
+msgstr "Her uygulama bir geri yükleme noktası bırakır: tüm geçmişe göz atın ve yalnızca sonuncusuna değil, herhangi birine geri dönün"
+
+msgid "Every one of them reads and writes WooCommerce’s own products, orders and stock. Nothing is copied into a second system, and nothing stops working if you switch one off."
+msgstr "Hepsi WooCommerce’in kendi ürünlerini, siparişlerini ve stoğunu okur ve yazar. Hiçbir şey ikinci bir sisteme kopyalanmaz ve birini kapattığınızda hiçbir şey çalışmayı bırakmaz."
+
+msgid "Every shop’s stock number drifts. The question is never whether it is wrong — it is by how much, on which shelf, and whether the correction can be undone when somebody counts the same box twice."
+msgstr "Her mağazanın stok sayısı kayar. Soru asla yanlış olup olmadığı değil — ne kadar yanlış olduğu, hangi rafta olduğu ve aynı kutuyu biri iki kez saydığında düzeltmenin geri alınıp alınamayacağıdır."
+
+msgid "Exchange and return at the counter without doing the arithmetic by hand"
+msgstr "Kasada değişim ve iade — hesabı elle yapmadan"
+
+msgid "Generated page"
+msgstr "Üretilen sayfa"
+
+msgid "Guest"
+msgstr "Ziyaretçi"
+
+msgid "Hidden for guests"
+msgstr "Ziyaretçilere gizli"
+
+msgid "Hide only chosen categories or products, or everything except them, and whitelist the roles that always see prices"
+msgstr "Yalnızca seçtiğiniz kategorileri ya da ürünleri gizleyin veya onlar dışındaki her şeyi; fiyatları her zaman görecek rolleri beyaz listeye alın"
+
+msgid "Hide prices from the public and take quote requests instead."
+msgstr "Fiyatları herkese kapatın, yerine teklif talebi alın."
+
+msgid "How it works"
+msgstr "Nasıl çalışır"
+
+msgid "How many sites does one Suite key cover?"
+msgstr "Bir Store Suite anahtarı kaç siteyi kapsar?"
+
+msgid "How they fit together"
+msgstr "Birlikte nasıl çalışırlar"
+
+msgid "I already bought one of them. What now?"
+msgstr "Birini zaten satın aldım. Şimdi ne olacak?"
+
+msgid "If a teammate edited a row after your run, undo skips exactly that row: nothing newer is ever lost"
+msgstr "Siz çalıştırdıktan sonra bir ekip arkadaşınız bir satırı düzenlediyse, geri alma tam olarak o satırı atlar: daha yeni hiçbir şey kaybolmaz"
+
+msgid "Install only what you need"
+msgstr "Yalnızca ihtiyacınız olanı kurun"
+
+msgid "Item"
+msgstr "Ürün"
+
+msgid "Let staff count without admin access, see who counted what, and require approval before anything touches live stock"
+msgstr "Personel yönetici erişimi olmadan saysın, kimin ne saydığını görün ve canlı stoğa dokunulmadan önce onay isteyin"
+
+msgid "Linen Shirt — L"
+msgstr "Keten Gömlek — L"
+
+msgid "Linen Shirt — M"
+msgstr "Keten Gömlek — M"
+
+msgid "Margin < 30%"
+msgstr "Kâr marjı < %30"
+
+msgid "Market group"
+msgstr "Pazar grubu"
+
+msgid "New"
+msgstr "Yeni"
+
+msgid "No. Install what you need today; the licence already covers the rest, so adding one later costs nothing and needs no new key."
+msgstr "Hayır. Bugün ihtiyacınız olanı kurun; lisans geri kalanını zaten kapsıyor, bu yüzden sonradan bir tane eklemek ne ücret ne de yeni bir anahtar gerektirir."
+
+msgid "No. Pro unlocks on top of the plugin you are already using: the same suppliers, the same purchase orders, the same history."
+msgstr "Hayır. Pro, hâlihazırda kullandığınız eklentinin üzerine açılır: aynı tedarikçiler, aynı satın alma siparişleri, aynı geçmiş."
+
+msgid "No. Suppliers, orders, costs and receipts stay in your own database. The single exception is the licence check itself."
+msgstr "Hayır. Tedarikçiler, siparişler, maliyetler ve mal kabuller kendi veritabanınızda kalır. Tek istisna lisans kontrolünün kendisidir."
+
+msgid "Nothing is deleted and nothing is taken away from your data. The Pro features lock and the free plugins keep running, exactly as they do today."
+msgstr "Hiçbir şey silinmez ve verinizden hiçbir şey alınmaz. Pro özellikler kilitlenir, ücretsiz eklentiler bugün olduğu gibi çalışmayı sürdürür."
+
+msgid "Nothing touches live stock until you apply — and the apply writes a restore point first."
+msgstr "Siz uygulayana kadar canlı stoğa hiçbir şey dokunmaz — ve uygulama önce bir geri yükleme noktası yazar."
+
+msgid "Now"
+msgstr "Şimdi"
+
+msgid "On sale"
+msgstr "İndirimde"
+
+msgid "One catalogue, four audiences — consistent on the storefront, the Store API, REST and GraphQL."
+msgstr "Tek katalog, dört kitle — vitrinde, Store API’de, REST’te ve GraphQL’de tutarlı."
+
+msgid "One checkout for the whole Suite, not six."
+msgstr "Altı ayrı ödeme değil, tüm Store Suite için tek ödeme."
+
+msgid "One key arrives"
+msgstr "Tek anahtar gelir"
+
+msgid "One key does all of it"
+msgstr "Tek anahtar hepsini açar"
+
+msgid "One licence key activates them all"
+msgstr "Tek lisans anahtarı hepsini etkinleştirir"
+
+msgid "One sale, two tenders, each recorded separately — and it lands as an ordinary WooCommerce order."
+msgstr "Tek satış, iki ödeme türü, her biri ayrı kaydedilir — ve sıradan bir WooCommerce siparişi olarak düşer."
+
+msgid "One shop, one back office, one key"
+msgstr "Tek mağaza, tek arka ofis, tek anahtar"
+
+msgid "One, five or twenty sites — every plan carries every Pro feature."
+msgstr "Bir, beş veya yirmi site — her plan tüm Pro özellikleri taşır."
+
+msgid "Open (ordered or part-received)"
+msgstr "Açık (sipariş edildi veya kısmen geldi)"
+
+msgid "Order from suppliers, receive the goods, and know what each item really cost."
+msgstr "Tedarikçilerden sipariş verin, malı teslim alın ve her kalemin gerçekte kaça mal olduğunu bilin."
+
+msgid "Paste it into any Suite plugin. The others pick it up on their own."
+msgstr "Herhangi bir Store Suite eklentisine yapıştırın. Diğerleri kendiliğinden alır."
+
+msgid "Pick your licence"
+msgstr "Lisansınızı seçin"
+
+msgid "Price straight from cost and a target margin with charm endings, then save the recipe and re-run it"
+msgstr "Maliyet ve hedef kâr marjından, cazip fiyat sonlarıyla doğrudan fiyatlandırın; sonra tarifi kaydedip yeniden çalıştırın"
+
+msgid "Product page — who sees what"
+msgstr "Ürün sayfası — kim neyi görüyor"
+
+msgid "Products"
+msgstr "Ürünler"
+
+msgid "Products added to the Suite later included"
+msgstr "Store Suite’e sonradan eklenen ürünler dâhil"
+
+msgid "Products flow in on their own: add a new colour and its page appears, filled and indexable"
+msgstr "Ürünler kendiliğinden akar: yeni bir renk ekleyin, sayfası dolu ve dizine eklenebilir hâlde belirsin"
+
+msgid "Purchase order PO-1042 — Anadolu Tekstil"
+msgstr "Satın alma siparişi PO-1042 — Anadolu Tekstil"
+
+msgid "Questions about the Suite"
+msgstr "Store Suite hakkında sorular"
+
+msgid "Quotes expire on the date you set, with a reminder 48 hours before, so no deal dies of silence"
+msgstr "Teklifler belirlediğiniz tarihte sona erer, 48 saat önce hatırlatma gider; böylece hiçbir iş sessizlikten ölmez"
+
+msgid "Quotes on"
+msgstr "Teklifler açık"
+
+msgid "Receive a delivery with your phone camera: no scanner, no app, and no frame ever leaves the device"
+msgstr "Teslimatı telefon kameranızla alın: el terminali yok, uygulama yok ve hiçbir kare cihazdan çıkmaz"
+
+msgid "Red / M"
+msgstr "Kırmızı / M"
+
+msgid "Red / S"
+msgstr "Kırmızı / S"
+
+msgid "Red Dresses"
+msgstr "Kırmızı Elbiseler"
+
+msgid "Red Midi Dresses"
+msgstr "Kırmızı Midi Elbiseler"
+
+msgid "Red Summer Dresses"
+msgstr "Kırmızı Yazlık Elbiseler"
+
+msgid "Red XL Dresses"
+msgstr "Kırmızı XL Elbiseler"
+
+msgid "Request a quote"
+msgstr "Teklif iste"
+
+msgid "Retail customer"
+msgstr "Perakende müşteri"
+
+msgid "Rule → generated pages"
+msgstr "Kural → üretilen sayfalar"
+
+msgid "Scan a product at the shelf, see the live per-variant breakdown, and fix a wrong quantity on the spot — audit-logged"
+msgstr "Rafta bir ürünü okutun, varyant bazında canlı dökümü görün ve yanlış miktarı yerinde düzeltin — denetim kaydıyla"
+
+msgid "Scanning"
+msgstr "Okutuluyor"
+
+msgid "See the full page"
+msgstr "Ürün sayfasını görün"
+
+msgid "See what is still outstanding per product across every open order, so you never re-buy something already on a truck"
+msgstr "Her açık siparişte ürün bazında hâlâ neyin beklediğini görün; böylece yolda olan bir şeyi yeniden satın almazsınız"
+
+msgid "Sees"
+msgstr "Gördüğü"
+
+msgid "Sell at the counter on the same products, stock and orders as your shop."
+msgstr "Kasada, mağazanızla aynı ürünler, stok ve siparişler üzerinden satış yapın."
+
+msgid "Set line prices in WooCommerce’s own editor, pick an expiry and send — the customer accepts from a secure link and it becomes a payable order"
+msgstr "Satır fiyatlarını WooCommerce’in kendi düzenleyicisinde belirleyin, bir son tarih seçip gönderin — müşteri güvenli bir bağlantıdan kabul eder ve teklif ödenebilir bir siparişe dönüşür"
+
+msgid "Settle one sale with several tenders, each recorded separately instead of forced into a single box"
+msgstr "Tek satışı birkaç ödeme türüyle kapatın; her biri tek bir kutuya sıkıştırılmak yerine ayrı kaydedilir"
+
+msgid "Shoppers do not search “dresses”. They search “red xl dress” and “beige summer dress”. Those long-tail queries convert — and building a page for each of them by hand is impossible."
+msgstr "Alıcılar “elbise” aramaz. “kırmızı xl elbise” ve “bej yazlık elbise” arar. Bu uzun kuyruklu aramalar satışa dönüşür — ve her biri için elle sayfa kurmak imkânsızdır."
+
+msgid "Shops that buy to resell and need a cost they can defend."
+msgstr "Satmak için satın alan ve savunabileceği bir maliyete ihtiyaç duyan mağazalar."
+
+msgid "Shops whose stock number has stopped matching the shelf."
+msgstr "Stok sayısı rafla örtüşmeyi bırakmış mağazalar."
+
+msgid "Single-site prices. The 5-site and 20-site tiers of each plugin work the same way — ask and we will quote the Suite at your tier."
+msgstr "Tek site fiyatlarıdır. Her eklentinin 5 ve 20 siteli kademeleri de aynı şekilde çalışır — yazın, Store Suite’i kendi kademenizde fiyatlayalım."
+
+msgid "Six plugins that already know your WooCommerce data, for %s a year."
+msgstr "WooCommerce verinizi zaten bilen altı eklenti, yılda %s."
+
+msgid "Six plugins. One licence key."
+msgstr "Altı eklenti. Tek lisans anahtarı."
+
+msgid "Six separate plugins. Install the ones you need, when you need them — the licence already covers all of them."
+msgstr "Altı ayrı eklenti. İhtiyacınız olanı, ihtiyacınız olduğunda kurun — lisans hepsini zaten kapsıyor."
+
+msgid "Some catalogues should not show one price to everyone — trade pricing, project work, anything negotiated. The difficulty is doing it without breaking the shop for the customers who should see a price."
+msgstr "Bazı kataloglar herkese tek fiyat göstermemeli — bayi fiyatı, proje işi, pazarlığa açık ne varsa. Zor olan, bunu fiyatı görmesi gereken müşteriler için mağazayı bozmadan yapmaktır."
+
+msgid "Stock Pulse: total units and value, what is selling, what is about to run out, and what has sat still for months"
+msgstr "Stok Nabzı: toplam adet ve değer, ne satıyor, ne bitmek üzere ve aylardır ne kıpırdamıyor"
+
+msgid "Stock value at cost, spend by supplier and the value still on order — numbers you would otherwise rebuild by hand"
+msgstr "Maliyetle stok değeri, tedarikçi bazında harcama ve hâlâ siparişte olan değer — yoksa elle yeniden kuracağınız sayılar"
+
+msgid "Stocktake — Session #48"
+msgstr "Stocktake — Sayım #48"
+
+msgid "Store Suite"
+msgstr "Store Suite"
+
+msgid "System"
+msgstr "Sistem"
+
+msgid "That receipt has already been reversed — its stock went back at the time. The reversal is the row above it in the history."
+msgstr "Bu mal kabul zaten geri alınmış — stoğu o sırada geri döndü. Geri alma, geçmişte hemen üstündeki satırdır."
+
+msgid "The %s tier is one site, the same as each plugin’s single-site tier. Larger tiers exist; ask and we will quote them."
+msgstr "%s kademesi tek sitedir; her eklentinin tek site kademesiyle aynıdır. Daha büyük kademeler de var; yazın, fiyatlayalım."
+
+msgid "The Pro screens appear"
+msgstr "Pro ekranları belirir"
+
+msgid "The arithmetic"
+msgstr "Hesap"
+
+msgid "The back office of a real shop is not one job. Counting, purchasing, the till, variations, categories and quotes are six of them, and every Eren Labs plugin does exactly one. The Suite is all six for less than half the price of four."
+msgstr "Gerçek bir mağazanın arka ofisi tek bir iş değildir. Sayım, satın alma, kasa, varyasyonlar, kategoriler ve teklifler bunlardan altısıdır ve her Eren Labs eklentisi tam olarak birini yapar. Store Suite, altısının tamamını dördünün yarısından az fiyata verir."
+
+msgid "The cost already written to your products stays written — it lives in WooCommerce, not in the plugin. New receipts simply stop recalculating it until the licence is active again."
+msgstr "Ürünlerinize yazılmış maliyet yazılı kalır — o veri eklentide değil, WooCommerce’te durur. Lisans yeniden etkin olana kadar yeni mal kabuller yalnızca onu yeniden hesaplamayı bırakır."
+
+msgid "The free build already shows you the reorder list and your full receipt history, which is the data the Pro reports summarise. If it does not do what this page says, tell us within 14 days and you get a full refund."
+msgstr "Ücretsiz sürüm size yeniden sipariş listesini ve tüm mal kabul geçmişinizi zaten gösteriyor; Pro raporlarının özetlediği veri bu. Bu sayfada yazanı yapmıyorsa 14 gün içinde bize yazın, paranızı tam iade edelim."
+
+msgid "The numbers you would otherwise rebuild in a spreadsheet"
+msgstr "Yoksa bir hesap tablosunda yeniden kuracağınız sayılar"
+
+msgid "The same licence key covers every product in the bundle."
+msgstr "Aynı lisans anahtarı paketteki her ürünü kapsar."
+
+msgid "The template composer shows a live example and the exact page count before you commit"
+msgstr "Şablon düzenleyici, siz onaylamadan önce canlı bir örnek ve tam sayfa sayısını gösterir"
+
+msgid "They are six separate plugins, not one big one. Activate the rest the day you need them — the licence already covers them."
+msgstr "Bunlar tek bir büyük eklenti değil, altı ayrı eklentidir. Geri kalanını ihtiyacınız olduğu gün etkinleştirin — lisans onları zaten kapsıyor."
+
+msgid "They run on your own shop data"
+msgstr "Kendi mağaza verinizin üzerinde çalışırlar"
+
+msgid "Till — Register 1"
+msgstr "Satış ekranı — 1. Kasa"
+
+msgid "Trade, B2B, and anything priced per deal."
+msgstr "Bayi, B2B ve anlaşma başına fiyatlanan her şey."
+
+msgid "Turn one category into hundreds of self-updating landing pages."
+msgstr "Tek bir kategoriyi kendi kendini güncelleyen yüzlerce açılış sayfasına dönüştürün."
+
+msgid "Turn the reorder list into draft purchase orders in one click, grouped by supplier"
+msgstr "Yeniden sipariş listesini tek tıkla, tedarikçiye göre gruplanmış taslak satın alma siparişlerine dönüştürün"
+
+msgid "Type is Dress"
+msgstr "Tür: Elbise"
+
+msgid "Undo restores a field only if its current value still matches what the run wrote — verified with a hash"
+msgstr "Geri alma bir alanı yalnızca mevcut değeri çalışmanın yazdığıyla hâlâ eşleşiyorsa geri yükler — bir özetle doğrulanır"
+
+msgid "Upgrading takes a minute"
+msgstr "Yükseltmek bir dakika sürer"
+
+msgid "Variation"
+msgstr "Varyasyon"
+
+msgid "Walk-in"
+msgstr "Gelen müşteri"
+
+msgid "Weighted-average cost"
+msgstr "Ağırlıklı ortalama maliyet"
+
+msgid "Weighted-average cost that blends what you already hold with what just arrived — the number an honest margin needs"
+msgstr "Elinizdekiyle yeni geleni harmanlayan ağırlıklı ortalama maliyet — dürüst bir kâr marjının ihtiyaç duyduğu sayı"
+
+msgid "Weighted-average costing, the purchasing dashboard, the reports and the inbound table join the same menu."
+msgstr "Ağırlıklı ortalama maliyetlendirme, satın alma panosu, raporlar ve gelen mal tablosu aynı menüye katılır."
+
+msgid "What happens to weighted-average cost if the licence lapses?"
+msgstr "Lisans sona ererse ağırlıklı ortalama maliyete ne olur?"
+
+msgid "What happens when the licence expires?"
+msgstr "Lisans sona erdiğinde ne olur?"
+
+msgid "What you get"
+msgstr "Neler alıyorsunuz"
+
+msgid "Wholesale group"
+msgstr "Toptan grubu"
+
+msgid "Will products added to the Suite later be included?"
+msgstr "Store Suite’e sonradan eklenen ürünler dâhil olacak mı?"
+
+msgid "Wool Scarf"
+msgstr "Yün Atkı"
+
+msgid "Write to us before you buy the Suite and we will sort out what you already paid — the bundle checkout on its own cannot see your existing licence."
+msgstr "Store Suite’i almadan önce bize yazın, ödediğinizi mahsup edelim — paket ödemesi tek başına mevcut lisansınızı göremez."
+
+msgid "Yes. The bundle is sold as a membership, so a plugin added to it after you buy becomes available to you at no extra cost."
+msgstr "Evet. Paket bir üyelik olarak satılır; bu yüzden siz aldıktan sonra pakete eklenen bir eklenti size ek ücret olmadan açılır."
+
+msgid "You keep"
+msgstr "Cebinizde kalan"
+
+msgid "Zone A"
+msgstr "A Bölgesi"
+
+msgid "indexable"
+msgstr "dizine eklenebilir"
+
+msgid "per year, one site"
+msgstr "yıllık, tek site"
+
+msgid "short %1$s − default order quantity %2$s"
+msgstr "eksik %1$s − varsayılan sipariş miktarı %2$s"
+
+msgid "skipped"
+msgstr "atlandı"
+
+msgid "updated on receipt"
+msgstr "mal kabulde güncellenir"
+
+msgid "•••••"
+msgstr "•••••"
+
+msgid "You have booked %d deliveries into stock with PurchaseDesk."
+msgstr "PurchaseDesk ile %d teslimatı stoğa işlediniz."
+
+msgid "If it has earned its place in your buying routine, a quick review on WordPress.org would help us a lot. Thank you!"
+msgstr "Satın alma rutininizde yerini hak ettiyse, WordPress.org’da kısa bir değerlendirme bize çok yardımcı olur. Teşekkürler!"
+
+msgid "⭐ Leave a review"
+msgstr "⭐ Değerlendirme yazın"
+
+msgid "Maybe later"
+msgstr "Daha sonra"
+
+msgid "Don&#8217;t ask again"
+msgstr "Bir daha sorma"
+
+msgid "Best for"
+msgstr "Şunlar için ideal:"

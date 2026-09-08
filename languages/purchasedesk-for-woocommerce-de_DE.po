@@ -996,6 +996,10 @@ msgstr "Produktname oder SKU"
 msgid "Product search by name, SKU or barcode"
 msgstr "Produktsuche nach Name, SKU oder Barcode"
 
+#: src/Admin/Screens.php:1007
+msgid "Products that have reached the reorder point you set on the product, minus anything already on its way. Set a reorder point under a product's Inventory tab."
+msgstr "Produkte, die den am Produkt festgelegten Meldebestand erreicht haben, abzüglich der bereits unterwegs befindlichen Menge. Legen Sie einen Meldebestand im Reiter Inventar eines Produkts fest."
+
 #: src/Admin/Screens.php:312
 msgid "Purchase order"
 msgstr "Bestellung"
@@ -1366,6 +1370,10 @@ msgstr "An Lieferant senden"
 #: src/Admin/Screens.php:721
 msgid "Sending also marks this order as Ordered."
 msgstr "Durch das Senden wird diese Bestellung außerdem als „Bestellt“ markiert."
+
+#: src/Admin/PlanningScreen.php:90
+msgid "Set reorder points, order quantities and suppliers for a whole page at once, and edit each product's cost and supplier SKU on its own row. This is the same data as the product screen."
+msgstr "Legen Sie Meldebestände, Bestellmengen und Lieferanten für eine ganze Seite auf einmal fest und bearbeiten Sie Kosten und Lieferanten-Artikelnummer jedes Produkts in seiner eigenen Zeile. Es sind dieselben Daten wie im Produktbildschirm."
 
 #: src/Plugin.php:161 src/Plugin.php:162
 msgid "Settings"
@@ -1755,6 +1763,10 @@ msgstr "Wird geschrieben"
 msgid "Will update"
 msgstr "Wird aktualisiert"
 
+#: src/Admin/Screens.php:1882 src/Mail/OrderMail.php:83
+msgid "WordPress could not send the email. Check your site's email settings — an SMTP plugin usually fixes this."
+msgstr "WordPress konnte die E-Mail nicht versenden. Prüfen Sie die E-Mail-Einstellungen Ihrer Website — ein SMTP-Plugin behebt das meistens."
+
 #: src/Admin/Screens.php:1477
 msgid "Yes — a 14-day money-back guarantee, no questions asked."
 msgstr "Ja — 14 Tage Geld-zurück-Garantie, ohne Rückfragen."
@@ -1900,14 +1912,6 @@ msgid "Eren Labs Store Suite"
 msgstr "Eren Labs Store Suite"
 
 #: src/Admin/Screens.php
-msgid "One licence, the whole back office. Every Eren Labs plugin — counting, purchasing, the till, variations, categories and quotes — activated by a single key."
-msgstr "Eine Lizenz für das gesamte Backoffice. Jedes Eren-Labs-Plugin – Inventur, Einkauf, Kasse, Varianten, Kategorien und Angebote – wird mit einem einzigen Schlüssel aktiviert."
-
-#: src/Admin/Screens.php
-msgid "$299 a year for all six, instead of $444 bought separately."
-msgstr "299 $ pro Jahr für alle sechs statt 444 $ bei Einzelkauf."
-
-#: src/Admin/Screens.php
 msgid "Get the Store Suite"
 msgstr "Store Suite holen"
 
@@ -1915,26 +1919,566 @@ msgstr "Store Suite holen"
 msgid "You have this"
 msgstr "Bereits installiert"
 
-#: src/Admin/Screens.php
-msgid "Stock counts that reconcile, with a full audit trail."
-msgstr "Bestandszählungen, die aufgehen – mit lückenlosem Prüfpfad."
+msgid "%1$s a year, all six, one site. Bought separately: %2$s."
+msgstr "%1$s pro Jahr, alle sechs, eine Website. Einzeln gekauft: %2$s."
 
-#: src/Admin/Screens.php
-msgid "Purchase orders, supplier prices and goods receipts."
-msgstr "Bestellungen, Lieferantenpreise und Wareneingänge."
+msgid "%s on its own"
+msgstr "%s einzeln"
 
-#: src/Admin/Screens.php
-msgid "Sell at the counter, on the same stock and orders."
-msgstr "Verkauf an der Kasse – auf demselben Bestand und denselben Bestellungen."
+msgid "14-day money-back guarantee. Cancel renewal any time."
+msgstr "14 Tage Geld-zurück-Garantie. Verlängerung jederzeit kündbar."
 
-#: src/Admin/Screens.php
-msgid "Build and bulk-edit variations in seconds."
-msgstr "Varianten in Sekunden anlegen und massenweise bearbeiten."
+msgid "14-day refund. Cancel any time."
+msgstr "14 Tage Rückgaberecht. Jederzeit kündbar."
 
-#: src/Admin/Screens.php
-msgid "Categories that assign themselves by your rules."
-msgstr "Kategorien, die sich nach Ihren Regeln selbst zuordnen."
+msgid "2 orders open"
+msgstr "2 Bestellungen offen"
 
-#: src/Admin/Screens.php
-msgid "Hide prices and take quote requests instead."
-msgstr "Preise ausblenden und stattdessen Angebotsanfragen annehmen."
+msgid "2 suppliers"
+msgstr "2 Lieferanten"
+
+msgid "3 counters"
+msgstr "3 Zähler"
+
+msgid "3 groups"
+msgstr "3 Gruppen"
+
+msgid "32 of 214 variations match. A row a teammate changed after your run is skipped, never clobbered."
+msgstr "32 von 214 Variationen passen. Eine Zeile, die ein Kollege nach Ihrem Lauf geändert hat, wird übersprungen und nie überschrieben."
+
+msgid "4 lines"
+msgstr "4 Positionen"
+
+msgid "4 suppliers"
+msgstr "4 Lieferanten"
+
+msgid "A category you made yourself is never adopted or overwritten, and removing the generator leaves the pages as normal categories you own"
+msgstr "Eine selbst angelegte Kategorie wird nie übernommen oder überschrieben, und wenn Sie den Generator entfernen, bleiben die Seiten als ganz normale Kategorien in Ihrem Besitz"
+
+msgid "A cloud till bills every month, per register, forever — and keeps your sales somewhere else. This one runs inside your own WordPress, and every sale is an ordinary WooCommerce order."
+msgstr "Eine Cloud-Kasse rechnet jeden Monat ab, pro Kasse, für immer – und hält Ihre Verkäufe woanders. Diese läuft in Ihrem eigenen WordPress, und jeder Verkauf ist eine ganz normale WooCommerce-Bestellung."
+
+msgid "A counter price separate from your website price, plus a library of ready-made discount campaigns"
+msgstr "Ein Kassenpreis getrennt vom Preis Ihrer Website, dazu eine Bibliothek fertiger Rabattaktionen"
+
+msgid "A margin report is only as honest as the cost behind it. Purchase orders, part deliveries and freight all move that number, and a spreadsheet loses track of it by the second delivery."
+msgstr "Ein Margenbericht ist nur so ehrlich wie die Kosten dahinter. Bestellungen, Teillieferungen und Fracht verschieben diese Zahl, und eine Tabellenkalkulation verliert sie spätestens bei der zweiten Lieferung aus den Augen."
+
+msgid "A page for every combination worth ranking. Empty ones are skipped, so no thin page ever ships."
+msgstr "Eine Seite für jede Kombination, die ein Ranking wert ist. Leere werden übersprungen, damit nie eine dünne Seite live geht."
+
+msgid "A partial payment books the remainder to the customer’s account, with the balance, aging and reminders carried for you"
+msgstr "Eine Teilzahlung bucht den Rest auf das Kundenkonto – Saldo, Fälligkeiten und Erinnerungen werden für Sie mitgeführt"
+
+msgid "A physical counter that should not need a second system."
+msgstr "Ein Ladentisch, der kein zweites System brauchen sollte."
+
+msgid "A real category page for every attribute combination worth ranking"
+msgstr "Eine echte Kategorieseite für jede Attributkombination, die ein Ranking wert ist"
+
+msgid "AND"
+msgstr "UND"
+
+msgid "Action"
+msgstr "Aktion"
+
+msgid "Activate in WordPress"
+msgstr "In WordPress aktivieren"
+
+msgid "Add to cart"
+msgstr "In den Warenkorb"
+
+msgid "All six plugins, every Pro feature"
+msgstr "Alle sechs Plugins, jede Pro-Funktion"
+
+msgid "Already reversed"
+msgstr "Bereits storniert"
+
+msgid "Audience"
+msgstr "Zielgruppe"
+
+msgid "Automatic updates and priority support"
+msgstr "Automatische Updates und bevorzugter Support"
+
+msgid "Before a single value is saved, the run snapshots every field it is about to touch"
+msgstr "Bevor ein einziger Wert gespeichert wird, sichert der Lauf jedes Feld, das er anfassen wird"
+
+msgid "Blind count"
+msgstr "Blindzählung"
+
+msgid "Blue / M — edited by Ayşe"
+msgstr "Blau / M – von Ayşe bearbeitet"
+
+msgid "Blue / S"
+msgstr "Blau / S"
+
+msgid "Bought separately"
+msgstr "Einzeln gekauft"
+
+msgid "Build and bulk-edit variations without touching them one at a time."
+msgstr "Variationen anlegen und in Massen bearbeiten, ohne sie einzeln anzufassen."
+
+msgid "Buy once"
+msgstr "Einmal kaufen"
+
+msgid "Can I try the reporting before I buy?"
+msgstr "Kann ich die Auswertungen vor dem Kauf ausprobieren?"
+
+msgid "Cash 50.00 + Card 29.97"
+msgstr "Bar 50,00 + Karte 29,97"
+
+msgid "Cash register with opening float, cash-ins and expenses; close the day against a counted total"
+msgstr "Kasse mit Wechselgeldbestand, Einlagen und Ausgaben; schließen Sie den Tag gegen einen gezählten Bestand ab"
+
+msgid "Catalog Bulk Editor"
+msgstr "Katalog-Massenbearbeitung"
+
+msgid "Catalogues where one product means twenty rows."
+msgstr "Kataloge, in denen ein Produkt zwanzig Zeilen bedeutet."
+
+msgid "Catalogues with attributes people actually search by."
+msgstr "Kataloge mit Attributen, nach denen wirklich gesucht wird."
+
+msgid "Change price, cost, stock, tax, taxonomy and text across everything matching your filters, with an exact preview first"
+msgstr "Preis, Kosten, Bestand, Steuer, Taxonomie und Text über alles ändern, was Ihren Filtern entspricht – mit exakter Vorschau vorab"
+
+msgid "Changing four hundred variation prices by hand is a day of work and one wrong click from a disaster. The dangerous part is not making the edit — it is not being able to take it back."
+msgstr "Vierhundert Variationspreise von Hand zu ändern ist ein Tagewerk und einen Fehlklick von der Katastrophe entfernt. Gefährlich ist nicht die Änderung – gefährlich ist, sie nicht zurücknehmen zu können."
+
+msgid "Colour is Red"
+msgstr "Farbe ist Rot"
+
+msgid "Combinations with no products are skipped, so you never ship a thin page"
+msgstr "Kombinationen ohne Produkte werden übersprungen, damit Sie nie eine dünne Seite ausliefern"
+
+msgid "Cotton Tee — S"
+msgstr "Baumwollshirt – S"
+
+msgid "Count box by box across several passes, or book a delivery straight into stock with receiving mode"
+msgstr "Karton für Karton in mehreren Durchgängen zählen oder eine Lieferung im Wareneingangsmodus direkt in den Bestand buchen"
+
+msgid "Count your shelves and reconcile what you find against what WooCommerce thinks."
+msgstr "Zählen Sie Ihre Regale und gleichen Sie ab, was Sie finden, mit dem, was WooCommerce annimmt."
+
+msgid "Counted"
+msgstr "Gezählt"
+
+msgid "Counter price"
+msgstr "Kassenpreis"
+
+msgid "Customer groups with their own pricing, consistent across storefront, Store API, REST and GraphQL"
+msgstr "Kundengruppen mit eigenen Preisen – einheitlich im Shop, in der Store API, in REST und GraphQL"
+
+msgid "Customers collect several products into one request instead of sending a form per product"
+msgstr "Kunden fassen mehrere Produkte in einer Anfrage zusammen, statt pro Produkt ein Formular zu schicken"
+
+msgid "Diff"
+msgstr "Abweichung"
+
+msgid "Do I have to install all six?"
+msgstr "Muss ich alle sechs installieren?"
+
+msgid "Do I have to re-enter my suppliers and orders?"
+msgstr "Muss ich meine Lieferanten und Bestellungen neu erfassen?"
+
+msgid "Does anything leave my server?"
+msgstr "Verlässt irgendetwas meinen Server?"
+
+msgid "Dresses"
+msgstr "Kleider"
+
+msgid "Due 12 Sep"
+msgstr "Fällig 12. Sep"
+
+msgid "Each plugin activates itself"
+msgstr "Jedes Plugin aktiviert sich selbst"
+
+msgid "Each receipt re-blends the weighted-average cost, so margin is measured against what you really paid."
+msgstr "Jeder Wareneingang mischt die gleitenden Durchschnittskosten neu, damit die Marge an dem gemessen wird, was Sie wirklich bezahlt haben."
+
+msgid "Enter the key once. Every Suite plugin already installed activates itself from it, and so does the next one you install."
+msgstr "Schlüssel einmal eingeben. Jedes bereits installierte Suite-Plugin aktiviert sich damit selbst – und das nächste, das Sie installieren, ebenso."
+
+msgid "Enter the key. Nothing is re-installed and no data moves: the plugin you already use unlocks."
+msgstr "Schlüssel eingeben. Nichts wird neu installiert und keine Daten wandern: Das Plugin, das Sie ohnehin nutzen, wird freigeschaltet."
+
+msgid "Every apply keeps a restore point: browse the whole history and roll back to any of them, not just the last one"
+msgstr "Jede Übernahme legt einen Wiederherstellungspunkt an: die ganze Historie durchsehen und zu jedem Punkt zurückkehren, nicht nur zum letzten"
+
+msgid "Every one of them reads and writes WooCommerce’s own products, orders and stock. Nothing is copied into a second system, and nothing stops working if you switch one off."
+msgstr "Jedes von ihnen liest und schreibt WooCommerces eigene Produkte, Bestellungen und Bestände. Nichts wird in ein zweites System kopiert, und nichts hört auf zu funktionieren, wenn Sie eines abschalten."
+
+msgid "Every shop’s stock number drifts. The question is never whether it is wrong — it is by how much, on which shelf, and whether the correction can be undone when somebody counts the same box twice."
+msgstr "Der Bestand jedes Shops driftet. Die Frage ist nie, ob er falsch ist – sondern um wie viel, in welchem Regal, und ob sich die Korrektur zurücknehmen lässt, wenn jemand denselben Karton ein zweites Mal zählt."
+
+msgid "Exchange and return at the counter without doing the arithmetic by hand"
+msgstr "Umtausch und Rückgabe am Ladentisch, ohne die Rechnerei von Hand"
+
+msgid "Generated page"
+msgstr "Erzeugte Seite"
+
+msgid "Guest"
+msgstr "Gast"
+
+msgid "Hidden for guests"
+msgstr "Für Gäste verborgen"
+
+msgid "Hide only chosen categories or products, or everything except them, and whitelist the roles that always see prices"
+msgstr "Nur ausgewählte Kategorien oder Produkte verbergen – oder alles außer ihnen – und die Rollen freigeben, die Preise immer sehen"
+
+msgid "Hide prices from the public and take quote requests instead."
+msgstr "Preise vor der Öffentlichkeit verbergen und stattdessen Angebotsanfragen annehmen."
+
+msgid "How it works"
+msgstr "So funktioniert es"
+
+msgid "How many sites does one Suite key cover?"
+msgstr "Für wie viele Websites gilt ein Suite-Schlüssel?"
+
+msgid "How they fit together"
+msgstr "Wie sie zusammenspielen"
+
+msgid "I already bought one of them. What now?"
+msgstr "Ich habe eines davon schon gekauft. Was jetzt?"
+
+msgid "If a teammate edited a row after your run, undo skips exactly that row: nothing newer is ever lost"
+msgstr "Hat ein Kollege eine Zeile nach Ihrem Lauf bearbeitet, überspringt das Rückgängig genau diese Zeile: Neueres geht nie verloren"
+
+msgid "Install only what you need"
+msgstr "Nur installieren, was Sie brauchen"
+
+msgid "Item"
+msgstr "Artikel"
+
+msgid "Let staff count without admin access, see who counted what, and require approval before anything touches live stock"
+msgstr "Personal ohne Admin-Zugang zählen lassen, sehen, wer was gezählt hat, und eine Freigabe verlangen, bevor irgendetwas den Live-Bestand berührt"
+
+msgid "Linen Shirt — L"
+msgstr "Leinenhemd – L"
+
+msgid "Linen Shirt — M"
+msgstr "Leinenhemd – M"
+
+msgid "Margin < 30%"
+msgstr "Marge < 30 %"
+
+msgid "Market group"
+msgstr "Marktgruppe"
+
+msgid "New"
+msgstr "Neu"
+
+msgid "No. Install what you need today; the licence already covers the rest, so adding one later costs nothing and needs no new key."
+msgstr "Nein. Installieren Sie heute, was Sie brauchen; die Lizenz deckt den Rest bereits ab, ein späteres Hinzufügen kostet nichts und braucht keinen neuen Schlüssel."
+
+msgid "No. Pro unlocks on top of the plugin you are already using: the same suppliers, the same purchase orders, the same history."
+msgstr "Nein. Pro schaltet sich über dem Plugin frei, das Sie bereits nutzen: dieselben Lieferanten, dieselben Bestellungen, dieselbe Historie."
+
+msgid "No. Suppliers, orders, costs and receipts stay in your own database. The single exception is the licence check itself."
+msgstr "Nein. Lieferanten, Bestellungen, Kosten und Wareneingänge bleiben in Ihrer eigenen Datenbank. Die einzige Ausnahme ist die Lizenzprüfung selbst."
+
+msgid "Nothing is deleted and nothing is taken away from your data. The Pro features lock and the free plugins keep running, exactly as they do today."
+msgstr "Nichts wird gelöscht und Ihren Daten nichts weggenommen. Die Pro-Funktionen sperren sich, die kostenlosen Plugins laufen weiter – genau wie heute."
+
+msgid "Nothing touches live stock until you apply — and the apply writes a restore point first."
+msgstr "Bis Sie übernehmen, wird der Live-Bestand nicht angefasst – und die Übernahme schreibt vorher einen Wiederherstellungspunkt."
+
+msgid "Now"
+msgstr "Jetzt"
+
+msgid "On sale"
+msgstr "Im Angebot"
+
+msgid "One catalogue, four audiences — consistent on the storefront, the Store API, REST and GraphQL."
+msgstr "Ein Katalog, vier Zielgruppen – einheitlich im Shop, in der Store API, in REST und GraphQL."
+
+msgid "One checkout for the whole Suite, not six."
+msgstr "Ein Bezahlvorgang für die ganze Suite, nicht sechs."
+
+msgid "One key arrives"
+msgstr "Ein Schlüssel kommt an"
+
+msgid "One key does all of it"
+msgstr "Ein Schlüssel für alles"
+
+msgid "One licence key activates them all"
+msgstr "Ein Lizenzschlüssel aktiviert sie alle"
+
+msgid "One sale, two tenders, each recorded separately — and it lands as an ordinary WooCommerce order."
+msgstr "Ein Verkauf, zwei Zahlarten, jede einzeln erfasst – und am Ende steht eine ganz normale WooCommerce-Bestellung."
+
+msgid "One shop, one back office, one key"
+msgstr "Ein Laden, ein Backoffice, ein Schlüssel"
+
+msgid "One, five or twenty sites — every plan carries every Pro feature."
+msgstr "Eine, fünf oder zwanzig Websites – jeder Plan enthält jede Pro-Funktion."
+
+msgid "Open (ordered or part-received)"
+msgstr "Offen (bestellt oder teilweise geliefert)"
+
+msgid "Order from suppliers, receive the goods, and know what each item really cost."
+msgstr "Bei Lieferanten bestellen, Ware annehmen und wissen, was jeder Artikel wirklich gekostet hat."
+
+msgid "Paste it into any Suite plugin. The others pick it up on their own."
+msgstr "Fügen Sie ihn in ein beliebiges Suite-Plugin ein. Die anderen übernehmen ihn von selbst."
+
+msgid "Pick your licence"
+msgstr "Lizenz wählen"
+
+msgid "Price straight from cost and a target margin with charm endings, then save the recipe and re-run it"
+msgstr "Direkt aus Kosten und Zielmarge bepreisen, mit runden Preisenden, dann das Rezept speichern und erneut ausführen"
+
+msgid "Product page — who sees what"
+msgstr "Produktseite – wer sieht was"
+
+msgid "Products"
+msgstr "Produkte"
+
+msgid "Products added to the Suite later included"
+msgstr "Später zur Suite hinzugefügte Produkte inbegriffen"
+
+msgid "Products flow in on their own: add a new colour and its page appears, filled and indexable"
+msgstr "Produkte fließen von selbst ein: Neue Farbe anlegen, und ihre Seite erscheint – gefüllt und indexierbar"
+
+msgid "Purchase order PO-1042 — Anadolu Tekstil"
+msgstr "Bestellung PO-1042 – Anadolu Tekstil"
+
+msgid "Questions about the Suite"
+msgstr "Fragen zur Suite"
+
+msgid "Quotes expire on the date you set, with a reminder 48 hours before, so no deal dies of silence"
+msgstr "Angebote laufen zum gesetzten Datum ab, mit einer Erinnerung 48 Stunden vorher – so stirbt kein Geschäft an Schweigen"
+
+msgid "Quotes on"
+msgstr "Angebote an"
+
+msgid "Receive a delivery with your phone camera: no scanner, no app, and no frame ever leaves the device"
+msgstr "Eine Lieferung mit der Handykamera annehmen: kein Scanner, keine App, und kein Bild verlässt je das Gerät"
+
+msgid "Red / M"
+msgstr "Rot / M"
+
+msgid "Red / S"
+msgstr "Rot / S"
+
+msgid "Red Dresses"
+msgstr "Rote Kleider"
+
+msgid "Red Midi Dresses"
+msgstr "Rote Midikleider"
+
+msgid "Red Summer Dresses"
+msgstr "Rote Sommerkleider"
+
+msgid "Red XL Dresses"
+msgstr "Rote Kleider in XL"
+
+msgid "Request a quote"
+msgstr "Angebot anfordern"
+
+msgid "Retail customer"
+msgstr "Endkunde"
+
+msgid "Rule → generated pages"
+msgstr "Regel → erzeugte Seiten"
+
+msgid "Scan a product at the shelf, see the live per-variant breakdown, and fix a wrong quantity on the spot — audit-logged"
+msgstr "Ein Produkt am Regal scannen, die Aufschlüsselung je Variante live sehen und eine falsche Menge sofort korrigieren – protokolliert"
+
+msgid "Scanning"
+msgstr "Scannen"
+
+msgid "See the full page"
+msgstr "Ganze Seite ansehen"
+
+msgid "See what is still outstanding per product across every open order, so you never re-buy something already on a truck"
+msgstr "Sehen, was je Produkt über alle offenen Bestellungen noch aussteht, damit Sie nie etwas nachbestellen, das längst unterwegs ist"
+
+msgid "Sees"
+msgstr "Sieht"
+
+msgid "Sell at the counter on the same products, stock and orders as your shop."
+msgstr "Am Ladentisch verkaufen – mit denselben Produkten, Beständen und Bestellungen wie Ihr Shop."
+
+msgid "Set line prices in WooCommerce’s own editor, pick an expiry and send — the customer accepts from a secure link and it becomes a payable order"
+msgstr "Positionspreise im WooCommerce-Editor setzen, Ablaufdatum wählen und senden – der Kunde nimmt über einen sicheren Link an, und daraus wird eine zahlbare Bestellung"
+
+msgid "Settle one sale with several tenders, each recorded separately instead of forced into a single box"
+msgstr "Einen Verkauf mit mehreren Zahlarten abschließen, jede einzeln erfasst statt in eine Schublade gezwängt"
+
+msgid "Shoppers do not search “dresses”. They search “red xl dress” and “beige summer dress”. Those long-tail queries convert — and building a page for each of them by hand is impossible."
+msgstr "Käufer suchen nicht nach „Kleidern“. Sie suchen nach „rotes XL-Kleid“ und „beiges Sommerkleid“. Diese Long-Tail-Suchen konvertieren – und für jede von Hand eine Seite zu bauen, ist unmöglich."
+
+msgid "Shops that buy to resell and need a cost they can defend."
+msgstr "Läden, die zum Wiederverkauf einkaufen und Kosten brauchen, die sie belegen können."
+
+msgid "Shops whose stock number has stopped matching the shelf."
+msgstr "Läden, deren Bestandszahl nicht mehr zum Regal passt."
+
+msgid "Single-site prices. The 5-site and 20-site tiers of each plugin work the same way — ask and we will quote the Suite at your tier."
+msgstr "Preise für eine Website. Die Stufen für 5 und 20 Websites funktionieren bei jedem Plugin genauso – fragen Sie an, wir machen Ihnen ein Angebot für die Suite in Ihrer Stufe."
+
+msgid "Six plugins that already know your WooCommerce data, for %s a year."
+msgstr "Sechs Plugins, die Ihre WooCommerce-Daten schon kennen, für %s im Jahr."
+
+msgid "Six plugins. One licence key."
+msgstr "Sechs Plugins. Ein Lizenzschlüssel."
+
+msgid "Six separate plugins. Install the ones you need, when you need them — the licence already covers all of them."
+msgstr "Sechs eigenständige Plugins. Installieren Sie die, die Sie brauchen, wenn Sie sie brauchen – die Lizenz deckt bereits alle ab."
+
+msgid "Some catalogues should not show one price to everyone — trade pricing, project work, anything negotiated. The difficulty is doing it without breaking the shop for the customers who should see a price."
+msgstr "Manche Kataloge sollten nicht jedem denselben Preis zeigen – Händlerpreise, Projektgeschäft, alles Verhandelte. Schwierig ist, das zu tun, ohne den Shop für die Kunden zu zerstören, die einen Preis sehen sollen."
+
+msgid "Stock Pulse: total units and value, what is selling, what is about to run out, and what has sat still for months"
+msgstr "Stock Pulse: Gesamtmenge und -wert, was sich verkauft, was gleich ausgeht und was seit Monaten liegt"
+
+msgid "Stock value at cost, spend by supplier and the value still on order — numbers you would otherwise rebuild by hand"
+msgstr "Bestandswert zu Kosten, Ausgaben je Lieferant und der Wert, der noch in Bestellung ist – Zahlen, die Sie sonst von Hand zusammentragen"
+
+msgid "Stocktake — Session #48"
+msgstr "Stocktake – Sitzung Nr. 48"
+
+msgid "Store Suite"
+msgstr "Store Suite"
+
+msgid "System"
+msgstr "System"
+
+msgid "That receipt has already been reversed — its stock went back at the time. The reversal is the row above it in the history."
+msgstr "Dieser Wareneingang wurde bereits storniert – sein Bestand ging damals zurück. Die Stornierung ist die Zeile direkt darüber in der Historie."
+
+msgid "The %s tier is one site, the same as each plugin’s single-site tier. Larger tiers exist; ask and we will quote them."
+msgstr "Die Stufe %s gilt für eine Website, genau wie die Einzelplatz-Stufe jedes Plugins. Größere Stufen gibt es; fragen Sie an, wir machen Ihnen ein Angebot."
+
+msgid "The Pro screens appear"
+msgstr "Die Pro-Bildschirme erscheinen"
+
+msgid "The arithmetic"
+msgstr "Die Rechnung"
+
+msgid "The back office of a real shop is not one job. Counting, purchasing, the till, variations, categories and quotes are six of them, and every Eren Labs plugin does exactly one. The Suite is all six for less than half the price of four."
+msgstr "Das Backoffice eines echten Ladens ist nicht eine Aufgabe. Zählen, Einkauf, Kasse, Variationen, Kategorien und Angebote sind sechs davon, und jedes Eren-Labs-Plugin erledigt genau eine. Die Suite bringt alle sechs für weniger als den halben Preis von vieren."
+
+msgid "The cost already written to your products stays written — it lives in WooCommerce, not in the plugin. New receipts simply stop recalculating it until the licence is active again."
+msgstr "Die bereits auf Ihre Produkte geschriebenen Kosten bleiben geschrieben – sie liegen in WooCommerce, nicht im Plugin. Neue Wareneingänge berechnen sie schlicht nicht mehr neu, bis die Lizenz wieder aktiv ist."
+
+msgid "The free build already shows you the reorder list and your full receipt history, which is the data the Pro reports summarise. If it does not do what this page says, tell us within 14 days and you get a full refund."
+msgstr "Die kostenlose Version zeigt Ihnen bereits die Nachbestellliste und Ihre vollständige Wareneingangshistorie – genau die Daten, die die Pro-Berichte zusammenfassen. Tut sie nicht, was auf dieser Seite steht, sagen Sie es uns binnen 14 Tagen und Sie bekommen alles zurück."
+
+msgid "The numbers you would otherwise rebuild in a spreadsheet"
+msgstr "Die Zahlen, die Sie sonst in einer Tabelle nachbauen"
+
+msgid "The same licence key covers every product in the bundle."
+msgstr "Derselbe Lizenzschlüssel deckt jedes Produkt im Bundle ab."
+
+msgid "The template composer shows a live example and the exact page count before you commit"
+msgstr "Der Vorlagen-Editor zeigt ein Live-Beispiel und die genaue Seitenzahl, bevor Sie sich festlegen"
+
+msgid "They are six separate plugins, not one big one. Activate the rest the day you need them — the licence already covers them."
+msgstr "Es sind sechs eigenständige Plugins, nicht ein großes. Aktivieren Sie den Rest an dem Tag, an dem Sie ihn brauchen – die Lizenz deckt ihn bereits ab."
+
+msgid "They run on your own shop data"
+msgstr "Sie laufen auf Ihren eigenen Shop-Daten"
+
+msgid "Till — Register 1"
+msgstr "Kasse – Kasse 1"
+
+msgid "Trade, B2B, and anything priced per deal."
+msgstr "Handel, B2B und alles, was pro Geschäft bepreist wird."
+
+msgid "Turn one category into hundreds of self-updating landing pages."
+msgstr "Aus einer Kategorie hunderte sich selbst aktualisierende Landingpages machen."
+
+msgid "Turn the reorder list into draft purchase orders in one click, grouped by supplier"
+msgstr "Die Nachbestellliste mit einem Klick in Bestellentwürfe verwandeln, nach Lieferant gruppiert"
+
+msgid "Type is Dress"
+msgstr "Typ ist Kleid"
+
+msgid "Undo restores a field only if its current value still matches what the run wrote — verified with a hash"
+msgstr "Rückgängig stellt ein Feld nur wieder her, wenn sein aktueller Wert noch dem entspricht, was der Lauf geschrieben hat – per Hash geprüft"
+
+msgid "Upgrading takes a minute"
+msgstr "Das Upgrade dauert eine Minute"
+
+msgid "Variation"
+msgstr "Variation"
+
+msgid "Walk-in"
+msgstr "Laufkundschaft"
+
+msgid "Weighted-average cost"
+msgstr "Gleitende Durchschnittskosten"
+
+msgid "Weighted-average cost that blends what you already hold with what just arrived — the number an honest margin needs"
+msgstr "Gleitende Durchschnittskosten, die den vorhandenen Bestand mit dem gerade Eingetroffenen mischen – die Zahl, die eine ehrliche Marge braucht"
+
+msgid "Weighted-average costing, the purchasing dashboard, the reports and the inbound table join the same menu."
+msgstr "Die gleitende Durchschnittskalkulation, das Einkaufs-Dashboard, die Berichte und die Eingangstabelle kommen in dasselbe Menü."
+
+msgid "What happens to weighted-average cost if the licence lapses?"
+msgstr "Was passiert mit den gleitenden Durchschnittskosten, wenn die Lizenz ausläuft?"
+
+msgid "What happens when the licence expires?"
+msgstr "Was passiert, wenn die Lizenz abläuft?"
+
+msgid "What you get"
+msgstr "Was Sie bekommen"
+
+msgid "Wholesale group"
+msgstr "Großhandelsgruppe"
+
+msgid "Will products added to the Suite later be included?"
+msgstr "Sind später zur Suite hinzugefügte Produkte enthalten?"
+
+msgid "Wool Scarf"
+msgstr "Wollschal"
+
+msgid "Write to us before you buy the Suite and we will sort out what you already paid — the bundle checkout on its own cannot see your existing licence."
+msgstr "Schreiben Sie uns vor dem Kauf der Suite, dann verrechnen wir, was Sie schon bezahlt haben – der Bundle-Bezahlvorgang allein sieht Ihre bestehende Lizenz nicht."
+
+msgid "Yes. The bundle is sold as a membership, so a plugin added to it after you buy becomes available to you at no extra cost."
+msgstr "Ja. Das Bundle wird als Mitgliedschaft verkauft; ein Plugin, das nach Ihrem Kauf hinzukommt, steht Ihnen ohne Aufpreis zur Verfügung."
+
+msgid "You keep"
+msgstr "Sie sparen"
+
+msgid "Zone A"
+msgstr "Zone A"
+
+msgid "indexable"
+msgstr "indexierbar"
+
+msgid "per year, one site"
+msgstr "pro Jahr, eine Website"
+
+msgid "short %1$s − default order quantity %2$s"
+msgstr "fehlend %1$s − Standard-Bestellmenge %2$s"
+
+msgid "skipped"
+msgstr "übersprungen"
+
+msgid "updated on receipt"
+msgstr "beim Wareneingang aktualisiert"
+
+msgid "•••••"
+msgstr "•••••"
+
+msgid "You have booked %d deliveries into stock with PurchaseDesk."
+msgstr "Sie haben mit PurchaseDesk %d Lieferungen in den Bestand gebucht."
+
+msgid "If it has earned its place in your buying routine, a quick review on WordPress.org would help us a lot. Thank you!"
+msgstr "Wenn es sich seinen Platz in Ihrem Einkauf verdient hat, hilft uns eine kurze Bewertung auf WordPress.org sehr. Danke!"
+
+msgid "⭐ Leave a review"
+msgstr "⭐ Bewertung abgeben"
+
+msgid "Maybe later"
+msgstr "Vielleicht später"
+
+msgid "Don&#8217;t ask again"
+msgstr "Nicht mehr fragen"
+
+msgid "Best for"
+msgstr "Ideal für"
