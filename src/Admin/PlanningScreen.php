@@ -37,16 +37,20 @@ final class PlanningScreen {
 		$suppliers = Suppliers::all();
 
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only list controls on a capability-gated screen.
-		$search    = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
-		$f_sup     = isset( $_GET['supplier'] ) ? absint( wp_unslash( $_GET['supplier'] ) ) : 0;
-		$unplanned = isset( $_GET['unplanned'] ) && '1' === sanitize_key( wp_unslash( $_GET['unplanned'] ) );
-		$paged     = isset( $_GET['paged'] ) ? max( 1, absint( wp_unslash( $_GET['paged'] ) ) ) : 1;
+		// unsupplied: the dashboard's set-up panel counts products with nobody to
+		// buy them from, and a count with no way to reach its rows is a dead end.
+		$search     = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
+		$f_sup      = isset( $_GET['supplier'] ) ? absint( wp_unslash( $_GET['supplier'] ) ) : 0;
+		$unplanned  = isset( $_GET['unplanned'] ) && '1' === sanitize_key( wp_unslash( $_GET['unplanned'] ) );
+		$unsupplied = isset( $_GET['unsupplied'] ) && '1' === sanitize_key( wp_unslash( $_GET['unsupplied'] ) );
+		$paged      = isset( $_GET['paged'] ) ? max( 1, absint( wp_unslash( $_GET['paged'] ) ) ) : 1;
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
 		$filters = array(
 			'search'      => $search,
 			'supplier_id' => $f_sup,
 			'unplanned'   => $unplanned,
+			'unsupplied'  => $unsupplied,
 		);
 
 		$total = Planning::count( $filters );
@@ -89,9 +93,9 @@ final class PlanningScreen {
 		// supplier SKU are edited per row. The old wording promised cost in bulk.
 		echo '<p class="description">' . esc_html__( 'Set reorder points, order quantities and suppliers for a whole page at once, and edit each product\'s cost and supplier SKU on its own row. This is the same data as the product screen.', 'purchasedesk-for-woocommerce' ) . '</p>';
 
-		$this->unplanned_hint( $unplanned );
-		$this->filters( $search, $f_sup, $unplanned, $suppliers );
-		$this->pager( $total, $paged, $pages, $search, $f_sup, $unplanned );
+		$this->unplanned_hint( $unplanned || $unsupplied );
+		$this->filters( $filters, $suppliers );
+		$this->pager( $total, $paged, $pages, $filters );
 
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		wp_nonce_field( $this->core->nonce_action( 'save_planning' ) );
@@ -110,7 +114,7 @@ final class PlanningScreen {
 
 		echo '</form>';
 
-		$this->pager( $total, $paged, $pages, $search, $f_sup, $unplanned );
+		$this->pager( $total, $paged, $pages, $filters );
 		echo '</div>';
 	}
 
@@ -161,14 +165,28 @@ final class PlanningScreen {
 		echo '</p></div>';
 	}
 
-	/** @param \WP_Post[] $suppliers */
-	private function filters( string $search, int $f_sup, bool $unplanned, array $suppliers ): void {
+	/**
+	 * @param array $filters   The set the query above was built from.
+	 * @param \WP_Post[] $suppliers
+	 */
+	private function filters( array $filters, array $suppliers ): void {
+		$search     = (string) $filters['search'];
+		$f_sup      = (int) $filters['supplier_id'];
+		$unplanned  = ! empty( $filters['unplanned'] );
+		$unsupplied = ! empty( $filters['unsupplied'] );
+
 		echo '<form method="get" class="pdwc-filters">';
 		printf( '<input type="hidden" name="page" value="%s" />', esc_attr( $this->core->slug() ) );
 		echo '<input type="hidden" name="view" value="planning" />';
 
+		// A GET form posts only its own fields: without these the Filter button
+		// silently widens the view the merchant arrived on.
 		if ( $unplanned ) {
 			echo '<input type="hidden" name="unplanned" value="1" />';
+		}
+
+		if ( $unsupplied ) {
+			echo '<input type="hidden" name="unsupplied" value="1" />';
 		}
 
 		printf(
@@ -195,7 +213,7 @@ final class PlanningScreen {
 
 		printf( '<button type="submit" class="button">%s</button>', esc_html__( 'Filter', 'purchasedesk-for-woocommerce' ) );
 
-		if ( '' !== $search || $f_sup || $unplanned ) {
+		if ( '' !== $search || $f_sup || $unplanned || $unsupplied ) {
 			printf(
 				' <a href="%s" class="button-link">%s</a>',
 				esc_url( $this->url( array() ) ),
@@ -339,7 +357,8 @@ final class PlanningScreen {
 		echo '</tbody></table>';
 	}
 
-	private function pager( int $total, int $paged, int $pages, string $search, int $f_sup, bool $unplanned ): void {
+	/** @param array $filters The set the query above was built from. */
+	private function pager( int $total, int $paged, int $pages, array $filters ): void {
 		echo '<div class="tablenav"><div class="tablenav-pages">';
 
 		printf(
@@ -357,9 +376,10 @@ final class PlanningScreen {
 			$base = $this->url(
 				array_filter(
 					array(
-						's'         => $search,
-						'supplier'  => $f_sup,
-						'unplanned' => $unplanned ? '1' : '',
+						's'          => (string) $filters['search'],
+						'supplier'   => (int) $filters['supplier_id'],
+						'unplanned'  => empty( $filters['unplanned'] ) ? '' : '1',
+						'unsupplied' => empty( $filters['unsupplied'] ) ? '' : '1',
 					)
 				)
 			);

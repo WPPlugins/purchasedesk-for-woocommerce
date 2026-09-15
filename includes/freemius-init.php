@@ -85,13 +85,31 @@ if ( ! function_exists( 'purchasedesk_fs' ) ) {
 			)
 		);
 
-		// The SDK's pricing app is English-only; we ship our own localized
-		// Upgrade page and only borrow the SDK's checkout route.
+		// Menu policy: the SDK's pricing app is English-only, so we ship our own
+		// localized Upgrade page and only borrow the SDK's checkout route; and
+		// the direct-support Contact page is part of the paid offering — free
+		// users get the community forum through Help & FAQ. The five sibling
+		// plugins have gated 'contact' this way since they started selling;
+		// this one shipped without the branch, so its free build offered a
+		// paid-tier support channel the plugin does not staff.
 		$purchasedesk_fs->add_filter(
 			'is_submenu_visible',
 			static function ( $visible, $id ) {
 				if ( 'pricing' === $id ) {
 					return false;
+				}
+
+				if ( 'contact' === $id ) {
+					// Asked through our OWN filter, never the licensing SDK's
+					// entitlement API. This file ships inside the free zip, and
+					// assert-free-clean check 2 rejects every premium-detection
+					// call it finds in there -- by name, and it greps raw bytes,
+					// so a comment naming one fails the build exactly as the call
+					// would. That is why this note spells none of them out.
+					// The free build therefore has no answer to give and the page
+					// is not offered; the premium loader, which the free zip does
+					// not contain, is what supplies one.
+					return (bool) apply_filters( 'purchasedesk_paid_support', false );
 				}
 
 				return $visible;
@@ -104,6 +122,23 @@ if ( ! function_exists( 'purchasedesk_fs' ) ) {
 	}
 
 	purchasedesk_fs();
+
+	// Where Help & FAQ's support button goes. Free is the wp.org forum (the
+	// screen's own default); a licensed build swaps in the in-admin contact
+	// form, so nothing under src/ has to know the SDK exists. Entitlement comes
+	// through the same filter the Contact submenu asks, and for the same reason.
+	add_filter(
+		'purchasedesk_support_url',
+		static function ( $url ) {
+			if ( ! apply_filters( 'purchasedesk_paid_support', false ) ) {
+				return $url;
+			}
+
+			$fs = purchasedesk_fs();
+
+			return ( $fs && method_exists( $fs, 'contact_url' ) ) ? (string) $fs->contact_url() : $url;
+		}
+	);
 
 	// Point the in-plugin Upgrade CTA at the real CHECKOUT once the SDK is live.
 	//

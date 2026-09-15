@@ -577,3 +577,282 @@ a.pdwc-tile:focus {
 	padding-left: 4px;
 	line-height: 1.6;
 }
+
+/* --- pipeline ----------------------------------------------------------- */
+
+/* One bar, and only the three states a buyer can still act on. The widths are
+   flex-grow values printed from the counts, so the shape IS the data rather
+   than three decorative thirds. */
+.pdwc-wrap .pdwc-pipe {
+	margin: 1.2em 0;
+}
+
+.pdwc-pipe-bar {
+	display: flex;
+	height: 10px;
+	margin: 2px 0 12px;
+	background: #f0f0f1;
+	border-radius: 5px;
+	overflow: hidden;
+}
+
+/* One order among two hundred is still a segment, not a hairline. */
+.pdwc-pipe-seg {
+	display: block;
+	min-width: 6px;
+}
+
+.pdwc-pipe-seg--draft {
+	background: #c3c4c7;
+}
+
+.pdwc-pipe-seg--ordered {
+	background: #2271b1;
+}
+
+.pdwc-pipe-seg--partial {
+	background: #b26200;
+}
+
+.pdwc-pipe-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 22px;
+	margin: 0;
+}
+
+.pdwc-pipe-legend li {
+	margin: 0;
+}
+
+.pdwc-pipe-legend a {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	color: inherit;
+	text-decoration: none;
+}
+
+.pdwc-pipe-legend a:hover strong,
+.pdwc-pipe-legend a:focus strong {
+	color: var( --pdwc-accent );
+}
+
+.pdwc-dot {
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: #c3c4c7;
+}
+
+.pdwc-dot--draft {
+	background: #c3c4c7;
+}
+
+.pdwc-dot--ordered {
+	background: #2271b1;
+}
+
+.pdwc-dot--partial {
+	background: #b26200;
+}
+
+/* Finished and abandoned orders: history, stated as a line rather than given a
+   share of a bar they would swamp within a month. */
+.pdwc-pipe-foot {
+	margin: 12px 0 4px;
+	font-size: 12px;
+	color: var( --pdwc-muted );
+}
+
+.pdwc-pipe-foot a {
+	color: inherit;
+}
+
+/* A panel's own caption — one line of context its rows cannot give. */
+.pdwc-panel-note {
+	margin: 0 0 8px;
+}
+
+/* The date column in the arrivals panel: narrow, and never broken mid-date. */
+.pdwc-mini td.pdwc-when {
+	width: 5.5em;
+	white-space: nowrap;
+	font-weight: 600;
+}
+
+/* --- set-up gaps -------------------------------------------------------- */
+
+/* Full width under the two columns, but not full SCREEN width: these are
+   sentences, and a sentence 1800px wide is not read. */
+.pdwc-wrap .pdwc-gaps {
+	max-width: 62em;
+}
+
+.pdwc-wrap .pdwc-gaps ul {
+	margin: 0 0 10px;
+	padding-left: 1.4em;
+	list-style: disc;
+}
+
+.pdwc-wrap .pdwc-gaps li {
+	margin: 0 0 6px;
+	line-height: 1.6;
+}
+
+/* --- help & FAQ --------------------------------------------------------- */
+
+/* Answers on the left, the things you do about them on the right. Not the
+   50/50 the dashboard uses: these are sentences, and a two-column split makes
+   the reading column too narrow to read. */
+.pdwc-help-cols {
+	display: grid;
+	grid-template-columns: minmax( 0, 2fr ) minmax( 0, 1fr );
+	gap: 20px;
+	margin: 1.2em 0;
+	align-items: start;
+}
+
+@media screen and ( max-width: 1100px ) {
+	.pdwc-help-cols {
+		grid-template-columns: 1fr;
+	}
+}
+
+.pdwc-help-intro {
+	max-width: 58em;
+	margin: 0.6em 0 0;
+	font-size: 14px;
+}
+
+.pdwc-help-section {
+	display: flex;
+	align-items: baseline;
+	gap: 0.6em;
+	margin: 1.6em 0 0.6em;
+	font-size: 15px;
+}
+
+.pdwc-help-section:first-child {
+	margin-top: 0.8em;
+}
+
+.pdwc-help-count {
+	padding: 1px 8px;
+	border-radius: 10px;
+	background: #f0f0f1;
+	font-size: 11px;
+	font-weight: 400;
+	color: #646970;
+}
+
+/* Native <details>, no JavaScript: the screen has to work on the day the rest
+   of the site does not, which is the day somebody opens it. */
+.pdwc-faq {
+	margin-bottom: 6px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+}
+
+.pdwc-faq > summary {
+	padding: 11px 14px;
+	font-weight: 600;
+	cursor: pointer;
+	list-style: none;
+}
+
+/* The default marker sits outside the padding and clips at the border radius;
+   this one is drawn inside the row and rotates with the state. */
+.pdwc-faq > summary::-webkit-details-marker {
+	display: none;
+}
+
+.pdwc-faq > summary::before {
+	content: "";
+	display: inline-block;
+	width: 0;
+	height: 0;
+	margin-right: 10px;
+	border-top: 5px solid transparent;
+	border-bottom: 5px solid transparent;
+	border-left: 6px solid #646970;
+	vertical-align: middle;
+	transition: transform 0.15s ease;
+}
+
+.pdwc-faq[open] > summary::before {
+	transform: rotate( 90deg );
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+	.pdwc-faq > summary::before {
+		transition: none;
+	}
+}
+
+.pdwc-faq > summary:hover,
+.pdwc-faq[open] > summary {
+	color: #2271b1;
+}
+
+.pdwc-faq-answer {
+	padding: 0 14px 12px 30px;
+	max-width: 62em;
+}
+
+.pdwc-faq-answer p {
+	margin: 0 0 0.8em;
+	line-height: 1.7;
+}
+
+.pdwc-faq-answer p:last-child {
+	margin-bottom: 0;
+}
+
+/* RTL: the marker and the answer indent both belong on the other side. */
+.rtl .pdwc-faq > summary::before {
+	margin-right: 0;
+	margin-left: 10px;
+	border-left: 0;
+	border-right: 6px solid #646970;
+}
+
+.rtl .pdwc-faq[open] > summary::before {
+	transform: rotate( -90deg );
+}
+
+.rtl .pdwc-faq-answer {
+	padding-left: 14px;
+	padding-right: 30px;
+}
+
+.pdwc-help-card ul.pdwc-help-links {
+	margin: 0 0 8px;
+}
+
+.pdwc-help-links li {
+	margin: 0;
+	padding: 6px 0;
+	border-top: 1px solid #f0f0f1;
+}
+
+.pdwc-help-links li:first-child {
+	border-top: 0;
+}
+
+.pdwc-help-links a {
+	text-decoration: none;
+}
+
+/* Monospace and full width: this block is meant to be selected and pasted, so
+   it must show where its own lines end. */
+.pdwc-help-snapshot {
+	width: 100%;
+	font-family: Consolas, Monaco, monospace;
+	font-size: 11px;
+	line-height: 1.6;
+	white-space: pre;
+	overflow-x: auto;
+}

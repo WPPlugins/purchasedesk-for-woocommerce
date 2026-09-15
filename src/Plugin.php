@@ -10,6 +10,7 @@ namespace ErenLabs\PurchaseDesk;
 
 use ErenLabs\PurchaseDesk\Admin\Actions;
 use ErenLabs\PurchaseDesk\Admin\Dashboard;
+use ErenLabs\PurchaseDesk\Admin\HelpPage;
 use ErenLabs\PurchaseDesk\Admin\ImportScreen;
 use ErenLabs\PurchaseDesk\Admin\PlanningScreen;
 use ErenLabs\PurchaseDesk\Admin\Screens;
@@ -172,6 +173,17 @@ final class Plugin {
 			''
 		);
 
+		// Ships in BOTH builds: it deflects support for both, and the free build
+		// is the one whose support arrives on a public forum.
+		add_submenu_page(
+			$slug,
+			__( 'Help & FAQ', 'purchasedesk-for-woocommerce' ),
+			__( 'Help & FAQ', 'purchasedesk-for-woocommerce' ),
+			$this->cap(),
+			'admin.php?page=' . $slug . '&view=help',
+			''
+		);
+
 		// Pro modules (Reports, …) add their own submenus here via this action —
 		// so the free build carries no entry for a screen it does not ship.
 		do_action( 'purchasedesk_admin_menu', $slug, $this->cap() );
@@ -297,6 +309,9 @@ final class Plugin {
 				break;
 			case 'settings':
 				$screens->settings();
+				break;
+			case 'help':
+				( new HelpPage( $this->core ) )->render();
 				break;
 			case 'upgrade':
 				$screens->upgrade();

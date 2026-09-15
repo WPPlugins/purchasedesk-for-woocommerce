@@ -14,6 +14,7 @@ namespace ErenLabs\PurchaseDesk\Admin;
 use ErenLabs\PurchaseDesk\Data\Catalog;
 use ErenLabs\PurchaseDesk\Data\Export;
 use ErenLabs\PurchaseDesk\Data\Import;
+use ErenLabs\PurchaseDesk\Data\Insights;
 use ErenLabs\PurchaseDesk\Data\Orders;
 use ErenLabs\PurchaseDesk\Data\Reorder;
 use ErenLabs\PurchaseDesk\Data\Suppliers;
@@ -518,6 +519,15 @@ final class Actions {
 
 		set_transient( $this->core->id( 'planning_saved_' ) . get_current_user_id(), $touched, MINUTE_IN_SECONDS );
 
+		// Both dashboard caches are derived from exactly the fields this screen
+		// writes. The importer already flushed the reorder count after the same
+		// write; the grid never did, so a merchant who set fifty reorder points
+		// here went back to a dashboard still counting them as unset.
+		if ( $touched > 0 ) {
+			Reorder::flush_count();
+			Insights::flush_gaps();
+		}
+
 		$this->back( array( 'view' => 'planning' ), 'planning_saved' );
 	}
 
@@ -867,9 +877,25 @@ final class Actions {
 		}
 
 		$product = wc_get_product( $product_id );
-		$cost    = \ErenLabs\PurchaseDesk\Vendor\Hakki\WooCore\Ecosystem\Cost::get( $product );
 
-		Orders::add_line(
+		// A variable PARENT holds no stock of its own, so Orders::add_line()
+		// refuses it and returns 0. The picker cannot offer one -- Catalog::row()
+		// drops it -- but Catalog::resolve() still reaches one when the parent's
+		// OWN sku is an exact hit, which is what a buyer types when the parent is
+		// the thing printed on the shelf label.
+		if ( $product instanceof \WC_Product && $product->is_type( 'variable' ) ) {
+			$this->back(
+				array(
+					'view' => 'order',
+					'id'   => $order_id,
+				),
+				'pick_variation'
+			);
+		}
+
+		$cost = \ErenLabs\PurchaseDesk\Vendor\Hakki\WooCore\Ecosystem\Cost::get( $product );
+
+		$line_id = Orders::add_line(
 			$order_id,
 			array(
 				'product_id'  => $product_id,
@@ -879,6 +905,20 @@ final class Actions {
 				'unit_cost'   => null === $cost ? 0 : $cost,
 			)
 		);
+
+		// Orders::add_line() returns 0 for every refusal it makes. This handler
+		// used to throw that away and redirect with the green "Product added to
+		// the order." notice regardless, so a refused line was reported as a
+		// success and the buyer went looking for a row that was never written.
+		if ( ! $line_id ) {
+			$this->back(
+				array(
+					'view' => 'order',
+					'id'   => $order_id,
+				),
+				'product_not_found'
+			);
+		}
 
 		$this->back(
 			array(

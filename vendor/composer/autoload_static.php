@@ -24,6 +24,7 @@ class ComposerStaticInitpurchasedeskforwoocommerce_free
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
         'ErenLabs\\PurchaseDesk\\Admin\\Actions' => __DIR__ . '/../..' . '/src/Admin/Actions.php',
         'ErenLabs\\PurchaseDesk\\Admin\\Dashboard' => __DIR__ . '/../..' . '/src/Admin/Dashboard.php',
+        'ErenLabs\\PurchaseDesk\\Admin\\HelpPage' => __DIR__ . '/../..' . '/src/Admin/HelpPage.php',
         'ErenLabs\\PurchaseDesk\\Admin\\ImportScreen' => __DIR__ . '/../..' . '/src/Admin/ImportScreen.php',
         'ErenLabs\\PurchaseDesk\\Admin\\PlanningScreen' => __DIR__ . '/../..' . '/src/Admin/PlanningScreen.php',
         'ErenLabs\\PurchaseDesk\\Admin\\Review' => __DIR__ . '/../..' . '/src/Admin/Review.php',

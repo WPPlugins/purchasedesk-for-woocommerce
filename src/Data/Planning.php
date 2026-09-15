@@ -57,8 +57,14 @@ final class Planning {
 			$params[] = $like;
 		}
 
+		// Own link first, then the parent's — the same fallback Suite::supplier_of()
+		// makes, so this filter and the 'unsupplied' one below partition the grid
+		// between them. Reading `sup` alone meant "filter by Acme" hid every
+		// variation that inherits Acme from its parent, while "unsupplied" showed
+		// them: two filters describing the same rows in opposite ways.
 		if ( ! empty( $args['supplier_id'] ) ) {
-			$where[]  = 'sup.meta_value = %s';
+			$where[]  = "( sup.meta_value = %s OR ( ( sup.meta_value IS NULL OR sup.meta_value = '' OR sup.meta_value = '0' ) AND psup.meta_value = %s ) )";
+			$params[] = (string) absint( $args['supplier_id'] );
 			$params[] = (string) absint( $args['supplier_id'] );
 		}
 
@@ -66,6 +72,25 @@ final class Planning {
 		// no reorder point is what the merchant still has to fill in.
 		if ( ! empty( $args['unplanned'] ) ) {
 			$where[] = "( rp.meta_value IS NULL OR rp.meta_value = '' )";
+		}
+
+		// The other half of "not set up yet". A product with no supplier can be
+		// counted and reordered but never actually BOUGHT: the purchase-order
+		// form has nobody to raise the order with, and the reorder list groups it
+		// under "No supplier set" where it is easy to scroll past forever.
+		//
+		// BOTH the row's own meta and its PARENT's, because that is what
+		// Suite::supplier_of() means by "has a supplier" and therefore what the
+		// reorder list and the purchase-order form act on. The product editor
+		// offers the supplier select on the parent ALONE, so a stock-managed
+		// variation normally has no supplier meta of its own by design: reading
+		// only `sup` counted every variation of every supplied variable product
+		// as unsupplied. On an all-variable catalogue the dashboard's figure was
+		// the whole catalogue, and the only way to clear it was to hand-write a
+		// redundant copy of the parent's supplier onto each variation.
+		if ( ! empty( $args['unsupplied'] ) ) {
+			$where[] = "( ( sup.meta_value IS NULL OR sup.meta_value = '' OR sup.meta_value = '0' )"
+				. " AND ( psup.meta_value IS NULL OR psup.meta_value = '' OR psup.meta_value = '0' ) )";
 		}
 
 		return array( implode( ' AND ', $where ), $params );
@@ -85,11 +110,14 @@ final class Planning {
 	private static function joins(): array {
 		global $wpdb;
 
+		// psup is the PARENT's supplier: a variation inherits it (Suite::supplier_of),
+		// and the product editor only ever writes the link there.
 		$sql = 'FROM %i p
-			 INNER JOIN %i ms  ON ms.post_id  = p.ID AND ms.meta_key  = %s
-			 LEFT  JOIN %i sku ON sku.post_id = p.ID AND sku.meta_key = %s
-			 LEFT  JOIN %i rp  ON rp.post_id  = p.ID AND rp.meta_key  = %s
-			 LEFT  JOIN %i sup ON sup.post_id = p.ID AND sup.meta_key = %s';
+			 INNER JOIN %i ms   ON ms.post_id   = p.ID AND ms.meta_key   = %s
+			 LEFT  JOIN %i sku  ON sku.post_id  = p.ID AND sku.meta_key  = %s
+			 LEFT  JOIN %i rp   ON rp.post_id   = p.ID AND rp.meta_key   = %s
+			 LEFT  JOIN %i sup  ON sup.post_id  = p.ID AND sup.meta_key  = %s
+			 LEFT  JOIN %i psup ON psup.post_id = p.post_parent AND psup.meta_key = %s';
 
 		return array(
 			$sql,
@@ -101,6 +129,8 @@ final class Planning {
 				'_sku',
 				$wpdb->postmeta,
 				Fields::META_REORDER,
+				$wpdb->postmeta,
+				Suite::SUPPLIER_META,
 				$wpdb->postmeta,
 				Suite::SUPPLIER_META,
 			),
@@ -200,6 +230,11 @@ final class Planning {
 	/** How many stock-managed products still have no reorder point. */
 	public static function unplanned_count(): int {
 		return self::count( array( 'unplanned' => true ) );
+	}
+
+	/** How many stock-managed products still have nobody to buy them from. */
+	public static function unsupplied_count(): int {
+		return self::count( array( 'unsupplied' => true ) );
 	}
 
 	private static function meta_string( int $id, string $key ): string {

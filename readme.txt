@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.11
+Stable tag: 1.0.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -206,15 +206,13 @@ and at what price.
 
 == Screenshots ==
 
-1. The dashboard: what is open, what is late, what needs reordering, and every stock movement as it happens.
-2. A purchase order — search your catalogue by name, SKU or barcode, then receive the delivery in full or a few units at a time.
-3. Receiving records who received what, at what price, and what the stock level was before and after.
-4. The planning grid — reorder points, order quantities and suppliers set for a whole page at once, with cost and supplier SKU edited inline.
-5. The reorder list, with anything already on its way subtracted so you never buy the same thing twice.
-6. Stock adjustments: damage, loss, customer returns and corrections, each with a reason.
-7. Supplier records with contact details and lead time, and the order emailed straight to them.
-8. Cost history on the product itself — see whether a supplier's price is creeping.
-9. Settings: order numbering, whether receiving updates cost, and who is allowed to change stock.
+1. The dashboard: open purchase orders, late deliveries, what arrives in the next seven days, what needs reordering and which suppliers you are waiting on.
+2. A purchase order: pick the supplier, search your catalogue by name, SKU or barcode, set quantity and unit cost per line, then email the order to your supplier from your own site.
+3. Receive the delivery on the order itself, in full or a few units at a time — type the quantities or scan with a USB or Bluetooth barcode scanner. Stock goes up and the product cost follows.
+4. The planning grid: set reorder points, order quantities and suppliers for the ticked rows at once, with cost and supplier SKU edited inline — or import them from CSV with a dry run.
+5. The reorder list, with anything already on its way subtracted: a product your open orders already cover is not listed, so you never buy the same thing twice.
+6. Every receipt is logged with the unit cost and the stock level before and after. Reverse one and a reversal row is added to the history instead of erasing the original.
+7. Free forever for the whole purchasing workflow — Pro adds weighted-average costing, draft orders from the reorder list, purchase reports and phone-camera receiving.
 
 == External services ==
 
@@ -225,6 +223,17 @@ This plugin can connect to Freemius (freemius.com) to power the optional Pro upg
 
 == Changelog ==
 
+
+= 1.0.12 =
+* New: a Help & FAQ screen - 33 answers across seven sections, from "what is the shortest path to a useful setup" to what happens to your data if you delete the plugin, plus a support snapshot you can paste straight into a forum post. It contains no site address, no e-mail and no customer or supplier data.
+* New: the dashboard now reads your purchase orders FORWARDS, not only backwards. Alongside what is late, it shows what is arriving in the next seven days, the purchase orders still sitting in draft that nobody has sent, which suppliers you are waiting on and how many units they owe you, and a pipeline bar for draft, ordered and part-received. A set-up panel names the products with no reorder point or no supplier and links straight to the grid that fixes them.
+* Fixed: typing a variable product's own SKU on a purchase order reported "Product added to the order." and added nothing. It now says to pick a variation, which is what it always meant.
+* Fixed: the "no supplier" count treated every variation of a supplied variable product as unsupplied, because the supplier is set on the parent. On a catalogue of variable products the figure was the whole catalogue and could never fall.
+* Fixed: the supplier panel's row for orders raised without a supplier opened every open order instead of those two.
+* Fixed: the "days late" badge could be a day out, and "4 hours ago" was up to 45 minutes wrong in half-hour and quarter-hour time zones.
+* Fixed: opening the dashboard scanned the catalogue for reorder candidates twice instead of once.
+* Changed: in the free version the direct-contact page is no longer offered - free support is the WordPress.org forum, which the new Help screen links to. Paid licences keep the in-admin contact form.
+* Translations: all seven bundled languages updated for the new screens.
 
 = 1.0.11 =
 * New: the upgrade screen carries a full Store Suite section - a sample screen per plugin, what it is for, five capabilities, who it suits, its own price and a button to its product page, with the bundle arithmetic beside the purchase box.

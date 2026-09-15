@@ -613,6 +613,7 @@ final class Import {
 
 		// A changed reorder point changes what is due; the badge caches that.
 		Reorder::flush_count();
+		Insights::flush_gaps();
 
 		return $counts;
 	}

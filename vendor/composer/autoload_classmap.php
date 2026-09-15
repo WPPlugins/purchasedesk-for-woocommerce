@@ -9,6 +9,7 @@ return array(
     'Composer\\InstalledVersions' => $vendorDir . '/composer/InstalledVersions.php',
     'ErenLabs\\PurchaseDesk\\Admin\\Actions' => $baseDir . '/src/Admin/Actions.php',
     'ErenLabs\\PurchaseDesk\\Admin\\Dashboard' => $baseDir . '/src/Admin/Dashboard.php',
+    'ErenLabs\\PurchaseDesk\\Admin\\HelpPage' => $baseDir . '/src/Admin/HelpPage.php',
     'ErenLabs\\PurchaseDesk\\Admin\\ImportScreen' => $baseDir . '/src/Admin/ImportScreen.php',
     'ErenLabs\\PurchaseDesk\\Admin\\PlanningScreen' => $baseDir . '/src/Admin/PlanningScreen.php',
     'ErenLabs\\PurchaseDesk\\Admin\\Review' => $baseDir . '/src/Admin/Review.php',
