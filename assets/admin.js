@@ -51,18 +51,20 @@
 	} );
 
 	/**
-	 * Keep the running line total honest while quantities and costs are edited,
-	 * so the buyer sees the order value before saving.
-	 */
-	/**
-	 * Read a money/quantity field the way the STORE writes it.
+	 * Read a money/quantity field the way the SERVER will read it on save, so
+	 * the running total is the figure the order will actually hold.
 	 *
-	 * parseFloat( "12,50" ) is 12, so a plain parse silently dropped every cent
-	 * in Turkish, German, Brazilian — any comma-decimal locale — and the running
-	 * total disagreed with the figure the server had. The input carries a
-	 * canonical dot-decimal value in data-pdwc-cost while it is untouched; once
-	 * the merchant types, fall back to normalising with the store's own
-	 * separators, which are passed in from PHP.
+	 * A number input's value is always dot-decimal whatever the locale, so it
+	 * must never go through separator handling: stripping a "." thousands
+	 * separator turned a quantity of 1.5 into 15 on Turkish and German stores.
+	 * The server stores it through wc_stock_amount(), which is intval() unless
+	 * the store filters it, and PHP says which (qtyMode).
+	 *
+	 * A text (money) field mirrors wc_format_decimal(): the store's decimal
+	 * separator becomes a dot, then every dot but the last and every other
+	 * non-numeric character goes. parseFloat( "12,50" ) alone is 12 — it ate
+	 * every cent in comma-decimal locales. An empty cost field keeps the
+	 * recorded cost on save, so it reads as the canonical data-pdwc-cost.
 	 */
 	function readNumber( input ) {
 		if ( ! input ) {
@@ -71,20 +73,31 @@
 
 		var raw = String( input.value == null ? '' : input.value ).trim();
 
+		if ( 'number' === input.type ) {
+			var n = parseFloat( raw );
+			if ( isNaN( n ) ) {
+				return n;
+			}
+			switch ( config.qtyMode ) {
+				case 'float':
+					return n;
+				case 'round':
+					return Math.round( n );
+				case 'ceil':
+					return Math.ceil( n );
+				default:
+					return Math.trunc( n );
+			}
+		}
+
 		if ( '' === raw ) {
-			// Untouched field: trust the canonical attribute when there is one.
 			var canonical = input.getAttribute( 'data-pdwc-cost' );
 			return canonical ? parseFloat( canonical ) : NaN;
 		}
 
-		var thousand = config.thousandSep || ',';
 		var decimal = config.decimalSep || '.';
-
-		// Strip the thousands separator, then make the decimal one a dot.
-		var cleaned = raw.split( thousand ).join( '' );
-		if ( '.' !== decimal ) {
-			cleaned = cleaned.split( decimal ).join( '.' );
-		}
+		var cleaned = raw.split( decimal ).join( '.' );
+		cleaned = cleaned.replace( /\.(?![^.]+$)|[^0-9.\-]/g, '' );
 
 		return parseFloat( cleaned );
 	}
@@ -105,6 +118,10 @@
 			.replace( '%2$s', joined );
 	}
 
+	/**
+	 * Keep the running line total honest while quantities and costs are edited,
+	 * so the buyer sees the order value before saving.
+	 */
 	function refreshTotal() {
 		var rows = document.querySelectorAll( '.pdwc-wrap tr[data-pdwc-line]' );
 		var target = document.querySelector( '[data-pdwc-order-total]' );

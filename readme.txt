@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.13
+Stable tag: 1.0.14
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -223,6 +223,10 @@ This plugin can connect to Freemius (freemius.com) to power the optional Pro upg
 
 == Changelog ==
 
+
+= 1.0.14 =
+* Fixed: the running total on a purchase order read a quantity of 1.5 as 15 on stores whose thousands separator is a dot (Turkish, German and others), and could disagree with the saved total while costs were being typed. It now reads numbers exactly the way saving does.
+* Improved: the free stylesheet no longer includes Pro chart styling.
 
 = 1.0.13 =
 * Security: the bundled Freemius SDK is updated to 2.13.5, a security release that closes a stored cross-site scripting issue in its admin notices and two lower-severity issues. Update recommended.

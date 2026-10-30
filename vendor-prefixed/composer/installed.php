@@ -4,7 +4,7 @@
     'name' => 'hakki/purchasedesk-for-woocommerce',
     'pretty_version' => 'dev-claude/woocommerce-erp-system-13c98c',
     'version' => 'dev-claude/woocommerce-erp-system-13c98c',
-    'reference' => 'd9329b7a974938d9198dddffef390ad50a775f26',
+    'reference' => '7b70c16e10adbe8281b0d68bcda934ecf6cf8b94',
     'type' => 'wordpress-plugin',
     'install_path' => __DIR__ . '/../',
     'aliases' => 

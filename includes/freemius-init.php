@@ -1,20 +1,20 @@
 <?php
 /**
- * Freemius bootstrap — dormant until the product exists in the dashboard.
+ * Freemius bootstrap (product 37806).
  *
- * Freemius sells and serves ONLY the premium build; the free build ships to
- * wp.org from our own pipeline. Until a product id and public key exist, this
- * file is a deliberate no-op: the plugin is fully functional without it, the
- * free zip bundles no SDK, and readme.txt must therefore carry NO
- * "== External services ==" claim (a readme claim has to be true of the zip).
+ * Freemius sells and serves the premium build; the free build ships to wp.org
+ * from our own pipeline and BUNDLES the SDK too (opt-in only), which is why
+ * readme.txt carries an "== External services ==" section — assert-free-clean
+ * check 10 keeps the two in step. Read docs/FREEMIUS.md before changing
+ * anything here.
  *
- * TO ACTIVATE (see docs/FREEMIUS.md for the traps — read it first):
- *   1. Create the product in the Freemius dashboard; note its id + public key.
- *   2. Define both in the main plugin file, above the require of this file:
- *      (The PUBLIC key is safe in the repo. The SECRET key is NEVER committed —
- *      it is injected into the deployment zip locally, after CI.)
- *   3. Bundle the SDK at freemius/ and add the External-services section to
- *      readme.txt IN THE SAME COMMIT, or assert-free-clean check 10 fails.
+ * The SDK is required only when freemius/start.php is readable, so a site that
+ * deletes it still runs the full free plugin: purchasedesk_fs() returns null
+ * and every caller tolerates that.
+ *
+ * This file, not the main plugin file, is where the SDK starts — which is why
+ * tools/check-derived-free-exposure.sh searches the whole plugin for
+ * fs_dynamic_init (ledger R6-2).
  *
  * @package ErenLabs\PurchaseDesk
  */
@@ -24,10 +24,10 @@ defined( 'ABSPATH' ) || exit;
 if ( ! function_exists( 'purchasedesk_fs' ) ) {
 
 	/**
-	 * The Freemius instance, or null while the integration is dormant.
+	 * The Freemius instance, or null when the SDK is not on disk.
 	 *
-	 * Callers must tolerate null — that is what keeps the plugin working before
-	 * the product exists, and after a site disables the SDK.
+	 * Callers must tolerate null — that is what keeps the plugin working after
+	 * a site removes the SDK.
 	 *
 	 * @return \Freemius|null
 	 */
@@ -43,7 +43,6 @@ if ( ! function_exists( 'purchasedesk_fs' ) ) {
 		// The product id and PUBLIC key are not secrets — they ship in every copy of
 		// the plugin and identify it to Freemius. The SECRET key is the one that
 		// never enters this repo; it is injected into the pro zip locally, after CI.
-		// Same shape as the sibling plugins that already sell.
 		if ( ! is_readable( $sdk ) ) {
 			$purchasedesk_fs = null;
 
