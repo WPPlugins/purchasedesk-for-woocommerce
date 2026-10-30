@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.12
+Stable tag: 1.0.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -223,6 +223,11 @@ This plugin can connect to Freemius (freemius.com) to power the optional Pro upg
 
 == Changelog ==
 
+
+= 1.0.13 =
+* Security: the bundled Freemius SDK is updated to 2.13.5, a security release that closes a stored cross-site scripting issue in its admin notices and two lower-severity issues. Update recommended.
+* Fixed: saving a variable product after opening its Variations tab cleared the parent product's cost, supplier SKU, reorder point and default order quantity. The variation fields now post under their own names, so both levels keep their values.
+* Tested with WooCommerce 11.2.
 
 = 1.0.12 =
 * New: a Help & FAQ screen - 33 answers across seven sections, from "what is the shortest path to a useful setup" to what happens to your data if you delete the plugin, plus a support snapshot you can paste straight into a forum post. It contains no site address, no e-mail and no customer or supplier data.

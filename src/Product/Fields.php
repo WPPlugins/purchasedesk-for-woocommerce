@@ -29,6 +29,19 @@ final class Fields {
 	private const F_REORDER      = 'pdwc_reorder_point';
 	private const F_MIN_ORDER    = 'pdwc_min_order_qty';
 
+	/**
+	 * Variation-row field names, posted as name[loop]. They must NOT reuse the
+	 * product-level names: once the Variations tab has loaded, both sets sit in
+	 * the same post form, and PHP lets a later `pdwc_cost[0]` replace the scalar
+	 * `pdwc_cost` with an array. sanitize_text_field() turns that array into '',
+	 * so saving a variable product silently cleared the parent's cost, supplier
+	 * SKU, reorder point and default order quantity.
+	 */
+	private const V_COST         = 'pdwc_var_cost';
+	private const V_SUPPLIER_SKU = 'pdwc_var_supplier_sku';
+	private const V_REORDER      = 'pdwc_var_reorder_point';
+	private const V_MIN_ORDER    = 'pdwc_var_min_order_qty';
+
 	/** Product meta for the reorder planning fields (read by the Pro reorder engine). */
 	public const META_REORDER   = '_pdwc_reorder_point';
 	public const META_MIN_ORDER = '_pdwc_min_order_qty';
@@ -495,8 +508,8 @@ final class Fields {
 
 			woocommerce_wp_text_input(
 				array(
-					'id'            => self::F_COST . '[' . $loop . ']',
-					'name'          => self::F_COST . '[' . $loop . ']',
+					'id'            => self::V_COST . '[' . $loop . ']',
+					'name'          => self::V_COST . '[' . $loop . ']',
 					'value'         => null === $cost ? '' : wc_format_localized_price( $cost ),
 					'label'         => $this->cost_label(),
 					'data_type'     => 'price',
@@ -512,8 +525,8 @@ final class Fields {
 		// one, which made the feature half-built rather than absent.
 		woocommerce_wp_text_input(
 			array(
-				'id'            => self::F_SUPPLIER_SKU . '[' . $loop . ']',
-				'name'          => self::F_SUPPLIER_SKU . '[' . $loop . ']',
+				'id'            => self::V_SUPPLIER_SKU . '[' . $loop . ']',
+				'name'          => self::V_SUPPLIER_SKU . '[' . $loop . ']',
 				'value'         => (string) get_post_meta( $id, Suite::SUPPLIER_SKU_META, true ),
 				'label'         => __( "Supplier's SKU", 'purchasedesk-for-woocommerce' ),
 				'wrapper_class' => 'form-row form-row-last',
@@ -522,8 +535,8 @@ final class Fields {
 
 		woocommerce_wp_text_input(
 			array(
-				'id'                => self::F_REORDER . '[' . $loop . ']',
-				'name'              => self::F_REORDER . '[' . $loop . ']',
+				'id'                => self::V_REORDER . '[' . $loop . ']',
+				'name'              => self::V_REORDER . '[' . $loop . ']',
 				'value'             => $this->meta_number( $id, self::META_REORDER ),
 				'label'             => __( 'Reorder point', 'purchasedesk-for-woocommerce' ),
 				'type'              => 'number',
@@ -538,8 +551,8 @@ final class Fields {
 
 		woocommerce_wp_text_input(
 			array(
-				'id'                => self::F_MIN_ORDER . '[' . $loop . ']',
-				'name'              => self::F_MIN_ORDER . '[' . $loop . ']',
+				'id'                => self::V_MIN_ORDER . '[' . $loop . ']',
+				'name'              => self::V_MIN_ORDER . '[' . $loop . ']',
 				'value'             => $this->meta_number( $id, self::META_MIN_ORDER ),
 				'label'             => __( 'Default order quantity', 'purchasedesk-for-woocommerce' ),
 				'type'              => 'number',
@@ -567,8 +580,8 @@ final class Fields {
 		}
 
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- inside woocommerce_save_product_variation; core already checked the nonce.
-		if ( $this->handles_cost_input() && isset( $_POST[ self::F_COST ][ $i ] ) ) {
-			$posted = sanitize_text_field( wp_unslash( $_POST[ self::F_COST ][ $i ] ) );
+		if ( $this->handles_cost_input() && isset( $_POST[ self::V_COST ][ $i ] ) ) {
+			$posted = sanitize_text_field( wp_unslash( $_POST[ self::V_COST ][ $i ] ) );
 
 			Cost::set(
 				$product,
@@ -581,8 +594,8 @@ final class Fields {
 			);
 		}
 
-		if ( isset( $_POST[ self::F_SUPPLIER_SKU ][ $i ] ) ) {
-			$sku = sanitize_text_field( wp_unslash( $_POST[ self::F_SUPPLIER_SKU ][ $i ] ) );
+		if ( isset( $_POST[ self::V_SUPPLIER_SKU ][ $i ] ) ) {
+			$sku = sanitize_text_field( wp_unslash( $_POST[ self::V_SUPPLIER_SKU ][ $i ] ) );
 
 			if ( '' === $sku ) {
 				delete_post_meta( $variation_id, Suite::SUPPLIER_SKU_META );
@@ -592,8 +605,8 @@ final class Fields {
 		}
 
 		foreach ( array(
-			self::F_REORDER   => self::META_REORDER,
-			self::F_MIN_ORDER => self::META_MIN_ORDER,
+			self::V_REORDER   => self::META_REORDER,
+			self::V_MIN_ORDER => self::META_MIN_ORDER,
 		) as $field => $meta ) {
 			if ( ! isset( $_POST[ $field ][ $i ] ) ) {
 				continue;
