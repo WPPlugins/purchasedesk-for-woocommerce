@@ -26,6 +26,34 @@
 	display: none;
 }
 
+/* Sections of a long form (settings, supplier): a heading that says who reads
+   what is below it, ruled off from the section above. */
+.pdwc-wrap .pdwc-section-title {
+	margin: 2em 0 0.25em;
+	padding-top: 1.5em;
+	border-top: 1px solid #dcdcde;
+	font-size: 1.15em;
+}
+
+.pdwc-wrap .pdwc-section-intro {
+	margin: 0 0 0.5em;
+	color: #646970;
+}
+
+/* Multi-line fields sized to their content (an address, a few lines of
+   instructions), not to the screen: a full-width box on a wide monitor reads
+   as a page of text to fill in. */
+.pdwc-wrap .pdwc-textarea {
+	width: 100%;
+	max-width: 32em;
+}
+
+.pdwc-wrap .pdwc-supplier-sku {
+	margin-left: 4px;
+	color: #646970;
+	font-size: 12px;
+}
+
 .pdwc-wrap .pdwc-danger {
 	margin-top: 2em;
 }

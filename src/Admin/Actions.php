@@ -680,7 +680,11 @@ final class Actions {
 		$raw = array();
 		foreach ( array_keys( Settings::defaults() ) as $key ) {
 			if ( isset( $_POST[ $key ] ) ) {
-				$raw[ $key ] = sanitize_text_field( wp_unslash( $_POST[ $key ] ) );
+				// The buyer block is several lines; sanitize_text_field() would
+				// join them into one before save() could keep them apart.
+				$raw[ $key ] = 'po_buyer' === $key
+					? sanitize_textarea_field( wp_unslash( $_POST[ $key ] ) )
+					: sanitize_text_field( wp_unslash( $_POST[ $key ] ) );
 			}
 		}
 

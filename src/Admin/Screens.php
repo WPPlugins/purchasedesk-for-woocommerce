@@ -13,6 +13,7 @@
 namespace ErenLabs\PurchaseDesk\Admin;
 
 use ErenLabs\PurchaseDesk\Data\Catalog;
+use ErenLabs\PurchaseDesk\Data\Document;
 use ErenLabs\PurchaseDesk\Data\Insights;
 use ErenLabs\PurchaseDesk\Data\Orders;
 use ErenLabs\PurchaseDesk\Data\Reorder;
@@ -408,10 +409,13 @@ final class Screens {
 			esc_attr( (string) $order->expected_date )
 		);
 
+		// Internal: sending appends "Emailed … to …" here, and neither the email
+		// nor the printed order carries it. Say so where it is typed.
 		printf(
-			'<tr><th scope="row"><label for="pdwc-notes">%s</label></th><td><textarea id="pdwc-notes" name="notes" rows="2" class="large-text">%s</textarea></td></tr>',
-			esc_html__( 'Notes', 'purchasedesk-for-woocommerce' ),
-			esc_textarea( (string) $order->notes )
+			'<tr><th scope="row"><label for="pdwc-notes">%s</label></th><td><textarea id="pdwc-notes" name="notes" rows="2" class="large-text">%s</textarea><p class="description">%s</p></td></tr>',
+			esc_html__( 'Internal notes', 'purchasedesk-for-woocommerce' ),
+			esc_textarea( (string) $order->notes ),
+			esc_html__( 'For you only: never sent to the supplier. Each time the order is emailed, a line is added here.', 'purchasedesk-for-woocommerce' )
 		);
 
 		echo '</tbody></table>';
@@ -503,12 +507,24 @@ final class Screens {
 				esc_attr( (string) (int) $line->id ),
 				esc_attr( implode( '|', array_unique( $codes ) ) )
 			);
-			$row_error = $line_errors[ (int) $line->id ] ?? '';
+			$row_error    = $line_errors[ (int) $line->id ] ?? '';
+			$supplier_sku = Document::supplier_sku( $line );
 
+			// The supplier's code beside ours: it is what the supplier will read
+			// on the order, so the buyer sees it before sending.
 			printf(
-				'<td><strong>%s</strong>%s%s</td>',
+				'<td><strong>%s</strong>%s%s%s</td>',
 				esc_html( $line->name ),
 				$line->sku ? '<br /><code>' . esc_html( $line->sku ) . '</code>' : '',
+				'' !== $supplier_sku
+					? ' <span class="pdwc-supplier-sku">' . esc_html(
+						sprintf(
+							/* translators: %s: the supplier's own product code. */
+							__( 'Supplier: %s', 'purchasedesk-for-woocommerce' ),
+							$supplier_sku
+						)
+					) . '</span>'
+					: '',
 				'' !== $row_error
 					? '<br /><span class="pdwc-row-error">' . esc_html( $row_error ) . '</span>'
 					: ''
@@ -938,37 +954,65 @@ final class Screens {
 			esc_attr( $name )
 		);
 
-		$text_fields = array(
-			'_pdwc_contact'   => __( 'Contact person', 'purchasedesk-for-woocommerce' ),
-			'_pdwc_email'     => __( 'Email', 'purchasedesk-for-woocommerce' ),
-			'_pdwc_phone'     => __( 'Phone', 'purchasedesk-for-woocommerce' ),
-			'_pdwc_lead_days' => __( 'Lead time (days)', 'purchasedesk-for-woocommerce' ),
-		);
-
-		foreach ( $text_fields as $key => $label ) {
-			$type = '_pdwc_email' === $key ? 'email' : ( '_pdwc_lead_days' === $key ? 'number' : 'text' );
-			printf(
-				'<tr><th scope="row"><label for="%1$s">%2$s</label></th><td><input type="%3$s" id="%1$s" name="%1$s" value="%4$s" class="regular-text" /></td></tr>',
-				esc_attr( $key ),
-				esc_html( $label ),
-				esc_attr( $type ),
-				esc_attr( (string) ( $fields[ $key ] ?? '' ) )
-			);
-		}
-
 		foreach ( array(
-			'_pdwc_address' => __( 'Address', 'purchasedesk-for-woocommerce' ),
-			'_pdwc_notes'   => __( 'Notes', 'purchasedesk-for-woocommerce' ),
+			'_pdwc_contact' => __( 'Contact person', 'purchasedesk-for-woocommerce' ),
+			'_pdwc_email'   => __( 'Email', 'purchasedesk-for-woocommerce' ),
+			'_pdwc_phone'   => __( 'Phone', 'purchasedesk-for-woocommerce' ),
 		) as $key => $label ) {
-			printf(
-				'<tr><th scope="row"><label for="%1$s">%2$s</label></th><td><textarea id="%1$s" name="%1$s" rows="3" class="large-text">%3$s</textarea></td></tr>',
-				esc_attr( $key ),
-				esc_html( $label ),
-				esc_textarea( (string) ( $fields[ $key ] ?? '' ) )
-			);
+			$this->supplier_input( $key, $label, $fields );
 		}
+		$this->supplier_textarea( '_pdwc_address', __( 'Address', 'purchasedesk-for-woocommerce' ), '', $fields );
+		$this->supplier_input( '_pdwc_lead_days', __( 'Lead time (days)', 'purchasedesk-for-woocommerce' ), $fields );
 
 		echo '</tbody></table>';
+
+		// The private note and the printed one used to sit one under the other
+		// and look alike: one mis-aimed paste puts a negotiated discount on the
+		// supplier's copy. Each now lives in a section that says who reads it.
+		printf(
+			'<h2 class="pdwc-section-title">%s</h2><p class="pdwc-section-intro">%s</p>',
+			esc_html__( 'On purchase orders to this supplier', 'purchasedesk-for-woocommerce' ),
+			esc_html__( 'The supplier sees these on every purchase order you send them.', 'purchasedesk-for-woocommerce' )
+		);
+		echo '<table class="form-table"><tbody>';
+
+		$this->supplier_input( '_pdwc_account', __( 'Your customer number', 'purchasedesk-for-woocommerce' ), $fields, __( 'The number this supplier gave your shop.', 'purchasedesk-for-woocommerce' ) );
+		$this->supplier_textarea(
+			'_pdwc_po_note',
+			__( 'Instructions', 'purchasedesk-for-woocommerce' ),
+			__( 'Delivery instructions, payment terms, references they ask for.', 'purchasedesk-for-woocommerce' ),
+			$fields
+		);
+
+		// Costs entered for your own records need not reach the supplier.
+		$po_prices = Suppliers::sanitize_po_prices( $fields['_pdwc_po_prices'] ?? '' );
+		printf(
+			'<tr><th scope="row"><label for="_pdwc_po_prices">%s</label></th><td><select id="_pdwc_po_prices" name="_pdwc_po_prices">',
+			esc_html__( 'Prices', 'purchasedesk-for-woocommerce' )
+		);
+		foreach ( array(
+			''    => __( 'Use the store setting', 'purchasedesk-for-woocommerce' ),
+			'yes' => __( 'Show prices to this supplier', 'purchasedesk-for-woocommerce' ),
+			'no'  => __( 'Hide prices from this supplier', 'purchasedesk-for-woocommerce' ),
+		) as $value => $label ) {
+			printf( '<option value="%s"%s>%s</option>', esc_attr( $value ), selected( $po_prices, $value, false ), esc_html( $label ) );
+		}
+		printf(
+			'</select><p class="description">%s</p></td></tr>',
+			esc_html__( 'Hidden prices leave out the cost columns and the total, even when the lines have costs. An order without costs never shows prices.', 'purchasedesk-for-woocommerce' )
+		);
+
+		echo '</tbody></table>';
+
+		printf(
+			'<h2 class="pdwc-section-title">%s</h2><p class="pdwc-section-intro">%s</p>',
+			esc_html__( 'Private', 'purchasedesk-for-woocommerce' ),
+			esc_html__( 'Only you see this. It never appears on a purchase order.', 'purchasedesk-for-woocommerce' )
+		);
+		echo '<table class="form-table"><tbody>';
+		$this->supplier_textarea( '_pdwc_notes', __( 'Notes', 'purchasedesk-for-woocommerce' ), '', $fields );
+		echo '</tbody></table>';
+
 		printf( '<button type="submit" class="button button-primary">%s</button> ', esc_html__( 'Save supplier', 'purchasedesk-for-woocommerce' ) );
 		printf(
 			'<a href="%s" class="button">%s</a>',
@@ -1006,6 +1050,44 @@ final class Screens {
 		}
 
 		echo '</div>';
+	}
+
+	/**
+	 * One text input row of the supplier form.
+	 *
+	 * @param array<string,mixed> $fields
+	 */
+	private function supplier_input( string $key, string $label, array $fields, string $description = '' ): void {
+		$type = '_pdwc_email' === $key ? 'email' : ( '_pdwc_lead_days' === $key ? 'number' : 'text' );
+		printf(
+			'<tr><th scope="row"><label for="%1$s">%2$s</label></th><td><input type="%3$s" id="%1$s" name="%1$s" value="%4$s" class="regular-text" />',
+			esc_attr( $key ),
+			esc_html( $label ),
+			esc_attr( $type ),
+			esc_attr( (string) ( $fields[ $key ] ?? '' ) )
+		);
+		if ( '' !== $description ) {
+			printf( '<p class="description">%s</p>', esc_html( $description ) );
+		}
+		echo '</td></tr>';
+	}
+
+	/**
+	 * One textarea row of the supplier form.
+	 *
+	 * @param array<string,mixed> $fields
+	 */
+	private function supplier_textarea( string $key, string $label, string $description, array $fields ): void {
+		printf(
+			'<tr><th scope="row"><label for="%1$s">%2$s</label></th><td><textarea id="%1$s" name="%1$s" rows="3" class="pdwc-textarea">%3$s</textarea>',
+			esc_attr( $key ),
+			esc_html( $label ),
+			esc_textarea( (string) ( $fields[ $key ] ?? '' ) )
+		);
+		if ( '' !== $description ) {
+			printf( '<p class="description">%s</p>', esc_html( $description ) );
+		}
+		echo '</td></tr>';
 	}
 
 	/* --------------------------------------------------------------------- *
@@ -1417,6 +1499,36 @@ final class Screens {
 			'<tr><th scope="row"><label for="pdwc-per-page">%s</label></th><td><input type="number" id="pdwc-per-page" name="list_per_page" value="%s" min="5" max="200" class="small-text" /></td></tr>',
 			esc_html__( 'Orders per page', 'purchasedesk-for-woocommerce' ),
 			esc_attr( (string) $values['list_per_page'] )
+		);
+
+		echo '</tbody></table>';
+
+		// What the supplier reads: its own section, so the two settings that
+		// shape the document are not lost among the workflow ones above.
+		printf(
+			'<h2 class="pdwc-section-title">%s</h2><p class="pdwc-section-intro">%s</p>',
+			esc_html__( 'The purchase order your supplier receives', 'purchasedesk-for-woocommerce' ),
+			esc_html__( 'Used on every purchase order you send. Per-supplier details (your customer number, standing instructions) are on each supplier.', 'purchasedesk-for-woocommerce' )
+		);
+		echo '<table class="form-table"><tbody>';
+
+		printf(
+			'<tr><th scope="row"><label for="pdwc-po-buyer">%s</label></th><td><textarea id="pdwc-po-buyer" name="po_buyer" rows="5" class="pdwc-textarea" placeholder="%s">%s</textarea>
+			<p class="description">%s</p></td></tr>',
+			esc_html__( 'Your company details', 'purchasedesk-for-woocommerce' ),
+			esc_attr__( "Company name\nStreet address\nPostcode and city, country\nVAT or business ID", 'purchasedesk-for-woocommerce' ),
+			esc_textarea( (string) $values['po_buyer'] ),
+			esc_html__( 'Shown as the buyer, one line each. Left empty, the store name and the store address from WooCommerce settings are used.', 'purchasedesk-for-woocommerce' )
+		);
+
+		// Hidden-first for the same reason as update_cost above.
+		printf(
+			'<tr><th scope="row">%s</th><td><input type="hidden" name="po_prices" value="no" /><label><input type="checkbox" name="po_prices" value="yes"%s /> %s</label>
+			<p class="description">%s</p></td></tr>',
+			esc_html__( 'Prices', 'purchasedesk-for-woocommerce' ),
+			checked( $values['po_prices'], 'yes', false ),
+			esc_html__( 'Show unit costs and totals to the supplier', 'purchasedesk-for-woocommerce' ),
+			esc_html__( 'Turn this off to keep your costs to yourself even when they are entered. Each supplier can override it on its own screen. An order whose lines have no cost never shows prices.', 'purchasedesk-for-woocommerce' )
 		);
 
 		echo '</tbody></table>';

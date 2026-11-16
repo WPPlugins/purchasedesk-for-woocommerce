@@ -90,6 +90,7 @@ final class Tables {
 				product_id BIGINT UNSIGNED NOT NULL DEFAULT 0,
 				variation_id BIGINT UNSIGNED NOT NULL DEFAULT 0,
 				sku VARCHAR(100) NOT NULL DEFAULT '',
+				supplier_sku VARCHAR(100) NULL DEFAULT NULL,
 				name VARCHAR(255) NOT NULL DEFAULT '',
 				qty_ordered DOUBLE NOT NULL DEFAULT 0,
 				qty_received DOUBLE NOT NULL DEFAULT 0,

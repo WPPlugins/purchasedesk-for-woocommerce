@@ -382,6 +382,9 @@ final class Orders {
 					'product_id'   => (int) $line->product_id,
 					'variation_id' => (int) $line->variation_id,
 					'sku'          => (string) $line->sku,
+					// The source line's code; a pre-snapshot line takes the product's
+					// current one, so the copy carries a real snapshot from now on.
+					'supplier_sku' => Document::supplier_sku( $line ),
 					'name'         => (string) $line->name,
 					'qty_ordered'  => $qty,
 					'qty_received' => 0,
@@ -610,8 +613,8 @@ final class Orders {
 	}
 
 	/**
-	 * Add a product to an order. Name and SKU are snapshotted so a renamed or
-	 * deleted product does not rewrite purchasing history.
+	 * Add a product to an order. Name, SKU and supplier SKU are snapshotted so a
+	 * renamed or deleted product does not rewrite purchasing history.
 	 */
 	public static function add_line( int $order_id, array $line ): int {
 		global $wpdb;
@@ -658,6 +661,7 @@ final class Orders {
 				'product_id'   => $product_id,
 				'variation_id' => $variation_id,
 				'sku'          => (string) $product->get_sku(),
+				'supplier_sku' => Document::supplier_sku_of( $variation_id, $product_id ),
 				'name'         => (string) $product->get_name(),
 				'qty_ordered'  => $qty,
 				'qty_received' => 0,

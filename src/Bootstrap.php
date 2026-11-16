@@ -120,6 +120,18 @@ final class Bootstrap {
 
 					return true;
 				}
+			)
+			->add(
+				'0.5.0',
+				static function () {
+					// Adds lines.supplier_sku. The order printed the shop's own
+					// SKU, and the supplier could not tell which of their
+					// products was meant. NULL on every existing line, meaning
+					// "from before the snapshot"; '' means "had no code then".
+					Tables::install();
+
+					return true;
+				}
 			);
 	}
 }

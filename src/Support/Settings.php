@@ -50,6 +50,10 @@ final class Settings {
 			'update_cost'    => 'yes',
 			'receive_cap'    => 'manage_woocommerce',
 			'list_per_page'  => 25,
+			// The buyer block on purchase orders; empty means the store name and
+			// the WooCommerce store address (Data\Document::buyer_lines()).
+			'po_buyer'       => '',
+			'po_prices'      => 'yes',
 		);
 	}
 
@@ -97,7 +101,13 @@ final class Settings {
 					$clean[ $key ] = max( 5, min( 200, absint( $raw[ $key ] ) ) );
 					break;
 				case 'update_cost':
+				case 'po_prices':
 					$clean[ $key ] = 'yes' === $raw[ $key ] ? 'yes' : 'no';
+					break;
+				case 'po_buyer':
+					// Several lines (name, address, VAT or business ID): the text
+					// sanitizer below would fold them into one.
+					$clean[ $key ] = sanitize_textarea_field( (string) $raw[ $key ] );
 					break;
 				case 'default_status':
 					$clean[ $key ] = in_array( $raw[ $key ], array( 'draft', 'ordered' ), true ) ? $raw[ $key ] : 'draft';

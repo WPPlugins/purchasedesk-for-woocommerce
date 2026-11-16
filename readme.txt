@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.14
+Stable tag: 1.0.15
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -223,6 +223,14 @@ This plugin can connect to Freemius (freemius.com) to power the optional Pro upg
 
 == Changelog ==
 
+= 1.0.15 =
+* New: your company details on every purchase order. Settings → "Your company details" takes your company name, address and VAT or business ID, one line each. Left empty, the store name and the WooCommerce store address are used.
+* New: your customer number with each supplier, shown on every order to that supplier.
+* New: the supplier's own product code. Orders now show "Supplier SKU" next to your SKU. A variation without its own code uses its parent's. The code is recorded when the line is added, so changing it later does not alter orders already sent.
+* New: standing instructions per supplier (delivery times, payment terms, references they ask for), shown in their own box on every order to that supplier. The supplier's private notes stay private.
+* New: hide prices from suppliers. Turn prices off for every supplier in Settings, or for one supplier on its screen, even when the lines have costs. An order without costs never shows a column of zeroes.
+* Fixed (Pro): the printed order showed the order's internal notes, including the "Emailed … to …" send log. Internal notes now never reach the supplier, and the field says so.
+* Improved: the email subject names your company rather than the WordPress site title, and the supplier screen separates what the supplier sees from what only you see. On the Pro printed order, product codes no longer break across lines.
 
 = 1.0.14 =
 * Fixed: the running total on a purchase order read a quantity of 1.5 as 15 on stores whose thousands separator is a dot (Turkish, German and others), and could disagree with the saved total while costs were being typed. It now reads numbers exactly the way saving does.

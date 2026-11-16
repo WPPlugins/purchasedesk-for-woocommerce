@@ -31,7 +31,24 @@ final class Suppliers {
 		'_pdwc_address'   => 'sanitize_textarea_field',
 		'_pdwc_lead_days' => 'absint',
 		'_pdwc_notes'     => 'sanitize_textarea_field',
+		// Printed on the purchase order; Notes above never is (Data\Document).
+		'_pdwc_account'   => 'sanitize_text_field',
+		'_pdwc_po_note'   => 'sanitize_textarea_field',
+		// '' follows the store setting; 'yes' / 'no' override it for this supplier.
+		'_pdwc_po_prices' => __CLASS__ . '::sanitize_po_prices',
 	);
+
+	/**
+	 * Prices on this supplier's orders: '' (the store setting), 'yes' or 'no'.
+	 * Anything else is the store setting, never a guess.
+	 *
+	 * @param mixed $value
+	 */
+	public static function sanitize_po_prices( $value ): string {
+		$value = sanitize_key( (string) $value );
+
+		return in_array( $value, array( 'yes', 'no' ), true ) ? $value : '';
+	}
 
 	/**
 	 * Registered with show_ui false: the plugin renders its own screens, and a

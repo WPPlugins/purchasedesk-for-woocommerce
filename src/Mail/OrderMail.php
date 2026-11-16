@@ -14,6 +14,7 @@
 
 namespace ErenLabs\PurchaseDesk\Mail;
 
+use ErenLabs\PurchaseDesk\Data\Document;
 use ErenLabs\PurchaseDesk\Data\Orders;
 use ErenLabs\PurchaseDesk\Data\Suppliers;
 
@@ -84,7 +85,7 @@ final class OrderMail {
 				/* translators: 1: purchase order reference, 2: store name. */
 				__( 'Purchase order %1$s from %2$s', 'purchasedesk-for-woocommerce' ),
 				$order->reference,
-				get_bloginfo( 'name' )
+				Document::buyer_name()
 			);
 
 			$sent = wp_mail(
@@ -151,7 +152,12 @@ final class OrderMail {
 	 * @param object[] $lines
 	 */
 	private static function body( object $order, array $lines, string $message ): string {
-		$supplier = Suppliers::name( (int) $order->supplier_id );
+		$supplier_id = (int) $order->supplier_id;
+		$supplier    = Suppliers::name( $supplier_id );
+		$customer_no = Document::customer_number( $supplier_id );
+		$po_note     = Document::supplier_note( $supplier_id );
+		$codes       = Document::has_supplier_skus( $lines );
+		$prices      = Document::show_prices( $lines, $supplier_id );
 
 		$out  = '<div style="font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;font-size:14px;color:#1d2327;">';
 		$out .= '<h2 style="margin:0 0 4px;">' . esc_html(
@@ -162,15 +168,27 @@ final class OrderMail {
 			)
 		) . '</h2>';
 
-		$out .= '<p style="margin:0 0 16px;color:#50575e;">' . esc_html( get_bloginfo( 'name' ) ) . '</p>';
+		$buyer = Document::buyer_lines();
+		$out  .= '<p style="margin:0 0 16px;color:#50575e;line-height:1.5;"><strong style="color:#1d2327;">' . esc_html( (string) array_shift( $buyer ) ) . '</strong>'
+			. ( $buyer ? '<br />' . implode( '<br />', array_map( 'esc_html', $buyer ) ) : '' ) . '</p>';
 
 		if ( '' !== $supplier ) {
 			$out .= '<p style="margin:0 0 4px;"><strong>' . esc_html__( 'To:', 'purchasedesk-for-woocommerce' ) . '</strong> ' . esc_html( $supplier ) . '</p>';
 		}
 
+		if ( '' !== $customer_no ) {
+			$out .= '<p style="margin:0 0 4px;"><strong>' . esc_html__( 'Customer number:', 'purchasedesk-for-woocommerce' ) . '</strong> ' . esc_html( $customer_no ) . '</p>';
+		}
+
 		if ( $order->expected_date ) {
 			$out .= '<p style="margin:0 0 16px;"><strong>' . esc_html__( 'Requested delivery:', 'purchasedesk-for-woocommerce' ) . '</strong> '
 				. esc_html( mysql2date( get_option( 'date_format' ), $order->expected_date ) ) . '</p>';
+		}
+
+		if ( '' !== $po_note ) {
+			$out .= '<div style="margin:0 0 16px;padding:10px 14px;background:#f6f7f7;border-left:3px solid #1d2327;">'
+				. '<div style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#646970;margin:0 0 4px;">' . esc_html__( 'Instructions', 'purchasedesk-for-woocommerce' ) . '</div>'
+				. '<div style="white-space:pre-wrap;">' . esc_html( $po_note ) . '</div></div>';
 		}
 
 		if ( '' !== trim( $message ) ) {
@@ -180,26 +198,38 @@ final class OrderMail {
 		$out .= '<table cellpadding="6" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;">';
 		$out .= '<tr style="border-bottom:2px solid #1d2327;text-align:left;">';
 		$out .= '<th style="text-align:left;">' . esc_html__( 'Product', 'purchasedesk-for-woocommerce' ) . '</th>';
-		$out .= '<th style="text-align:left;">' . esc_html__( 'SKU', 'purchasedesk-for-woocommerce' ) . '</th>';
+		if ( $codes ) {
+			$out .= '<th style="text-align:left;">' . esc_html__( 'Supplier SKU', 'purchasedesk-for-woocommerce' ) . '</th>';
+		}
+		$out .= '<th style="text-align:left;">' . esc_html( $codes ? __( 'Our SKU', 'purchasedesk-for-woocommerce' ) : __( 'SKU', 'purchasedesk-for-woocommerce' ) ) . '</th>';
 		$out .= '<th style="text-align:right;">' . esc_html__( 'Quantity', 'purchasedesk-for-woocommerce' ) . '</th>';
-		$out .= '<th style="text-align:right;">' . esc_html__( 'Unit cost', 'purchasedesk-for-woocommerce' ) . '</th>';
-		$out .= '<th style="text-align:right;">' . esc_html__( 'Total', 'purchasedesk-for-woocommerce' ) . '</th>';
+		if ( $prices ) {
+			$out .= '<th style="text-align:right;">' . esc_html__( 'Unit cost', 'purchasedesk-for-woocommerce' ) . '</th>';
+			$out .= '<th style="text-align:right;">' . esc_html__( 'Total', 'purchasedesk-for-woocommerce' ) . '</th>';
+		}
 		$out .= '</tr>';
 
 		foreach ( $lines as $line ) {
 			$out .= '<tr style="border-bottom:1px solid #dcdcde;">';
 			$out .= '<td>' . esc_html( $line->name ) . '</td>';
-			$out .= '<td>' . esc_html( (string) $line->sku ) . '</td>';
+			if ( $codes ) {
+				$out .= '<td style="white-space:nowrap;">' . esc_html( Document::cell( Document::supplier_sku( $line ) ) ) . '</td>';
+			}
+			$out .= '<td style="white-space:nowrap;">' . esc_html( Document::cell( (string) $line->sku ) ) . '</td>';
 			$out .= '<td style="text-align:right;">' . esc_html( (string) (float) $line->qty_ordered ) . '</td>';
-			$out .= '<td style="text-align:right;">' . wp_strip_all_tags( wc_price( (float) $line->unit_cost ) ) . '</td>';
-			$out .= '<td style="text-align:right;">' . wp_strip_all_tags( wc_price( (float) $line->line_total ) ) . '</td>';
+			if ( $prices ) {
+				$out .= '<td style="text-align:right;">' . wp_strip_all_tags( wc_price( (float) $line->unit_cost ) ) . '</td>';
+				$out .= '<td style="text-align:right;">' . wp_strip_all_tags( wc_price( (float) $line->line_total ) ) . '</td>';
+			}
 			$out .= '</tr>';
 		}
 
-		$out .= '<tr><td colspan="4" style="text-align:right;font-weight:700;padding-top:10px;">'
-			. esc_html__( 'Order total', 'purchasedesk-for-woocommerce' ) . '</td>';
-		$out .= '<td style="text-align:right;font-weight:700;padding-top:10px;">'
-			. wp_strip_all_tags( wc_price( (float) $order->total ) ) . '</td></tr>';
+		if ( $prices ) {
+			$out .= '<tr><td colspan="' . esc_attr( (string) ( $codes ? 5 : 4 ) ) . '" style="text-align:right;font-weight:700;padding-top:10px;">'
+				. esc_html__( 'Order total', 'purchasedesk-for-woocommerce' ) . '</td>';
+			$out .= '<td style="text-align:right;font-weight:700;padding-top:10px;">'
+				. wp_strip_all_tags( wc_price( (float) $order->total ) ) . '</td></tr>';
+		}
 
 		$out .= '</table>';
 		$out .= '</div>';
