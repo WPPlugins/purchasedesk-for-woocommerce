@@ -360,8 +360,8 @@ final class Screens {
 		);
 
 		/**
-		 * Extra actions for this order (Pro adds Print here). Nothing hooks it in
-		 * the free build, so no button and no code path that renders one.
+		 * Extra actions for this order, printed after its title by whatever
+		 * listens. With no listener there is no button and no gap left for one.
 		 *
 		 * @param int $order_id
 		 */
@@ -494,6 +494,8 @@ final class Screens {
 			);
 		}
 
+		$pdwc_seen = array();
+
 		foreach ( $lines as $line ) {
 			$remaining = Orders::remaining( $line );
 
@@ -548,6 +550,11 @@ final class Screens {
 			);
 
 			if ( $remaining > 0 ) {
+				// What this page shows as already received, posted in ONE field
+				// below. The receipt is refused when the line has moved since
+				// (Receiver::receive_line_now()), so a form posted twice does not
+				// book the same boxes twice.
+				$pdwc_seen[] = (int) $line->id . ':' . number_format( (float) $line->qty_received, 6, '.', '' );
 				printf(
 					'<td><input type="number" name="receive[%d]" value="" min="0" max="%s" step="any" class="small-text" placeholder="%s" aria-label="%s" /></td>',
 					(int) $line->id,
@@ -582,6 +589,12 @@ final class Screens {
 		}
 
 		echo '</tbody></table>';
+
+		// One field for the whole snapshot ("line:received,line:received"), not
+		// one per line: every extra input per row brings a long order closer to
+		// PHP's max_input_vars, past which the rest of the form is dropped
+		// without a word. Dot-decimal whatever the server's locale.
+		printf( '<input type="hidden" name="seen" value="%s" />', esc_attr( implode( ',', $pdwc_seen ) ) );
 
 		if ( $lines ) {
 			printf(
@@ -813,12 +826,19 @@ final class Screens {
 			// not there.
 			echo '<td>';
 			$was_undone = isset( $undone[ (int) $row->id ] );
-			if ( $qty > 0 && ! $was_undone ) {
+			// The same two answers the handler gives (Actions::reverse_receipt()),
+			// so the history never offers an undo the server would refuse.
+			$may_undo = $qty > 0 && ! $was_undone && Actions::can_reverse( $this->core, (int) $row->id, $order_id );
+			$undo_url = $may_undo ? Actions::undo_url( $order_id, (int) $row->id ) : '';
+			if ( $may_undo && '' !== $undo_url ) {
+				// Undone on another screen, which says what it will do itself.
+				printf( '<a class="button-link delete" href="%s">%s</a>', esc_url( $undo_url ), esc_html__( 'Reverse', 'purchasedesk-for-woocommerce' ) );
+			} elseif ( $may_undo ) {
 				$reversible[] = (int) $row->id;
 				printf(
 					'<button type="submit" form="pdwc-reverse-%d" class="button-link delete" data-pdwc-confirm="%s">%s</button>',
 					(int) $row->id,
-					esc_attr__( 'Undo this receipt? Stock and the order line go back, and a reversal row is added to the history. The cost on the product is NOT recalculated.', 'purchasedesk-for-woocommerce' ),
+					esc_attr__( 'Undo this receipt? Stock and the order line go back, and a reversal row is added to the history. The product cost goes back too when nothing has changed since this delivery; otherwise it is left as it is.', 'purchasedesk-for-woocommerce' ),
 					esc_html__( 'Reverse', 'purchasedesk-for-woocommerce' )
 				);
 			} elseif ( $was_undone ) {
@@ -874,13 +894,16 @@ final class Screens {
 		echo '<table class="wp-list-table widefat fixed striped"><thead><tr>';
 		printf( '<th>%s</th>', esc_html__( 'Name', 'purchasedesk-for-woocommerce' ) );
 		printf( '<th>%s</th>', esc_html__( 'Contact', 'purchasedesk-for-woocommerce' ) );
+		// On the list, not only inside the supplier: half of all orders are
+		// chased by phone or a messaging app, and the number was two clicks away.
+		printf( '<th>%s</th>', esc_html__( 'Phone', 'purchasedesk-for-woocommerce' ) );
 		printf( '<th>%s</th>', esc_html__( 'Email', 'purchasedesk-for-woocommerce' ) );
 		printf( '<th>%s</th>', esc_html__( 'Lead time', 'purchasedesk-for-woocommerce' ) );
 		echo '</tr></thead><tbody>';
 
 		if ( ! $suppliers ) {
 			printf(
-				'<tr><td colspan="4" class="pdwc-empty">%s</td></tr>',
+				'<tr><td colspan="5" class="pdwc-empty">%s</td></tr>',
 				wp_kses(
 					sprintf(
 						/* translators: %s: link that opens the new-supplier form. */
@@ -918,6 +941,7 @@ final class Screens {
 				esc_html( $supplier->post_title )
 			);
 			printf( '<td>%s</td>', esc_html( (string) ( $fields['_pdwc_contact'] ?? '' ) ) );
+			printf( '<td>%s</td>', esc_html( (string) ( $fields['_pdwc_phone'] ?? '' ) ) );
 			printf( '<td>%s</td>', esc_html( (string) ( $fields['_pdwc_email'] ?? '' ) ) );
 			printf(
 				'<td>%s</td>',
@@ -1091,7 +1115,7 @@ final class Screens {
 	}
 
 	/* --------------------------------------------------------------------- *
-	 * Reorder (free: the list; Pro: turning it into orders)
+	 * Reorder list
 	 * --------------------------------------------------------------------- */
 
 	public function reorder(): void {
@@ -1138,23 +1162,21 @@ final class Screens {
 			echo '</p>';
 		}
 
-		// Pro injects a "Create draft purchase orders" bulk action here. In the
-		// free build no module hooks this, so the toolbar is simply absent — not a
-		// disabled or locked control.
-		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		// The columns this screen draws itself.
+		$columns = 7;
 
 		/**
-		 * Fires at the top of the reorder table so a Pro module can add a bulk
-		 * action toolbar (e.g. "generate purchase orders").
+		 * Fires above the reorder table.
 		 *
-		 * @param array $due The reorder rows.
+		 * @param array $due The reorder rows the table is about to draw.
 		 */
 		do_action( 'purchasedesk_reorder_toolbar', $due );
 
 		echo '<table class="wp-list-table widefat fixed striped"><thead><tr>';
 		/**
-		 * Fires in the reorder table header so a Pro module can add a leading
-		 * checkbox column that lines up with its per-row checkbox.
+		 * Fires at the start of the reorder table's header row, before the first
+		 * column: the place for a header cell that lines up with whatever
+		 * purchasedesk_reorder_row adds to each row.
 		 */
 		do_action( 'purchasedesk_reorder_head' );
 		printf( '<th>%s</th>', esc_html__( 'Product', 'purchasedesk-for-woocommerce' ) );
@@ -1177,7 +1199,7 @@ final class Screens {
 				? esc_html__( 'Nothing needs reordering right now — anything low is already on its way.', 'purchasedesk-for-woocommerce' )
 				: esc_html__( 'No reorder points set yet. Open a product, go to the Inventory tab, and set "Reorder point" — products at or below it appear here.', 'purchasedesk-for-woocommerce' );
 
-			printf( '<tr><td colspan="8" class="pdwc-empty">%s</td></tr>', esc_html( $empty ) );
+			printf( '<tr><td colspan="%d" class="pdwc-empty">%s</td></tr>', (int) $columns, esc_html( $empty ) );
 		}
 
 		// Group by supplier. A buyer works one supplier at a time — a flat list
@@ -1192,15 +1214,15 @@ final class Screens {
 			if ( $supplier_label !== $current_supplier ) {
 				$current_supplier = $supplier_label;
 				printf(
-					'<tr class="pdwc-group"><td colspan="8"><strong>%s</strong></td></tr>',
+					'<tr class="pdwc-group"><td colspan="%d"><strong>%s</strong></td></tr>',
+					(int) $columns,
 					esc_html( $supplier_label )
 				);
 			}
 
 			echo '<tr>';
 			/**
-			 * Fires at the start of each reorder row so a Pro module can add a
-			 * selection checkbox for its bulk action.
+			 * Fires at the start of each reorder row, before the first cell.
 			 *
 			 * @param array $row The reorder row.
 			 */
@@ -1213,11 +1235,21 @@ final class Screens {
 			);
 			printf( '<td>%s</td>', esc_html( '' !== $row['supplier'] ? $row['supplier'] : '—' ) );
 			printf( '<td>%s</td>', esc_html( (string) $row['stock'] ) );
+			$pdwc_draft = isset( $row['on_draft'] ) ? (float) $row['on_draft'] : 0.0;
 			printf(
-				'<td>%s</td>',
+				'<td>%s%s</td>',
 				$row['on_order'] > 0
 					? esc_html( (string) $row['on_order'] )
-					: '<span class="pdwc-sub">—</span>'
+					: '<span class="pdwc-sub">—</span>',
+				$pdwc_draft > 0
+					? '<br /><span class="pdwc-sub">' . esc_html(
+						sprintf(
+							/* translators: %s: a quantity. */
+							__( '%s on a draft order', 'purchasedesk-for-woocommerce' ),
+							(string) wc_stock_amount( $pdwc_draft )
+						)
+					) . '</span>'
+					: ''
 			);
 			printf( '<td>%s</td>', esc_html( (string) $row['reorder_point'] ) );
 			// The caption sits directly under the suggested quantity and reads as
@@ -1242,10 +1274,30 @@ final class Screens {
 					(string) $row['stock'],
 					(string) $row['on_order']
 				);
+			// A draft that holds part of it: say what is still to order
+			// (Reorder::uncovered()). 50 printed over a draft holding 1 left the
+			// buyer to work out the 49 - and it is the 49 that get ordered.
+			$pdwc_rest = Reorder::uncovered( $row );
+			$pdwc_left = ( $pdwc_draft > 0 && $pdwc_rest > 0 && $pdwc_rest < (float) $row['suggested_qty'] )
+				? '<br /><span class="pdwc-sub">' . esc_html(
+					sprintf(
+						/* translators: %s: a quantity. Shown under the suggested quantity when a draft order already holds part of it. */
+						__( '%s still to order', 'purchasedesk-for-woocommerce' ),
+						(string) wc_stock_amount( $pdwc_rest )
+					)
+				) . '</span>'
+				: '';
 			printf(
-				'<td><strong>%s</strong><br /><span class="pdwc-sub">%s</span></td>',
+				'<td><strong>%s</strong><br /><span class="pdwc-sub">%s</span>%s</td>',
 				esc_html( (string) $row['suggested_qty'] ),
-				esc_html( $pdwc_why )
+				esc_html( $pdwc_why ),
+				wp_kses(
+					$pdwc_left,
+					array(
+						'br'   => array(),
+						'span' => array( 'class' => true ),
+					)
+				)
 			);
 
 			echo '<td>';
@@ -1274,11 +1326,11 @@ final class Screens {
 			echo '</tr>';
 		}
 
-		echo '</tbody></table></form>';
+		echo '</tbody></table>';
 
-		// Sibling forms, one per row: a form cannot nest inside the bulk-action
-		// form above, and the button's own form="" attribute works here because
-		// each of these carries all its own inputs.
+		// The snooze forms, one per row, outside the table: each button reaches
+		// its own through the form="" attribute, and each form carries all its
+		// own inputs.
 		foreach ( $due as $row ) {
 			$snoozing = 0 === $row['snoozed_until'];
 			printf(
@@ -1433,6 +1485,9 @@ final class Screens {
 	public function settings(): void {
 		$settings = new Settings( $this->core );
 		$values   = $settings->all();
+		// Settings a host decides for itself are left off the screen, and keep
+		// the value they have (Settings::hidden()).
+		$hidden = Settings::hidden();
 
 		echo '<div class="wrap pdwc-wrap">';
 		printf( '<h1>%s</h1>', esc_html__( 'PurchaseDesk settings', 'purchasedesk-for-woocommerce' ) );
@@ -1461,17 +1516,19 @@ final class Screens {
 			)
 		);
 
-		echo '<tr><th scope="row"><label for="pdwc-default-status">' . esc_html__( 'New orders start as', 'purchasedesk-for-woocommerce' ) . '</label></th><td>';
-		echo '<select name="default_status" id="pdwc-default-status">';
-		foreach ( array( 'draft', 'ordered' ) as $key ) {
-			printf(
-				'<option value="%s"%s>%s</option>',
-				esc_attr( $key ),
-				selected( $values['default_status'], $key, false ),
-				esc_html( Orders::statuses()[ $key ] )
-			);
+		if ( ! in_array( 'default_status', $hidden, true ) ) {
+			echo '<tr><th scope="row"><label for="pdwc-default-status">' . esc_html__( 'New orders start as', 'purchasedesk-for-woocommerce' ) . '</label></th><td>';
+			echo '<select name="default_status" id="pdwc-default-status">';
+			foreach ( array( 'draft', 'ordered' ) as $key ) {
+				printf(
+					'<option value="%s"%s>%s</option>',
+					esc_attr( $key ),
+					selected( $values['default_status'], $key, false ),
+					esc_html( Orders::statuses()[ $key ] )
+				);
+			}
+			echo '</select></td></tr>';
 		}
-		echo '</select></td></tr>';
 
 		// The hidden field carries the OFF value. An unchecked box sends nothing,
 		// and the save path only copies keys that arrived, so the setting fell
@@ -1488,6 +1545,17 @@ final class Screens {
 			esc_html__( 'Turn this off if another system owns your cost figures.', 'purchasedesk-for-woocommerce' )
 		);
 
+		/**
+		 * Rows of another plugin's settings, inside the settings table.
+		 *
+		 * Print complete, escaped <tr> elements for the keys added on
+		 * purchasedesk_settings_defaults. A checkbox needs the hidden OFF value
+		 * first, for the reason given above.
+		 *
+		 * @param array<string, mixed> $values The settings as stored.
+		 */
+		do_action( 'purchasedesk_settings_rows', $values );
+
 		echo '<tr><th scope="row"><label for="pdwc-receive-cap">' . esc_html__( 'Who can receive stock', 'purchasedesk-for-woocommerce' ) . '</label></th><td>';
 		echo '<select name="receive_cap" id="pdwc-receive-cap">';
 		foreach ( Settings::receive_caps() as $key => $label ) {
@@ -1495,11 +1563,13 @@ final class Screens {
 		}
 		echo '</select></td></tr>';
 
-		printf(
-			'<tr><th scope="row"><label for="pdwc-per-page">%s</label></th><td><input type="number" id="pdwc-per-page" name="list_per_page" value="%s" min="5" max="200" class="small-text" /></td></tr>',
-			esc_html__( 'Orders per page', 'purchasedesk-for-woocommerce' ),
-			esc_attr( (string) $values['list_per_page'] )
-		);
+		if ( ! in_array( 'list_per_page', $hidden, true ) ) {
+			printf(
+				'<tr><th scope="row"><label for="pdwc-per-page">%s</label></th><td><input type="number" id="pdwc-per-page" name="list_per_page" value="%s" min="5" max="200" class="small-text" /></td></tr>',
+				esc_html__( 'Orders per page', 'purchasedesk-for-woocommerce' ),
+				esc_attr( (string) $values['list_per_page'] )
+			);
+		}
 
 		echo '</tbody></table>';
 
@@ -2652,7 +2722,10 @@ final class Screens {
 			'mail_no_address'        => array( 'error', __( 'No email address to send to. Add one on the supplier, or type an address above.', 'purchasedesk-for-woocommerce' ) ),
 			'mail_no_lines'          => array( 'error', __( 'Add at least one product before sending this order.', 'purchasedesk-for-woocommerce' ) ),
 			'mail_failed'            => array( 'error', __( 'WordPress could not send the email. Check your site\'s email settings — an SMTP plugin usually fixes this.', 'purchasedesk-for-woocommerce' ) ),
-			'receipt_reversed'       => array( 'success', __( 'The receipt was reversed. Stock and the order line are back where they were — the product cost is not, because unwinding it honestly would mean replaying every later receipt. Set it by hand if this delivery moved it.', 'purchasedesk-for-woocommerce' ) ),
+			// Two outcomes, said apart: an undo that also put the cost back, and
+			// one that could not (see Receiver::cost_to_restore()).
+			'receipt_reversed'       => array( 'success', __( 'The receipt was reversed. Stock and the order line are back where they were. The product cost was left as it is: it can only be put back when nothing has changed since the delivery. Check it if this delivery moved it.', 'purchasedesk-for-woocommerce' ) ),
+			'receipt_reversed_cost'  => array( 'success', __( 'The receipt was reversed. Stock, the order line and the product cost are back where they were.', 'purchasedesk-for-woocommerce' ) ),
 			'no_receipt'             => array( 'error', __( 'That receipt no longer exists.', 'purchasedesk-for-woocommerce' ) ),
 			'already_reversed'       => array( 'warning', __( 'That row is itself a reversal, so there is nothing to undo.', 'purchasedesk-for-woocommerce' ) ),
 			// A DIFFERENT case, and it used to borrow the message above: the row

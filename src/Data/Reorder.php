@@ -2,10 +2,9 @@
 /**
  * The reorder list: products at or below their reorder point.
  *
- * This is a FREE feature on purpose — visibility of what needs buying is the
- * hook that makes the plugin worth installing. Turning the list into purchase
- * orders in one click (grouped by supplier, optionally on a schedule) is the
- * Pro action, added by the premium loader and absent from the free build.
+ * Visibility of what needs buying is the reason the plugin is worth
+ * installing: what is low, what is already on its way, and what a draft order
+ * already holds. The list reads; it never orders anything itself.
  *
  * @package ErenLabs\PurchaseDesk
  */
@@ -15,8 +14,8 @@ namespace ErenLabs\PurchaseDesk\Data;
 use ErenLabs\PurchaseDesk\Bootstrap;
 
 use ErenLabs\PurchaseDesk\Product\Fields;
-use ErenLabs\PurchaseDesk\Vendor\Hakki\WooCore\Ecosystem\Cost;
 use ErenLabs\PurchaseDesk\Vendor\Hakki\WooCore\Ecosystem\Suite;
+use ErenLabs\PurchaseDesk\Vendor\Hakki\WooCore\Ecosystem\VariableStock;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -29,8 +28,8 @@ final class Reorder {
 	 * @param bool $include_snoozed Show snoozed rows too (the "Show snoozed" toggle).
 	 * @return array<int, array{
 	 *   product_id:int, name:string, sku:string, stock:float,
-	 *   reorder_point:float, on_order:float, suggested_qty:float, supplier_id:int,
-	 *   supplier:string, cost:?float, snoozed_until:int
+	 *   reorder_point:float, on_order:float, on_draft:float, suggested_qty:float,
+	 *   min_order_qty:float, supplier_id:int, supplier:string, snoozed_until:int
 	 * }>
 	 */
 	public static function due( bool $include_snoozed = false ): array {
@@ -49,9 +48,22 @@ final class Reorder {
 			)
 		);
 
+		// One read each for the posts and their meta, instead of two per product
+		// inside wc_get_product() below: with the minute-long count expired, the
+		// dashboard spent a third of a second here on 176 products.
+		_prime_post_caches( array_map( 'intval', $ids ), true, true );
+
 		$out      = array();
 		$on_order = self::on_order();
+		$on_draft = self::on_draft();
 		$snoozed  = self::snoozed();
+
+		// A variation with a reorder point of its own is found TWICE: through its
+		// variable product, which fans out to it below, and by the scan itself.
+		// The variation panel invites exactly that ("leave empty to inherit"), and
+		// the second row doubled the dashboard count, the list, and whatever is
+		// ordered from it. One row per product.
+		$seen = array();
 
 		foreach ( $ids as $id ) {
 			$product = wc_get_product( $id );
@@ -66,12 +78,22 @@ final class Reorder {
 			// list blind to variable products: the parent was ineligible and the
 			// variations were never reached. Fan out to the variations instead,
 			// letting each inherit the parent's reorder point.
-			if ( ! $product->managing_stock() && $product->is_type( 'variable' ) ) {
-				foreach ( $product->get_children() as $child_id ) {
+			//
+			// The fan-out happens for EVERY variable product, also one that manages
+			// a stock figure itself: its variations that keep their own stock are
+			// rows either way, and one with an empty field inherits the point here
+			// (the scan below leaves it to this loop). Whether the product's OWN
+			// figure is a row as well is decided after the loop.
+			if ( $product->is_type( 'variable' ) ) {
+				$children = array_map( 'intval', $product->get_children() );
+				_prime_post_caches( $children, true, true );
+
+				foreach ( $children as $child_id ) {
 					$child = wc_get_product( $child_id );
-					if ( ! $child instanceof \WC_Product || true !== $child->managing_stock() ) {
+					if ( ! $child instanceof \WC_Product || true !== $child->managing_stock() || isset( $seen[ $child_id ] ) ) {
 						continue;
 					}
+					$seen[ $child_id ] = true;
 
 					$child_point = get_post_meta( $child_id, Fields::META_REORDER, true );
 					$child_point = ( '' === $child_point || null === $child_point ) ? $point : (float) $child_point;
@@ -80,17 +102,47 @@ final class Reorder {
 						continue;
 					}
 
-					$row = self::row( $child, $child_point, $on_order, $snoozed );
+					$row = self::row( $child, $child_point, $on_order, $snoozed, $on_draft );
 					if ( self::keep( $row, $include_snoozed ) ) {
 						$out[] = $row;
 					}
 				}
-				continue;
+
+				// The product's own figure is a row only when something draws on it.
+				// Managed, with EVERY variation keeping its own stock, it is a
+				// leftover nothing sells from (Ecosystem\VariableStock): listed, it
+				// asked the buyer to reorder stock no option holds.
+				if ( ! $product->managing_stock() || VariableStock::options_own_stock( $product ) ) {
+					continue;
+				}
 			}
 
 			if ( ! $product->managing_stock() ) {
 				continue;
 			}
+
+			// A variation that draws on its product's stock holds none of its own.
+			// WooCommerce answers 'parent' for it, which is truthy, so the test above
+			// let it through - and the row then read the POOL's quantity under the
+			// variation's id, where what is on order for that pool (keyed by the
+			// product, see on_order()) never covered it. The pool is the product's
+			// row; a variation is a row only when it keeps its own stock.
+			if ( $product->is_type( 'variation' ) && true !== $product->managing_stock() ) {
+				continue;
+			}
+
+			// A variation whose own field is present but EMPTY has no point of its
+			// own - it inherits. That is the fan-out's decision to make, with the
+			// product's point in hand; claiming the row here (at a point of zero)
+			// would hide it from the fan-out and drop it from the list altogether.
+			if ( $product->is_type( 'variation' ) && '' === (string) get_post_meta( $id, Fields::META_REORDER, true ) ) {
+				continue;
+			}
+
+			if ( isset( $seen[ (int) $id ] ) ) {
+				continue;
+			}
+			$seen[ (int) $id ] = true;
 
 			$stock = (float) $product->get_stock_quantity();
 
@@ -98,7 +150,7 @@ final class Reorder {
 				continue;
 			}
 
-			$row = self::row( $product, $point, $on_order, $snoozed );
+			$row = self::row( $product, $point, $on_order, $snoozed, $on_draft );
 			if ( self::keep( $row, $include_snoozed ) ) {
 				$out[] = $row;
 			}
@@ -223,6 +275,86 @@ final class Reorder {
 		return $map;
 	}
 
+	/**
+	 * Quantity per product on DRAFT purchase orders, keyed like on_order().
+	 *
+	 * A draft is not an order yet, so it does not cover a shortfall. It is why
+	 * a product is still on the list, though, and the buyer has to be told.
+	 *
+	 * @return array<int, float> keyed by the product/variation id that holds stock
+	 */
+	public static function on_draft(): array {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom-table aggregate, read fresh for the same reason as on_order().
+		$rows = (array) $wpdb->get_results(
+			$wpdb->prepare(
+				'SELECT l.product_id, l.variation_id, ms.meta_value AS variation_manages,
+				        SUM( l.qty_ordered ) AS outstanding
+				 FROM %i l INNER JOIN %i o ON o.id = l.order_id
+				 LEFT JOIN %i ms ON ms.post_id = l.variation_id AND ms.meta_key = %s
+				 WHERE o.status = %s AND l.qty_ordered > 0
+				 GROUP BY l.product_id, l.variation_id, ms.meta_value',
+				Tables::lines(),
+				Tables::orders(),
+				$wpdb->postmeta,
+				'_manage_stock',
+				Orders::STATUS_DRAFT
+			)
+		);
+
+		$map = array();
+		foreach ( $rows as $row ) {
+			$own_stock   = $row->variation_id && 'yes' === (string) $row->variation_manages;
+			$key         = $own_stock ? (int) $row->variation_id : (int) $row->product_id;
+			$map[ $key ] = ( $map[ $key ] ?? 0.0 ) + (float) $row->outstanding;
+		}
+
+		return $map;
+	}
+
+	/**
+	 * What of a row's suggested quantity no draft order holds yet.
+	 *
+	 * - Nothing on a draft: all of it.
+	 * - A draft holds all of it (or more): nothing.
+	 * - A draft holds part of it: the rest - unless the product is ordered by a
+	 *   default quantity, which is a pack and is not split.
+	 *
+	 * One rule for the screen and for whatever turns the list into orders, so
+	 * the number that is shown is the number that is ordered. A rest that
+	 * rounds away in the store's stock unit is nothing.
+	 *
+	 * @param array $row A row of due().
+	 */
+	public static function uncovered( array $row ): float {
+		$suggested = (float) ( $row['suggested_qty'] ?? 0 );
+		$on_draft  = (float) ( $row['on_draft'] ?? 0 );
+
+		if ( $on_draft <= 0 ) {
+			return $suggested;
+		}
+		// With a tolerance, here and below: 4.1 - 0.1 is not 4 in floating
+		// point, and a store that counts in decimals was left with a rest of
+		// 0.0000000000000004 - a ticked box, and a draft line for it.
+		if ( $on_draft >= $suggested - 0.000001 ) {
+			return 0.0;
+		}
+		if ( (float) ( $row['min_order_qty'] ?? 0 ) > 0 ) {
+			return $suggested;
+		}
+
+		return self::rest( $suggested - $on_draft );
+	}
+
+	/**
+	 * A quantity left to order, in the store's stock unit: nothing when what is
+	 * left is floating-point dust.
+	 */
+	public static function rest( float $left ): float {
+		return $left > 0.000001 ? max( 0.0, (float) wc_stock_amount( round( $left, 6 ) ) ) : 0.0;
+	}
+
 	/** Option key holding "don't show this product until" timestamps. */
 	/** Derived, never typed — see count_transient(). */
 	private static function snooze_option(): string {
@@ -270,10 +402,10 @@ final class Reorder {
 
 	/**
 	 * One reorder row. Shared by the simple-product and variation paths so both
-	 * always produce the same shape — a consumer (and the Pro generator) must not
-	 * have to care which path found the product.
+	 * always produce the same shape — a consumer must not have to care which
+	 * path found the product.
 	 */
-	private static function row( \WC_Product $product, float $point, array $on_order = array(), array $snoozed = array() ): array {
+	private static function row( \WC_Product $product, float $point, array $on_order = array(), array $snoozed = array(), array $on_draft = array() ): array {
 		$id    = $product->get_id();
 		$stock = (float) $product->get_stock_quantity();
 
@@ -308,6 +440,11 @@ final class Reorder {
 			'stock'         => $stock,
 			'reorder_point' => $point,
 			'on_order'      => $incoming,
+			// What already sits on a DRAFT order for it. Not counted as on its way
+			// (nothing has been asked of the supplier yet), but shown, and the row
+			// is not ticked again: the list kept offering what was already on a
+			// draft, and a second press made a second draft of the same goods.
+			'on_draft'      => (float) ( $on_draft[ $id ] ?? 0.0 ),
 			'suggested_qty' => (float) wc_stock_amount( $suggested ),
 			// Which branch produced suggested_qty. The screen has to explain the
 			// number it prints, and re-deriving this from the other columns would
@@ -315,7 +452,6 @@ final class Reorder {
 			'min_order_qty' => (float) wc_stock_amount( $default_qty ),
 			'supplier_id'   => $supplier_id,
 			'supplier'      => Suite::supplier_name( $supplier_id ),
-			'cost'          => Cost::get( $product ),
 			'snoozed_until' => (int) ( $snoozed[ $id ] ?? 0 ),
 		);
 	}

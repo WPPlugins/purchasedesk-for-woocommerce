@@ -41,6 +41,44 @@ final class Bootstrap {
 	}
 
 	/**
+	 * Is PurchaseDesk running as a module inside another product, rather than
+	 * as a plugin of its own?
+	 *
+	 * A host that bundles this code and loads it itself defines
+	 * PURCHASEDESK_EMBEDDED before including the main file. The module then
+	 * leaves to the host everything that belongs to a product, not to the
+	 * purchasing engine: licensing (the SDK is not loaded, and the licence
+	 * question is the host's to answer on the `can` filter), the Upgrade and
+	 * Help screens, and the links to this plugin's own product pages. The
+	 * engine itself runs exactly as it does standalone, and the host shapes it
+	 * through the documented filters (docs/EMBEDDING.md) - never by editing it.
+	 */
+	public static function embedded(): bool {
+		return defined( 'PURCHASEDESK_EMBEDDED' ) && PURCHASEDESK_EMBEDDED;
+	}
+
+	/**
+	 * Does this install show the Help & FAQ screen?
+	 *
+	 * Always as a plugin of its own. As a module only when the host asks for
+	 * it: a host has its own help and support, but may want the purchasing
+	 * answers too.
+	 */
+	public static function has_help(): bool {
+		if ( ! self::embedded() ) {
+			return true;
+		}
+
+		/**
+		 * Whether the Help & FAQ screen exists while PurchaseDesk runs as a
+		 * module.
+		 *
+		 * @param bool $show Hidden by default.
+		 */
+		return (bool) apply_filters( 'purchasedesk_embedded_help', false );
+	}
+
+	/**
 	 * Entry point called from the main plugin file.
 	 */
 	// phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter -- the main plugin file's entry contract passes __FILE__; dropping it would break that call.
@@ -128,6 +166,34 @@ final class Bootstrap {
 					// SKU, and the supplier could not tell which of their
 					// products was meant. NULL on every existing line, meaning
 					// "from before the snapshot"; '' means "had no code then".
+					Tables::install();
+
+					return true;
+				}
+			)
+			->add(
+				'0.6.0',
+				static function () {
+					// Adds receipts.cost_before and receipts.cost_written. Undoing
+					// a receipt put the stock back and left the product's cost at
+					// whatever that delivery had made it; with what the cost WAS,
+					// and whether this receipt is what changed it, an undo can
+					// put it back when nothing has built on it since. Every
+					// existing row keeps cost_written = 0, "not known to have set
+					// the cost", and is undone exactly as before.
+					Tables::install();
+
+					return true;
+				}
+			)
+			->add(
+				'0.7.0',
+				static function () {
+					// Adds receipts.unmanaged_status: the stock status of a product
+					// that did not keep stock until the receipt switched it on.
+					// Undoing such a receipt left the product keeping stock at
+					// zero, out of stock and off sale; with the status it had, the
+					// undo hands it back as it was. NULL on every other row.
 					Tables::install();
 
 					return true;

@@ -42,7 +42,14 @@ final class Fields {
 	private const V_REORDER      = 'pdwc_var_reorder_point';
 	private const V_MIN_ORDER    = 'pdwc_var_min_order_qty';
 
-	/** Product meta for the reorder planning fields (read by the Pro reorder engine). */
+	/**
+	 * What a cost box was DRAWN with, when the figure in it is not the
+	 * product's own (see drawn_borrowed() and shows_borrowed()).
+	 */
+	private const F_COST_DRAWN = 'pdwc_cost_drawn';
+	private const V_COST_DRAWN = 'pdwc_var_cost_drawn';
+
+	/** Product meta for the reorder planning fields (read by Data\Reorder). */
 	public const META_REORDER   = '_pdwc_reorder_point';
 	public const META_MIN_ORDER = '_pdwc_min_order_qty';
 
@@ -181,6 +188,7 @@ final class Fields {
 					'description' => $this->cost_description(),
 				)
 			);
+			$this->drawn_borrowed( $product, $cost, self::F_COST_DRAWN );
 		} elseif ( $this->owns_cost_field() ) {
 			// Core COGS has the box now, on another tab. A merchant who came here
 			// for it (this is where it used to be) gets told where it went rather
@@ -203,7 +211,7 @@ final class Fields {
 				// does not silently drop the link.
 				'options'     => Suppliers::options( $linked_supplier ),
 				'desc_tip'    => true,
-				'description' => __( 'Who you buy this product from. Used to pre-fill purchase orders.', 'purchasedesk-for-woocommerce' ),
+				'description' => __( 'Who you buy this product from. The reorder list groups products by supplier.', 'purchasedesk-for-woocommerce' ),
 			)
 		);
 
@@ -243,7 +251,7 @@ final class Fields {
 					'min'  => '0',
 				),
 				'desc_tip'          => true,
-				'description'       => __( 'How many you usually buy at once. Pre-fills a new purchase-order line.', 'purchasedesk-for-woocommerce' ),
+				'description'       => __( 'How many you usually buy at once. The reorder list suggests this quantity when the product is low.', 'purchasedesk-for-woocommerce' ),
 			)
 		);
 
@@ -253,13 +261,8 @@ final class Fields {
 	}
 
 	/**
-	 * What every delivery of this product cost.
-	 *
-	 * Free shows the receipts. Pro adds the arithmetic line, because otherwise
-	 * weighted-average costing is a number that silently appears in a field and
-	 * is indistinguishable from last-cost to the person deciding whether to buy
-	 * Pro. Nothing here is locked in free — the panel is simply shorter, which
-	 * keeps it clear of Guideline 5.
+	 * What every delivery of this product cost: one row per receipt, with what
+	 * was paid and what the product's cost became.
 	 */
 	private function cost_history( int $product_id ): void {
 		$rows = Insights::cost_history( $product_id, 10 );
@@ -297,25 +300,27 @@ final class Fields {
 			);
 			printf( '<td>%s</td>', wp_kses_post( wc_price( (float) $row->unit_cost ) ) );
 
-			if ( $reversal ) {
+			if ( $reversal && ! empty( $row->cost_written ) ) {
+				// This reversal put the cost back (Receiver::cost_to_restore()): say
+				// what to, and that it was the reversal that did it.
+				printf(
+					'<td>%s<br /><span class="pdwc-sub">%s</span></td>',
+					null === $row->cost_after
+						? esc_html__( 'none, as before the delivery', 'purchasedesk-for-woocommerce' )
+						: wp_kses_post( wc_price( (float) $row->cost_after ) ),
+					esc_html__( 'put back by the reversal', 'purchasedesk-for-woocommerce' )
+				);
+			} elseif ( $reversal ) {
 				printf(
 					'<td><span class="pdwc-sub">%s</span></td>',
-					esc_html__( 'unchanged — reversing returns the stock, not the cost', 'purchasedesk-for-woocommerce' )
+					esc_html__( 'unchanged — this reversal returned the stock, not the cost', 'purchasedesk-for-woocommerce' )
 				);
 			} elseif ( null === $row->cost_after ) {
 				printf( '<td><span class="pdwc-sub">%s</span></td>', esc_html__( 'not recorded', 'purchasedesk-for-woocommerce' ) );
 			} else {
-				printf(
-					'<td>%s%s</td>',
-					wp_kses_post( wc_price( (float) $row->cost_after ) ),
-					wp_kses(
-						$this->blend_note( $row ),
-						array(
-							'br'   => array(),
-							'span' => array( 'class' => array() ),
-						)
-					)
-				);
+				echo '<td>';
+				echo wp_kses_post( wc_price( (float) $row->cost_after ) );
+				echo '</td>';
 			}
 
 			echo '</tr>';
@@ -324,47 +329,6 @@ final class Fields {
 		echo '</tbody></table>';
 		echo '<p class="description">' . esc_html__( 'Recorded automatically each time goods are received.', 'purchasedesk-for-woocommerce' ) . '</p>';
 		echo '</div>';
-	}
-
-	/**
-	 * The arithmetic behind a blended cost, when the result is not simply what
-	 * this delivery cost. Returns escaped markup or an empty string.
-	 */
-	private function blend_note( object $row ): string {
-		$after = (float) $row->cost_after;
-		$paid  = (float) $row->unit_cost;
-
-		// Last-cost tiers land exactly on what was paid, so there is nothing to
-		// explain; a blended figure is the one that looks arbitrary without it.
-		if ( abs( $after - $paid ) < 0.005 ) {
-			return '';
-		}
-
-		$held = (float) $row->stock_before;
-		$qty  = (float) $row->qty;
-
-		if ( $held <= 0 || $qty <= 0 ) {
-			return '';
-		}
-
-		// Recover the pre-receipt cost from the blend so the sum shown is the
-		// one that actually produced the stored figure.
-		$before_cost = ( ( $after * ( $held + $qty ) ) - ( $paid * $qty ) ) / $held;
-
-		return sprintf(
-			'<br /><span class="pdwc-sub">%s</span>',
-			esc_html(
-				sprintf(
-					/* translators: 1: units held, 2: previous cost, 3: units received, 4: price paid, 5: total units. */
-					__( '%1$s × %2$s + %3$s × %4$s ÷ %5$s', 'purchasedesk-for-woocommerce' ),
-					(string) $held,
-					wc_format_localized_price( $before_cost ),
-					(string) $qty,
-					wc_format_localized_price( $paid ),
-					(string) ( $held + $qty )
-				)
-			)
-		);
 	}
 
 	/** A numeric meta value as a display string, or '' when unset. */
@@ -383,6 +347,89 @@ final class Fields {
 		return __( 'Saved where WooCommerce cost-of-goods plugins read it, so reports across your store agree.', 'purchasedesk-for-woocommerce' );
 	}
 
+	/**
+	 * Is the posted cost only the figure the box was DRAWN with for a product
+	 * that has no cost of its own?
+	 *
+	 * The box shows Cost::get(), which for such a product answers with its
+	 * parent's cost or with another plugin's. Saved back, that figure became the
+	 * product's own: a variation stopped following its parent the first time the
+	 * product was saved with the Variations tab open (parent 5.00 raised to 6.00,
+	 * every loaded variation pinned at 5.00), and a cost read from another
+	 * plugin's key stopped following that plugin. The receipt has had this rule
+	 * since 1.0.16 (Receiver, restore mode 2); the editor is the other writer.
+	 *
+	 * A figure the merchant CHANGED is theirs and is saved as before.
+	 *
+	 * Compared with what the box was DRAWN with, which the form posts beside it
+	 * (drawn_borrowed()) - not with what the product shows at save time.
+	 * WooCommerce saves the product before its variations in the same request:
+	 * with the parent raised from 5 to 6 in that very save, the variation
+	 * already showed 6, the 5 it posted looked like a figure somebody had typed,
+	 * and it was pinned after all.
+	 *
+	 * @param \WC_Product $product The product being saved.
+	 * @param string      $posted  The box as posted.
+	 * @param string|null $drawn   The borrowed figure it was drawn with, as
+	 *                             posted; null when the form carried none (the
+	 *                             product had a cost of its own, or the page was
+	 *                             drawn by an older version).
+	 */
+	private function shows_borrowed( \WC_Product $product, string $posted, ?string $drawn ): bool {
+		if ( '' === $posted ) {
+			return false;
+		}
+
+		if ( null !== $drawn ) {
+			return '' !== $drawn && ( $drawn === $posted || abs( (float) wc_format_decimal( $posted ) - (float) wc_format_decimal( $drawn ) ) < 0.000001 );
+		}
+
+		// A page drawn before the form carried the figure: the product as it
+		// stands now is all there is to compare with.
+		$shown = Cost::get( $product );
+		if ( null === $shown || ! self::is_borrowed( $product, $shown ) ) {
+			return false;
+		}
+
+		return wc_format_localized_price( $shown ) === $posted || abs( (float) wc_format_decimal( $posted ) - $shown ) < 0.000001;
+	}
+
+	/**
+	 * Is the cost a product shows somebody else's figure - its parent's, or
+	 * another plugin's - rather than one it holds itself?
+	 *
+	 * By what it holds (Cost::own()), not by whether it holds ANYTHING
+	 * (has_own()): a zero left in the shared keys by an import is "something",
+	 * and get() looks past it to the parent or to the other plugin's key. Such
+	 * a box showed a borrowed 7.50, was treated as the product's own, and an
+	 * untouched save wrote the 7.50 over the zero - from then on the product no
+	 * longer followed the plugin the figure came from.
+	 *
+	 * @param \WC_Product $product The product.
+	 * @param float       $shown   What Cost::get() answers for it.
+	 */
+	private static function is_borrowed( \WC_Product $product, float $shown ): bool {
+		$own = Cost::own( $product );
+
+		return null === $own || abs( $own - $shown ) > 0.000001;
+	}
+
+	/**
+	 * Post, beside a cost box, the figure it was drawn with - when that figure
+	 * is not the product's own.
+	 *
+	 * @param \WC_Product $product The product the box belongs to.
+	 * @param float|null  $cost    What the box shows.
+	 * @param string      $name    The field name.
+	 */
+	private function drawn_borrowed( \WC_Product $product, ?float $cost, string $name ): void {
+		if ( null === $cost || ! self::is_borrowed( $product, $cost ) ) {
+			return;
+		}
+
+		printf( '<input type="hidden" name="%s" value="%s" />', esc_attr( $name ), esc_attr( wc_format_localized_price( $cost ) ) );
+	}
+
 	public function save_product( \WC_Product $product ): void {
 		if ( ! current_user_can( 'edit_product', $product->get_id() ) ) {
 			return;
@@ -390,7 +437,8 @@ final class Fields {
 
 		// WooCommerce verified the product-save nonce before this hook runs.
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- inside woocommerce_admin_process_product_object; core already checked the nonce.
-		if ( $this->handles_cost_input() && isset( $_POST[ self::F_COST ] ) ) {
+		$drawn = isset( $_POST[ self::F_COST_DRAWN ] ) ? sanitize_text_field( wp_unslash( $_POST[ self::F_COST_DRAWN ] ) ) : null;
+		if ( $this->handles_cost_input() && isset( $_POST[ self::F_COST ] ) && ! $this->shows_borrowed( $product, sanitize_text_field( wp_unslash( $_POST[ self::F_COST ] ) ), $drawn ) ) {
 			$raw  = sanitize_text_field( wp_unslash( $_POST[ self::F_COST ] ) );
 			$cost = '' === $raw ? null : (float) wc_format_decimal( $raw );
 			$old  = Cost::get( $product );
@@ -516,6 +564,7 @@ final class Fields {
 					'wrapper_class' => 'form-row form-row-first',
 				)
 			);
+			$this->drawn_borrowed( $product, $cost, self::V_COST_DRAWN . '[' . $loop . ']' );
 		}
 
 		// Every variation has its own SKU, so it needs its own SUPPLIER SKU —
@@ -580,7 +629,8 @@ final class Fields {
 		}
 
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- inside woocommerce_save_product_variation; core already checked the nonce.
-		if ( $this->handles_cost_input() && isset( $_POST[ self::V_COST ][ $i ] ) ) {
+		$drawn = isset( $_POST[ self::V_COST_DRAWN ][ $i ] ) ? sanitize_text_field( wp_unslash( $_POST[ self::V_COST_DRAWN ][ $i ] ) ) : null;
+		if ( $this->handles_cost_input() && isset( $_POST[ self::V_COST ][ $i ] ) && ! $this->shows_borrowed( $product, sanitize_text_field( wp_unslash( $_POST[ self::V_COST ][ $i ] ) ), $drawn ) ) {
 			$posted = sanitize_text_field( wp_unslash( $_POST[ self::V_COST ][ $i ] ) );
 
 			Cost::set(

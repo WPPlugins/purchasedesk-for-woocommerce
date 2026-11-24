@@ -15,6 +15,7 @@
 
 namespace ErenLabs\PurchaseDesk\Admin;
 
+use ErenLabs\PurchaseDesk\Bootstrap;
 use ErenLabs\PurchaseDesk\Data\Tables;
 use ErenLabs\PurchaseDesk\Vendor\Hakki\WooCore\Core;
 
@@ -27,6 +28,13 @@ final class Review {
 
 	public function __construct( Core $core ) {
 		$this->core = $core;
+
+		// Bundled in a host product there is no plugin of this name on the
+		// store's Plugins screen to review: the ask is the host's to make, on
+		// its own listing, if it makes one at all.
+		if ( Bootstrap::embedded() ) {
+			return;
+		}
 
 		add_action( 'admin_notices', array( $this, 'maybe_render' ) );
 		add_action( 'admin_init', array( $this, 'handle_action' ) );

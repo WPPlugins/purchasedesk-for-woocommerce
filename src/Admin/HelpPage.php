@@ -2,19 +2,14 @@
 /**
  * Help & FAQ — the answers that would otherwise arrive as support mail.
  *
- * Ships in BOTH builds, because it deflects support for both. The two Pro
- * SECTIONS live inside a premium region, so the free artifact carries no locked
- * screen, no greyed control and nothing to click that it cannot serve.
- *
- * Two free answers still name the paid tier — the one about what cost a receipt
- * writes, and the one about emailing an order — because the question is "what
- * does the free build do here", and an answer that states the free behaviour and
- * then stops where the honest sentence continues is evasive, not compliant. That
- * is a sentence in an answer, not a feature on display: what wp.org Guideline 5
- * forbids is shipping a surface the build cannot serve, and what the factory's
- * own rule adds is that the Upgrade page is the only MENU entry pointing at Pro.
- * Both hold. (Retail POS's free help screen carries the same shape and is
- * listed.)
+ * Ships in BOTH builds, because it deflects support for both. Every answer
+ * states what the build it ships in does, completely, and stops there: the
+ * Upgrade page is the one place that says what the paid tier adds. So the two
+ * paid SECTIONS live inside a premium region, and so does the wording of the
+ * three answers that go on to name the paid tier (emailing an order, variable
+ * products, what cost a receipt writes) - see sections(). The free artifact
+ * carries no locked screen, no greyed control and no sentence about a feature
+ * it cannot serve.
  *
  * Native <details> accordions, no JavaScript and no images: the screen has to
  * work on the day something else on the site is broken, which is the day
@@ -114,7 +109,6 @@ final class HelpPage {
 			'<p class="pdwc-sub">%s</p>',
 			esc_html__( 'Say which screen you were on, what you expected and what happened instead, and paste the snapshot below. That usually halves the back-and-forth.', 'purchasedesk-for-woocommerce' )
 		);
-
 
 		printf(
 			'<p><a class="button button-primary" href="%s" target="_blank" rel="noopener">%s</a></p>',
@@ -228,6 +222,14 @@ final class HelpPage {
 	private function sections(): array {
 		$sections = array();
 
+		// Three answers are worded per build. Each states what this build does
+		// and stops; the paid build's wording, inside the region, goes on to say
+		// what its tier adds.
+		$send_answer     = __( 'Yes. The order — products, quantities and prices — is emailed from your own site, in the shop\'s language rather than yours.', 'purchasedesk-for-woocommerce' );
+		$variable_answer = __( 'Yes — add the specific variation, not the parent, because a variable product holds no stock of its own. The picker only ever offers variations; a parent is not in the list at all. If you type a parent\'s own SKU the line is refused and the screen says to pick a variation. Receipts and adjustments record both the parent and the variation.', 'purchasedesk-for-woocommerce' );
+		$cost_question   = __( 'What cost does a receipt write?', 'purchasedesk-for-woocommerce' );
+		$cost_answer     = __( 'The price on the receipt — the last cost you paid.', 'purchasedesk-for-woocommerce' );
+
 		$sections[ __( 'Getting started', 'purchasedesk-for-woocommerce' ) ] = array(
 			array(
 				__( 'What is the shortest path to a useful setup?', 'purchasedesk-for-woocommerce' ),
@@ -262,11 +264,11 @@ final class HelpPage {
 			),
 			array(
 				__( 'Can I send the order to my supplier?', 'purchasedesk-for-woocommerce' ),
-				__( 'Yes. The order — products, quantities and prices — is emailed from your own site, in the shop\'s language rather than yours. Pro adds a printable version your browser can save as a PDF.', 'purchasedesk-for-woocommerce' ),
+				$send_answer,
 			),
 			array(
 				__( 'Does it work with variable products?', 'purchasedesk-for-woocommerce' ),
-				__( 'Yes — add the specific variation, not the parent, because a variable product holds no stock of its own. The picker only ever offers variations; a parent is not in the list at all. If you type a parent\'s own SKU the line is refused and the screen says to pick a variation. Receipts and adjustments record both the parent and the variation, so reports line up either way.', 'purchasedesk-for-woocommerce' ),
+				$variable_answer,
 			),
 			array(
 				__( 'What happens if I delete a purchase order?', 'purchasedesk-for-woocommerce' ),
@@ -311,8 +313,8 @@ final class HelpPage {
 				__( 'Yes — Settings → Product cost → "Update the product cost when goods are received". Turn it off and receiving moves stock only; the cost stays whatever you typed. The receipt still records the price you paid, so the history is complete either way.', 'purchasedesk-for-woocommerce' ),
 			),
 			array(
-				__( 'What cost does the free build write?', 'purchasedesk-for-woocommerce' ),
-				__( 'The price on the receipt — the last cost you paid. Pro replaces that with a weighted average across what you already held and what just arrived, which is the figure an accountant expects.', 'purchasedesk-for-woocommerce' ),
+				$cost_question,
+				$cost_answer,
 			),
 		);
 
@@ -394,7 +396,6 @@ final class HelpPage {
 				__( 'No. PurchaseDesk grants its own capability on activation and falls back to the standard WooCommerce one, so any shop manager can work with orders and receipts. A site installed by copying files rather than through the installer never runs that grant — the fallback is what keeps it working anyway.', 'purchasedesk-for-woocommerce' ),
 			),
 		);
-
 
 		return $sections;
 	}

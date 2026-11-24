@@ -96,6 +96,21 @@ final class Runner {
 	}
 
 	/**
+	 * Is any registered step newer than the stored version?
+	 *
+	 * One option read and no write.
+	 */
+	private function pending(): bool {
+		$from = $this->current_version();
+		foreach ( array_keys( $this->migrations ) as $target ) {
+			if ( version_compare( (string) $target, $from, '>' ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
 	 * Run all pending migrations under a lock. Idempotent: a second run with no
 	 * newer steps is a no-op and leaves db-version unchanged.
 	 *
@@ -103,6 +118,15 @@ final class Runner {
 	 *              false when locked out OR a step returned false (retry later).
 	 */
 	public function run(): bool {
+		// Every plugin calls this on every request as a self-heal (an FTP upload
+		// never fires the activation hook). Taking the lock first meant an INSERT
+		// and a DELETE on wp_options per plugin per page view - shop pages
+		// included - on a site that had been up to date for months. Nothing due:
+		// nothing written.
+		if ( ! $this->pending() ) {
+			return true;
+		}
+
 		if ( ! $this->acquire_lock() ) {
 			return false;
 		}

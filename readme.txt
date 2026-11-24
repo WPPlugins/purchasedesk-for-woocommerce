@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.15
+Stable tag: 1.0.16
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -154,7 +154,7 @@ double-count, because each line records how much has already been posted.
 Yes. Add the specific variation rather than the parent, because a variable
 product does not hold stock of its own — PurchaseDesk asks you for the variation
 if you pick a parent by mistake. Receipts, adjustments and history record both
-the parent product and the variation, so reports line up either way.
+the parent product and the variation, so your records line up either way.
 
 = I already track cost with another plugin. Do I have to migrate? =
 
@@ -222,6 +222,33 @@ This plugin can connect to Freemius (freemius.com) to power the optional Pro upg
 * Freemius Privacy Policy: https://freemius.com/privacy/
 
 == Changelog ==
+
+= 1.0.16 =
+* Fixed (Pro): on the reorder list, a product that a draft order covers only in part stays ticked for what is still missing; only a draft that covers all of it leaves the row unticked. The list says how many are still to order.
+* Fixed: the reorder list kept offering products that were already on a draft purchase order. The row now says how many are on a draft. In Pro, a second press of "Create draft purchase orders" made a second draft of the same goods: a row a draft covers is no longer ticked, and the same list sent twice makes one draft.
+* Fixed: a part delivery could be received twice by pressing "Receive entered quantities" twice, or from a page left open while somebody else received the same boxes. A line that has been received against since the page was opened is now refused, and says so.
+* Fixed: reversing a receipt for a product that did not track stock left it tracking stock at zero and out of stock. It now goes back to not tracking stock, with the stock status it had, when that receipt is all that has happened to it.
+* Fixed (Pro): a variable product that holds one stock figure for all its variations produced an empty draft order from the reorder list. Its row no longer has a box to tick; add the variations you are buying to an order yourself.
+* Fixed: with WooCommerce's Cost of Goods Sold switched off, saving a product wrote the cost a variation takes from its product (or a cost read from another cost plugin) into the variation itself, so it stopped following later changes.
+* Fixed: CSV exports wrote negative quantities as text, so a spreadsheet total left out every reversal and every loss.
+* Fixed: a receipt that was undone counted as two deliveries on the dashboard, in the delete confirmation and, in Pro, in the reports. The movement list called the undo "Received on PO-…".
+* Fixed (Pro): a notice from another plugin could appear inside the printed purchase order.
+* Fixed: with a WordPress.org language pack installed, texts the pack did not have (newer ones and, in Pro, the Pro ones) stayed in English. The translations bundled with the plugin now fill those in.
+* Improved: the menu marks the screen you are on, and the browser tab is named after it. In Pro, the cost history shows the blended cost in the store's price decimals.
+* New: reversing a receipt now puts the product cost back as well as the stock, when that receipt is what set the cost and nothing has changed since: no later delivery of the product, no edit of its cost, no stock movement. In every other case the cost is left alone and the screen says so.
+* Fixed: a variation with a reorder point of its own appeared twice on the reorder list, which doubled the dashboard count and, in Pro, the quantity of a replenishment order. A variation that shares its product's stock is no longer listed beside the product.
+* Fixed: with WooCommerce's Cost of Goods Sold switched on, a variation that takes its product's cost read as having no cost, and a variation whose figure adds to its product's cost was valued at the difference alone. Clearing a variation's cost no longer records it as zero in WooCommerce's own reports.
+* Fixed: a receipt whose history row could not be written is now undone completely. It used to leave the stock and the product cost changed with no receipt to show for it or to reverse.
+* Fixed: an import whose supplier names were typed in Turkish capitals ("IŞIK TEKSTİL") created a second copy of the supplier "Işık Tekstil".
+* Fixed: CSV export and import no longer treat a backslash as an escape character. A name or note containing a backslash before a quote could end its cell early and shift the rest of the row.
+* Fixed: a delivery can no longer be received against a variable product whose variations all keep their own stock, where it landed on a figure nothing is sold from.
+* Improved: a barcode scanner that leaves out an EAN's check digit, or sends a UPC with a 0 in front, now finds the product, as long as exactly one product can be meant.
+* Improved: a unit cost that cannot be booked is refused before the stock is changed, not after.
+* Improved: the supplier list shows the phone number.
+* Improved: the plugin no longer writes to the options table on every page view.
+* Improved: the purchase-order texts added in 1.0.15 are translated in all seven bundled languages.
+* Improved: the free plugin no longer carries leftovers of Pro features: cost code only Pro used, the arithmetic line under a blended cost in the cost history (a Pro line, which the free version also drew for receipts made while Pro was installed), an empty form around the reorder list, and wording that described what only Pro does. The Supplier and Default order quantity tooltips on a product now say what the reorder list does with them.
+* For developers: filters and actions to run a receipt or its reversal inside your own transaction, to add a landed cost at receiving, to send the undo to a screen of your own and to add your own settings rows. A product that bundles this plugin as a module defines PURCHASEDESK_EMBEDDED.
 
 = 1.0.15 =
 * New: your company details on every purchase order. Settings → "Your company details" takes your company name, address and VAT or business ID, one line each. Left empty, the store name and the WooCommerce store address are used.

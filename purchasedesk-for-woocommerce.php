@@ -3,7 +3,7 @@
  * Plugin Name:       PurchaseDesk – Suppliers, Purchase Orders & Cost of Goods for WooCommerce
  * Plugin URI:        https://erenlabs.net/plugins/purchasedesk/
  * Description:       Buy stock the way you sell it. Raise purchase orders, keep supplier records, receive goods (fully or partially) and let WooCommerce stock and product cost update in one step. Pro adds weighted-average costing, reorder automation, purchase reports and a printable order.
- * Version:           1.0.15
+ * Version:           1.0.16
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -37,7 +37,7 @@ defined( 'ABSPATH' ) || exit;
 // (Core::should_boot) can decide which one wins. Held by
 // tools/assert-coactivation-safe.sh.
 if ( ! defined( 'PURCHASEDESK_VERSION' ) ) {
-	define( 'PURCHASEDESK_VERSION', '1.0.15' );
+	define( 'PURCHASEDESK_VERSION', '1.0.16' );
 	define( 'PURCHASEDESK_FILE', __FILE__ );
 	define( 'PURCHASEDESK_DIR', plugin_dir_path( __FILE__ ) );
 	define( 'PURCHASEDESK_URL', plugin_dir_url( __FILE__ ) );
@@ -73,7 +73,13 @@ if ( is_readable( $purchasedesk_autoload ) ) {
 // Licensing/updates for the paid build. Dormant (a pure no-op) until the
 // Freemius product exists and its id + public key are defined — see the file's
 // header and docs/FREEMIUS.md.
-require_once __DIR__ . '/includes/freemius-init.php';
+//
+// Not loaded when a host product bundles this code as a module and says so
+// (Bootstrap::embedded()): licensing is then the host's, and the SDK folder
+// need not even be present.
+if ( ! ( defined( 'PURCHASEDESK_EMBEDDED' ) && PURCHASEDESK_EMBEDDED ) ) {
+	require_once __DIR__ . '/includes/freemius-init.php';
+}
 
 // Uninstall cleanup. The wp.org build is removed through the root
 // uninstall.php; the paid build must not ship that file (Freemius rejects any
@@ -108,7 +114,10 @@ add_action(
 			$mofile = $dir . $domain . '-' . $locale . '.mo';
 			if ( file_exists( $mofile ) ) {
 				load_textdomain( $domain, $mofile, determine_locale() );
-				return;
+				// No stop here: the next catalog is loaded BEHIND this one and answers
+				// only for what this one lacks. A language pack from WordPress.org has
+				// the free strings as they were when it was built; without the bundled
+				// catalog behind it, every Pro string and every newer one stayed English.
 			}
 		}
 	},

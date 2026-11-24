@@ -94,10 +94,15 @@ final class Insights {
 
 		return (int) $wpdb->get_var(
 			$wpdb->prepare(
-				'SELECT COUNT(*) FROM %i WHERE created_at >= %s',
+				// A receipt that was undone is not a delivery, and neither is the
+				// undo: the deliveries of the period are its receipts that still
+				// stand. (Netted as +1 / -1 instead, a receipt from before the
+				// period undone inside it made the tile read "-1 goods receipts".)
+				'SELECT COUNT(*) FROM %i r WHERE r.qty > 0 AND r.created_at >= %s AND NOT EXISTS ( SELECT 1 FROM %i u WHERE u.reverses_id = r.id )',
 				Tables::receipts(),
 				// Local clock: created_at is written by current_time( 'mysql' ).
-				wp_date( 'Y-m-d H:i:s', time() - ( max( 1, $days ) * DAY_IN_SECONDS ) )
+				wp_date( 'Y-m-d H:i:s', time() - ( max( 1, $days ) * DAY_IN_SECONDS ) ),
+				Tables::receipts()
 			)
 		);
 	}
@@ -108,7 +113,8 @@ final class Insights {
 	 * The answer to "is this supplier's price creeping?" — a question whose
 	 * shipped answer elsewhere is "export to CSV and compare in Excel".
 	 *
-	 * @return object[] rows of created_at, reference, qty, unit_cost, cost_after
+	 * @return object[] receipt rows (created_at, qty, unit_cost, cost_after,
+	 *                  cost_written, stock_before, ...) with the order's reference.
 	 */
 	public static function cost_history( int $product_id, int $limit = 10 ): array {
 		global $wpdb;
@@ -117,9 +123,11 @@ final class Insights {
 			return array();
 		}
 
+		// r.* rather than a column list: a reader must not break on a site where
+		// the newest column could not be added (see Receiver::log_receipt()).
 		return (array) $wpdb->get_results(
 			$wpdb->prepare(
-				'SELECT r.created_at, r.qty, r.unit_cost, r.cost_after, r.stock_before, o.reference, o.id AS order_id
+				'SELECT r.*, o.reference, o.id AS order_id
 				 FROM %i r LEFT JOIN %i o ON o.id = r.order_id
 				 WHERE r.product_id = %d OR r.variation_id = %d
 				 ORDER BY r.id DESC
@@ -173,13 +181,16 @@ final class Insights {
 			$feed[] = array(
 				'when'    => (string) $row->created_at,
 				'kind'    => 'receipt',
-				'label'   => $row->reference
-					? sprintf(
-						/* translators: %s: purchase order reference. */
-						__( 'Received on %s', 'purchasedesk-for-woocommerce' ),
-						$row->reference
-					)
-					: __( 'Goods received', 'purchasedesk-for-woocommerce' ),
+				// A negative row is a receipt being undone, not goods arriving.
+				'label'   => (float) $row->qty < 0
+					? __( 'Receipt reversed', 'purchasedesk-for-woocommerce' )
+					: ( $row->reference
+						? sprintf(
+							/* translators: %s: purchase order reference. */
+							__( 'Received on %s', 'purchasedesk-for-woocommerce' ),
+							$row->reference
+						)
+						: __( 'Goods received', 'purchasedesk-for-woocommerce' ) ),
 				'qty'     => (float) $row->qty,
 				'product' => self::product_name( $row ),
 				'user'    => self::user_name( (int) $row->user_id ),

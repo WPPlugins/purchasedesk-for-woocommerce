@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'hakki/purchasedesk-for-woocommerce',
-        'pretty_version' => 'dev-claude/woocommerce-erp-system-13c98c',
-        'version' => 'dev-claude/woocommerce-erp-system-13c98c',
-        'reference' => '69e7aee77680f0b4d15ef061d9c2772af6d068ed',
+        'pretty_version' => '1.0.16',
+        'version' => '1.0.16.0',
+        'reference' => null,
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'hakki/purchasedesk-for-woocommerce' => array(
-            'pretty_version' => 'dev-claude/woocommerce-erp-system-13c98c',
-            'version' => 'dev-claude/woocommerce-erp-system-13c98c',
-            'reference' => '69e7aee77680f0b4d15ef061d9c2772af6d068ed',
+            'pretty_version' => '1.0.16',
+            'version' => '1.0.16.0',
+            'reference' => null,
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

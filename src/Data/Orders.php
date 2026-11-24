@@ -42,7 +42,7 @@ final class Orders {
 	// seventh from drifting, which is exactly what the dashboard tile did.
 	public const STATUS_OPEN = 'open';
 
-	/** Statuses the FREE build knows. Pro adds its own inside a premium region. */
+	/** Every status a purchase order can be set to, with its label. */
 	public static function statuses(): array {
 		return array(
 			self::STATUS_DRAFT     => __( 'Draft', 'purchasedesk-for-woocommerce' ),
@@ -553,10 +553,15 @@ final class Orders {
 			$wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE order_id = %d', Tables::lines(), $id )
 		);
 
+		// Receipts that STAND: an undone receipt and the row that undid it are two
+		// rows and no delivery (Insights::receipt_count() counts the same way). One
+		// receipt of 3, undone, read "2 receipts already added 0 units ... that
+		// stock stays" in the confirmation.
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- see above.
 		$row = $wpdb->get_row(
 			$wpdb->prepare(
-				'SELECT COUNT(*) AS n, COALESCE( SUM( qty ), 0 ) AS units FROM %i WHERE order_id = %d',
+				'SELECT COALESCE( SUM( CASE WHEN r.qty > 0 AND NOT EXISTS ( SELECT 1 FROM %i u WHERE u.reverses_id = r.id ) THEN 1 ELSE 0 END ), 0 ) AS n, COALESCE( SUM( r.qty ), 0 ) AS units FROM %i r WHERE r.order_id = %d',
+				Tables::receipts(),
 				Tables::receipts(),
 				$id
 			)
@@ -572,8 +577,8 @@ final class Orders {
 	public static function sanitize_status( $status ): string {
 		$status = sanitize_key( (string) $status );
 
-		// A forged status degrades to draft rather than erroring — the same rule
-		// that keeps a forged Pro value from producing a "locked" message.
+		// A forged or unknown status degrades to draft rather than erroring: a
+		// value this list does not hold is never answered with a refusal.
 		return array_key_exists( $status, self::statuses() ) ? $status : self::STATUS_DRAFT;
 	}
 

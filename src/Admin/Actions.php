@@ -571,23 +571,95 @@ final class Actions {
 		check_admin_referer( $this->core->nonce_action( 'reverse_receipt' ) );
 		$this->require_cap();
 
-		// Undoing moves real stock, so it answers to the same setting receiving does.
-		if ( ! ( new Settings( $this->core ) )->can_receive() ) {
-			$this->back( array( 'view' => 'orders' ), 'cannot_receive' );
-		}
-
 		$receipt_id = isset( $_POST['receipt_id'] ) ? absint( wp_unslash( $_POST['receipt_id'] ) ) : 0;
 		$order_id   = isset( $_POST['order_id'] ) ? absint( wp_unslash( $_POST['order_id'] ) ) : 0;
 
+		// The order is the RECEIPT's, not whatever was posted next to it: the
+		// permission filter below may decide per order, and a request naming
+		// another order must not borrow that order's answer.
+		$owner = Receiver::order_of( $receipt_id );
+		if ( $owner > 0 ) {
+			$order_id = $owner;
+		}
+
+		// Undoing moves real stock, so it answers to the same setting receiving does.
+		if ( ! self::can_reverse( $this->core, $receipt_id, $order_id ) ) {
+			/**
+			 * Fires when an undo request is refused, before the user is sent back
+			 * to the list with a notice.
+			 *
+			 * The history offers no undo to someone who may not undo, so a request
+			 * that gets here was typed, replayed or left over from before a
+			 * setting changed. A host that answers such a request its own way (a
+			 * 403, an entry in its audit log) does so here; when the callback
+			 * returns, the notice follows as usual.
+			 *
+			 * @param int $receipt_id The receipt.
+			 * @param int $order_id   Its purchase order (the receipt's own).
+			 */
+			do_action( 'purchasedesk_reverse_receipt_refused', $receipt_id, $order_id );
+
+			$this->back( array( 'view' => 'orders' ), 'cannot_receive' );
+		}
+
+		// A host that reverses on a screen of its own (see undo_url()) gets every
+		// request - a stale form or a bookmark included - sent there, so its
+		// screen cannot be walked around.
+		$url = self::undo_url( $order_id, $receipt_id );
+		if ( '' !== $url ) {
+			wp_safe_redirect( $url );
+			exit;
+		}
+
 		$result = Receiver::reverse_receipt( $receipt_id );
+
+		if ( is_wp_error( $result ) ) {
+			$notice = $this->notice_for( $result->get_error_code() );
+		} else {
+			$notice = empty( $result['cost_restored'] ) ? 'receipt_reversed' : 'receipt_reversed_cost';
+		}
 
 		$this->back(
 			array(
 				'view' => 'order',
 				'id'   => $order_id,
 			),
-			is_wp_error( $result ) ? $this->notice_for( $result->get_error_code() ) : 'receipt_reversed'
+			$notice
 		);
+	}
+
+	/**
+	 * May the current user undo this receipt?
+	 *
+	 * One answer for the button and for the request it sends, so a screen can
+	 * never offer what the handler refuses.
+	 */
+	public static function can_reverse( Core $core, int $receipt_id, int $order_id ): bool {
+		/**
+		 * Whether the current user may undo a receipt.
+		 *
+		 * @param bool $allowed    The "who can receive stock" setting's answer.
+		 * @param int  $receipt_id The receipt.
+		 * @param int  $order_id   Its purchase order.
+		 */
+		return (bool) apply_filters( 'purchasedesk_can_reverse_receipt', ( new Settings( $core ) )->can_receive(), $receipt_id, $order_id );
+	}
+
+	/**
+	 * Where a receipt is undone, when that is not this plugin's own button.
+	 *
+	 * Empty by default. A host with its own reversal screen returns that
+	 * screen's URL; the history then links to it instead of posting the undo.
+	 */
+	public static function undo_url( int $order_id, int $receipt_id ): string {
+		/**
+		 * The URL of a screen that undoes this receipt, or '' to undo it here.
+		 *
+		 * @param string $url        Empty by default.
+		 * @param int    $order_id   The purchase order.
+		 * @param int    $receipt_id The receipt.
+		 */
+		return (string) apply_filters( 'purchasedesk_receipt_undo_url', '', $order_id, $receipt_id );
 	}
 
 	/* --------------------------------------------------------------------- *
@@ -1020,7 +1092,24 @@ final class Actions {
 			);
 		}
 
-		$result = Receiver::receive_order( $order_id, $quantities );
+		// What each line showed as already received when the page was drawn. A
+		// second post of the same form (a double click, the Back button, a
+		// colleague with the same order open) is then refused line by line instead
+		// of booking the same boxes again.
+		$seen = array();
+		foreach ( self::pairs( isset( $_POST['seen'] ) ? sanitize_text_field( wp_unslash( $_POST['seen'] ) ) : '' ) as $line_id => $value ) {
+			if ( isset( $quantities[ $line_id ] ) ) {
+				$seen[ $line_id ] = $value;
+			}
+		}
+
+		$result = Receiver::receive_order( $order_id, $quantities, $seen );
+
+		// The status follows the lines as they are NOW. The save step above
+		// recalculated it before the receipt; when the receipt is then refused
+		// (the same form posted twice) nothing recalculates after the request
+		// that did receive, and the order could keep the earlier status.
+		Orders::recalc( $order_id );
 
 		// Which lines failed, and why. Throwing this away left the merchant with
 		// "some lines were received, others could not be" and no way to find out
@@ -1046,6 +1135,30 @@ final class Actions {
 			),
 			$result['errors'] ? 'received_with_errors' : 'received'
 		);
+	}
+
+	/**
+	 * Read a snapshot a form posted as ONE field: "id:number,id:number".
+	 *
+	 * What a page showed when it was drawn (received per line, on a draft per
+	 * product) travels this way instead of as one input per row, so a long list
+	 * stays clear of max_input_vars. Anything that is not an id and a plain
+	 * dot-decimal number is left out; a row that is left out is simply not
+	 * checked against what the page showed.
+	 *
+	 * @param string $posted The field, already sanitized as text.
+	 * @return array<int, float>
+	 */
+	public static function pairs( string $posted ): array {
+		$out = array();
+
+		foreach ( explode( ',', $posted ) as $pair ) {
+			if ( 1 === preg_match( '/^(\d+):(\d+(?:\.\d+)?)$/', trim( $pair ), $m ) ) {
+				$out[ (int) $m[1] ] = (float) $m[2];
+			}
+		}
+
+		return $out;
 	}
 
 	public function delete_line(): void {

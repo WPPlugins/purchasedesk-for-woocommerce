@@ -24,6 +24,9 @@ final class Settings {
 
 	public const KEY = 'settings';
 
+	/** The settings a host may take off the screen; see hidden(). */
+	private const HIDEABLE = array( 'default_status', 'list_per_page' );
+
 	/** @var Core */
 	private $core;
 
@@ -43,6 +46,30 @@ final class Settings {
 	 * tells the shop owner, so they were removed rather than left as decoration.
 	 */
 	public static function defaults(): array {
+		$defaults = self::own_defaults();
+
+		/**
+		 * Settings another plugin keeps on this screen: key => default.
+		 *
+		 * Only ADDS keys. A key this plugin already owns keeps its own default,
+		 * so nothing outside can change how a store that never opened the
+		 * screen behaves. The added key is stored, posted and read like any
+		 * other; draw its row on purchasedesk_settings_rows and give it its
+		 * shape on purchasedesk_settings_sanitize.
+		 *
+		 * @param array<string, mixed> $extra Empty by default.
+		 */
+		$extra = (array) apply_filters( 'purchasedesk_settings_defaults', array() );
+
+		return $defaults + $extra;
+	}
+
+	/**
+	 * This plugin's own settings: key => default.
+	 *
+	 * @return array<string, mixed>
+	 */
+	private static function own_defaults(): array {
 		return array(
 			'po_prefix'      => 'PO-',
 			'po_pad'         => 5,
@@ -55,6 +82,32 @@ final class Settings {
 			'po_buyer'       => '',
 			'po_prices'      => 'yes',
 		);
+	}
+
+	/**
+	 * Settings the screen does not draw, by key.
+	 *
+	 * For a host that decides one of them itself (it opens every order as a
+	 * draft, it pages the list on a screen of its own): a control that changes
+	 * nothing is worse than no control. A hidden setting keeps the value it has.
+	 *
+	 * Only the keys in HIDEABLE can be hidden - the ones whose row the screen
+	 * knows how to leave out. Any other key is ignored here, so that "hidden"
+	 * never means "still drawn, and reset on save". To make another setting
+	 * hideable, add it to the list together with the guard around its row
+	 * (Admin\Screens::settings()).
+	 *
+	 * @return string[]
+	 */
+	public static function hidden(): array {
+		/**
+		 * Keys of the settings to leave off the settings screen.
+		 *
+		 * @param string[] $keys Empty by default.
+		 */
+		$asked = array_map( 'strval', (array) apply_filters( 'purchasedesk_settings_hidden', array() ) );
+
+		return array_values( array_intersect( self::HIDEABLE, $asked ) );
 	}
 
 	/** @return array<string, mixed> */
@@ -85,9 +138,20 @@ final class Settings {
 	 * @param array $raw Already-unslashed request data.
 	 */
 	public function save( array $raw ): void {
-		$clean = array();
+		$clean  = array();
+		$before = $this->all();
+		$hidden = self::hidden();
 
 		foreach ( self::defaults() as $key => $default ) {
+			// Not on the screen, so not in the post: it keeps what it has. Falling
+			// through to the default below would reset it on every save. A value
+			// that IS posted (the host's own screen, a script) is validated and
+			// saved like any other.
+			if ( in_array( $key, $hidden, true ) && ! array_key_exists( $key, $raw ) ) {
+				$clean[ $key ] = $before[ $key ] ?? $default;
+				continue;
+			}
+
 			if ( ! array_key_exists( $key, $raw ) ) {
 				$clean[ $key ] = $default;
 				continue;
@@ -122,8 +186,33 @@ final class Settings {
 			}
 		}
 
+		/**
+		 * The settings about to be stored, after this plugin's own validation.
+		 *
+		 * For the keys added on purchasedesk_settings_defaults: they arrive here
+		 * as plain sanitized text and leave in whatever shape their owner gives
+		 * them. Only those keys are taken back from the filter - this plugin's
+		 * own settings keep the values validated above, and a key that is not in
+		 * the defaults is never stored.
+		 *
+		 * @param array<string, mixed> $clean  Validated settings.
+		 * @param array<string, mixed> $raw    The posted values.
+		 * @param array<string, mixed> $before The settings before this save.
+		 */
+		$filtered = (array) apply_filters( 'purchasedesk_settings_sanitize', $clean, $raw, $before );
+		$added    = array_diff_key( self::defaults(), self::own_defaults() );
+		$clean    = array_intersect_key( $filtered, $added ) + $clean;
+
 		$this->core->options()->set( self::KEY, $clean );
 		self::$cache = null;
+
+		/**
+		 * Fires after the settings were saved.
+		 *
+		 * @param array<string, mixed> $before The settings before this save.
+		 * @param array<string, mixed> $clean  The settings now.
+		 */
+		do_action( 'purchasedesk_settings_saved', $before, $clean );
 	}
 
 	/**

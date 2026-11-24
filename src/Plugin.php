@@ -64,6 +64,8 @@ final class Plugin {
 		}
 
 		add_action( 'admin_menu', array( $this, 'menu' ) );
+		add_filter( 'submenu_file', array( $this, 'current_submenu' ) );
+		add_filter( 'admin_title', array( $this, 'screen_title' ), 10, 2 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'menu_icon' ) );
 
@@ -88,6 +90,78 @@ final class Plugin {
 		return current_user_can( 'manage_woocommerce' ) ? 'manage_woocommerce' : 'manage_options';
 	}
 
+	/**
+	 * The submenu entry of the screen being shown, or '' when there is none.
+	 *
+	 * Every screen is the one admin page with a `view`, so WordPress could only
+	 * ever mark the first entry: on Suppliers, Planning or Settings the menu
+	 * still said "Dashboard", and so did the browser tab.
+	 */
+	private function current_entry(): string {
+		$slug = $this->core->slug();
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only screen routing.
+		if ( ! isset( $_GET['page'], $_GET['view'] ) || sanitize_key( wp_unslash( $_GET['page'] ) ) !== $slug ) {
+			return '';
+		}
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only screen routing.
+		$view = sanitize_key( wp_unslash( $_GET['view'] ) );
+		// A single order and a single supplier belong to their lists.
+		$parents = array(
+			'order'    => 'orders',
+			'supplier' => 'suppliers',
+		);
+		$view    = $parents[ $view ] ?? $view;
+
+		return 'admin.php?page=' . $slug . '&view=' . $view;
+	}
+
+	/**
+	 * @param string|null $submenu_file What WordPress would mark.
+	 * @return string|null
+	 */
+	public function current_submenu( $submenu_file ) {
+		global $submenu;
+
+		$entry = $this->current_entry();
+		if ( '' === $entry ) {
+			return $submenu_file;
+		}
+
+		foreach ( (array) ( $submenu[ $this->core->slug() ] ?? array() ) as $item ) {
+			if ( isset( $item[2] ) && $item[2] === $entry ) {
+				return $entry;
+			}
+		}
+
+		return $submenu_file;
+	}
+
+	/**
+	 * @param string $admin_title The browser tab's title.
+	 * @param string $title       The page's own title within it.
+	 * @return string
+	 */
+	public function screen_title( $admin_title, $title ) {
+		global $submenu;
+
+		$entry = $this->current_entry();
+		if ( '' === $entry || '' === (string) $title ) {
+			return $admin_title;
+		}
+
+		foreach ( (array) ( $submenu[ $this->core->slug() ] ?? array() ) as $item ) {
+			if ( isset( $item[2], $item[0] ) && $item[2] === $entry ) {
+				$name = wp_strip_all_tags( (string) $item[0] );
+				$at   = strpos( (string) $admin_title, (string) $title );
+
+				return false === $at ? $admin_title : substr_replace( (string) $admin_title, $name, $at, strlen( (string) $title ) );
+			}
+		}
+
+		return $admin_title;
+	}
 	public function menu(): void {
 		$slug = $this->core->slug();
 
@@ -174,23 +248,28 @@ final class Plugin {
 		);
 
 		// Ships in BOTH builds: it deflects support for both, and the free build
-		// is the one whose support arrives on a public forum.
-		add_submenu_page(
-			$slug,
-			__( 'Help & FAQ', 'purchasedesk-for-woocommerce' ),
-			__( 'Help & FAQ', 'purchasedesk-for-woocommerce' ),
-			$this->cap(),
-			'admin.php?page=' . $slug . '&view=help',
-			''
-		);
+		// is the one whose support arrives on a public forum. As a module of
+		// another product only when that product asks for it: it has its own
+		// help and its own support (Bootstrap::has_help()).
+		if ( Bootstrap::has_help() ) {
+			add_submenu_page(
+				$slug,
+				__( 'Help & FAQ', 'purchasedesk-for-woocommerce' ),
+				__( 'Help & FAQ', 'purchasedesk-for-woocommerce' ),
+				$this->cap(),
+				'admin.php?page=' . $slug . '&view=help',
+				''
+			);
+		}
 
-		// Pro modules (Reports, …) add their own submenus here via this action —
-		// so the free build carries no entry for a screen it does not ship.
+		// A module adds its own submenus through this action, so the menu above
+		// lists exactly the screens this file routes and nothing else.
 		do_action( 'purchasedesk_admin_menu', $slug, $this->cap() );
 
 		// The one Pro pointer the free build is allowed: the Upgrade page. Hidden
-		// once a licence is active (the pro build's Core::can returns true).
-		if ( ! $this->core->can( 'pro' ) ) {
+		// once a licence is active (the pro build's Core::can returns true), and
+		// as a module: what is sold there is the host's to offer.
+		if ( ! $this->core->can( 'pro' ) && ! Bootstrap::embedded() ) {
 			add_submenu_page(
 				$slug,
 				__( 'Upgrade', 'purchasedesk-for-woocommerce' ),
@@ -301,6 +380,12 @@ final class Plugin {
 
 		$screens = new Screens( $this->core );
 
+		// The screens a module does not have (see menu()) are not reachable by
+		// address either.
+		if ( ( 'upgrade' === $view && Bootstrap::embedded() ) || ( 'help' === $view && ! Bootstrap::has_help() ) ) {
+			$view = 'orders';
+		}
+
 		switch ( $view ) {
 			case 'dashboard':
 				( new Dashboard( $this->core ) )->render();
@@ -339,9 +424,9 @@ final class Plugin {
 				$screens->upgrade();
 				break;
 			default:
-				// Give a Pro module a chance to own an unknown view (its own screen);
-				// this is a neutral extension point, not a lock. Falls back to the
-				// order list when nothing claims it.
+				// A view this switch does not know: a listener may claim it and
+				// draw its own screen (it answers true). Falls back to the order
+				// list when nothing does.
 				if ( ! apply_filters( 'purchasedesk_render_view', false, $view, $id, $this->core ) ) {
 					$screens->orders();
 				}

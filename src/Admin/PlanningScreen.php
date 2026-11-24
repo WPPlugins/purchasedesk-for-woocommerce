@@ -136,18 +136,29 @@ final class PlanningScreen {
 			return;
 		}
 
+		/* translators: 1: number of products, 2: link to the unplanned filter. */
+		$hint = _n(
+			'%1$s stock-managed product has no reorder point yet, so it can never appear on the reorder list. %2$s',
+			'%1$s stock-managed products have no reorder point yet, so they can never appear on the reorder list. %2$s',
+			$count,
+			'purchasedesk-for-woocommerce'
+		);
+
+		/**
+		 * The sentence that says what a missing reorder point costs.
+		 *
+		 * For a host whose own buying list works differently (one that also
+		 * lists a sold-out product with no point, say): the consequence stated
+		 * here would be untrue there. Keep both placeholders.
+		 *
+		 * @param string $hint  Text with %1$s (count) and %2$s (links).
+		 * @param int    $count Products without a reorder point.
+		 */
+		$hint = (string) apply_filters( 'purchasedesk_unplanned_hint', $hint, $count );
+
 		echo '<div class="notice notice-info inline"><p>';
 		printf(
-			wp_kses(
-				/* translators: 1: number of products, 2: link to the unplanned filter. */
-				_n(
-					'%1$s stock-managed product has no reorder point yet, so it can never appear on the reorder list. %2$s',
-					'%1$s stock-managed products have no reorder point yet, so they can never appear on the reorder list. %2$s',
-					$count,
-					'purchasedesk-for-woocommerce'
-				),
-				array( 'a' => array( 'href' => array() ) )
-			),
+			wp_kses( $hint, array( 'a' => array( 'href' => array() ) ) ),
 			esc_html( number_format_i18n( $count ) ),
 			'<a href="' . esc_url( $this->url( array( 'unplanned' => '1' ) ) ) . '">'
 				. esc_html__( 'Show just those', 'purchasedesk-for-woocommerce' ) . '</a>'

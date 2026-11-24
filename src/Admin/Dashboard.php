@@ -2,13 +2,12 @@
 /**
  * The dashboard — the plugin's landing screen.
  *
- * Free renders the whole operational picture: what is open, what is arriving,
+ * It renders the whole operational picture: what is open, what is arriving,
  * what is late, what is sitting unsent, who we are waiting on, what needs
  * reordering, what has moved, and what the catalogue still has not been told.
- * Pro hooks in the money widgets (stock value, spend, trend) through
- * `purchasedesk_dashboard_*`, so the free build carries no placeholder, no
- * greyed tile and no pointer at a locked feature — the difference is a smaller
- * dashboard, not a fenced one.
+ * Anything more arrives through the `purchasedesk_dashboard_*` actions, which
+ * print nothing by themselves: no placeholder and no empty tile stands in for
+ * a listener that is not there.
  *
  * Cost discipline: every figure here is a bounded aggregate over our own four
  * tables, or a catalogue count cached for a minute. Panels whose subject does
@@ -83,7 +82,8 @@ final class Dashboard {
 		}
 
 		/**
-		 * Money KPIs, prepended by Pro. Nothing hooks this in the free build.
+		 * Fires above the operational tiles, for a row of figures of a
+		 * listener's own.
 		 */
 		do_action( 'purchasedesk_dashboard_kpis' );
 
@@ -91,7 +91,7 @@ final class Dashboard {
 		$drafts   = (int) ( $counts[ Orders::STATUS_DRAFT ] ?? 0 );
 		$arriving = $this->arrivals( $open );
 
-		// --- operational tiles (free) ---------------------------------------
+		// --- operational tiles ----------------------------------------------
 		echo '<div class="pdwc-tiles">';
 
 		$this->tile(
@@ -157,7 +157,7 @@ final class Dashboard {
 		$this->pipeline( $counts );
 
 		/**
-		 * Charts and supplier analytics, added by Pro.
+		 * Fires between the order pipeline and the two columns of panels.
 		 */
 		do_action( 'purchasedesk_dashboard_charts' );
 
@@ -181,7 +181,7 @@ final class Dashboard {
 		$this->gaps_panel();
 
 		/**
-		 * Anything else a Pro module wants at the foot of the dashboard.
+		 * Fires at the foot of the dashboard, after the last panel.
 		 */
 		do_action( 'purchasedesk_dashboard_footer' );
 

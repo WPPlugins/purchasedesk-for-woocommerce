@@ -270,8 +270,8 @@
 	--pdwc-accent: #2271b1;
 }
 
-/* KPI tiles. auto-fit rather than a fixed column count, so Pro's extra money
-   row and the free operational row both look deliberate. */
+/* KPI tiles. auto-fit rather than a fixed column count, so a row looks
+   deliberate however many tiles it holds. */
 .pdwc-tiles {
 	display: grid;
 	grid-template-columns: repeat( auto-fit, minmax( 190px, 1fr ) );

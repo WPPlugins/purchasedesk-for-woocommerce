@@ -98,6 +98,9 @@ final class Cost {
 	 * deliberate zero and "never entered" are indistinguishable at the storage
 	 * layer; zero is treated as "not recorded" and the chain keeps looking,
 	 * which is what makes a store migrating off ATUM see its costs at once.
+	 * (A variation is the one place core does keep a zero - an explicit "this
+	 * option costs nothing" override. It reads as "not recorded" here too, and
+	 * the variation falls back to its product's cost: one rule, not two.)
 	 *
 	 * @param int|\WC_Product $product Product or variation.
 	 */
@@ -115,9 +118,12 @@ final class Cost {
 		$cost = null;
 
 		if ( self::wc_cogs_active() ) {
-			$value = $product->get_cogs_value();
-			if ( is_numeric( $value ) && (float) $value > 0 ) {
-				$cost = (float) $value;
+			$value = self::native_unit_cost( $product );
+			// A native zero counts only for a site that treats zero as a cost
+			// (zero_is_known()), and only where the product itself carries a
+			// figure: core returns 0 for "none" as well.
+			if ( null !== $value && ( $value > 0 || ( 0.0 === $value && self::zero_is_known() && null !== $product->get_cogs_value() ) ) ) {
+				$cost = $value;
 			}
 		}
 
@@ -131,6 +137,89 @@ final class Cost {
 		}
 
 		return self::normalize( apply_filters( 'erenlabs_product_cost', $cost, $product ) );
+	}
+
+	/**
+	 * The cost this product ITSELF holds, in the places set() writes - or null.
+	 *
+	 * Not what it resolves to. get() also answers with the parent's cost for a
+	 * variation that inherits, with a total for one that adds to its parent's,
+	 * and with another plugin's key (a bridge). None of those is this product's
+	 * to put back: written with set() it becomes the product's own figure, and
+	 * from then on it no longer follows its parent or the other plugin. A caller
+	 * that wants to restore a cost later (a goods receipt being undone) restores
+	 * only what own() answered, and only when it equals what get() resolved.
+	 *
+	 * @param int|\WC_Product $product Product or variation.
+	 */
+	public static function own( $product ): ?float {
+		$product = self::product( $product );
+		if ( null === $product ) {
+			return null;
+		}
+
+		if ( self::wc_cogs_active() ) {
+			$value    = $product->get_cogs_value();
+			$additive = method_exists( $product, 'get_cogs_value_is_additive' ) && $product->get_cogs_value_is_additive();
+			// An additive figure is a difference, not a cost: set() would turn it
+			// into a whole one.
+			if ( $additive ) {
+				return null;
+			}
+			if ( is_numeric( $value ) && ( (float) $value > 0 || self::zero_is_known() ) ) {
+				return (float) $value;
+			}
+		}
+
+		foreach ( self::mirror_keys() as $key ) {
+			$raw = get_post_meta( $product->get_id(), $key, true );
+			if ( '' === $raw || null === $raw || ! is_numeric( $raw ) ) {
+				continue;
+			}
+			$value = (float) wc_format_decimal( $raw );
+			if ( $value > 0 || ( 0.0 === $value && self::zero_is_known() ) ) {
+				return $value;
+			}
+		}
+
+		return null;
+	}
+
+	/**
+	 * Does this product hold ANYTHING in the places set() writes: a core Cost of
+	 * Goods figure of its own (also one that adds to its product's, also a
+	 * variation's explicit zero) or one of the mirror keys?
+	 *
+	 * False means its cost, if it has one, comes entirely from somewhere else -
+	 * its parent, another plugin's key - and clearing what a later set() wrote
+	 * puts it back exactly there.
+	 *
+	 * @param int|\WC_Product $product Product or variation.
+	 */
+	public static function has_own( $product ): bool {
+		$product = self::product( $product );
+		if ( null === $product ) {
+			return false;
+		}
+
+		if ( self::wc_cogs_active() ) {
+			$value = $product->get_cogs_value();
+			if ( is_numeric( $value ) && ( 0.0 !== (float) $value || $product->is_type( 'variation' ) ) ) {
+				return true;
+			}
+			if ( method_exists( $product, 'get_cogs_value_is_additive' ) && $product->get_cogs_value_is_additive() ) {
+				return true;
+			}
+		}
+
+		foreach ( self::mirror_keys() as $key ) {
+			$raw = get_post_meta( $product->get_id(), $key, true );
+			if ( '' !== $raw && null !== $raw ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/**
@@ -155,7 +244,7 @@ final class Cost {
 		$id  = $product->get_id();
 
 		if ( self::wc_cogs_active() ) {
-			$product->set_cogs_value( null === $cost ? 0.0 : (float) $cost );
+			self::write_native( $product, $cost );
 			$product->save();
 		}
 
@@ -207,7 +296,7 @@ final class Cost {
 	 */
 	public static function apply( \WC_Product $product, ?float $cost ): void {
 		if ( self::wc_cogs_active() ) {
-			$product->set_cogs_value( null === $cost ? 0.0 : (float) $cost );
+			self::write_native( $product, $cost );
 		}
 
 		foreach ( self::mirror_keys() as $key ) {
@@ -264,10 +353,15 @@ final class Cost {
 			return;
 		}
 
-		$value = $product->get_cogs_value();
+		// The mirror holds a UNIT COST, so it takes the total a variation resolves
+		// to (see native_unit_cost()) - but only for a product that carries a
+		// figure of its own. A variation that merely inherits has nothing to
+		// mirror: from_meta() already falls back to its product's keys.
+		$own   = $product->get_cogs_value();
+		$value = ( is_numeric( $own ) && (float) $own > 0 ) ? self::native_unit_cost( $product ) : null;
 		$id    = $product->get_id();
 
-		if ( is_numeric( $value ) && (float) $value > 0 ) {
+		if ( null !== $value && $value > 0 ) {
 			$formatted = wc_format_decimal( $value );
 			foreach ( self::mirror_keys() as $key ) {
 				update_post_meta( $id, $key, $formatted );
@@ -298,6 +392,55 @@ final class Cost {
 	}
 
 	/**
+	 * The unit cost WooCommerce itself resolves for this product, or null.
+	 *
+	 * NOT get_cogs_value(): that is the figure typed on the product, and for a
+	 * variation it is only half the answer. A variation left empty inherits its
+	 * product's cost (the value is null), and one flagged additive holds a
+	 * DIFFERENCE to add to it. Read raw, an inheriting variation looked uncosted
+	 * and an additive one was valued at its surcharge alone - on the stock
+	 * valuation, the margin report and every weighted average built on them.
+	 * get_cogs_total_value() is the number core applies to orders.
+	 */
+	private static function native_unit_cost( \WC_Product $product ): ?float {
+		$value = method_exists( $product, 'get_cogs_total_value' ) ? $product->get_cogs_total_value() : $product->get_cogs_value();
+
+		return is_numeric( $value ) ? (float) $value : null;
+	}
+
+	/**
+	 * Put a unit cost into core COGS on the object (the caller saves).
+	 *
+	 * Clearing passes NULL, never 0.0. Core turns a zero into null for a simple
+	 * product, but a variation KEEPS it - as an explicit "this option costs
+	 * nothing" that overrides its product's cost. Clearing a variation's cost
+	 * here used to write exactly that, so WooCommerce's own reports booked the
+	 * option at zero instead of letting it inherit.
+	 *
+	 * A cost written to a variation is the whole unit cost, so a variation
+	 * flagged additive stops being additive: left on, core would add the
+	 * product's cost on top of the figure the caller just asked for.
+	 */
+	private static function write_native( \WC_Product $product, ?float $cost ): void {
+		if ( null !== $cost && method_exists( $product, 'get_cogs_value_is_additive' ) && $product->get_cogs_value_is_additive() ) {
+			$product->set_cogs_value_is_additive( false );
+		}
+
+		if ( null !== $cost ) {
+			$product->set_cogs_value( (float) $cost );
+			return;
+		}
+
+		try {
+			$product->set_cogs_value( null );
+		} catch ( \TypeError $e ) {
+			// While the feature was experimental (WooCommerce 9.5 - 9.x) the setter
+			// took a plain float, and zero was the only way to say "none".
+			$product->set_cogs_value( 0.0 );
+		}
+	}
+
+	/**
 	 * Read a meta key off a variation, falling back to its parent — the way
 	 * every cost plugin in the wild stores variation costs.
 	 */
@@ -317,7 +460,33 @@ final class Cost {
 
 		$value = (float) wc_format_decimal( $raw );
 
-		return $value > 0 ? $value : null;
+		if ( $value > 0 ) {
+			return $value;
+		}
+
+		return ( 0.0 === $value && self::zero_is_known() ) ? 0.0 : null;
+	}
+
+	/**
+	 * Does this site treat a cost of ZERO as a cost, rather than as "not
+	 * recorded"?
+	 *
+	 * Off by default, and that default is the safe one: an order line stores 0
+	 * when nobody typed a cost, core COGS returns 0 for "none", and importers
+	 * write 0 into empty cells - read as a cost, each of those wipes a real
+	 * figure or drags a weighted average down. A host that records costs only
+	 * through its own screens, where a zero is always somebody's decision (free
+	 * samples, opening stock given away), can say so here; a zero in the shared
+	 * keys is then a known free cost and takes part in every average.
+	 */
+	public static function zero_is_known(): bool {
+		/**
+		 * Whether a stored cost of zero is a known, free cost on this site.
+		 * A fixed hook name on purpose (see the class docblock).
+		 *
+		 * @param bool $known False by default.
+		 */
+		return (bool) apply_filters( 'erenlabs_zero_cost_is_known', false );
 	}
 
 	/** @param mixed $value */

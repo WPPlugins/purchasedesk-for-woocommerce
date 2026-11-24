@@ -57,8 +57,8 @@ if ( ! function_exists( 'purchasedesk_fs' ) ) {
 				'slug'                           => 'purchasedesk-for-woocommerce',
 				'type'                           => 'plugin',
 				'public_key'                     => 'pk_173175faa19dbb13ded23f3f20120',
-				// Driven by the pro marker constant, which only the pro build
-				// defines (see the main file's @premium-only block).
+				// Driven by the pro artifact marker: the main plugin file defines
+				// it only when the premium loader is on disk.
 				'is_premium'                     => false,
 				'premium_suffix'                 => 'Pro',
 				'has_premium_version'            => true,

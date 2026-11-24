@@ -132,7 +132,11 @@ final class Import {
 			'truncated' => false,
 		);
 
-		$header = fgetcsv( $handle, 0, $separator );
+		// No escape character (''), matching what Export writes and what every
+		// spreadsheet means: a quote is escaped by doubling it and a backslash is
+		// just a backslash. With PHP's default, a cell ending in one ( C:\stock\ )
+		// swallowed its closing quote and ran on into the next cell.
+		$header = fgetcsv( $handle, 0, $separator, '"', '' );
 		if ( ! is_array( $header ) ) {
 			$out['error'] = __( 'The first line could not be read as a header row.', 'purchasedesk-for-woocommerce' );
 			return $out;
@@ -146,7 +150,7 @@ final class Import {
 		$width         = count( $out['header'] );
 
 		while ( true ) {
-			$row = fgetcsv( $handle, 0, $separator );
+			$row = fgetcsv( $handle, 0, $separator, '"', '' );
 			if ( ! is_array( $row ) ) {
 				break;
 			}
@@ -804,8 +808,19 @@ final class Import {
 		return $index;
 	}
 
-	/** Match supplier names the way a human would: case and spacing do not count. */
+	/**
+	 * Match supplier names the way a human would: case and spacing do not count.
+	 *
+	 * Turkish has four i's, and they count as one letter here. The capital of
+	 * "ı" is "I" and the capital of "i" is "İ", and mb_strtolower() turns "İ"
+	 * into an "i" followed by a combining dot - so a file typed in capitals
+	 * ("IŞIK TEKSTİL") never matched the supplier "Işık Tekstil", and every
+	 * import created that supplier a second time. Folding both to a plain "i"
+	 * costs nothing in any other language.
+	 */
 	private static function supplier_key( string $name ): string {
+		$name = str_replace( array( 'İ', 'ı' ), 'i', $name );
+
 		return trim( preg_replace( '/\s+/u', ' ', function_exists( 'mb_strtolower' ) ? mb_strtolower( $name ) : strtolower( $name ) ) );
 	}
 }

@@ -85,7 +85,12 @@ final class Export {
 			exit;
 		}
 
-		fputcsv( $out, $headers );
+		// The escape character is switched OFF ('') on every write. PHP's default
+		// is a backslash, and with it a quote that follows a backslash is not
+		// doubled: a supplier called  Acme \"North\"  closes its cell early, and
+		// whatever follows lands in the next column of the merchant's spreadsheet
+		// - past the formula guard in safe().
+		fputcsv( $out, $headers, ',', '"', '' );
 
 		$offset = 0;
 
@@ -107,7 +112,7 @@ final class Export {
 			// phpcs:enable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
 
 			foreach ( $rows as $row ) {
-				fputcsv( $out, array_map( array( __CLASS__, 'safe' ), array_values( $row ) ) );
+				fputcsv( $out, array_map( array( __CLASS__, 'safe' ), array_values( $row ) ), ',', '"', '' );
 			}
 
 			// Hand the page to the client. Without this the rows simply move from
@@ -197,9 +202,19 @@ final class Export {
 	 * the export is opened, on the merchant's own machine. A leading apostrophe
 	 * is the standard defusal: spreadsheets read the cell as text and do not
 	 * show the quote.
+	 *
+	 * A NUMBER is not a formula, and is left as it is: every reversal in the
+	 * receipts ledger and every loss in the adjustments is a negative quantity,
+	 * and with the quote in front a spreadsheet read each of them as text - its
+	 * SUM skipped them, so the file added up to the gross while every screen
+	 * showed the net.
 	 */
 	private static function safe( $value ): string {
 		$value = (string) ( null === $value ? '' : $value );
+
+		if ( is_numeric( $value ) ) {
+			return $value;
+		}
 
 		$leaders = array( '=', '+', '-', '@', chr( 9 ), chr( 13 ) );
 

@@ -12,6 +12,7 @@
 namespace ErenLabs\PurchaseDesk\Data;
 
 use ErenLabs\PurchaseDesk\Vendor\Hakki\WooCore\Ecosystem\Cost;
+use ErenLabs\PurchaseDesk\Vendor\Hakki\WooCore\Ecosystem\ScanCode;
 use ErenLabs\PurchaseDesk\Vendor\Hakki\WooCore\Ecosystem\Suite;
 
 defined( 'ABSPATH' ) || exit;
@@ -195,7 +196,9 @@ final class Catalog {
 	 * so bulk callers use this instead.
 	 */
 	public static function by_barcode( string $code ): int {
-		$code = trim( $code );
+		// clean(), not trim(), as by_code() does: an import row or a scanner can
+		// leave a non-breaking space around the code.
+		$code = ScanCode::clean( $code );
 		if ( '' === $code ) {
 			return 0;
 		}
@@ -214,7 +217,9 @@ final class Catalog {
 	}
 
 	public static function by_code( string $code ): int {
-		$code = trim( $code );
+		// clean(), not trim(): a scanner in keyboard mode can leave a non-breaking
+		// space around the code, and trim() keeps it.
+		$code = ScanCode::clean( $code );
 		if ( '' === $code ) {
 			return 0;
 		}
@@ -227,6 +232,16 @@ final class Catalog {
 		$by_sku = wc_get_product_id_by_sku( $code );
 		if ( $by_sku ) {
 			return (int) $by_sku;
+		}
+
+		// The scanner changed the code - dropped an EAN's check digit, put a 0 in
+		// front of a UPC - so the label that scans at the supplier's desk found
+		// nothing here. The one product that holds what it meant, never one of
+		// two; and BEFORE the bare-id fallback below, so a scanned barcode can
+		// never land on whatever post happens to carry that number as its id.
+		$guess = ScanCode::guess( $code, array_merge( self::barcode_keys(), array( '_sku' ) ) );
+		if ( $guess ) {
+			return $guess;
 		}
 
 		// A bare number is only a product id if it actually resolves to one —
