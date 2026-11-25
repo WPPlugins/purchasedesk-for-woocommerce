@@ -2706,6 +2706,7 @@ final class Screens {
 
 		$messages = array(
 			'supplier_saved'         => array( 'success', __( 'Supplier saved.', 'purchasedesk-for-woocommerce' ) ),
+			'supplier_saved_lead'    => array( 'warning', __( 'Supplier saved, but the lead time was not a whole number of days, so it kept its previous value.', 'purchasedesk-for-woocommerce' ) ),
 			'supplier_deleted'       => array( 'success', __( 'Supplier moved to trash.', 'purchasedesk-for-woocommerce' ) ),
 			'order_created'          => array( 'success', __( 'Purchase order created.', 'purchasedesk-for-woocommerce' ) ),
 			'order_saved'            => array( 'success', __( 'Purchase order saved.', 'purchasedesk-for-woocommerce' ) ),
@@ -2722,6 +2723,9 @@ final class Screens {
 			// cost it had and nothing is received; Receiver says the same words.
 			'cost_invalid'           => array( 'error', __( 'Enter a unit cost of zero or more.', 'purchasedesk-for-woocommerce' ) ),
 			'nothing_to_receive'     => array( 'warning', __( 'Enter a quantity against at least one line first.', 'purchasedesk-for-woocommerce' ) ),
+			// "12abc" or "-5" in a quantity box: nothing is received, adjusted or
+			// drafted from it, and the line keeps the quantity it had.
+			'qty_invalid'            => array( 'error', __( 'Enter a quantity of zero or more.', 'purchasedesk-for-woocommerce' ) ),
 			'product_not_found'      => array( 'error', __( 'No product matched that name, SKU or barcode.', 'purchasedesk-for-woocommerce' ) ),
 			'product_ambiguous'      => array( 'warning', __( 'Several products match that text. Pick one from the suggestions, or type its SKU or barcode.', 'purchasedesk-for-woocommerce' ) ),
 			'adjusted'               => array( 'success', __( 'Stock adjustment recorded.', 'purchasedesk-for-woocommerce' ) ),
@@ -2729,6 +2733,7 @@ final class Screens {
 			'pick_variation'         => array( 'error', __( 'Pick a specific variation — a variable product does not hold stock itself.', 'purchasedesk-for-woocommerce' ) ),
 			'busy'                   => array( 'warning', __( 'Another stock change for that product was still being written. Nothing was lost — try again.', 'purchasedesk-for-woocommerce' ) ),
 			'settings_saved'         => array( 'success', __( 'Settings saved.', 'purchasedesk-for-woocommerce' ) ),
+			'settings_saved_number'  => array( 'warning', __( 'Settings saved, but a number was not a whole number, so it kept its previous value.', 'purchasedesk-for-woocommerce' ) ),
 			'cannot_receive'         => array( 'error', __( 'Your account is not allowed to change stock. An administrator sets this under PurchaseDesk → Settings.', 'purchasedesk-for-woocommerce' ) ),
 			'mail_sent'              => array( 'success', __( 'The purchase order was emailed to the supplier.', 'purchasedesk-for-woocommerce' ) ),
 			'mail_no_address'        => array( 'error', __( 'No email address to send to. Add one on the supplier, or type an address above.', 'purchasedesk-for-woocommerce' ) ),

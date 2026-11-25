@@ -48,4 +48,39 @@ final class Number {
 
 		return ( $value >= 0 && is_finite( $value ) ) ? $value : null;
 	}
+
+	/**
+	 * A typed stock quantity of zero or more, rounded the way WooCommerce
+	 * stores stock (wc_stock_amount()).
+	 *
+	 * The quantity fields are number inputs with min="0", so a browser never
+	 * sends "12abc" or "-5" - but a post that skips the browser did, and
+	 * wc_stock_amount() turned "12abc" into 12 received units and kept "-5" as
+	 * an ordered quantity (live check of 1.0.17).
+	 *
+	 * @return float|null Null when the text is not a quantity of zero or more.
+	 */
+	public static function quantity( string $raw ): ?float {
+		$value = self::non_negative( $raw );
+
+		return null === $value ? null : (float) wc_stock_amount( $value );
+	}
+
+	/**
+	 * A typed whole number of zero or more: days, digits, rows per page.
+	 *
+	 * absint() is not a validator either: "-5" became 5 and "12abc" 12, both
+	 * saved without a word (live check of 1.0.17).
+	 *
+	 * @return int|null Null when the text is not a whole number of zero or more.
+	 */
+	public static function whole( string $raw ): ?int {
+		$raw = trim( $raw );
+
+		if ( '' === $raw || ! ctype_digit( $raw ) || strlen( $raw ) > 9 ) {
+			return null;
+		}
+
+		return (int) $raw;
+	}
 }

@@ -136,11 +136,13 @@ final class Settings {
 	 * stored — the option must never become a dumping ground for stray input.
 	 *
 	 * @param array $raw Already-unslashed request data.
+	 * @return bool False when a posted number was refused and kept its old value.
 	 */
-	public function save( array $raw ): void {
-		$clean  = array();
-		$before = $this->all();
-		$hidden = self::hidden();
+	public function save( array $raw ): bool {
+		$clean    = array();
+		$before   = $this->all();
+		$hidden   = self::hidden();
+		$rejected = false;
 
 		foreach ( self::defaults() as $key => $default ) {
 			// Who may receive stock is the one setting that restricts the people
@@ -171,10 +173,19 @@ final class Settings {
 
 			switch ( $key ) {
 				case 'po_pad':
-					$clean[ $key ] = max( 1, min( 10, absint( $raw[ $key ] ) ) );
-					break;
 				case 'list_per_page':
-					$clean[ $key ] = max( 5, min( 200, absint( $raw[ $key ] ) ) );
+					// absint() turned "-5" into 5 and "12abc" into 12, saved under
+					// "Settings saved." Text that is not a whole number keeps the
+					// stored value; a real number past the range is still brought
+					// to its nearest end (the field's own min/max say the same).
+					$range = 'po_pad' === $key ? array( 1, 10 ) : array( 5, 200 );
+					$whole = Number::whole( (string) $raw[ $key ] );
+					if ( null === $whole ) {
+						$clean[ $key ] = $before[ $key ] ?? $default;
+						$rejected      = true;
+					} else {
+						$clean[ $key ] = max( $range[0], min( $range[1], $whole ) );
+					}
 					break;
 				case 'update_cost':
 				case 'po_prices':
@@ -225,6 +236,8 @@ final class Settings {
 		 * @param array<string, mixed> $clean  The settings now.
 		 */
 		do_action( 'purchasedesk_settings_saved', $before, $clean );
+
+		return ! $rejected;
 	}
 
 	/**

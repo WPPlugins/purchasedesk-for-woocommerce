@@ -105,7 +105,7 @@ final class Actions {
 
 		$product_id = isset( $_POST['product_id'] ) ? absint( wp_unslash( $_POST['product_id'] ) ) : 0;
 		$typed      = isset( $_POST['product'] ) ? sanitize_text_field( wp_unslash( $_POST['product'] ) ) : '';
-		$qty        = isset( $_POST['qty'] ) ? (float) wc_stock_amount( sanitize_text_field( wp_unslash( $_POST['qty'] ) ) ) : 0;
+		$qty        = isset( $_POST['qty'] ) ? Number::quantity( sanitize_text_field( wp_unslash( $_POST['qty'] ) ) ) : 0.0;
 		$direction  = isset( $_POST['direction'] ) ? sanitize_key( wp_unslash( $_POST['direction'] ) ) : 'out';
 		$reason     = isset( $_POST['reason'] ) ? sanitize_key( wp_unslash( $_POST['reason'] ) ) : 'correction';
 		$note       = isset( $_POST['note'] ) ? sanitize_text_field( wp_unslash( $_POST['note'] ) ) : '';
@@ -126,6 +126,12 @@ final class Actions {
 
 		if ( ! $product_id ) {
 			$this->back( array( 'view' => 'adjustments' ), 'product_not_found' );
+		}
+
+		// "12abc" or "-5" is not an amount of stock: nothing moves, and the
+		// screen says why (the direction box, not the sign, says in or out).
+		if ( null === $qty ) {
+			$this->back( array( 'view' => 'adjustments' ), 'qty_invalid' );
 		}
 
 		$delta  = 'in' === $direction ? abs( $qty ) : -abs( $qty );
@@ -783,9 +789,9 @@ final class Actions {
 		// Every value is still validated there: ranges clamped, choices checked
 		// against the list that produced them, capabilities against the ones this
 		// site actually offers.
-		( new Settings( $this->core ) )->save( $raw );
+		$all_kept = ( new Settings( $this->core ) )->save( $raw );
 
-		$this->back( array( 'view' => 'settings' ), 'settings_saved' );
+		$this->back( array( 'view' => 'settings' ), $all_kept ? 'settings_saved' : 'settings_saved_number' );
 	}
 
 	/**
@@ -847,6 +853,16 @@ final class Actions {
 			);
 		}
 
+		// absint() turned "-5" into 5 days and "12abc" into 12, saved without a
+		// word. An empty box still clears the lead time; anything that is not a
+		// whole number keeps the one the supplier had.
+		$notice = 'supplier_saved';
+		if ( isset( $fields['_pdwc_lead_days'] ) && '' !== trim( $fields['_pdwc_lead_days'] )
+			&& null === Number::whole( $fields['_pdwc_lead_days'] ) ) {
+			unset( $fields['_pdwc_lead_days'] );
+			$notice = 'supplier_saved_lead';
+		}
+
 		if ( $id ) {
 			Suppliers::update( $id, $name, $fields );
 		} else {
@@ -858,7 +874,7 @@ final class Actions {
 				'view' => 'supplier',
 				'id'   => $id,
 			),
-			'supplier_saved'
+			$notice
 		);
 	}
 
@@ -950,7 +966,17 @@ final class Actions {
 
 		$order_id = isset( $_POST['order_id'] ) ? absint( wp_unslash( $_POST['order_id'] ) ) : 0;
 		$search   = isset( $_POST['product'] ) ? sanitize_text_field( wp_unslash( $_POST['product'] ) ) : '';
-		$qty      = isset( $_POST['qty'] ) ? (float) wc_stock_amount( sanitize_text_field( wp_unslash( $_POST['qty'] ) ) ) : 1;
+		$qty      = isset( $_POST['qty'] ) ? Number::quantity( sanitize_text_field( wp_unslash( $_POST['qty'] ) ) ) : 1.0;
+
+		if ( null === $qty ) {
+			$this->back(
+				array(
+					'view' => 'order',
+					'id'   => $order_id,
+				),
+				'qty_invalid'
+			);
+		}
 
 		// The picker fills the hidden id. When it did not — JavaScript off, or the
 		// buyer simply typed a name and hit Add — resolve the text instead of
@@ -1050,6 +1076,7 @@ final class Actions {
 		}
 
 		$bad_cost = false;
+		$bad_qty  = false;
 
 		foreach ( $qty as $line_id => $value ) {
 			$line_id = absint( $line_id );
@@ -1059,7 +1086,15 @@ final class Actions {
 				continue;
 			}
 
-			$fields = array( 'qty_ordered' => (float) wc_stock_amount( sanitize_text_field( $value ) ) );
+			$fields  = array();
+			$ordered = Number::quantity( sanitize_text_field( $value ) );
+			// "-5" used to be saved as an ordered quantity and "12abc" as 12: the
+			// line keeps the quantity it had, and nothing is received this time.
+			if ( null === $ordered ) {
+				$bad_qty = true;
+			} else {
+				$fields['qty_ordered'] = $ordered;
+			}
 
 			// Only overwrite the cost when one was actually posted; an absent
 			// field must not silently zero a cost that was already recorded.
@@ -1075,7 +1110,19 @@ final class Actions {
 				}
 			}
 
-			Orders::update_line( $line_id, $fields );
+			if ( $fields ) {
+				Orders::update_line( $line_id, $fields );
+			}
+		}
+
+		if ( $bad_qty ) {
+			$this->back(
+				array(
+					'view' => 'order',
+					'id'   => $order_id,
+				),
+				'qty_invalid'
+			);
 		}
 
 		if ( $bad_cost ) {
@@ -1103,9 +1150,26 @@ final class Actions {
 
 		foreach ( $posted as $line_id => $value ) {
 			$line_id = absint( $line_id );
-			$value   = (float) wc_stock_amount( sanitize_text_field( $value ) );
-			if ( $line_id && isset( $owned[ $line_id ] ) && $value > 0 ) {
-				$quantities[ $line_id ] = $value;
+			if ( ! $line_id || ! isset( $owned[ $line_id ] ) || '' === trim( $value ) ) {
+				continue;
+			}
+
+			$amount = Number::quantity( $value );
+			// "12abc" used to receive 12 units into real stock. One unreadable
+			// quantity stops the whole receipt: half a delivery booked from a
+			// typo is harder to untangle than a form sent back.
+			if ( null === $amount ) {
+				$this->back(
+					array(
+						'view' => 'order',
+						'id'   => $order_id,
+					),
+					'qty_invalid'
+				);
+			}
+
+			if ( $amount > 0 ) {
+				$quantities[ $line_id ] = $amount;
 			}
 		}
 

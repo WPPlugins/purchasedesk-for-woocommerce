@@ -98,6 +98,63 @@ final class Fields {
 
 		add_action( 'woocommerce_variation_options_inventory', array( $this, 'variation_fields' ), 10, 3 );
 		add_action( 'woocommerce_save_product_variation', array( $this, 'save_variation' ), 10, 2 );
+
+		// WooCommerce's own Cost of goods field, when the core feature is on.
+		// Core reads it with (float) wc_format_decimal(): "12abc" was stored as
+		// 12, "abc" cleared the cost and "-5" was kept (live check of 1.0.17).
+		// This plugin receives at that cost and reports on it, so a typo there
+		// is ours to catch: the stored cost stays and the screen says why.
+		add_action( 'woocommerce_admin_process_product_object', array( $this, 'guard_core_cost' ), 1 );
+		add_action( 'woocommerce_admin_process_variation_object', array( $this, 'guard_core_variation_cost' ), 1, 2 );
+	}
+
+	/**
+	 * Keep the stored core cost when the product screen posted one that is not
+	 * a number of zero or more. An empty box still clears it, as core intends.
+	 */
+	public function guard_core_cost( \WC_Product $product ): void {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- inside woocommerce_admin_process_product_object; core already checked the nonce.
+		$raw = isset( $_POST['_cogs_value'] ) ? sanitize_text_field( wp_unslash( $_POST['_cogs_value'] ) ) : null;
+
+		$this->keep_core_cost( $product, $raw );
+	}
+
+	/**
+	 * The same guard for one variation row of the variations panel.
+	 *
+	 * @param \WC_Product $variation The variation being saved.
+	 * @param int         $i         Its row in the posted arrays.
+	 */
+	public function guard_core_variation_cost( $variation, $i ): void {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- inside woocommerce_admin_process_variation_object; core already checked the nonce.
+		$i   = absint( $i );
+		$raw = isset( $_POST['variable_cost_value'] ) && is_array( $_POST['variable_cost_value'] ) && isset( $_POST['variable_cost_value'][ $i ] )
+			? sanitize_text_field( wp_unslash( $_POST['variable_cost_value'][ $i ] ) )
+			: null;
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+
+		if ( $variation instanceof \WC_Product ) {
+			$this->keep_core_cost( $variation, $raw );
+		}
+	}
+
+	/**
+	 * Put the stored core cost back when the posted one does not read as a
+	 * number of zero or more, and say so once.
+	 */
+	private function keep_core_cost( \WC_Product $product, ?string $raw ): void {
+		if ( null === $raw || '' === trim( $raw ) || ! method_exists( $product, 'set_cogs_value' ) ) {
+			return;
+		}
+
+		if ( null !== Number::non_negative( $raw ) ) {
+			return;
+		}
+
+		// get_data() is the value as loaded, before this save changed it.
+		$stored = $product->get_data()['cogs_value'] ?? null;
+		$product->set_cogs_value( null === $stored ? null : (float) $stored );
+		$this->reject_number();
 	}
 
 	/**

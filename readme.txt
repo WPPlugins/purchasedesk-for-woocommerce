@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.17
+Stable tag: 1.0.18
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -222,6 +222,11 @@ This plugin can connect to Freemius (freemius.com) to power the optional Pro upg
 * Freemius Privacy Policy: https://freemius.com/privacy/
 
 == Changelog ==
+
+= 1.0.18 =
+* Fixed: a quantity that was not a number of zero or more ("12abc", "-5", "1e5") was quietly turned into one: "12abc" received 12 units into stock, and "-5" was saved as an ordered quantity. Order lines, receiving, adding a product, stock adjustments and (Pro) the reorder list now refuse such a value, keep the old one, move no stock and say why.
+* Fixed: with WooCommerce's own Cost of Goods Sold switched on, a typo in its cost field ("12abc", "-5", "abc") was saved as 12, -5 or no cost. The stored cost is now kept, on products and variations, with a message saying why.
+* Fixed: a supplier's lead time, and the order-number digits and rows-per-page settings, turned "-5" into 5 and "12abc" into 12 without a word. Such a value now keeps the previous one, and the screen says so.
 
 = 1.0.17 =
 * Fixed: a shop manager could lift an "Administrators only" receiving restriction by saving the settings, and then receive. Only an administrator can now change who may receive stock; anyone else sees the choice greyed out.
