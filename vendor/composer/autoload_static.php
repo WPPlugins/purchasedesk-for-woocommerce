@@ -45,6 +45,7 @@ class ComposerStaticInitpurchasedeskforwoocommerce_free
         'ErenLabs\\PurchaseDesk\\Product\\Fields' => __DIR__ . '/../..' . '/src/Product/Fields.php',
         'ErenLabs\\PurchaseDesk\\Stock\\Adjuster' => __DIR__ . '/../..' . '/src/Stock/Adjuster.php',
         'ErenLabs\\PurchaseDesk\\Stock\\Receiver' => __DIR__ . '/../..' . '/src/Stock/Receiver.php',
+        'ErenLabs\\PurchaseDesk\\Support\\Number' => __DIR__ . '/../..' . '/src/Support/Number.php',
         'ErenLabs\\PurchaseDesk\\Support\\Settings' => __DIR__ . '/../..' . '/src/Support/Settings.php',
     );
 

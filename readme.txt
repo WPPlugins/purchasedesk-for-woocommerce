@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.16
+Stable tag: 1.0.17
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -222,6 +222,11 @@ This plugin can connect to Freemius (freemius.com) to power the optional Pro upg
 * Freemius Privacy Policy: https://freemius.com/privacy/
 
 == Changelog ==
+
+= 1.0.17 =
+* Fixed: a shop manager could lift an "Administrators only" receiving restriction by saving the settings, and then receive. Only an administrator can now change who may receive stock; anyone else sees the choice greyed out.
+* Fixed: a unit cost typed with letters or a minus sign ("abc", "-5") was saved as a cost of 0 and received at that cost, which also rewrote the product's cost. Such a value is now refused and the old one kept, with a message saying why: on the order lines (nothing is received until it is corrected), the planning grid, and the product and variation screens. Reorder points and default order quantities are checked the same way.
+* Fixed: when every line of a receipt was refused (for example the same form sent twice), the notice still said some lines were received. It now says nothing was received, with the reason on each line.
 
 = 1.0.16 =
 * Fixed (Pro): on the reorder list, a product that a draft order covers only in part stays ticked for what is still missing; only a draft that covers all of it leaves the row unticked. The list says how many are still to order.

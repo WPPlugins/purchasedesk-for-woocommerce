@@ -143,6 +143,18 @@ final class Settings {
 		$hidden = self::hidden();
 
 		foreach ( self::defaults() as $key => $default ) {
+			// Who may receive stock is the one setting that restricts the people
+			// who can open this screen. Saved by anyone short of an administrator,
+			// it kept nothing: a shop manager restricted to "Administrators only"
+			// chose "Shop managers" here, saved, and received (live check of 1.0.16,
+			// two runs). Only an administrator changes it, through any caller -
+			// the screen, a host's screen, a script - and a save by anyone else
+			// keeps what is stored, whether the field was posted or not.
+			if ( 'receive_cap' === $key && ! current_user_can( 'manage_options' ) ) {
+				$clean[ $key ] = $before[ $key ] ?? $default;
+				continue;
+			}
+
 			// Not on the screen, so not in the post: it keeps what it has. Falling
 			// through to the default below would reset it on every save. A value
 			// that IS posted (the host's own screen, a script) is validated and

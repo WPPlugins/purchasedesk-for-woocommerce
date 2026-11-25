@@ -30,5 +30,6 @@ return array(
     'ErenLabs\\PurchaseDesk\\Product\\Fields' => $baseDir . '/src/Product/Fields.php',
     'ErenLabs\\PurchaseDesk\\Stock\\Adjuster' => $baseDir . '/src/Stock/Adjuster.php',
     'ErenLabs\\PurchaseDesk\\Stock\\Receiver' => $baseDir . '/src/Stock/Receiver.php',
+    'ErenLabs\\PurchaseDesk\\Support\\Number' => $baseDir . '/src/Support/Number.php',
     'ErenLabs\\PurchaseDesk\\Support\\Settings' => $baseDir . '/src/Support/Settings.php',
 );

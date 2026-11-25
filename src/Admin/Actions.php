@@ -22,6 +22,7 @@ use ErenLabs\PurchaseDesk\Mail\OrderMail;
 use ErenLabs\PurchaseDesk\Product\Fields;
 use ErenLabs\PurchaseDesk\Stock\Adjuster;
 use ErenLabs\PurchaseDesk\Stock\Receiver;
+use ErenLabs\PurchaseDesk\Support\Number;
 use ErenLabs\PurchaseDesk\Support\Settings;
 use ErenLabs\PurchaseDesk\Vendor\Hakki\WooCore\Core;
 
@@ -442,6 +443,9 @@ final class Actions {
 		$page_ids = array_values( array_filter( $page_ids ) );
 
 		$touched = 0;
+		// Values that were not a number of zero or more: each keeps what it had,
+		// and the notice says so instead of reporting a plain "saved".
+		$rejected = 0;
 
 		foreach ( $page_ids as $id ) {
 			$product = wc_get_product( $id );
@@ -457,8 +461,8 @@ final class Actions {
 			$point = ( $is_ticked && '' !== $bulk_point ) ? $bulk_point : ( isset( $points[ $id ] ) ? sanitize_text_field( (string) $points[ $id ] ) : null );
 			$moq   = ( $is_ticked && '' !== $bulk_moq ) ? $bulk_moq : ( isset( $moqs[ $id ] ) ? sanitize_text_field( (string) $moqs[ $id ] ) : null );
 
-			$changed = $this->write_number_meta( $id, Fields::META_REORDER, $point ) || $changed;
-			$changed = $this->write_number_meta( $id, Fields::META_MIN_ORDER, $moq ) || $changed;
+			$changed = $this->write_number_meta( $id, Fields::META_REORDER, $point, $rejected ) || $changed;
+			$changed = $this->write_number_meta( $id, Fields::META_MIN_ORDER, $moq, $rejected ) || $changed;
 
 			$supplier = ( $is_ticked && '' !== $bulk_sup )
 				? absint( $bulk_sup )
@@ -492,13 +496,19 @@ final class Actions {
 
 			if ( isset( $costs[ $id ] ) ) {
 				$raw  = trim( sanitize_text_field( (string) $costs[ $id ] ) );
-				$next = ( '' === $raw ) ? null : (float) wc_format_decimal( $raw );
+				$next = ( '' === $raw ) ? null : Number::non_negative( $raw );
 				$now  = \ErenLabs\PurchaseDesk\Vendor\Hakki\WooCore\Ecosystem\Cost::get( $product );
+				// Typed, but not a cost: the product keeps the cost it has. Read
+				// as "cleared" it would delete it; cast, it would become zero.
+				$bad = ( '' !== $raw && null === $next );
+				if ( $bad ) {
+					++$rejected;
+				}
 
 				// Only write when it actually differs: every Cost::set fires the
 				// ecosystem hook, and fifty no-op writes per save would be noise
 				// other plugins have to filter out.
-				if ( ( null === $next ) !== ( null === $now ) || ( null !== $next && abs( $next - (float) $now ) > 0.0001 ) ) {
+				if ( ! $bad && ( ( null === $next ) !== ( null === $now ) || ( null !== $next && abs( $next - (float) $now ) > 0.0001 ) ) ) {
 					\ErenLabs\PurchaseDesk\Vendor\Hakki\WooCore\Ecosystem\Cost::set(
 						$product,
 						$next,
@@ -518,6 +528,9 @@ final class Actions {
 		}
 
 		set_transient( $this->core->id( 'planning_saved_' ) . get_current_user_id(), $touched, MINUTE_IN_SECONDS );
+		if ( $rejected > 0 ) {
+			set_transient( $this->core->id( 'planning_rejected_' ) . get_current_user_id(), $rejected, MINUTE_IN_SECONDS );
+		}
 
 		// Both dashboard caches are derived from exactly the fields this screen
 		// writes. The importer already flushed the reorder count after the same
@@ -534,10 +547,12 @@ final class Actions {
 	/**
 	 * Write a numeric meta value, or delete it when the field was cleared.
 	 *
-	 * @param string|null $value Null means the field was not posted at all.
+	 * @param string|null $value    Null means the field was not posted at all.
+	 * @param int         $rejected Counts a value that is not a number of zero
+	 *                              or more; the meta then keeps what it had.
 	 * @return bool Whether anything changed.
 	 */
-	private function write_number_meta( int $id, string $key, ?string $value ): bool {
+	private function write_number_meta( int $id, string $key, ?string $value, int &$rejected ): bool {
 		if ( null === $value ) {
 			return false;
 		}
@@ -553,7 +568,12 @@ final class Actions {
 			return true;
 		}
 
-		$next = (float) wc_format_decimal( $value );
+		$next = Number::non_negative( $value );
+
+		if ( null === $next ) {
+			++$rejected;
+			return false;
+		}
 
 		if ( '' !== $current && abs( (float) $current - $next ) < 0.0001 ) {
 			return false;
@@ -1029,6 +1049,8 @@ final class Actions {
 			$owned[ (int) $line->id ] = true;
 		}
 
+		$bad_cost = false;
+
 		foreach ( $qty as $line_id => $value ) {
 			$line_id = absint( $line_id );
 			// Only touch lines that belong to THIS order — a posted id from
@@ -1042,10 +1064,28 @@ final class Actions {
 			// Only overwrite the cost when one was actually posted; an absent
 			// field must not silently zero a cost that was already recorded.
 			if ( isset( $cost[ $line_id ] ) && '' !== trim( (string) $cost[ $line_id ] ) ) {
-				$fields['unit_cost'] = (float) wc_format_decimal( sanitize_text_field( $cost[ $line_id ] ) );
+				$unit = Number::non_negative( sanitize_text_field( $cost[ $line_id ] ) );
+				// "abc" or "-5" used to be saved as a cost of 0 and then received
+				// at that cost, rewriting the product's cost. The line keeps the
+				// cost it had, and nothing is received until it is corrected.
+				if ( null === $unit ) {
+					$bad_cost = true;
+				} else {
+					$fields['unit_cost'] = $unit;
+				}
 			}
 
 			Orders::update_line( $line_id, $fields );
+		}
+
+		if ( $bad_cost ) {
+			$this->back(
+				array(
+					'view' => 'order',
+					'id'   => $order_id,
+				),
+				'cost_invalid'
+			);
 		}
 
 		if ( 'receive' !== $do ) {
@@ -1128,12 +1168,23 @@ final class Actions {
 			);
 		}
 
+		// Three outcomes, three notices: all received, some, or none. "Some lines
+		// were received" over a post where every line was refused (the same form
+		// sent twice) told the merchant stock had moved when none had.
+		if ( ! $result['errors'] ) {
+			$notice = 'received';
+		} elseif ( count( $result['received'] ) > 0 ) {
+			$notice = 'received_with_errors';
+		} else {
+			$notice = 'received_none';
+		}
+
 		$this->back(
 			array(
 				'view' => 'order',
 				'id'   => $order_id,
 			),
-			$result['errors'] ? 'received_with_errors' : 'received'
+			$notice
 		);
 	}
 

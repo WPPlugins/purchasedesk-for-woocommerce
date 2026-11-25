@@ -1557,11 +1557,18 @@ final class Screens {
 		do_action( 'purchasedesk_settings_rows', $values );
 
 		echo '<tr><th scope="row"><label for="pdwc-receive-cap">' . esc_html__( 'Who can receive stock', 'purchasedesk-for-woocommerce' ) . '</label></th><td>';
-		echo '<select name="receive_cap" id="pdwc-receive-cap">';
+		// Only an administrator may change it (Settings::save() enforces that);
+		// anyone else sees the choice, greyed, and why.
+		$pdwc_cap_locked = ! current_user_can( 'manage_options' );
+		echo $pdwc_cap_locked ? '<select name="receive_cap" id="pdwc-receive-cap" disabled="disabled">' : '<select name="receive_cap" id="pdwc-receive-cap">';
 		foreach ( Settings::receive_caps() as $key => $label ) {
 			printf( '<option value="%s"%s>%s</option>', esc_attr( $key ), selected( $values['receive_cap'], $key, false ), esc_html( $label ) );
 		}
-		echo '</select></td></tr>';
+		echo '</select>';
+		if ( $pdwc_cap_locked ) {
+			echo '<p class="description">' . esc_html__( 'Only an administrator can change this.', 'purchasedesk-for-woocommerce' ) . '</p>';
+		}
+		echo '</td></tr>';
 
 		if ( ! in_array( 'list_per_page', $hidden, true ) ) {
 			printf(
@@ -2709,6 +2716,11 @@ final class Screens {
 			'line_deleted'           => array( 'success', __( 'Line removed.', 'purchasedesk-for-woocommerce' ) ),
 			'received'               => array( 'success', __( 'Stock received and costs recorded.', 'purchasedesk-for-woocommerce' ) ),
 			'received_with_errors'   => array( 'warning', __( 'Some lines were received; others could not be. Check the receipt history below.', 'purchasedesk-for-woocommerce' ) ),
+			// Every line refused: "some lines were received" above it was untrue.
+			'received_none'          => array( 'error', __( 'Nothing was received. The reason for each line is below.', 'purchasedesk-for-woocommerce' ) ),
+			// A unit cost that is not a number of zero or more. The line keeps the
+			// cost it had and nothing is received; Receiver says the same words.
+			'cost_invalid'           => array( 'error', __( 'Enter a unit cost of zero or more.', 'purchasedesk-for-woocommerce' ) ),
 			'nothing_to_receive'     => array( 'warning', __( 'Enter a quantity against at least one line first.', 'purchasedesk-for-woocommerce' ) ),
 			'product_not_found'      => array( 'error', __( 'No product matched that name, SKU or barcode.', 'purchasedesk-for-woocommerce' ) ),
 			'product_ambiguous'      => array( 'warning', __( 'Several products match that text. Pick one from the suggestions, or type its SKU or barcode.', 'purchasedesk-for-woocommerce' ) ),
@@ -2799,6 +2811,18 @@ final class Screens {
 
 		delete_transient( $key );
 
+		// A typed value that was not a number of zero or more kept what it had
+		// (Actions::save_planning()); say so above whatever else was saved.
+		$rejected_key = $this->core->id( 'planning_rejected_' ) . get_current_user_id();
+		$rejected     = (bool) get_transient( $rejected_key );
+		if ( $rejected ) {
+			delete_transient( $rejected_key );
+			printf(
+				'<div class="notice notice-error is-dismissible"><p>%s</p></div>',
+				esc_html__( 'A cost or quantity was not a number of zero or more, so it kept its previous value.', 'purchasedesk-for-woocommerce' )
+			);
+		}
+
 		if ( false === $touched ) {
 			printf(
 				'<div class="notice notice-success is-dismissible"><p>%s</p></div>',
@@ -2809,6 +2833,12 @@ final class Screens {
 		}
 
 		$touched = (int) $touched;
+
+		// Nothing changed BECAUSE a value was refused: the error above says why,
+		// and "tick the rows first" would send the merchant the wrong way.
+		if ( $touched < 1 && $rejected ) {
+			return;
+		}
 
 		if ( $touched < 1 ) {
 			printf(

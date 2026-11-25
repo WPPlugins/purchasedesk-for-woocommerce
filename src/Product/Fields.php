@@ -14,6 +14,7 @@ namespace ErenLabs\PurchaseDesk\Product;
 
 use ErenLabs\PurchaseDesk\Data\Insights;
 use ErenLabs\PurchaseDesk\Data\Suppliers;
+use ErenLabs\PurchaseDesk\Support\Number;
 use ErenLabs\PurchaseDesk\Vendor\Hakki\WooCore\Core;
 use ErenLabs\PurchaseDesk\Vendor\Hakki\WooCore\Ecosystem\Cost;
 use ErenLabs\PurchaseDesk\Vendor\Hakki\WooCore\Ecosystem\Suite;
@@ -69,6 +70,9 @@ final class Fields {
 	 * @var array<int, array{cost: float|null, old: float|null}>
 	 */
 	private $pending_cost = array();
+
+	/** @var bool One "kept its previous value" message per save is enough. */
+	private $rejected_shown = false;
 
 	public function __construct( Core $core ) {
 		$this->core = $core;
@@ -439,24 +443,30 @@ final class Fields {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- inside woocommerce_admin_process_product_object; core already checked the nonce.
 		$drawn = isset( $_POST[ self::F_COST_DRAWN ] ) ? sanitize_text_field( wp_unslash( $_POST[ self::F_COST_DRAWN ] ) ) : null;
 		if ( $this->handles_cost_input() && isset( $_POST[ self::F_COST ] ) && ! $this->shows_borrowed( $product, sanitize_text_field( wp_unslash( $_POST[ self::F_COST ] ) ), $drawn ) ) {
-			$raw  = sanitize_text_field( wp_unslash( $_POST[ self::F_COST ] ) );
-			$cost = '' === $raw ? null : (float) wc_format_decimal( $raw );
+			$raw  = trim( sanitize_text_field( wp_unslash( $_POST[ self::F_COST ] ) ) );
+			$cost = '' === $raw ? null : Number::non_negative( $raw );
 			$old  = Cost::get( $product );
 
-			// apply(), not set(): we are inside the product's own save.
-			Cost::apply( $product, $cost );
+			// Typed, but not a cost ("abc", "-5"): the product keeps the cost it
+			// has and the screen says why, instead of storing the 0 a cast made.
+			if ( '' !== $raw && null === $cost ) {
+				$this->reject_number();
+			} else {
+				// apply(), not set(): we are inside the product's own save.
+				Cost::apply( $product, $cost );
 
-			// Measured before this line existed: changing the cost on the PRODUCT
-			// screen fired erenlabs_product_cost_updated zero times, while the
-			// same change on a VARIATION fired it once -- Cost::set() announces,
-			// Cost::apply() states in its own docblock that it deliberately does
-			// not. Stocktake's valuation and SalesDesk's margin report therefore
-			// never heard about a cost typed into the one field this whole class
-			// exists to own.
-			$this->pending_cost[ $product->get_id() ] = array(
-				'cost' => $cost,
-				'old'  => $old,
-			);
+				// Measured before this line existed: changing the cost on the
+				// PRODUCT screen fired erenlabs_product_cost_updated zero times,
+				// while the same change on a VARIATION fired it once --
+				// Cost::set() announces, Cost::apply() states in its own docblock
+				// that it deliberately does not. Stocktake's valuation and
+				// SalesDesk's margin report therefore never heard about a cost
+				// typed into the one field this whole class exists to own.
+				$this->pending_cost[ $product->get_id() ] = array(
+					'cost' => $cost,
+					'old'  => $old,
+				);
+			}
 		}
 
 		if ( isset( $_POST[ self::F_SUPPLIER ] ) || isset( $_POST[ self::F_SUPPLIER_SKU ] ) ) {
@@ -491,14 +501,35 @@ final class Fields {
 			if ( ! isset( $_POST[ $field ] ) ) {
 				continue;
 			}
-			$raw = sanitize_text_field( wp_unslash( $_POST[ $field ] ) );
+			$raw = trim( sanitize_text_field( wp_unslash( $_POST[ $field ] ) ) );
 			if ( '' === $raw ) {
 				$product->delete_meta_data( $meta );
+				continue;
+			}
+
+			$number = Number::non_negative( $raw );
+			if ( null === $number ) {
+				$this->reject_number();
 			} else {
-				$product->update_meta_data( $meta, (float) wc_format_decimal( $raw ) );
+				$product->update_meta_data( $meta, $number );
 			}
 		}
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
+	}
+
+	/**
+	 * A number field held something that is not a number of zero or more. The
+	 * value it had is kept; WooCommerce shows this above the product after the
+	 * save (and after a variations save), so the merchant knows the field did
+	 * not take.
+	 */
+	private function reject_number(): void {
+		if ( $this->rejected_shown || ! class_exists( '\WC_Admin_Meta_Boxes' ) ) {
+			return;
+		}
+
+		$this->rejected_shown = true;
+		\WC_Admin_Meta_Boxes::add_error( __( 'A cost or quantity was not a number of zero or more, so it kept its previous value.', 'purchasedesk-for-woocommerce' ) );
 	}
 
 	/**
@@ -631,17 +662,22 @@ final class Fields {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- inside woocommerce_save_product_variation; core already checked the nonce.
 		$drawn = isset( $_POST[ self::V_COST_DRAWN ][ $i ] ) ? sanitize_text_field( wp_unslash( $_POST[ self::V_COST_DRAWN ][ $i ] ) ) : null;
 		if ( $this->handles_cost_input() && isset( $_POST[ self::V_COST ][ $i ] ) && ! $this->shows_borrowed( $product, sanitize_text_field( wp_unslash( $_POST[ self::V_COST ][ $i ] ) ), $drawn ) ) {
-			$posted = sanitize_text_field( wp_unslash( $_POST[ self::V_COST ][ $i ] ) );
+			$posted = trim( sanitize_text_field( wp_unslash( $_POST[ self::V_COST ][ $i ] ) ) );
+			$cost   = '' === $posted ? null : Number::non_negative( $posted );
 
-			Cost::set(
-				$product,
-				'' === $posted ? null : (float) wc_format_decimal( $posted ),
-				array(
-					'source' => $this->core->slug(),
-					'reason' => 'product_edit',
-					'ref'    => $variation_id,
-				)
-			);
+			if ( '' !== $posted && null === $cost ) {
+				$this->reject_number();
+			} else {
+				Cost::set(
+					$product,
+					$cost,
+					array(
+						'source' => $this->core->slug(),
+						'reason' => 'product_edit',
+						'ref'    => $variation_id,
+					)
+				);
+			}
 		}
 
 		if ( isset( $_POST[ self::V_SUPPLIER_SKU ][ $i ] ) ) {
@@ -666,10 +702,16 @@ final class Fields {
 
 			// Empty means "inherit the parent", which the reorder engine already
 			// implements as a fallback — so clear rather than store a zero.
-			if ( '' === $raw ) {
+			if ( '' === trim( $raw ) ) {
 				delete_post_meta( $variation_id, $meta );
+				continue;
+			}
+
+			$number = Number::non_negative( $raw );
+			if ( null === $number ) {
+				$this->reject_number();
 			} else {
-				update_post_meta( $variation_id, $meta, (float) wc_format_decimal( $raw ) );
+				update_post_meta( $variation_id, $meta, $number );
 			}
 		}
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
