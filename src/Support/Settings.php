@@ -152,7 +152,7 @@ final class Settings {
 			// two runs). Only an administrator changes it, through any caller -
 			// the screen, a host's screen, a script - and a save by anyone else
 			// keeps what is stored, whether the field was posted or not.
-			if ( 'receive_cap' === $key && ! current_user_can( 'manage_options' ) ) {
+			if ( 'receive_cap' === $key && ! self::may_set_receive_cap() ) {
 				$clean[ $key ] = $before[ $key ] ?? $default;
 				continue;
 			}
@@ -266,6 +266,27 @@ final class Settings {
 		}
 
 		return current_user_can( $required );
+	}
+
+	/**
+	 * May the current user change who receives stock (receive_cap)?
+	 *
+	 * An administrator, by default: the setting narrows who can post stock
+	 * changes, so the people it narrows must not be able to widen it again
+	 * (save() keeps the stored value for anyone else, and the screen greys the
+	 * choice). One answer for both, so the screen never offers what the save
+	 * then drops.
+	 *
+	 * A host whose own role makes this decision - a store owner who runs the
+	 * shop's settings without being a WordPress administrator - answers here.
+	 */
+	public static function may_set_receive_cap(): bool {
+		/**
+		 * Whether the current user may change who can receive stock.
+		 *
+		 * @param bool $may True for an administrator (manage_options).
+		 */
+		return (bool) apply_filters( 'purchasedesk_can_set_receive_cap', current_user_can( 'manage_options' ) );
 	}
 
 	/** Capabilities a store may reasonably require for receiving. */

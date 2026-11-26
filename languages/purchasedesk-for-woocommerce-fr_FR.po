@@ -16,7 +16,7 @@ msgstr ""
 "X-Domain: purchasedesk-for-woocommerce\n"
 
 #. translators: %s: formatted price per site, e.g. $49.80.
-#: src/Admin/Screens.php:2456
+#: src/Admin/Screens.php:2457
 msgid "$%s per site, billed annually"
 msgstr "$%s par site, facturation annuelle"
 
@@ -25,12 +25,12 @@ msgstr "$%s par site, facturation annuelle"
 msgid "%1$s \"%2$s\" is not a number."
 msgstr "%1$s \"%2$s\" n'est pas un nombre."
 
-#: src/Admin/Screens.php:1797
+#: src/Admin/Screens.php:1798
 msgid "%1$s a year, all six, one site. Bought separately: %2$s."
 msgstr "%1$s par an, les six, un site. Achetés séparément : %2$s."
 
 #. translators: 1: current page, 2: total pages.
-#: src/Admin/PlanningScreen.php:407 src/Admin/Screens.php:2616
+#: src/Admin/PlanningScreen.php:407 src/Admin/Screens.php:2617
 msgid "%1$s of %2$s"
 msgstr "%1$s sur %2$s"
 
@@ -68,7 +68,7 @@ msgid_plural "%d days"
 msgstr[0] "%d jour"
 msgstr[1] "%d jours"
 
-#: src/Admin/Screens.php:2385 src/Admin/Screens.php:2396
+#: src/Admin/Screens.php:2386 src/Admin/Screens.php:2397
 msgid "%d sites"
 msgstr "%d sites"
 
@@ -78,7 +78,7 @@ msgid "%s (in trash)"
 msgstr "%s (dans la corbeille)"
 
 #. translators: %s: number of stock adjustments.
-#: src/Admin/Screens.php:2579
+#: src/Admin/Screens.php:2580
 msgid "%s adjustment"
 msgid_plural "%s adjustments"
 msgstr[0] "%s ajustement"
@@ -126,8 +126,8 @@ msgid_plural "%s lines"
 msgstr[0] "%s ligne"
 msgstr[1] "%s lignes"
 
-#: src/Admin/Screens.php:1872 src/Admin/Screens.php:1946 src/Admin/Screens.php:2012
-#: src/Admin/Screens.php:2080 src/Admin/Screens.php:2148 src/Admin/Screens.php:2216
+#: src/Admin/Screens.php:1873 src/Admin/Screens.php:1947 src/Admin/Screens.php:2013
+#: src/Admin/Screens.php:2081 src/Admin/Screens.php:2149 src/Admin/Screens.php:2217
 msgid "%s on its own"
 msgstr "%s seul"
 
@@ -145,44 +145,44 @@ msgstr[0] "%s produit mis à jour jusqu'ici."
 msgstr[1] "%s produits mis à jour jusqu'ici."
 
 #. translators: %s: number of products.
-#: src/Admin/Screens.php:2862 src/Admin/Screens.php:2888
+#: src/Admin/Screens.php:2863 src/Admin/Screens.php:2889
 msgid "%s product updated."
 msgid_plural "%s products updated."
 msgstr[0] "%s produit mis à jour."
 msgstr[1] "%s produits mis à jour."
 
 #. translators: %s: number of purchase orders.
-#: src/Admin/Screens.php:2584
+#: src/Admin/Screens.php:2585
 msgid "%s purchase order"
 msgid_plural "%s purchase orders"
 msgstr[0] "%s bon de commande"
 msgstr[1] "%s bons de commande"
 
-#: src/Admin/Screens.php:2949
+#: src/Admin/Screens.php:2950
 msgid "%s purchase order cancelled."
 msgid_plural "%s purchase orders cancelled."
 msgstr[0] "%s bon de commande annulé."
 msgstr[1] "%s bons de commande annulés."
 
-#: src/Admin/Screens.php:2937
+#: src/Admin/Screens.php:2938
 msgid "%s purchase order deleted."
 msgid_plural "%s purchase orders deleted."
 msgstr[0] "%s bon de commande supprimé."
 msgstr[1] "%s bons de commande supprimés."
 
-#: src/Admin/Screens.php:2941
+#: src/Admin/Screens.php:2942
 msgid "%s purchase order marked as ordered."
 msgid_plural "%s purchase orders marked as ordered."
 msgstr[0] "%s bon de commande marqué comme commandé."
 msgstr[1] "%s bons de commande marqués comme commandés."
 
-#: src/Admin/Screens.php:2945
+#: src/Admin/Screens.php:2946
 msgid "%s purchase order moved back to draft."
 msgid_plural "%s purchase orders moved back to draft."
 msgstr[0] "%s bon de commande remis en brouillon."
 msgstr[1] "%s bons de commande remis en brouillon."
 
-#: src/Admin/Screens.php:2953
+#: src/Admin/Screens.php:2954
 msgid "%s purchase order updated."
 msgid_plural "%s purchase orders updated."
 msgstr[0] "%s bon de commande mis à jour."
@@ -196,28 +196,28 @@ msgstr[0] "%s reçue"
 msgstr[1] "%s reçues"
 
 #. translators: %s: number of rows.
-#: src/Admin/Screens.php:2912
+#: src/Admin/Screens.php:2913
 msgid "%s row could not be imported."
 msgid_plural "%s rows could not be imported."
 msgstr[0] "%s ligne n'a pas pu être importée."
 msgstr[1] "%s lignes n'ont pas pu être importées."
 
 #. translators: %s: number of rows.
-#: src/Admin/Screens.php:2904
+#: src/Admin/Screens.php:2905
 msgid "%s row had nothing to change."
 msgid_plural "%s rows had nothing to change."
 msgstr[0] "%s ligne n'avait rien à modifier."
 msgstr[1] "%s lignes n'avaient rien à modifier."
 
 #. translators: %s: number of suppliers.
-#: src/Admin/Screens.php:2896
+#: src/Admin/Screens.php:2897
 msgid "%s supplier created."
 msgid_plural "%s suppliers created."
 msgstr[0] "%s fournisseur créé."
 msgstr[1] "%s fournisseurs créés."
 
 #. translators: %s: number of purchase orders.
-#: src/Admin/Screens.php:2963
+#: src/Admin/Screens.php:2964
 msgid "%s was left alone because stock has already been received against it."
 msgid_plural "%s were left alone because stock has already been received against them."
 msgstr[0] "%s n'a pas été modifié car du stock a déjà été réceptionné dessus."
@@ -231,79 +231,79 @@ msgstr "1,234.56 — le point est le séparateur décimal"
 msgid "1.234,56 — comma is the decimal point"
 msgstr "1.234,56 — la virgule est le séparateur décimal"
 
-#: src/Admin/Screens.php:2492
+#: src/Admin/Screens.php:2493
 msgid "14-day money-back guarantee"
 msgstr "Garantie satisfait ou remboursé de 14 jours"
 
-#: src/Admin/Screens.php:2293
+#: src/Admin/Screens.php:2294
 msgid "14-day money-back guarantee. Cancel renewal any time."
 msgstr "Garantie satisfait ou remboursé de 14 jours. Annulez le renouvellement quand vous voulez."
 
-#: src/Admin/Screens.php:1801
+#: src/Admin/Screens.php:1802
 msgid "14-day refund. Cancel any time."
 msgstr "Remboursement sous 14 jours. Annulez quand vous voulez."
 
-#: src/Admin/Screens.php:1652
+#: src/Admin/Screens.php:1653
 msgid "2 orders open"
 msgstr "2 commandes ouvertes"
 
-#: src/Admin/Screens.php:1669
+#: src/Admin/Screens.php:1670
 msgid "2 suppliers"
 msgstr "2 fournisseurs"
 
-#: src/Admin/Screens.php:1827
+#: src/Admin/Screens.php:1828
 msgid "3 counters"
 msgstr "3 compteurs"
 
-#: src/Admin/Screens.php:2176
+#: src/Admin/Screens.php:2177
 msgid "3 groups"
 msgstr "3 groupes"
 
-#: src/Admin/Screens.php:2073
+#: src/Admin/Screens.php:2074
 msgid "32 of 214 variations match. A row a teammate changed after your run is skipped, never clobbered."
 msgstr "32 variations sur 214 correspondent. Une ligne modifiée par un collègue après votre exécution est ignorée, jamais écrasée."
 
-#: src/Admin/Screens.php:1901
+#: src/Admin/Screens.php:1902
 msgid "4 lines"
 msgstr "4 lignes"
 
-#: src/Admin/Screens.php:1651
+#: src/Admin/Screens.php:1652
 msgid "4 suppliers"
 msgstr "4 fournisseurs"
 
-#: src/Admin/Screens.php:2157
+#: src/Admin/Screens.php:2158
 msgid "A category you made yourself is never adopted or overwritten, and removing the generator leaves the pages as normal categories you own"
 msgstr "Une catégorie que vous avez créée vous-même n’est jamais reprise ni écrasée, et si vous retirez le générateur, les pages restent des catégories normales qui vous appartiennent"
 
-#: src/Admin/Screens.php:1688
+#: src/Admin/Screens.php:1689
 msgid "A clean document to send your supplier. Print it, or save it as a PDF straight from your browser."
 msgstr "Un document propre à envoyer à votre fournisseur. Imprimez-le ou enregistrez-le en PDF directement depuis votre navigateur."
 
-#: src/Admin/Screens.php:2015
+#: src/Admin/Screens.php:2016
 msgid "A cloud till bills every month, per register, forever — and keeps your sales somewhere else. This one runs inside your own WordPress, and every sale is an ordinary WooCommerce order."
 msgstr "Une caisse dans le cloud facture tous les mois, par caisse, pour toujours – et garde vos ventes ailleurs. Celle-ci tourne dans votre propre WordPress, et chaque vente est une commande WooCommerce ordinaire."
 
-#: src/Admin/Screens.php:2020
+#: src/Admin/Screens.php:2021
 msgid "A counter price separate from your website price, plus a library of ready-made discount campaigns"
 msgstr "Un prix de comptoir distinct du prix de votre site, plus une bibliothèque de campagnes de remise prêtes à l’emploi"
 
-#: src/Admin/Screens.php:1949
+#: src/Admin/Screens.php:1950
 msgid "A margin report is only as honest as the cost behind it. Purchase orders, part deliveries and freight all move that number, and a spreadsheet loses track of it by the second delivery."
 msgstr "Un rapport de marge n’est honnête que si le coût derrière l’est. Les bons de commande, les livraisons partielles et le transport déplacent ce chiffre, et un tableur en perd la trace dès la deuxième livraison."
 
-#: src/Admin/Screens.php:2141
+#: src/Admin/Screens.php:2142
 msgid "A page for every combination worth ranking. Empty ones are skipped, so no thin page ever ships."
 msgstr "Une page pour chaque combinaison qui mérite d’être classée. Les vides sont ignorées, ainsi aucune page creuse n’est publiée."
 
-#: src/Admin/Screens.php:2021
+#: src/Admin/Screens.php:2022
 msgid "A partial payment books the remainder to the customer’s account, with the balance, aging and reminders carried for you"
 msgstr "Un paiement partiel inscrit le reste sur le compte du client, avec le solde, l’ancienneté et les relances suivis pour vous"
 
-#: src/Admin/Screens.php:2024
+#: src/Admin/Screens.php:2025
 msgid "A physical counter that should not need a second system."
 msgstr "Un comptoir physique qui ne devrait pas exiger un second système."
 
-#: src/Admin/Screens.php:1688
+#: src/Admin/Screens.php:1689
 msgid "A printable purchase order"
 msgstr "Un bon de commande imprimable"
 
@@ -311,7 +311,7 @@ msgstr "Un bon de commande imprimable"
 msgid "A product will not appear in the order picker."
 msgstr "Un produit n’apparaît pas dans le sélecteur de produits de la commande."
 
-#: src/Admin/Screens.php:2153
+#: src/Admin/Screens.php:2154
 msgid "A real category page for every attribute combination worth ranking"
 msgstr "Une vraie page de catégorie pour chaque combinaison d’attributs qui mérite d’être classée"
 
@@ -324,19 +324,19 @@ msgstr "Une réception, c’est du stock qui arrive sur un bon de commande. Un a
 msgid "A spreadsheet fills both in at once — %s."
 msgstr "Un tableur remplit les deux d'un coup — %s."
 
-#: src/Admin/Screens.php:2758
+#: src/Admin/Screens.php:2759
 msgid "A supplier needs a name."
 msgstr "Un fournisseur doit avoir un nom."
 
-#: src/Admin/Screens.php:2108
+#: src/Admin/Screens.php:2109
 msgid "AND"
 msgstr "ET"
 
-#: src/Admin/Screens.php:2183
+#: src/Admin/Screens.php:2184
 msgid "Action"
 msgstr "Action"
 
-#: src/Admin/Screens.php:1764
+#: src/Admin/Screens.php:1765
 msgid "Activate in WordPress"
 msgstr "Activer dans WordPress"
 
@@ -345,7 +345,7 @@ msgstr "Activer dans WordPress"
 msgid "Add a supplier first — %s."
 msgstr "Ajoutez d'abord un fournisseur — %s."
 
-#: src/Admin/Screens.php:2740 src/Mail/OrderMail.php:46
+#: src/Admin/Screens.php:2741 src/Mail/OrderMail.php:46
 msgid "Add at least one product before sending this order."
 msgstr "Ajoutez au moins un produit avant d'envoyer ce bon de commande."
 
@@ -357,7 +357,7 @@ msgstr "Ajouter une ligne"
 msgid "Add supplier"
 msgstr "Ajouter un fournisseur"
 
-#: src/Admin/Screens.php:2194 src/Admin/Screens.php:2199 src/Admin/Screens.php:2204
+#: src/Admin/Screens.php:2195 src/Admin/Screens.php:2200 src/Admin/Screens.php:2205
 msgid "Add to cart"
 msgstr "Ajouter au panier"
 
@@ -381,7 +381,7 @@ msgstr "Ajuster le stock"
 msgid "Adjustments"
 msgstr "Ajustements"
 
-#: src/Support/Settings.php:286
+#: src/Support/Settings.php:307
 msgid "Administrators only"
 msgstr "Administrateurs uniquement"
 
@@ -401,7 +401,7 @@ msgstr "Toutes les commandes"
 msgid "All rows on this page selected."
 msgstr "Toutes les lignes de cette page sont sélectionnées."
 
-#: src/Admin/Screens.php:2285
+#: src/Admin/Screens.php:2286
 msgid "All six plugins, every Pro feature"
 msgstr "Les six extensions, toutes les fonctions Pro"
 
@@ -425,7 +425,7 @@ msgstr "Déjà annulé"
 msgid "Another receipt for this product is still being posted. Try again in a moment."
 msgstr "Une autre réception pour ce produit est encore en cours d'enregistrement. Réessayez dans un instant."
 
-#: src/Admin/Screens.php:2734
+#: src/Admin/Screens.php:2735
 msgid "Another stock change for that product was still being written. Nothing was lost — try again."
 msgstr "Une autre modification de stock pour ce produit était encore en cours d'écriture. Rien n'a été perdu — réessayez."
 
@@ -453,11 +453,11 @@ msgstr "Arrivées dans les sept prochains jours"
 msgid "Arriving this week"
 msgstr "Arrivent cette semaine"
 
-#: src/Admin/Screens.php:2181
+#: src/Admin/Screens.php:2182
 msgid "Audience"
 msgstr "Public"
 
-#: src/Admin/Screens.php:2288
+#: src/Admin/Screens.php:2289
 msgid "Automatic updates and priority support"
 msgstr "Mises à jour automatiques et support prioritaire"
 
@@ -465,7 +465,7 @@ msgstr "Mises à jour automatiques et support prioritaire"
 msgid "Back"
 msgstr "Retour"
 
-#: src/Admin/Screens.php:2757
+#: src/Admin/Screens.php:2758
 msgid "Back on the reorder list."
 msgstr "De retour dans la liste de réapprovisionnement."
 
@@ -477,36 +477,36 @@ msgstr "Retour au tableau de bord"
 msgid "Because nobody has sent it. If drafts counted, the reorder list would stop asking for products that were never actually ordered — which is exactly how a shelf runs empty while the system says stock is coming. Move the order to Ordered when you send it, and it starts counting immediately."
 msgstr "Parce que personne ne l’a envoyé. Si les brouillons comptaient, la liste de réapprovisionnement cesserait de réclamer des produits qui n’ont jamais été réellement commandés — c’est exactement ainsi qu’un rayon se vide pendant que le système annonce du stock en route. Passez la commande à « Commandé » au moment où vous l’envoyez, et elle est comptée immédiatement."
 
-#: src/Admin/Screens.php:2086
+#: src/Admin/Screens.php:2087
 msgid "Before a single value is saved, the run snapshots every field it is about to touch"
 msgstr "Avant d’enregistrer la moindre valeur, l’exécution photographie chaque champ qu’elle va toucher"
 
-#: src/Admin/Screens.php:1884 src/Admin/Screens.php:1958 src/Admin/Screens.php:2024
-#: src/Admin/Screens.php:2092 src/Admin/Screens.php:2160 src/Admin/Screens.php:2228
+#: src/Admin/Screens.php:1885 src/Admin/Screens.php:1959 src/Admin/Screens.php:2025
+#: src/Admin/Screens.php:2093 src/Admin/Screens.php:2161 src/Admin/Screens.php:2229
 msgid "Best for"
 msgstr "Idéal pour"
 
-#: src/Admin/Screens.php:2464
+#: src/Admin/Screens.php:2465
 msgid "Billed annually"
 msgstr "Facturation annuelle"
 
-#: src/Admin/Screens.php:1685
+#: src/Admin/Screens.php:1686
 msgid "Blend the cost of what you already hold with what just arrived — the number every honest margin report needs."
 msgstr "Combinez le coût de ce que vous détenez déjà avec celui de ce qui vient d'arriver — le chiffre dont tout rapport de marge honnête a besoin."
 
-#: src/Admin/Screens.php:1828
+#: src/Admin/Screens.php:1829
 msgid "Blind count"
 msgstr "Comptage à l’aveugle"
 
-#: src/Admin/Screens.php:2066
+#: src/Admin/Screens.php:2067
 msgid "Blue / M — edited by Ayşe"
 msgstr "Bleu / M – modifié par Ayşe"
 
-#: src/Admin/Screens.php:2061
+#: src/Admin/Screens.php:2062
 msgid "Blue / S"
 msgstr "Bleu / S"
 
-#: src/Admin/Screens.php:2270
+#: src/Admin/Screens.php:2271
 msgid "Bought separately"
 msgstr "Achetés séparément"
 
@@ -514,7 +514,7 @@ msgstr "Achetés séparément"
 msgid "Bring cost, supplier and reorder settings in from a spreadsheet. Nothing is written until you have seen exactly what will change."
 msgstr "Importez les réglages de coût, de fournisseur et de réapprovisionnement depuis un tableur. Rien n'est écrit tant que vous n'avez pas vu exactement ce qui va changer."
 
-#: src/Admin/Screens.php:2082
+#: src/Admin/Screens.php:2083
 msgid "Build and bulk-edit variations without touching them one at a time."
 msgstr "Créez et modifiez vos variations en masse, sans les reprendre une par une."
 
@@ -526,11 +526,11 @@ msgstr "Action groupée"
 msgid "Bulk actions"
 msgstr "Actions groupées"
 
-#: src/Admin/Screens.php:1718
+#: src/Admin/Screens.php:1719
 msgid "Bulk actions & duplicate an order"
 msgstr "Actions groupées & dupliquer une commande"
 
-#: src/Admin/Screens.php:2299
+#: src/Admin/Screens.php:2300
 msgid "Buy once"
 msgstr "Achetez une fois"
 
@@ -538,7 +538,7 @@ msgstr "Achetez une fois"
 msgid "By"
 msgstr "Par"
 
-#: src/Admin/Screens.php:1690
+#: src/Admin/Screens.php:1691
 msgid "CSV export"
 msgstr "Export CSV"
 
@@ -546,11 +546,11 @@ msgstr "Export CSV"
 msgid "CSV file"
 msgstr "Fichier CSV"
 
-#: src/Admin/Screens.php:1716
+#: src/Admin/Screens.php:1717
 msgid "CSV import with a dry run"
 msgstr "Import CSV avec simulation"
 
-#: src/Admin/Screens.php:2506
+#: src/Admin/Screens.php:2507
 msgid "Camera scan-to-receive"
 msgstr "Réception par scan avec la caméra"
 
@@ -574,7 +574,7 @@ msgstr "Puis-je envoyer la commande à mon fournisseur ?"
 msgid "Can I stop receiving from changing the cost?"
 msgstr "Puis-je empêcher la réception de modifier le coût ?"
 
-#: src/Admin/Screens.php:1750
+#: src/Admin/Screens.php:1751
 msgid "Can I try the reporting before I buy?"
 msgstr "Puis-je essayer les rapports avant d’acheter ?"
 
@@ -590,23 +590,23 @@ msgstr "Annulé"
 msgid "Cannot import"
 msgstr "Import impossible"
 
-#: src/Admin/Screens.php:1998
+#: src/Admin/Screens.php:1999
 msgid "Cash 50.00 + Card 29.97"
 msgstr "Espèces 50,00 + Carte 29,97"
 
-#: src/Admin/Screens.php:2018
+#: src/Admin/Screens.php:2019
 msgid "Cash register with opening float, cash-ins and expenses; close the day against a counted total"
 msgstr "Caisse avec fonds de caisse, apports et dépenses ; clôturez la journée face à un total compté"
 
-#: src/Admin/Screens.php:2036
+#: src/Admin/Screens.php:2037
 msgid "Catalog Bulk Editor"
 msgstr "Éditeur de catalogue en masse"
 
-#: src/Admin/Screens.php:2092
+#: src/Admin/Screens.php:2093
 msgid "Catalogues where one product means twenty rows."
 msgstr "Les catalogues où un produit signifie vingt lignes."
 
-#: src/Admin/Screens.php:2160
+#: src/Admin/Screens.php:2161
 msgid "Catalogues with attributes people actually search by."
 msgstr "Les catalogues dont les attributs correspondent à ce que les gens cherchent vraiment."
 
@@ -614,11 +614,11 @@ msgstr "Les catalogues dont les attributs correspondent à ce que les gens cherc
 msgid "Change"
 msgstr "Modification"
 
-#: src/Admin/Screens.php:2085
+#: src/Admin/Screens.php:2086
 msgid "Change price, cost, stock, tax, taxonomy and text across everything matching your filters, with an exact preview first"
 msgstr "Modifiez prix, coût, stock, taxe, taxonomie et texte sur tout ce qui correspond à vos filtres, avec un aperçu exact au préalable"
 
-#: src/Admin/Screens.php:2083
+#: src/Admin/Screens.php:2084
 msgid "Changing four hundred variation prices by hand is a day of work and one wrong click from a disaster. The dangerous part is not making the edit — it is not being able to take it back."
 msgstr "Changer quatre cents prix de variations à la main, c’est une journée de travail et un mauvais clic avant la catastrophe. Le danger n’est pas de faire la modification – c’est de ne pas pouvoir revenir en arrière."
 
@@ -631,7 +631,7 @@ msgstr "Vérifier le fichier"
 msgid "Checking %1$s, uploaded %2$s ago."
 msgstr "Vérification de %1$s, envoyé il y a %2$s."
 
-#: src/Admin/Screens.php:2760
+#: src/Admin/Screens.php:2761
 msgid "Choose a CSV file first."
 msgstr "Choisissez d'abord un fichier CSV."
 
@@ -639,7 +639,7 @@ msgstr "Choisissez d'abord un fichier CSV."
 msgid "Clear"
 msgstr "Effacer"
 
-#: src/Admin/Screens.php:2107
+#: src/Admin/Screens.php:2108
 msgid "Colour is Red"
 msgstr "La couleur est Rouge"
 
@@ -652,7 +652,7 @@ msgstr "Colonne %d"
 msgid "Columns"
 msgstr "Colonnes"
 
-#: src/Admin/Screens.php:2155
+#: src/Admin/Screens.php:2156
 msgid "Combinations with no products are skipped, so you never ship a thin page"
 msgstr "Les combinaisons sans produit sont ignorées, vous ne publiez donc jamais de page creuse"
 
@@ -672,7 +672,7 @@ msgstr "Personne à contacter"
 msgid "Continue"
 msgstr "Continuer"
 
-#: src/Admin/Screens.php:2714
+#: src/Admin/Screens.php:2715
 msgid "Copied. This is the new draft — the original is untouched."
 msgstr "Copié. Voici le nouveau brouillon — l'original reste intact."
 
@@ -705,23 +705,23 @@ msgstr "Coût unitaire"
 msgid "Cost per unit (%s)"
 msgstr "Coût unitaire (%s)"
 
-#: src/Admin/Screens.php:1851 src/Admin/Screens.php:1924 src/Admin/Screens.php:1993
+#: src/Admin/Screens.php:1852 src/Admin/Screens.php:1925 src/Admin/Screens.php:1994
 msgid "Cotton Tee — S"
 msgstr "T-shirt coton – S"
 
-#: src/Admin/Screens.php:1879
+#: src/Admin/Screens.php:1880
 msgid "Count box by box across several passes, or book a delivery straight into stock with receiving mode"
 msgstr "Comptez carton par carton en plusieurs passages, ou enregistrez une livraison directement en stock avec le mode réception"
 
-#: src/Admin/Screens.php:1874
+#: src/Admin/Screens.php:1875
 msgid "Count your shelves and reconcile what you find against what WooCommerce thinks."
 msgstr "Comptez vos rayons et rapprochez ce que vous trouvez de ce que WooCommerce croit."
 
-#: src/Admin/Screens.php:1834
+#: src/Admin/Screens.php:1835
 msgid "Counted"
 msgstr "Compté"
 
-#: src/Admin/Screens.php:1974
+#: src/Admin/Screens.php:1975
 msgid "Counter price"
 msgstr "Prix de comptoir"
 
@@ -740,7 +740,7 @@ msgid_plural "Creates a new draft with the same supplier and the same %s lines, 
 msgstr[0] "Crée un nouveau brouillon avec le même fournisseur et la même %s ligne, à son dernier coût."
 msgstr[1] "Crée un nouveau brouillon avec le même fournisseur et les mêmes %s lignes, à leurs derniers coûts."
 
-#: src/Admin/Screens.php:2221
+#: src/Admin/Screens.php:2222
 msgid "Customer groups with their own pricing, consistent across storefront, Store API, REST and GraphQL"
 msgstr "Des groupes de clients avec leurs propres tarifs, cohérents sur la boutique, la Store API, REST et GraphQL"
 
@@ -748,7 +748,7 @@ msgstr "Des groupes de clients avec leurs propres tarifs, cohérents sur la bout
 msgid "Customer return (back into stock)"
 msgstr "Retour client (remise en stock)"
 
-#: src/Admin/Screens.php:2224
+#: src/Admin/Screens.php:2225
 msgid "Customers collect several products into one request instead of sending a form per product"
 msgstr "Les clients réunissent plusieurs produits dans une seule demande au lieu d’envoyer un formulaire par produit"
 
@@ -804,7 +804,7 @@ msgstr "Supprimer PurchaseDesk efface ce qu’il a créé : ses tables, ses rég
 msgid "Detect automatically"
 msgstr "Détecter automatiquement"
 
-#: src/Admin/Screens.php:1835
+#: src/Admin/Screens.php:1836
 msgid "Diff"
 msgstr "Écart"
 
@@ -816,11 +816,11 @@ msgstr "Sens"
 msgid "Discard this file and upload a different one"
 msgstr "Abandonner ce fichier et en téléverser un autre"
 
-#: src/Admin/Screens.php:2314
+#: src/Admin/Screens.php:2315
 msgid "Do I have to install all six?"
 msgstr "Dois-je installer les six ?"
 
-#: src/Admin/Screens.php:1748
+#: src/Admin/Screens.php:1749
 msgid "Do I have to re-enter my suppliers and orders?"
 msgstr "Dois-je ressaisir mes fournisseurs et mes commandes ?"
 
@@ -828,15 +828,15 @@ msgstr "Dois-je ressaisir mes fournisseurs et mes commandes ?"
 msgid "Do I need to change anything in WooCommerce first?"
 msgstr "Dois-je d’abord modifier quelque chose dans WooCommerce ?"
 
-#: src/Admin/Screens.php:1753
+#: src/Admin/Screens.php:1754
 msgid "Do you offer a refund?"
 msgstr "Proposez-vous un remboursement ?"
 
-#: src/Admin/Screens.php:1754
+#: src/Admin/Screens.php:1755
 msgid "Does Pro replace the free plugin?"
 msgstr "Pro remplace-t-il l'extension gratuite ?"
 
-#: src/Admin/HelpPage.php:361 src/Admin/Screens.php:1751
+#: src/Admin/HelpPage.php:361 src/Admin/Screens.php:1752
 msgid "Does anything leave my server?"
 msgstr "Est-ce que quelque chose quitte mon serveur ?"
 
@@ -872,11 +872,11 @@ msgstr "Brouillon"
 msgid "Draft is raised but not sent, and counts as nothing: its lines are not \"on order\" anywhere. Ordered is placed and waiting. Partially received means some of it has arrived. Received means every line is complete. Cancelled is abandoned, and is never counted again."
 msgstr "Brouillon : la commande est créée mais pas envoyée, et ne compte pour rien ; ses lignes ne sont « commandées » nulle part. Commandé : elle est passée et en attente. Partiellement réceptionné : une partie est arrivée. Reçu : toutes les lignes sont complètes. Annulé : la commande est abandonnée et n’est plus jamais comptée."
 
-#: src/Admin/Screens.php:2039
+#: src/Admin/Screens.php:2040
 msgid "Dresses"
 msgstr "Robes"
 
-#: src/Admin/Screens.php:1900
+#: src/Admin/Screens.php:1901
 msgid "Due 12 Sep"
 msgstr "Échéance 12 sept."
 
@@ -888,11 +888,11 @@ msgstr "Dupliquer"
 msgid "Duplicate this order"
 msgstr "Dupliquer cette commande"
 
-#: src/Admin/Screens.php:2307
+#: src/Admin/Screens.php:2308
 msgid "Each plugin activates itself"
 msgstr "Chaque extension s’active toute seule"
 
-#: src/Admin/Screens.php:1938
+#: src/Admin/Screens.php:1939
 msgid "Each receipt re-blends the weighted-average cost, so margin is measured against what you really paid."
 msgstr "Chaque réception recompose le coût moyen pondéré, la marge est donc mesurée sur ce que vous avez réellement payé."
 
@@ -904,11 +904,11 @@ msgstr "Modifier le fournisseur"
 msgid "Email"
 msgstr "E-mail"
 
-#: src/Admin/Screens.php:1693
+#: src/Admin/Screens.php:1694
 msgid "Email support answered on weekdays by the person who wrote the plugin — not a queue."
 msgstr "Assistance par e-mail assurée en semaine par la personne qui a écrit l'extension — pas une file d'attente."
 
-#: src/Admin/Screens.php:1720
+#: src/Admin/Screens.php:1721
 msgid "Email the order to your supplier"
 msgstr "Envoyez la commande par e-mail à votre fournisseur"
 
@@ -921,7 +921,7 @@ msgstr "Envoyer cette commande par e-mail"
 msgid "Emailed %1$s to %2$s"
 msgstr "Envoyé par e-mail le %1$s à %2$s"
 
-#: src/Admin/Screens.php:2725
+#: src/Admin/Screens.php:2726
 msgid "Enter a quantity against at least one line first."
 msgstr "Saisissez d'abord une quantité sur au moins une ligne."
 
@@ -933,23 +933,23 @@ msgstr "Saisissez le nombre d'unités reçues."
 msgid "Enter how many units to add or remove."
 msgstr "Saisissez le nombre d'unités à ajouter ou à retirer."
 
-#: src/Admin/Screens.php:2248
+#: src/Admin/Screens.php:2249
 msgid "Enter the key once. Every Suite plugin already installed activates itself from it, and so does the next one you install."
 msgstr "Saisissez la clé une fois. Chaque extension de la Suite déjà installée s’active avec elle, et la suivante que vous installerez aussi."
 
-#: src/Admin/Screens.php:1765
+#: src/Admin/Screens.php:1766
 msgid "Enter the key. Nothing is re-installed and no data moves: the plugin you already use unlocks."
 msgstr "Saisissez la clé. Rien n’est réinstallé et aucune donnée ne bouge : l’extension que vous utilisez déjà se déverrouille."
 
-#: src/Admin/Screens.php:1793
+#: src/Admin/Screens.php:1794
 msgid "Eren Labs Store Suite"
 msgstr "Eren Labs Store Suite"
 
-#: src/Admin/Screens.php:1880
+#: src/Admin/Screens.php:1881
 msgid "Every apply keeps a restore point: browse the whole history and roll back to any of them, not just the last one"
 msgstr "Chaque application laisse un point de restauration : parcourez tout l’historique et revenez à n’importe lequel, pas seulement au dernier"
 
-#: src/Admin/Screens.php:2240
+#: src/Admin/Screens.php:2241
 msgid "Every one of them reads and writes WooCommerce’s own products, orders and stock. Nothing is copied into a second system, and nothing stops working if you switch one off."
 msgstr "Chacune d’elles lit et écrit les produits, commandes et stocks de WooCommerce. Rien n’est copié dans un second système, et rien ne cesse de fonctionner si vous en désactivez une."
 
@@ -961,11 +961,11 @@ msgstr "Chaque réception et chaque ajustement enregistre l’utilisateur, l’h
 msgid "Every screen"
 msgstr "Tous les écrans"
 
-#: src/Admin/Screens.php:1875
+#: src/Admin/Screens.php:1876
 msgid "Every shop’s stock number drifts. The question is never whether it is wrong — it is by how much, on which shelf, and whether the correction can be undone when somebody counts the same box twice."
 msgstr "Le stock de toute boutique dérive. La question n’est jamais de savoir s’il est faux – mais de combien, sur quel rayon, et si la correction pourra être annulée quand quelqu’un compte le même carton deux fois."
 
-#: src/Admin/Screens.php:1636
+#: src/Admin/Screens.php:1637
 msgid "Everything in the free plugin, plus the automation that turns purchasing from a chore into a system."
 msgstr "Tout ce que contient l'extension gratuite, plus l'automatisation qui transforme les achats d'une corvée en un système."
 
@@ -973,7 +973,7 @@ msgstr "Tout ce que contient l'extension gratuite, plus l'automatisation qui tra
 msgid "Everything support gets asked, answered once. Nothing here is a summary of somewhere else — if an answer sends you to a screen, it names the screen."
 msgstr "Toutes les questions posées à l’assistance, avec une réponse une bonne fois pour toutes. Rien ici n’est le résumé d’une autre page — si une réponse vous renvoie à un écran, elle nomme cet écran."
 
-#: src/Admin/Screens.php:2019
+#: src/Admin/Screens.php:2020
 msgid "Exchange and return at the counter without doing the arithmetic by hand"
 msgstr "Échanges et retours au comptoir, sans faire les calculs à la main"
 
@@ -981,7 +981,7 @@ msgstr "Échanges et retours au comptoir, sans faire les calculs à la main"
 msgid "Expected"
 msgstr "Attendu"
 
-#: src/Admin/Screens.php:1717
+#: src/Admin/Screens.php:1718
 msgid "Export your orders, receipts and movements"
 msgstr "Exportez vos commandes, réceptions et mouvements"
 
@@ -989,11 +989,11 @@ msgstr "Exportez vos commandes, réceptions et mouvements"
 msgid "Export your records"
 msgstr "Exportez vos données"
 
-#: src/Admin/Screens.php:1731
+#: src/Admin/Screens.php:1732
 msgid "Feature"
 msgstr "Fonctionnalité"
 
-#: src/Admin/Screens.php:2771
+#: src/Admin/Screens.php:2772
 msgid "File read — check the columns below, then start the import."
 msgstr "Fichier lu — vérifiez les colonnes ci-dessous, puis lancez l’importation."
 
@@ -1013,7 +1013,7 @@ msgstr "Filtre"
 msgid "Found / recount"
 msgstr "Retrouvé / recomptage"
 
-#: src/Admin/Screens.php:1732
+#: src/Admin/Screens.php:1733
 msgid "Free"
 msgstr "Free"
 
@@ -1021,11 +1021,11 @@ msgstr "Free"
 msgid "Free support is on the WordPress.org forum, and we read it."
 msgstr "L’assistance gratuite se trouve sur le forum WordPress.org, et nous le lisons."
 
-#: src/Admin/Screens.php:2113
+#: src/Admin/Screens.php:2114
 msgid "Generated page"
 msgstr "Page générée"
 
-#: src/Admin/Screens.php:1799 src/Admin/Screens.php:2291 src/Admin/Screens.php:2340
+#: src/Admin/Screens.php:1800 src/Admin/Screens.php:2292 src/Admin/Screens.php:2341
 msgid "Get the Store Suite"
 msgstr "Obtenir le Store Suite"
 
@@ -1033,7 +1033,7 @@ msgstr "Obtenir le Store Suite"
 msgid "Getting started"
 msgstr "Premiers pas"
 
-#: src/Admin/Screens.php:1709
+#: src/Admin/Screens.php:1710
 msgid "Goods receipt (full & partial)"
 msgstr "Réception de marchandises (complète & partielle)"
 
@@ -1045,11 +1045,11 @@ msgstr "Marchandises reçues"
 msgid "Goods received (the movement ledger)"
 msgstr "Marchandises reçues (le journal des mouvements)"
 
-#: src/Admin/Screens.php:2187
+#: src/Admin/Screens.php:2188
 msgid "Guest"
 msgstr "Visiteur"
 
-#: src/Admin/Screens.php:1690
+#: src/Admin/Screens.php:1691
 msgid "Hand the spend report for the period on screen to your accountant as a clean CSV."
 msgstr "Remettez à votre comptable le rapport de dépenses de la période affichée sous forme de CSV propre."
 
@@ -1057,19 +1057,19 @@ msgstr "Remettez à votre comptable le rapport de dépenses de la période affic
 msgid "Help & FAQ"
 msgstr "Aide & FAQ"
 
-#: src/Admin/Screens.php:2175
+#: src/Admin/Screens.php:2176
 msgid "Hidden for guests"
 msgstr "Masqué pour les visiteurs"
 
-#: src/Admin/Screens.php:2756
+#: src/Admin/Screens.php:2757
 msgid "Hidden from the reorder list for 14 days."
 msgstr "Masqué de la liste de réapprovisionnement pendant 14 jours."
 
-#: src/Admin/Screens.php:2223
+#: src/Admin/Screens.php:2224
 msgid "Hide only chosen categories or products, or everything except them, and whitelist the roles that always see prices"
 msgstr "Masquez seulement certaines catégories ou certains produits, ou bien tout sauf eux, et autorisez les rôles qui voient toujours les prix"
 
-#: src/Admin/Screens.php:2218
+#: src/Admin/Screens.php:2219
 msgid "Hide prices from the public and take quote requests instead."
 msgstr "Masquez les prix au public et recevez des demandes de devis à la place."
 
@@ -1085,11 +1085,11 @@ msgstr "Cela le masque de la liste de réapprovisionnement pendant 14 jours sans
 msgid "History"
 msgstr "Historique"
 
-#: src/Admin/Screens.php:2296
+#: src/Admin/Screens.php:2297
 msgid "How it works"
 msgstr "Comment ça marche"
 
-#: src/Admin/Screens.php:2322
+#: src/Admin/Screens.php:2323
 msgid "How many sites does one Suite key cover?"
 msgstr "Combien de sites couvre une clé de la Suite ?"
 
@@ -1097,11 +1097,11 @@ msgstr "Combien de sites couvre une clé de la Suite ?"
 msgid "How many you usually buy at once. The reorder list suggests this quantity when the product is low."
 msgstr "Quantité que vous achetez habituellement en une fois. La liste de réapprovisionnement suggère cette quantité lorsque le produit est bas."
 
-#: src/Admin/Screens.php:2236
+#: src/Admin/Screens.php:2237
 msgid "How they fit together"
 msgstr "Comment elles s’articulent"
 
-#: src/Admin/Screens.php:2318
+#: src/Admin/Screens.php:2319
 msgid "I already bought one of them. What now?"
 msgstr "J’en ai déjà acheté une. Et maintenant ?"
 
@@ -1113,7 +1113,7 @@ msgstr "Je suis déjà mes coûts avec une autre extension. Dois-je migrer ?"
 msgid "I received the wrong quantity. Can I undo it?"
 msgstr "J’ai réceptionné la mauvaise quantité. Puis-je annuler ?"
 
-#: src/Admin/Screens.php:2493
+#: src/Admin/Screens.php:2494
 msgid "If Pro does not do what this page says it does and we cannot put it right, we refund you in full."
 msgstr "Si Pro ne fait pas ce que cette page annonce et que nous ne pouvons pas y remédier, nous vous remboursons intégralement."
 
@@ -1121,7 +1121,7 @@ msgstr "Si Pro ne fait pas ce que cette page annonce et que nous ne pouvons pas 
 msgid "If WooCommerce's own Cost of Goods Sold feature is enabled (WooCommerce → Settings → Advanced → Features), that is the value PurchaseDesk writes. It also mirrors the cost to the meta keys established cost-of-goods plugins read, so reports elsewhere in your store agree with it."
 msgstr "Si la fonctionnalité Coût des marchandises vendues intégrée à WooCommerce est activée (WooCommerce → Réglages → Avancé → Fonctionnalités), c’est cette valeur que PurchaseDesk écrit. Il recopie aussi le coût dans les clés méta que lisent les extensions de coûts reconnues, afin que les rapports ailleurs dans votre boutique concordent."
 
-#: src/Admin/Screens.php:2088
+#: src/Admin/Screens.php:2089
 msgid "If a teammate edited a row after your run, undo skips exactly that row: nothing newer is ever lost"
 msgstr "Si un collègue a modifié une ligne après votre exécution, l’annulation ignore précisément cette ligne : rien de plus récent n’est jamais perdu"
 
@@ -1152,7 +1152,7 @@ msgstr "Importer depuis un CSV"
 msgid "Import, export and your data"
 msgstr "Import, export et vos données"
 
-#: src/Admin/Screens.php:2772
+#: src/Admin/Screens.php:2773
 msgid "Importing — this page carries on by itself."
 msgstr "Import en cours — cette page continue toute seule."
 
@@ -1164,7 +1164,7 @@ msgstr "Import en cours…"
 msgid "In stock"
 msgstr "En stock"
 
-#: src/Admin/Screens.php:2243
+#: src/Admin/Screens.php:2244
 msgid "Install only what you need"
 msgstr "N’installez que ce dont vous avez besoin"
 
@@ -1172,7 +1172,7 @@ msgstr "N’installez que ce dont vous avez besoin"
 msgid "Is it compatible with HPOS and current WooCommerce?"
 msgstr "Est-ce compatible avec HPOS et la version actuelle de WooCommerce ?"
 
-#: src/Admin/Screens.php:1752
+#: src/Admin/Screens.php:1753
 msgid "Is my data locked in?"
 msgstr "Mes données sont-elles verrouillées ?"
 
@@ -1192,7 +1192,7 @@ msgstr "Il analyse jusqu’à deux mille produits dotés d’un point de command
 msgid "It should not. A tile is a link only where the order list can show exactly the set it counted; the ones it cannot — units on the way, what is arriving inside seven days, late deliveries — are deliberately not links, and the panel underneath lists those rows instead. Two figures are cached for sixty seconds, the reorder count and the set-up gap counts, so a change you just made can take a minute to show; everything else is read live. If a figure is still wrong after a reload, that is worth a support post."
 msgstr "Cela ne devrait pas arriver. Une tuile n’est un lien que là où la liste des bons de commande peut afficher exactement l’ensemble qu’elle a compté ; celles pour lesquelles elle ne le peut pas — les unités en transit, ce qui arrive dans les sept prochains jours, les livraisons en retard — ne sont volontairement pas des liens, et c’est le panneau situé en dessous qui liste ces lignes à la place. Deux chiffres sont mis en cache pendant soixante secondes, le nombre de produits à réapprovisionner et les compteurs de configuration incomplète, une modification que vous venez de faire peut donc mettre une minute à apparaître ; tout le reste est lu en direct. Si un chiffre reste faux après un rechargement, cela mérite un message sur le forum d’assistance."
 
-#: src/Admin/Screens.php:1905 src/Admin/Screens.php:1979
+#: src/Admin/Screens.php:1906 src/Admin/Screens.php:1980
 msgid "Item"
 msgstr "Article"
 
@@ -1200,11 +1200,11 @@ msgstr "Article"
 msgid "Its lines go with it. Goods receipts already recorded against it do NOT: each one describes stock that is still on your shelf, so deleting them would leave WooCommerce with a number nobody can explain. They are detached instead — the movement stays in the history, it just no longer points at an order that is gone. The confirmation tells you how many before you press it."
 msgstr "Ses lignes partent avec lui. Les réceptions de marchandises déjà enregistrées dessus, NON : chacune décrit du stock qui est toujours dans vos rayons, et les supprimer laisserait WooCommerce avec un chiffre que personne ne peut expliquer. Elles sont dissociées à la place — le mouvement reste dans l’historique, il ne pointe simplement plus vers une commande qui n’existe plus. La confirmation vous indique combien elles sont avant que vous ne validiez."
 
-#: src/Admin/Screens.php:1650
+#: src/Admin/Screens.php:1651
 msgid "Last 30 days"
 msgstr "30 derniers jours"
 
-#: src/Admin/Screens.php:1713
+#: src/Admin/Screens.php:1714
 msgid "Last-cost update on receipt"
 msgstr "Mise à jour du dernier coût à la réception"
 
@@ -1236,23 +1236,23 @@ msgstr "Laissez ce réglage sur automatique, sauf si une valeur est erronée dan
 msgid "Leave this page open. Nothing is lost if you close it — reopening Import carries on from here."
 msgstr "Laissez cette page ouverte. Rien n'est perdu si vous la fermez — la réouverture d'Import reprend ici."
 
-#: src/Admin/Screens.php:1881
+#: src/Admin/Screens.php:1882
 msgid "Let staff count without admin access, see who counted what, and require approval before anything touches live stock"
 msgstr "Laissez le personnel compter sans accès administrateur, voyez qui a compté quoi, et exigez une validation avant que quoi que ce soit touche le stock réel"
 
-#: src/Admin/ImportScreen.php:313 src/Admin/Screens.php:1981
+#: src/Admin/ImportScreen.php:313 src/Admin/Screens.php:1982
 msgid "Line"
 msgstr "Ligne"
 
-#: src/Admin/Screens.php:2717
+#: src/Admin/Screens.php:2718
 msgid "Line removed."
 msgstr "Ligne retirée."
 
-#: src/Admin/Screens.php:1845 src/Admin/Screens.php:1918
+#: src/Admin/Screens.php:1846 src/Admin/Screens.php:1919
 msgid "Linen Shirt — L"
 msgstr "Chemise en lin – L"
 
-#: src/Admin/Screens.php:1839 src/Admin/Screens.php:1912 src/Admin/Screens.php:1988
+#: src/Admin/Screens.php:1840 src/Admin/Screens.php:1913 src/Admin/Screens.php:1989
 msgid "Linen Shirt — M"
 msgstr "Chemise en lin – M"
 
@@ -1264,7 +1264,7 @@ msgstr "Perdu ou volé"
 msgid "Manual correction"
 msgstr "Correction manuelle"
 
-#: src/Admin/Screens.php:2041
+#: src/Admin/Screens.php:2042
 msgid "Margin < 30%"
 msgstr "Marge < 30 %"
 
@@ -1272,7 +1272,7 @@ msgstr "Marge < 30 %"
 msgid "Mark as ordered"
 msgstr "Marquer comme commandé"
 
-#: src/Admin/Screens.php:2197
+#: src/Admin/Screens.php:2198
 msgid "Market group"
 msgstr "Groupe marché"
 
@@ -1280,7 +1280,7 @@ msgstr "Groupe marché"
 msgid "Maybe later"
 msgstr "Plus tard"
 
-#: src/Admin/Screens.php:2434
+#: src/Admin/Screens.php:2435
 msgid "Most popular"
 msgstr "Le plus populaire"
 
@@ -1300,7 +1300,7 @@ msgstr "Nom"
 msgid "Needs reordering"
 msgstr "À réapprovisionner"
 
-#: src/Admin/Screens.php:2047
+#: src/Admin/Screens.php:2048
 msgid "New"
 msgstr "Nouveau"
 
@@ -1324,11 +1324,11 @@ msgstr "Aucune UGS ni code-barres dans cette ligne."
 msgid "No adjustments recorded yet. Use the form above when stock is damaged, lost, returned or miscounted — every change is kept here with its reason."
 msgstr "Aucun ajustement enregistré pour l'instant. Utilisez le formulaire ci-dessus lorsque du stock est endommagé, perdu, retourné ou mal compté — chaque modification est conservée ici avec son motif."
 
-#: src/Admin/Screens.php:2739
+#: src/Admin/Screens.php:2740
 msgid "No email address to send to. Add one on the supplier, or type an address above."
 msgstr "Aucune adresse e-mail de destination. Ajoutez-en une sur le fournisseur ou saisissez une adresse ci-dessus."
 
-#: src/Admin/Screens.php:2729
+#: src/Admin/Screens.php:2730
 msgid "No product matched that name, SKU or barcode."
 msgstr "Aucun produit ne correspond à ce nom, cette UGS ou ce code-barres."
 
@@ -1378,7 +1378,7 @@ msgstr "Aucun fournisseur défini"
 msgid "No suppliers yet. %s to start buying — a supplier is who a purchase order is addressed to."
 msgstr "Aucun fournisseur pour l'instant. %s pour commencer à acheter — un fournisseur est le destinataire d'une commande d'achat."
 
-#: src/Admin/Screens.php:1752
+#: src/Admin/Screens.php:1753
 msgid "No. Everything lives in your own WooCommerce database, and product cost is written where the whole ecosystem reads it. Cancel any time and your purchasing history stays put."
 msgstr "Non. Tout reste dans votre propre base de données WooCommerce, et le coût du produit est enregistré là où tout l'écosystème le lit. Résiliez quand vous voulez, votre historique d'achats reste en place."
 
@@ -1386,11 +1386,11 @@ msgstr "Non. Tout reste dans votre propre base de données WooCommerce, et le co
 msgid "No. If a product is not stock-managed yet, receiving a delivery into it — or adjusting it — switches WooCommerce's stock management on for that product and starts counting from zero, so you can buy first and tidy the catalogue afterwards. The one thing that is refused is a variable parent, which holds no stock of its own: receive its variations instead."
 msgstr "Non. Si un produit n’a pas encore la gestion de stock activée, y réceptionner une livraison — ou l’ajuster — active la gestion de stock de WooCommerce pour ce produit et démarre le comptage à zéro : vous pouvez donc acheter d’abord et mettre le catalogue au propre ensuite. La seule chose qui soit refusée, c’est un parent variable, qui ne gère pas de stock lui-même : réceptionnez plutôt ses variations."
 
-#: src/Admin/Screens.php:2315
+#: src/Admin/Screens.php:2316
 msgid "No. Install what you need today; the licence already covers the rest, so adding one later costs nothing and needs no new key."
 msgstr "Non. Installez aujourd’hui ce dont vous avez besoin ; la licence couvre déjà le reste, en ajouter une plus tard ne coûte rien et ne demande aucune nouvelle clé."
 
-#: src/Admin/Screens.php:1748
+#: src/Admin/Screens.php:1749
 msgid "No. Pro unlocks on top of the plugin you are already using: the same suppliers, the same purchase orders, the same history."
 msgstr "Non. Pro se déverrouille par-dessus l’extension que vous utilisez déjà : les mêmes fournisseurs, les mêmes bons de commande, le même historique."
 
@@ -1406,7 +1406,7 @@ msgstr "Non. PurchaseDesk lit les clés de coût que l’écosystème WooCommerc
 msgid "No. Stock is written through WooCommerce's own product API, exactly the way the product screen does it, so anything that listens for stock changes keeps working."
 msgstr "Non. Le stock est écrit via l’API produit de WooCommerce, exactement comme le fait l’écran du produit ; tout ce qui écoute les changements de stock continue donc de fonctionner."
 
-#: src/Admin/Screens.php:1751
+#: src/Admin/Screens.php:1752
 msgid "No. Suppliers, orders, costs and receipts stay in your own database. The single exception is the licence check itself."
 msgstr "Non. Fournisseurs, commandes, coûts et réceptions restent dans votre propre base de données. La seule exception est la vérification de licence elle-même."
 
@@ -1430,11 +1430,11 @@ msgstr "Note au fournisseur (facultatif)"
 msgid "Notes"
 msgstr "Notes"
 
-#: src/Admin/Screens.php:2851
+#: src/Admin/Screens.php:2852
 msgid "Nothing changed. To apply a bulk value, tick the rows you want it applied to first."
 msgstr "Rien n'a changé. Pour appliquer une valeur en lot, cochez d'abord les lignes concernées."
 
-#: src/Admin/Screens.php:2763
+#: src/Admin/Screens.php:2764
 msgid "Nothing could be read from that file. It needs a header row and at least one data row."
 msgstr "Impossible de lire quoi que ce soit dans ce fichier. Il lui faut une ligne d'en-tête et au moins une ligne de données."
 
@@ -1446,7 +1446,7 @@ msgstr "Aucun mouvement pour l'instant."
 msgid "Nothing has reached its reorder point."
 msgstr "Rien n'a atteint son point de commande."
 
-#: src/Admin/Screens.php:2328
+#: src/Admin/Screens.php:2329
 msgid "Nothing is deleted and nothing is taken away from your data. The Pro features lock and the free plugins keep running, exactly as they do today."
 msgstr "Rien n’est supprimé et rien n’est retiré de vos données. Les fonctions Pro se verrouillent et les extensions gratuites continuent de tourner, exactement comme aujourd’hui."
 
@@ -1466,11 +1466,11 @@ msgstr "Rien à réapprovisionner pour le moment — ce qui est bas est déjà e
 msgid "Nothing to change"
 msgstr "Rien à modifier"
 
-#: src/Admin/Screens.php:1865
+#: src/Admin/Screens.php:1866
 msgid "Nothing touches live stock until you apply — and the apply writes a restore point first."
 msgstr "Rien ne touche au stock réel tant que vous n’appliquez pas – et l’application écrit d’abord un point de restauration."
 
-#: src/Admin/Screens.php:2046
+#: src/Admin/Screens.php:2047
 msgid "Now"
 msgstr "Actuel"
 
@@ -1478,11 +1478,11 @@ msgstr "Actuel"
 msgid "Numbers"
 msgstr "Nombres"
 
-#: src/Admin/Screens.php:1689
+#: src/Admin/Screens.php:1690
 msgid "On its way"
 msgstr "En route"
 
-#: src/Admin/Screens.php:2503
+#: src/Admin/Screens.php:2504
 msgid "On its way — outstanding per product"
 msgstr "En route — en attente par produit"
 
@@ -1490,35 +1490,35 @@ msgstr "En route — en attente par produit"
 msgid "On order"
 msgstr "En commande"
 
-#: src/Admin/Screens.php:2040
+#: src/Admin/Screens.php:2041
 msgid "On sale"
 msgstr "En promotion"
 
-#: src/Admin/Screens.php:2209
+#: src/Admin/Screens.php:2210
 msgid "One catalogue, four audiences — consistent on the storefront, the Store API, REST and GraphQL."
 msgstr "Un catalogue, quatre publics – cohérent sur la boutique, la Store API, REST et GraphQL."
 
-#: src/Admin/Screens.php:2300
+#: src/Admin/Screens.php:2301
 msgid "One checkout for the whole Suite, not six."
 msgstr "Un seul paiement pour toute la Suite, pas six."
 
-#: src/Admin/Screens.php:2303
+#: src/Admin/Screens.php:2304
 msgid "One key arrives"
 msgstr "Une clé arrive"
 
-#: src/Admin/Screens.php:2247
+#: src/Admin/Screens.php:2248
 msgid "One key does all of it"
 msgstr "Une clé fait tout"
 
-#: src/Admin/Screens.php:2286
+#: src/Admin/Screens.php:2287
 msgid "One licence key activates them all"
 msgstr "Une seule clé de licence les active toutes"
 
-#: src/Admin/Screens.php:2005
+#: src/Admin/Screens.php:2006
 msgid "One sale, two tenders, each recorded separately — and it lands as an ordinary WooCommerce order."
 msgstr "Une vente, deux moyens de paiement, chacun enregistré séparément – et cela devient une commande WooCommerce ordinaire."
 
-#: src/Admin/Screens.php:2336
+#: src/Admin/Screens.php:2337
 msgid "One shop, one back office, one key"
 msgstr "Une boutique, un back-office, une clé"
 
@@ -1530,11 +1530,11 @@ msgstr "Une chose, si, dans la version gratuite comme dans la version payante : 
 msgid "One thing is left out on purpose: a variable parent, because it holds no stock — search for the variation instead. Anything else missing is a search miss. The picker matches on name, SKU and barcode and answers \"No product matched.\" without saying why, so try the SKU if the name is not finding it. A product with stock management switched off IS offered: it is listed as \"stock not tracked\" until the first receipt, which switches counting on."
 msgstr "Une seule chose est volontairement exclue : le parent variable, car il ne gère pas de stock — cherchez plutôt la variation. Tout autre produit qui manque relève simplement d’une recherche qui n’aboutit pas. Le sélecteur cherche sur le nom, l’UGS et le code-barres, et répond « Aucun produit ne correspond. » sans dire pourquoi ; essayez donc l’UGS si le nom ne le trouve pas. Un produit dont la gestion de stock est désactivée EST bien proposé : il apparaît avec la mention « stock non géré » jusqu’à la première réception, qui active le comptage."
 
-#: src/Admin/Screens.php:1761
+#: src/Admin/Screens.php:1762
 msgid "One, five or twenty sites — every plan carries every Pro feature."
 msgstr "Un, cinq ou vingt sites – chaque formule contient toutes les fonctions Pro."
 
-#: src/Admin/Screens.php:1722
+#: src/Admin/Screens.php:1723
 msgid "One-click reorder → purchase orders"
 msgstr "Réassort en un clic → commandes d'achat"
 
@@ -1570,7 +1570,7 @@ msgstr "Facultatif — ce qui s'est passé"
 msgid "Order"
 msgstr "Commander"
 
-#: src/Admin/Screens.php:1948
+#: src/Admin/Screens.php:1949
 msgid "Order from suppliers, receive the goods, and know what each item really cost."
 msgstr "Commandez auprès de vos fournisseurs, réceptionnez la marchandise et sachez ce que chaque article a réellement coûté."
 
@@ -1578,7 +1578,7 @@ msgstr "Commandez auprès de vos fournisseurs, réceptionnez la marchandise et s
 msgid "Order lines"
 msgstr "Lignes de commande"
 
-#: src/Admin/Screens.php:2716
+#: src/Admin/Screens.php:2717
 msgid "Order lines saved."
 msgstr "Lignes de commande enregistrées."
 
@@ -1594,11 +1594,11 @@ msgstr "Total de la commande"
 msgid "Order value:"
 msgstr "Valeur de la commande :"
 
-#: src/Admin/Screens.php:484 src/Admin/Screens.php:1906 src/Data/Orders.php:49
+#: src/Admin/Screens.php:484 src/Admin/Screens.php:1907 src/Data/Orders.php:49
 msgid "Ordered"
 msgstr "Commandé"
 
-#: src/Admin/Screens.php:1576
+#: src/Admin/Screens.php:1577
 msgid "Orders per page"
 msgstr "Commandes par page"
 
@@ -1606,11 +1606,11 @@ msgstr "Commandes par page"
 msgid "Paid"
 msgstr "Payé"
 
-#: src/Admin/Screens.php:1899 src/Data/Orders.php:50
+#: src/Admin/Screens.php:1900 src/Data/Orders.php:50
 msgid "Partially received"
 msgstr "Partiellement réceptionné"
 
-#: src/Admin/Screens.php:2308
+#: src/Admin/Screens.php:2309
 msgid "Paste it into any Suite plugin. The others pick it up on their own."
 msgstr "Collez-la dans n’importe quelle extension de la Suite. Les autres la reprennent d’elles-mêmes."
 
@@ -1622,11 +1622,11 @@ msgstr "Collez ceci dans votre message d’assistance. Uniquement des versions, 
 msgid "Phone"
 msgstr "Téléphone"
 
-#: src/Admin/Screens.php:2733 src/Stock/Adjuster.php:68 src/Stock/Receiver.php:217
+#: src/Admin/Screens.php:2734 src/Stock/Adjuster.php:68 src/Stock/Receiver.php:217
 msgid "Pick a specific variation — a variable product does not hold stock itself."
 msgstr "Choisissez une variation précise — un produit variable ne gère pas de stock lui-même."
 
-#: src/Admin/Screens.php:1760
+#: src/Admin/Screens.php:1761
 msgid "Pick your licence"
 msgstr "Choisissez votre licence"
 
@@ -1635,11 +1635,11 @@ msgstr "Choisissez votre licence"
 msgid "Planning"
 msgstr "Planification"
 
-#: src/Admin/Screens.php:1715
+#: src/Admin/Screens.php:1716
 msgid "Planning grid (bulk reorder points & suppliers)"
 msgstr "Grille de planification (points de commande & fournisseurs en lot)"
 
-#: src/Admin/Screens.php:2755 src/Admin/Screens.php:2834
+#: src/Admin/Screens.php:2756 src/Admin/Screens.php:2835
 msgid "Planning saved."
 msgstr "Planification enregistrée."
 
@@ -1647,7 +1647,7 @@ msgstr "Planification enregistrée."
 msgid "Point the \"SKU or barcode\" row at a column before importing — that is how each line finds its product."
 msgstr "Associez la ligne \"UGS ou code-barres\" à une colonne avant l'importation — c'est ainsi que chaque ligne trouve son produit."
 
-#: src/Admin/Screens.php:2765
+#: src/Admin/Screens.php:2766
 msgid "Point the \"SKU or barcode\" row at a column first — that is how each line finds its product."
 msgstr "Associez d'abord la ligne \"UGS ou code-barres\" à une colonne — c'est ainsi que chaque ligne trouve son produit."
 
@@ -1661,25 +1661,25 @@ msgstr "Préfixe et nombre de chiffres. Les commandes existantes conservent leur
 msgid "Preview — first %1$s of %2$s rows"
 msgstr "Aperçu — %1$s premières lignes sur %2$s"
 
-#: src/Admin/Screens.php:2089
+#: src/Admin/Screens.php:2090
 msgid "Price straight from cost and a target margin with charm endings, then save the recipe and re-run it"
 msgstr "Tarifez directement à partir du coût et d’une marge cible, avec des fins de prix psychologiques, puis enregistrez la recette et relancez-la"
 
-#: src/Admin/Screens.php:1725 src/Admin/Screens.php:2504
+#: src/Admin/Screens.php:1726 src/Admin/Screens.php:2505
 msgid "Printable purchase order"
 msgstr "Bon de commande imprimable"
 
-#: src/Admin/Screens.php:1733
+#: src/Admin/Screens.php:1734
 msgid "Pro"
 msgstr "Pro"
 
-#: src/Admin/Screens.php:1754
+#: src/Admin/Screens.php:1755
 msgid "Pro is the same plugin with the paid features unlocked. You keep everything you already set up."
 msgstr "Pro est la même extension avec les fonctionnalités payantes déverrouillées. Vous conservez tout ce que vous avez déjà configuré."
 
 #: src/Admin/ImportScreen.php:314 src/Admin/PlanningScreen.php:277 src/Admin/Screens.php:483
 #: src/Admin/Screens.php:776 src/Admin/Screens.php:1182 src/Admin/Screens.php:1385
-#: src/Admin/Screens.php:1437 src/Admin/Screens.php:1832 src/Mail/OrderMail.php:200
+#: src/Admin/Screens.php:1437 src/Admin/Screens.php:1833 src/Mail/OrderMail.php:200
 msgid "Product"
 msgstr "Produit"
 
@@ -1687,7 +1687,7 @@ msgstr "Produit"
 msgid "Product COST is deliberately left alone. It lives in WooCommerce's own field and in the shared meta keys the rest of the ecosystem reads, so it is not ours to delete on the way out. If you have both the free and the paid build on disk, removing one leaves the other's data untouched."
 msgstr "Le COÛT des produits est délibérément laissé intact. Il vit dans le champ propre à WooCommerce et dans les clés méta partagées que lit le reste de l’écosystème : ce n’est pas à nous de le supprimer en partant. Si vous avez à la fois la version gratuite et la version payante sur le disque, en supprimer une laisse les données de l’autre intactes."
 
-#: src/Admin/Screens.php:2715
+#: src/Admin/Screens.php:2716
 msgid "Product added to the order."
 msgstr "Produit ajouté à la commande."
 
@@ -1699,23 +1699,23 @@ msgstr "Coût du produit"
 msgid "Product name or SKU"
 msgstr "Nom du produit ou UGS"
 
-#: src/Admin/Screens.php:2172
+#: src/Admin/Screens.php:2173
 msgid "Product page — who sees what"
 msgstr "Page produit – qui voit quoi"
 
-#: src/Admin/Screens.php:1708
+#: src/Admin/Screens.php:1709
 msgid "Product search by name, SKU or barcode"
 msgstr "Recherche de produits par nom, UGS ou code-barres"
 
-#: src/Admin/Screens.php:2114
+#: src/Admin/Screens.php:2115
 msgid "Products"
 msgstr "Produits"
 
-#: src/Admin/Screens.php:2287
+#: src/Admin/Screens.php:2288
 msgid "Products added to the Suite later included"
 msgstr "Produits ajoutés plus tard à la Suite inclus"
 
-#: src/Admin/Screens.php:2154
+#: src/Admin/Screens.php:2155
 msgid "Products flow in on their own: add a new colour and its page appears, filled and indexable"
 msgstr "Les produits arrivent tout seuls : ajoutez une couleur et sa page apparaît, remplie et indexable"
 
@@ -1737,15 +1737,15 @@ msgstr "Bon de commande %1$s de %2$s"
 msgid "Purchase order %s"
 msgstr "Bon de commande %s"
 
-#: src/Admin/Screens.php:1896
+#: src/Admin/Screens.php:1897
 msgid "Purchase order PO-1042 — Anadolu Tekstil"
 msgstr "Bon de commande PO-1042 – Anadolu Tekstil"
 
-#: src/Admin/Screens.php:2711
+#: src/Admin/Screens.php:2712
 msgid "Purchase order created."
 msgstr "Bon de commande créé."
 
-#: src/Admin/Screens.php:2713
+#: src/Admin/Screens.php:2714
 msgid "Purchase order deleted."
 msgstr "Bon de commande supprimé."
 
@@ -1757,7 +1757,7 @@ msgstr "Numéros de bon de commande"
 msgid "Purchase order pipeline"
 msgstr "Flux des commandes d'achat"
 
-#: src/Admin/Screens.php:2712
+#: src/Admin/Screens.php:2713
 msgid "Purchase order saved."
 msgstr "Bon de commande enregistré."
 
@@ -1771,7 +1771,7 @@ msgstr "Bons de commande"
 msgid "Purchase orders, their lines, every goods receipt and every stock adjustment, as CSV, in the free build, at any time. Nothing here is a paid export."
 msgstr "Les bons de commande, leurs lignes, chaque réception de marchandises et chaque ajustement de stock, au format CSV, dans la version gratuite, à tout moment. Aucun export n’est payant ici."
 
-#: src/Admin/Screens.php:1687 src/Admin/Screens.php:1724
+#: src/Admin/Screens.php:1688 src/Admin/Screens.php:1725
 msgid "Purchase reports"
 msgstr "Rapports d'achats"
 
@@ -1779,7 +1779,7 @@ msgstr "Rapports d'achats"
 msgid "PurchaseDesk"
 msgstr "PurchaseDesk"
 
-#: src/Admin/Screens.php:1633
+#: src/Admin/Screens.php:1634
 msgid "PurchaseDesk Pro"
 msgstr "PurchaseDesk Pro"
 
@@ -1791,19 +1791,19 @@ msgstr "PurchaseDesk for WooCommerce : vendor/autoload.php est manquant — il s
 msgid "PurchaseDesk settings"
 msgstr "Réglages de PurchaseDesk"
 
-#: src/Admin/Screens.php:1647 src/Admin/Screens.php:1692
+#: src/Admin/Screens.php:1648 src/Admin/Screens.php:1693
 msgid "Purchasing dashboard"
 msgstr "Tableau de bord des achats"
 
-#: src/Admin/Screens.php:1723
+#: src/Admin/Screens.php:1724
 msgid "Purchasing dashboard (stock value, spend, trend)"
 msgstr "Tableau de bord des achats (valeur du stock, dépenses, tendance)"
 
-#: src/Admin/Screens.php:2502
+#: src/Admin/Screens.php:2503
 msgid "Purchasing dashboard and purchase reports"
 msgstr "Tableau de bord des achats et rapports d'achats"
 
-#: src/Admin/Screens.php:1980 src/Product/Fields.php:341
+#: src/Admin/Screens.php:1981 src/Product/Fields.php:341
 msgid "Qty"
 msgstr "Qté"
 
@@ -1820,19 +1820,19 @@ msgstr "Quantité arrivant maintenant"
 msgid "Quantity ordered"
 msgstr "Quantité commandée"
 
-#: src/Admin/Screens.php:1773
+#: src/Admin/Screens.php:1774
 msgid "Questions"
 msgstr "Questions"
 
-#: src/Admin/Screens.php:2311
+#: src/Admin/Screens.php:2312
 msgid "Questions about the Suite"
 msgstr "Questions sur la Suite"
 
-#: src/Admin/Screens.php:2225
+#: src/Admin/Screens.php:2226
 msgid "Quotes expire on the date you set, with a reminder 48 hours before, so no deal dies of silence"
 msgstr "Les devis expirent à la date que vous fixez, avec un rappel 48 heures avant, ainsi aucune affaire ne meurt de silence"
 
-#: src/Admin/Screens.php:2177
+#: src/Admin/Screens.php:2178
 msgid "Quotes on"
 msgstr "Devis activés"
 
@@ -1860,11 +1860,11 @@ msgstr "Historique des réceptions"
 msgid "Receipt reversed"
 msgstr "Réception annulée"
 
-#: src/Admin/Screens.php:1691
+#: src/Admin/Screens.php:1692
 msgid "Receive a delivery with the phone in your pocket — no scanner, no app, and no frame ever leaves the device. Needs a browser that provides the Barcode Detection API: Chrome or Edge on Android, and Chrome on macOS. Windows, Linux and iOS browsers do not offer it today — there a USB or Bluetooth scanner works instead, and that is free."
 msgstr "Réceptionnez une livraison avec le téléphone que vous avez en poche — sans scanner, sans application, et sans qu'aucune image ne quitte l'appareil. Nécessite un navigateur qui fournit la Barcode Detection API : Chrome ou Edge sur Android, et Chrome sur macOS. Les navigateurs Windows, Linux et iOS ne la proposent pas aujourd'hui — un scanner USB ou Bluetooth y fait l'affaire, et c'est gratuit."
 
-#: src/Admin/Screens.php:1955
+#: src/Admin/Screens.php:1956
 msgid "Receive a delivery with your phone camera: no scanner, no app, and no frame ever leaves the device"
 msgstr "Réceptionnez une livraison avec l’appareil photo de votre téléphone : pas de scanner, pas d’application, et aucune image ne quitte l’appareil"
 
@@ -1876,7 +1876,7 @@ msgstr "Réceptionner les quantités saisies"
 msgid "Receive now"
 msgstr "Réceptionner maintenant"
 
-#: src/Admin/Screens.php:485 src/Admin/Screens.php:1907 src/Data/Orders.php:51
+#: src/Admin/Screens.php:485 src/Admin/Screens.php:1908 src/Data/Orders.php:51
 msgid "Received"
 msgstr "Reçu"
 
@@ -1913,27 +1913,27 @@ msgstr "Enregistrez le stock endommagé, perdu, retourné ou mal compté. La mod
 msgid "Recorded automatically each time goods are received."
 msgstr "Enregistré automatiquement à chaque réception de marchandises."
 
-#: src/Admin/Screens.php:2056
+#: src/Admin/Screens.php:2057
 msgid "Red / M"
 msgstr "Rouge / M"
 
-#: src/Admin/Screens.php:2051
+#: src/Admin/Screens.php:2052
 msgid "Red / S"
 msgstr "Rouge / S"
 
-#: src/Admin/Screens.php:2119
+#: src/Admin/Screens.php:2120
 msgid "Red Dresses"
 msgstr "Robes rouges"
 
-#: src/Admin/Screens.php:2124
+#: src/Admin/Screens.php:2125
 msgid "Red Midi Dresses"
 msgstr "Robes midi rouges"
 
-#: src/Admin/Screens.php:2129
+#: src/Admin/Screens.php:2130
 msgid "Red Summer Dresses"
 msgstr "Robes d’été rouges"
 
-#: src/Admin/Screens.php:2134
+#: src/Admin/Screens.php:2135
 msgid "Red XL Dresses"
 msgstr "Robes rouges XL"
 
@@ -1975,15 +1975,15 @@ msgstr "Supprimer ceci ?"
 msgid "Reorder"
 msgstr "Réapprovisionner"
 
-#: src/Admin/Screens.php:1686
+#: src/Admin/Screens.php:1687
 msgid "Reorder automation"
 msgstr "Automatisation du réapprovisionnement"
 
-#: src/Admin/Screens.php:1129 src/Admin/Screens.php:1714
+#: src/Admin/Screens.php:1129 src/Admin/Screens.php:1715
 msgid "Reorder list"
 msgstr "Liste de réapprovisionnement"
 
-#: src/Admin/Screens.php:2501
+#: src/Admin/Screens.php:2502
 msgid "Reorder list to draft orders in one click"
 msgstr "De la liste de réapprovisionnement aux bons de commande brouillons en un clic"
 
@@ -2001,7 +2001,7 @@ msgstr "Points de commande et coûts, pour que la liste de réapprovisionnement 
 msgid "Reordering and planning"
 msgstr "Réapprovisionnement et planification"
 
-#: src/Admin/Screens.php:2189
+#: src/Admin/Screens.php:2190
 msgid "Request a quote"
 msgstr "Demander un devis"
 
@@ -2013,7 +2013,7 @@ msgstr "Livraison demandée :"
 msgid "Result"
 msgstr "Résultat"
 
-#: src/Admin/Screens.php:2192
+#: src/Admin/Screens.php:2193
 msgid "Retail customer"
 msgstr "Client particulier"
 
@@ -2030,7 +2030,7 @@ msgstr "Annulation de la réception #%d"
 msgid "Reverse"
 msgstr "Annuler"
 
-#: src/Admin/Screens.php:1719
+#: src/Admin/Screens.php:1720
 msgid "Reverse a receipt"
 msgstr "Annuler une réception"
 
@@ -2042,7 +2042,7 @@ msgstr "Les lignes situées plus bas dans le fichier peuvent également poser pr
 msgid "Rows read"
 msgstr "Lignes lues"
 
-#: src/Admin/Screens.php:2104
+#: src/Admin/Screens.php:2105
 msgid "Rule → generated pages"
 msgstr "Règle → pages générées"
 
@@ -2066,7 +2066,7 @@ msgstr "Enregistrer la commande"
 msgid "Save quantities & costs"
 msgstr "Enregistrer quantités & coûts"
 
-#: src/Admin/Screens.php:1612
+#: src/Admin/Screens.php:1613
 msgid "Save settings"
 msgstr "Enregistrer les réglages"
 
@@ -2094,7 +2094,7 @@ msgstr "Indiquez sur quel écran vous étiez, ce que vous attendiez et ce qui s�
 msgid "Scan a barcode to count it in:"
 msgstr "Scannez un code-barres pour le comptabiliser :"
 
-#: src/Admin/Screens.php:1878
+#: src/Admin/Screens.php:1879
 msgid "Scan a product at the shelf, see the live per-variant breakdown, and fix a wrong quantity on the spot — audit-logged"
 msgstr "Scannez un produit au rayon, voyez le détail par variante en direct et corrigez une quantité erronée sur place – avec journal d’audit"
 
@@ -2102,15 +2102,15 @@ msgstr "Scannez un produit au rayon, voyez le détail par variante en direct et 
 msgid "Scan or type a code, then Enter"
 msgstr "Scannez ou saisissez un code, puis Entrée"
 
-#: src/Admin/Screens.php:1710
+#: src/Admin/Screens.php:1711
 msgid "Scan to receive (barcode scanner)"
 msgstr "Scanner pour réceptionner (lecteur de codes-barres)"
 
-#: src/Admin/Screens.php:1711
+#: src/Admin/Screens.php:1712
 msgid "Scan to receive with a phone camera (Android, and Chrome on macOS)"
 msgstr "Scanner pour réceptionner avec l'appareil photo du téléphone (Android et Chrome sur macOS)"
 
-#: src/Admin/Screens.php:1691
+#: src/Admin/Screens.php:1692
 msgid "Scan with your phone camera"
 msgstr "Scanner avec l'appareil photo de votre téléphone"
 
@@ -2118,7 +2118,7 @@ msgstr "Scanner avec l'appareil photo de votre téléphone"
 msgid "Scanned"
 msgstr "Scannée"
 
-#: src/Admin/Screens.php:1975
+#: src/Admin/Screens.php:1976
 msgid "Scanning"
 msgstr "Scan en cours"
 
@@ -2138,7 +2138,7 @@ msgstr "Rechercher des bons de commande"
 msgid "Searching…"
 msgstr "Recherche…"
 
-#: src/Admin/Screens.php:2482
+#: src/Admin/Screens.php:2483
 msgid "Secure checkout — cards & PayPal"
 msgstr "Paiement sécurisé — cartes et PayPal"
 
@@ -2146,20 +2146,20 @@ msgstr "Paiement sécurisé — cartes et PayPal"
 msgid "See all"
 msgstr "Tout voir"
 
-#: src/Admin/Screens.php:1887 src/Admin/Screens.php:1961 src/Admin/Screens.php:2027
-#: src/Admin/Screens.php:2095 src/Admin/Screens.php:2163 src/Admin/Screens.php:2231
+#: src/Admin/Screens.php:1888 src/Admin/Screens.php:1962 src/Admin/Screens.php:2028
+#: src/Admin/Screens.php:2096 src/Admin/Screens.php:2164 src/Admin/Screens.php:2232
 msgid "See the full page"
 msgstr "Voir la page complète"
 
-#: src/Admin/Screens.php:1953
+#: src/Admin/Screens.php:1954
 msgid "See what is still outstanding per product across every open order, so you never re-buy something already on a truck"
 msgstr "Voyez ce qui reste attendu par produit sur toutes les commandes ouvertes, vous ne rachetez donc jamais ce qui est déjà en route"
 
-#: src/Admin/Screens.php:1689
+#: src/Admin/Screens.php:1690
 msgid "See what is still outstanding per product across every open order, so you never re-buy something already on a truck."
 msgstr "Voyez ce qui reste en attente par produit sur tous les bons de commande ouverts, pour ne jamais racheter un article déjà en route."
 
-#: src/Admin/Screens.php:2182
+#: src/Admin/Screens.php:2183
 msgid "Sees"
 msgstr "Voit"
 
@@ -2180,7 +2180,7 @@ msgstr "Sélectionner toutes les lignes de cette page"
 msgid "Selection cleared."
 msgstr "Sélection effacée."
 
-#: src/Admin/Screens.php:2014
+#: src/Admin/Screens.php:2015
 msgid "Sell at the counter on the same products, stock and orders as your shop."
 msgstr "Vendez au comptoir sur les mêmes produits, stocks et commandes que votre boutique."
 
@@ -2196,7 +2196,7 @@ msgstr "Envoyer au fournisseur"
 msgid "Sending also marks this order as Ordered."
 msgstr "L'envoi marque également ce bon de commande comme « Commandé »."
 
-#: src/Admin/Screens.php:2222
+#: src/Admin/Screens.php:2223
 msgid "Set line prices in WooCommerce’s own editor, pick an expiry and send — the customer accepts from a secure link and it becomes a payable order"
 msgstr "Fixez les prix de ligne dans l’éditeur de WooCommerce, choisissez une échéance et envoyez – le client accepte depuis un lien sécurisé et cela devient une commande à payer"
 
@@ -2216,19 +2216,19 @@ msgstr "Définir le point de commande, la quantité de commande par défaut et l
 msgid "Settings"
 msgstr "Réglages"
 
-#: src/Admin/Screens.php:2735
+#: src/Admin/Screens.php:2736
 msgid "Settings saved."
 msgstr "Réglages enregistrés."
 
-#: src/Admin/Screens.php:2017
+#: src/Admin/Screens.php:2018
 msgid "Settle one sale with several tenders, each recorded separately instead of forced into a single box"
 msgstr "Réglez une vente avec plusieurs moyens de paiement, chacun enregistré séparément au lieu d’être forcé dans une seule case"
 
-#: src/Admin/Screens.php:2730
+#: src/Admin/Screens.php:2731
 msgid "Several products match that text. Pick one from the suggestions, or type its SKU or barcode."
 msgstr "Plusieurs produits correspondent à ce texte. Choisissez-en un dans les suggestions ou saisissez son UGS ou son code-barres."
 
-#: src/Support/Settings.php:285
+#: src/Support/Settings.php:306
 msgid "Shop managers and administrators"
 msgstr "Responsables de boutique et administrateurs"
 
@@ -2236,15 +2236,15 @@ msgstr "Responsables de boutique et administrateurs"
 msgid "Shop managers and administrators by default; Settings can narrow it to administrators only. An administrator is never locked out whatever the setting says, so a mis-set option cannot strand the one person who can fix it."
 msgstr "Les responsables de boutique et les administrateurs par défaut ; les Réglages permettent de restreindre aux administrateurs uniquement. Un administrateur n’est jamais bloqué, quel que soit le réglage : une option mal renseignée ne peut donc pas laisser sur le carreau la seule personne capable de la corriger."
 
-#: src/Admin/Screens.php:2151
+#: src/Admin/Screens.php:2152
 msgid "Shoppers do not search “dresses”. They search “red xl dress” and “beige summer dress”. Those long-tail queries convert — and building a page for each of them by hand is impossible."
 msgstr "Les acheteurs ne cherchent pas « robes ». Ils cherchent « robe rouge xl » et « robe d’été beige ». Ces requêtes de longue traîne convertissent – et construire une page pour chacune à la main est impossible."
 
-#: src/Admin/Screens.php:1958
+#: src/Admin/Screens.php:1959
 msgid "Shops that buy to resell and need a cost they can defend."
 msgstr "Les boutiques qui achètent pour revendre et ont besoin d’un coût défendable."
 
-#: src/Admin/Screens.php:1884
+#: src/Admin/Screens.php:1885
 msgid "Shops whose stock number has stopped matching the shelf."
 msgstr "Les boutiques dont le chiffre de stock ne correspond plus au rayon."
 
@@ -2263,27 +2263,27 @@ msgstr "Afficher uniquement ceux-ci"
 msgid "Show now"
 msgstr "Afficher maintenant"
 
-#: src/Admin/Screens.php:2420
+#: src/Admin/Screens.php:2421
 msgid "Simple annual pricing"
 msgstr "Tarification annuelle simple"
 
-#: src/Admin/Screens.php:2377
+#: src/Admin/Screens.php:2378
 msgid "Single site"
 msgstr "Un site"
 
-#: src/Admin/Screens.php:2278
+#: src/Admin/Screens.php:2279
 msgid "Single-site prices. The 5-site and 20-site tiers of each plugin work the same way — ask and we will quote the Suite at your tier."
 msgstr "Prix pour un site. Les paliers 5 et 20 sites de chaque extension fonctionnent pareil – demandez-nous, nous chiffrerons la Suite à votre palier."
 
-#: src/Admin/Screens.php:2338
+#: src/Admin/Screens.php:2339
 msgid "Six plugins that already know your WooCommerce data, for %s a year."
 msgstr "Six extensions qui connaissent déjà vos données WooCommerce, pour %s par an."
 
-#: src/Admin/Screens.php:1794
+#: src/Admin/Screens.php:1795
 msgid "Six plugins. One licence key."
 msgstr "Six extensions. Une clé de licence."
 
-#: src/Admin/Screens.php:1816
+#: src/Admin/Screens.php:1817
 msgid "Six separate plugins. Install the ones you need, when you need them — the licence already covers all of them."
 msgstr "Six extensions distinctes. Installez celles dont vous avez besoin, quand vous en avez besoin – la licence les couvre déjà toutes."
 
@@ -2295,28 +2295,28 @@ msgstr "Mettre en veille"
 msgid "Snooze 14 days"
 msgstr "Mettre en veille 14 jours"
 
-#: src/Admin/Screens.php:2219
+#: src/Admin/Screens.php:2220
 msgid "Some catalogues should not show one price to everyone — trade pricing, project work, anything negotiated. The difficulty is doing it without breaking the shop for the customers who should see a price."
 msgstr "Certains catalogues ne devraient pas montrer le même prix à tout le monde – tarifs revendeurs, travail sur projet, tout ce qui se négocie. La difficulté est de le faire sans casser la boutique pour les clients qui doivent voir un prix."
 
-#: src/Admin/Screens.php:2719
+#: src/Admin/Screens.php:2720
 msgid "Some lines were received; others could not be. Check the receipt history below."
 msgstr "Certaines lignes ont été réceptionnées, d'autres non. Consultez l'historique des réceptions ci-dessous."
 
-#: src/Admin/Screens.php:1662
+#: src/Admin/Screens.php:1663
 msgid "Spend"
 msgstr "Dépenses"
 
-#: src/Admin/Screens.php:1726 src/Admin/Screens.php:2505
+#: src/Admin/Screens.php:1727 src/Admin/Screens.php:2506
 msgid "Spend report CSV export"
 msgstr "Export CSV du rapport de dépenses"
 
 #: src/Admin/Screens.php:168 src/Admin/Screens.php:236 src/Admin/Screens.php:394
-#: src/Admin/Screens.php:2115
+#: src/Admin/Screens.php:2116
 msgid "Status"
 msgstr "Statut"
 
-#: src/Admin/Screens.php:1667
+#: src/Admin/Screens.php:1668
 msgid "Still on order"
 msgstr "Encore en commande"
 
@@ -2328,11 +2328,11 @@ msgstr "Toujours bloqué ?"
 msgid "Stock"
 msgstr "Stock"
 
-#: src/Admin/Screens.php:1877
+#: src/Admin/Screens.php:1878
 msgid "Stock Pulse: total units and value, what is selling, what is about to run out, and what has sat still for months"
 msgstr "Stock Pulse : quantité et valeur totales, ce qui se vend, ce qui va manquer et ce qui dort depuis des mois"
 
-#: src/Admin/Screens.php:2731
+#: src/Admin/Screens.php:2732
 msgid "Stock adjustment recorded."
 msgstr "Ajustement de stock enregistré."
 
@@ -2341,7 +2341,7 @@ msgstr "Ajustement de stock enregistré."
 msgid "Stock adjustments"
 msgstr "Ajustements de stock"
 
-#: src/Admin/Screens.php:1712
+#: src/Admin/Screens.php:1713
 msgid "Stock adjustments (damage, loss, returns)"
 msgstr "Ajustements de stock (dommages, pertes, retours)"
 
@@ -2349,31 +2349,31 @@ msgstr "Ajustements de stock (dommages, pertes, retours)"
 msgid "Stock moved but I cannot see who did it."
 msgstr "Le stock a bougé mais je ne vois pas qui en est à l’origine."
 
-#: src/Admin/Screens.php:2718
+#: src/Admin/Screens.php:2719
 msgid "Stock received and costs recorded."
 msgstr "Stock réceptionné et coûts enregistrés."
 
-#: src/Admin/Screens.php:1657
+#: src/Admin/Screens.php:1658
 msgid "Stock value at cost"
 msgstr "Valeur du stock au prix de revient"
 
-#: src/Admin/Screens.php:1954
+#: src/Admin/Screens.php:1955
 msgid "Stock value at cost, spend by supplier and the value still on order — numbers you would otherwise rebuild by hand"
 msgstr "Valeur du stock au coût, dépenses par fournisseur et valeur encore en commande – des chiffres que vous reconstruiriez sinon à la main"
 
-#: src/Admin/Screens.php:1687
+#: src/Admin/Screens.php:1688
 msgid "Stock value at cost, spend by supplier, and the value still on order — the numbers you would otherwise rebuild in a spreadsheet."
 msgstr "Valeur du stock au prix de revient, dépenses par fournisseur et valeur encore en commande — les chiffres que vous devriez sinon reconstituer dans un tableur."
 
-#: src/Admin/Screens.php:1692
+#: src/Admin/Screens.php:1693
 msgid "Stock value at cost, what you spent against the period before, what is still on order, and a receipts trend."
 msgstr "Valeur du stock au prix de revient, vos dépenses par rapport à la période précédente, ce qui reste en commande et une tendance des réceptions."
 
-#: src/Admin/Screens.php:1823
+#: src/Admin/Screens.php:1824
 msgid "Stocktake — Session #48"
 msgstr "Stocktake – Session n° 48"
 
-#: src/Admin/Screens.php:2272 src/Admin/Screens.php:2281
+#: src/Admin/Screens.php:2273 src/Admin/Screens.php:2282
 msgid "Store Suite"
 msgstr "Store Suite"
 
@@ -2393,7 +2393,7 @@ msgstr "Fournisseur"
 msgid "Supplier SKU"
 msgstr "UGS du fournisseur"
 
-#: src/Admin/Screens.php:2710
+#: src/Admin/Screens.php:2711
 msgid "Supplier moved to trash."
 msgstr "Fournisseur déplacé dans la corbeille."
 
@@ -2401,7 +2401,7 @@ msgstr "Fournisseur déplacé dans la corbeille."
 msgid "Supplier name"
 msgstr "Nom du fournisseur"
 
-#: src/Admin/Screens.php:2708
+#: src/Admin/Screens.php:2709
 msgid "Supplier saved."
 msgstr "Fournisseur enregistré."
 
@@ -2415,15 +2415,15 @@ msgstr "UGS du fournisseur"
 msgid "Suppliers"
 msgstr "Fournisseurs"
 
-#: src/Admin/Screens.php:1707
+#: src/Admin/Screens.php:1708
 msgid "Suppliers & purchase orders"
 msgstr "Fournisseurs & bons de commande"
 
-#: src/Admin/Screens.php:1727 src/Admin/Screens.php:2507
+#: src/Admin/Screens.php:1728 src/Admin/Screens.php:2508
 msgid "Support direct from the developer"
 msgstr "Assistance directe du développeur"
 
-#: src/Admin/Screens.php:1693
+#: src/Admin/Screens.php:1694
 msgid "Support from the developer"
 msgstr "Assistance du développeur"
 
@@ -2431,7 +2431,7 @@ msgstr "Assistance du développeur"
 msgid "Support snapshot"
 msgstr "Récapitulatif d’assistance"
 
-#: src/Admin/Screens.php:1833
+#: src/Admin/Screens.php:1834
 msgid "System"
 msgstr "Système"
 
@@ -2443,11 +2443,11 @@ msgstr "Indiquez à PurchaseDesk ce qu'il doit surveiller"
 msgid "That code is not on this order."
 msgstr "Ce code ne figure pas sur cette commande."
 
-#: src/Admin/Screens.php:2774
+#: src/Admin/Screens.php:2775
 msgid "That did not work. Please try again."
 msgstr "Cela n'a pas fonctionné. Veuillez réessayer."
 
-#: src/Admin/Screens.php:2762
+#: src/Admin/Screens.php:2763
 msgid "That does not look like a CSV file. Export your spreadsheet as CSV and try again."
 msgstr "Ce fichier ne semble pas être un CSV. Exportez votre tableur au format CSV et réessayez."
 
@@ -2455,11 +2455,11 @@ msgstr "Ce fichier ne semble pas être un CSV. Exportez votre tableur au format 
 msgid "That file is empty."
 msgstr "Ce fichier est vide."
 
-#: src/Admin/Screens.php:2764
+#: src/Admin/Screens.php:2765
 msgid "That file is no longer waiting to be imported. Upload it again."
 msgstr "Ce fichier n'est plus en attente d'importation. Téléversez-le à nouveau."
 
-#: src/Admin/Screens.php:2761
+#: src/Admin/Screens.php:2762
 msgid "That file is too large to preview in one go. Split it and import it in parts."
 msgstr "Ce fichier est trop volumineux pour être prévisualisé en une fois. Divisez-le et importez-le par parties."
 
@@ -2479,7 +2479,7 @@ msgstr "Ce bon de commande n'existe plus."
 msgid "That purchase order no longer exists. It may have been deleted in another tab."
 msgstr "Ce bon de commande n'existe plus. Il a peut-être été supprimé dans un autre onglet."
 
-#: src/Admin/Screens.php:2752
+#: src/Admin/Screens.php:2753
 msgid "That receipt has already been reversed — its stock went back at the time. The reversal is the row above it in the history."
 msgstr "Cette réception a déjà été annulée – son stock est revenu à ce moment-là. L’annulation est la ligne juste au-dessus dans l’historique."
 
@@ -2487,11 +2487,11 @@ msgstr "Cette réception a déjà été annulée – son stock est revenu à ce 
 msgid "That receipt has already been reversed."
 msgstr "Cette réception a déjà été annulée."
 
-#: src/Admin/Screens.php:2746 src/Stock/Receiver.php:511 src/Stock/Receiver.php:520
+#: src/Admin/Screens.php:2747 src/Stock/Receiver.php:511 src/Stock/Receiver.php:520
 msgid "That receipt no longer exists."
 msgstr "Cette réception n'existe plus."
 
-#: src/Admin/Screens.php:2747 src/Stock/Receiver.php:524
+#: src/Admin/Screens.php:2748 src/Stock/Receiver.php:524
 msgid "That row is itself a reversal, so there is nothing to undo."
 msgstr "Cette ligne est elle-même une annulation, il n'y a donc rien à annuler."
 
@@ -2500,23 +2500,23 @@ msgstr "Cette ligne est elle-même une annulation, il n'y a donc rien à annuler
 msgid "That would remove %1$s units but only %2$s are in stock."
 msgstr "Cela retirerait %1$s unités alors que seules %2$s sont en stock."
 
-#: src/Admin/Screens.php:2732
+#: src/Admin/Screens.php:2733
 msgid "That would take stock below zero. Check the quantity, or record a correction instead."
 msgstr "Cela ferait passer le stock sous zéro. Vérifiez la quantité ou enregistrez plutôt une correction."
 
-#: src/Admin/Screens.php:2324
+#: src/Admin/Screens.php:2325
 msgid "The %s tier is one site, the same as each plugin’s single-site tier. Larger tiers exist; ask and we will quote them."
 msgstr "Le palier %s couvre un site, comme le palier mono-site de chaque extension. Des paliers plus larges existent ; demandez-nous, nous les chiffrerons."
 
-#: src/Admin/Screens.php:1768
+#: src/Admin/Screens.php:1769
 msgid "The Pro screens appear"
 msgstr "Les écrans Pro apparaissent"
 
-#: src/Admin/Screens.php:2251
+#: src/Admin/Screens.php:2252
 msgid "The arithmetic"
 msgstr "Le calcul"
 
-#: src/Admin/Screens.php:1795
+#: src/Admin/Screens.php:1796
 msgid "The back office of a real shop is not one job. Counting, purchasing, the till, variations, categories and quotes are six of them, and every Eren Labs plugin does exactly one. The Suite is all six for less than half the price of four."
 msgstr "Le back-office d’une vraie boutique n’est pas un seul métier. Le comptage, les achats, la caisse, les variations, les catégories et les devis en font six, et chaque extension Eren Labs en fait exactement une. La Suite, c’est les six pour moins de la moitié du prix de quatre."
 
@@ -2524,7 +2524,7 @@ msgstr "Le back-office d’une vraie boutique n’est pas un seul métier. Le co
 msgid "The code your supplier uses for this product, if it differs from yours."
 msgstr "Le code utilisé par votre fournisseur pour ce produit, s'il diffère du vôtre."
 
-#: src/Admin/Screens.php:1749
+#: src/Admin/Screens.php:1750
 msgid "The cost already written to your products stays written — it lives in WooCommerce, not in the plugin. New receipts simply stop recalculating it until the licence is active again."
 msgstr "Le coût déjà inscrit sur vos produits reste inscrit – il vit dans WooCommerce, pas dans l’extension. Les nouvelles réceptions cessent simplement de le recalculer jusqu’à ce que la licence soit de nouveau active."
 
@@ -2545,7 +2545,7 @@ msgstr "Le fichier comporte une ligne d'en-tête mais aucune ligne de données."
 msgid "The file is longer than %s rows. Only the first rows were read — split the file and import it in parts."
 msgstr "Le fichier compte plus de %s lignes. Seules les premières ont été lues — divisez le fichier et importez-le par parties."
 
-#: src/Admin/Screens.php:2773
+#: src/Admin/Screens.php:2774
 msgid "The file was discarded. Nothing was changed."
 msgstr "Le fichier a été abandonné. Rien n'a été modifié."
 
@@ -2553,11 +2553,11 @@ msgstr "Le fichier a été abandonné. Rien n'a été modifié."
 msgid "The first line could not be read as a header row."
 msgstr "La première ligne n'a pas pu être lue comme ligne d'en-tête."
 
-#: src/Admin/Screens.php:1750
+#: src/Admin/Screens.php:1751
 msgid "The free build already shows you the reorder list and your full receipt history, which is the data the Pro reports summarise. If it does not do what this page says, tell us within 14 days and you get a full refund."
 msgstr "La version gratuite vous montre déjà la liste de réapprovisionnement et tout votre historique de réceptions, c’est-à-dire les données que résument les rapports Pro. Si elle ne fait pas ce que dit cette page, dites-le-nous sous 14 jours et vous êtes remboursé intégralement."
 
-#: src/Admin/Screens.php:1679
+#: src/Admin/Screens.php:1680
 msgid "The numbers you would otherwise rebuild in a spreadsheet"
 msgstr "Les chiffres que vous reconstruiriez sinon dans un tableur"
 
@@ -2565,7 +2565,7 @@ msgstr "Les chiffres que vous reconstruiriez sinon dans un tableur"
 msgid "The order line for that receipt no longer exists."
 msgstr "La ligne de commande de cette réception n'existe plus."
 
-#: src/Admin/Screens.php:2753
+#: src/Admin/Screens.php:2754
 msgid "The order line for that receipt was removed, so the receipt can no longer be reversed. The stock it added is still in WooCommerce — correct it with a stock adjustment."
 msgstr "La ligne de commande de cette réception a été supprimée, la réception ne peut donc plus être annulée. Le stock qu'elle a ajouté est toujours dans WooCommerce — corrigez-le avec un ajustement de stock."
 
@@ -2581,11 +2581,11 @@ msgstr "Le produit de cette réception n'existe plus."
 msgid "The product on this line no longer exists."
 msgstr "Le produit de cette ligne n'existe plus."
 
-#: src/Admin/Screens.php:2754
+#: src/Admin/Screens.php:2755
 msgid "The purchase order for that receipt no longer exists."
 msgstr "Le bon de commande de cette réception n'existe plus."
 
-#: src/Admin/Screens.php:2738
+#: src/Admin/Screens.php:2739
 msgid "The purchase order was emailed to the supplier."
 msgstr "Le bon de commande a été envoyé par e-mail au fournisseur."
 
@@ -2593,7 +2593,7 @@ msgstr "Le bon de commande a été envoyé par e-mail au fournisseur."
 msgid "The reversal could not be recorded, so it was rolled back."
 msgstr "Le contre-passage n'a pas pu être enregistré, il a donc été annulé."
 
-#: src/Admin/Screens.php:2304
+#: src/Admin/Screens.php:2305
 msgid "The same licence key covers every product in the bundle."
 msgstr "La même clé de licence couvre chaque produit du pack."
 
@@ -2605,7 +2605,7 @@ msgstr "La modification du stock n'a pas pu être enregistrée, elle a donc ét�
 msgid "The stock change could not be recorded, so it was rolled back. Nothing was received."
 msgstr "La modification du stock n'a pas pu être enregistrée, elle a donc été annulée. Rien n'a été réceptionné."
 
-#: src/Admin/Screens.php:2156
+#: src/Admin/Screens.php:2157
 msgid "The template composer shows a live example and the exact page count before you commit"
 msgstr "L’éditeur de gabarits montre un exemple en direct et le nombre exact de pages avant que vous ne validiez"
 
@@ -2613,11 +2613,11 @@ msgstr "L’éditeur de gabarits montre un exemple en direct et le nombre exact 
 msgid "Then receive it when the box arrives — stock and cost update in that one step."
 msgstr "Réceptionnez-le ensuite à l'arrivée du colis — le stock et le coût sont mis à jour en une seule étape."
 
-#: src/Admin/Screens.php:2244
+#: src/Admin/Screens.php:2245
 msgid "They are six separate plugins, not one big one. Activate the rest the day you need them — the licence already covers them."
 msgstr "Ce sont six extensions distinctes, pas une grosse. Activez les autres le jour où vous en avez besoin – la licence les couvre déjà."
 
-#: src/Admin/Screens.php:2239
+#: src/Admin/Screens.php:2240
 msgid "They run on your own shop data"
 msgstr "Elles tournent sur les données de votre propre boutique"
 
@@ -2641,11 +2641,11 @@ msgstr "Trois étapes pour démarrer"
 msgid "Three steps, in this order: add a supplier under PurchaseDesk → Suppliers; give your products a cost, a supplier and a reorder point on the Planning grid (or import them from a spreadsheet); then raise your first purchase order. The dashboard shows those three steps until the first one is done."
 msgstr "Trois étapes, dans cet ordre : ajoutez un fournisseur dans PurchaseDesk → Fournisseurs ; donnez à vos produits un coût, un fournisseur et un point de commande dans la grille de planification (ou importez-les depuis un tableur) ; puis créez votre premier bon de commande. Le tableau de bord affiche ces trois étapes tant que la première n’est pas faite."
 
-#: src/Admin/Screens.php:2759 src/Plugin.php:337
+#: src/Admin/Screens.php:2760 src/Plugin.php:337
 msgid "Tick at least one purchase order and pick a bulk action first."
 msgstr "Cochez au moins un bon de commande et choisissez d'abord une action groupée."
 
-#: src/Admin/Screens.php:1970
+#: src/Admin/Screens.php:1971
 msgid "Till — Register 1"
 msgstr "Caisse – Caisse 1"
 
@@ -2665,19 +2665,19 @@ msgstr "Demain"
 msgid "Total"
 msgstr "Total"
 
-#: src/Admin/Screens.php:2228
+#: src/Admin/Screens.php:2229
 msgid "Trade, B2B, and anything priced per deal."
 msgstr "Négoce, B2B, et tout ce qui se tarife au cas par cas."
 
-#: src/Admin/Screens.php:2150
+#: src/Admin/Screens.php:2151
 msgid "Turn one category into hundreds of self-updating landing pages."
 msgstr "Transformez une catégorie en des centaines de pages d’atterrissage qui se mettent à jour toutes seules."
 
-#: src/Admin/Screens.php:1952
+#: src/Admin/Screens.php:1953
 msgid "Turn the reorder list into draft purchase orders in one click, grouped by supplier"
 msgstr "Transformez la liste de réapprovisionnement en brouillons de bons de commande en un clic, groupés par fournisseur"
 
-#: src/Admin/Screens.php:1686
+#: src/Admin/Screens.php:1687
 msgid "Turn the reorder list into draft purchase orders in one click, grouped by supplier."
 msgstr "Transformez la liste de réapprovisionnement en brouillons de bons de commande en un clic, regroupés par fournisseur."
 
@@ -2685,7 +2685,7 @@ msgstr "Transformez la liste de réapprovisionnement en brouillons de bons de co
 msgid "Turn this off if another system owns your cost figures."
 msgstr "Désactivez cette option si un autre système gère vos données de coût."
 
-#: src/Admin/Screens.php:2109
+#: src/Admin/Screens.php:2110
 msgid "Type is Dress"
 msgstr "Le type est Robe"
 
@@ -2693,12 +2693,12 @@ msgstr "Le type est Robe"
 msgid "Undo"
 msgstr "Annuler"
 
-#: src/Admin/Screens.php:2087
+#: src/Admin/Screens.php:2088
 msgid "Undo restores a field only if its current value still matches what the run wrote — verified with a hash"
 msgstr "L’annulation ne restaure un champ que si sa valeur actuelle correspond encore à ce que l’exécution a écrit – vérifié par empreinte"
 
 #: src/Admin/Screens.php:486 src/Admin/Screens.php:549 src/Admin/Screens.php:778
-#: src/Admin/Screens.php:1908 src/Mail/OrderMail.php:207
+#: src/Admin/Screens.php:1909 src/Mail/OrderMail.php:207
 msgid "Unit cost"
 msgstr "Coût unitaire"
 
@@ -2719,43 +2719,43 @@ msgstr "Mettre à jour le coût du produit à la réception des marchandises"
 msgid "Upgrade"
 msgstr "Mettre à niveau"
 
-#: src/Admin/Screens.php:2477
+#: src/Admin/Screens.php:2478
 msgid "Upgrade now"
 msgstr "Mettre à niveau maintenant"
 
-#: src/Admin/Screens.php:1641
+#: src/Admin/Screens.php:1642
 msgid "Upgrade to Pro"
 msgstr "Passer à la version Pro"
 
-#: src/Admin/Screens.php:1785
+#: src/Admin/Screens.php:1786
 msgid "Upgrade to PurchaseDesk Pro"
 msgstr "Passer à PurchaseDesk Pro"
 
-#: src/Admin/Screens.php:1757
+#: src/Admin/Screens.php:1758
 msgid "Upgrading takes a minute"
 msgstr "La mise à niveau prend une minute"
 
-#: src/Admin/Screens.php:2045
+#: src/Admin/Screens.php:2046
 msgid "Variation"
 msgstr "Variation"
 
-#: src/Admin/Screens.php:1973
+#: src/Admin/Screens.php:1974
 msgid "Walk-in"
 msgstr "Client de passage"
 
-#: src/Admin/Screens.php:1672
+#: src/Admin/Screens.php:1673
 msgid "Weighted-average cost"
 msgstr "Coût moyen pondéré"
 
-#: src/Admin/Screens.php:1951
+#: src/Admin/Screens.php:1952
 msgid "Weighted-average cost that blends what you already hold with what just arrived — the number an honest margin needs"
 msgstr "Un coût moyen pondéré qui mélange ce que vous détenez déjà avec ce qui vient d’arriver – le chiffre qu’exige une marge honnête"
 
-#: src/Admin/Screens.php:1685 src/Admin/Screens.php:1721 src/Admin/Screens.php:2500
+#: src/Admin/Screens.php:1686 src/Admin/Screens.php:1722 src/Admin/Screens.php:2501
 msgid "Weighted-average costing"
 msgstr "Coût moyen pondéré"
 
-#: src/Admin/Screens.php:1769
+#: src/Admin/Screens.php:1770
 msgid "Weighted-average costing, the purchasing dashboard, the reports and the inbound table join the same menu."
 msgstr "Le calcul du coût moyen pondéré, le tableau de bord des achats, les rapports et le tableau des entrées rejoignent le même menu."
 
@@ -2787,11 +2787,11 @@ msgstr "Que se passe-t-il si je supprime un bon de commande ?"
 msgid "What happens to my data if I delete the plugin?"
 msgstr "Qu’advient-il de mes données si je supprime l’extension ?"
 
-#: src/Admin/Screens.php:1749
+#: src/Admin/Screens.php:1750
 msgid "What happens to weighted-average cost if the licence lapses?"
 msgstr "Qu’advient-il du coût moyen pondéré si la licence expire ?"
 
-#: src/Admin/Screens.php:2327
+#: src/Admin/Screens.php:2328
 msgid "What happens when the licence expires?"
 msgstr "Que se passe-t-il à l’expiration de la licence ?"
 
@@ -2815,7 +2815,7 @@ msgstr "À quoi ressemble le fichier"
 msgid "What to export"
 msgstr "Éléments à exporter"
 
-#: src/Admin/Screens.php:1815
+#: src/Admin/Screens.php:1816
 msgid "What you get"
 msgstr "Ce que vous obtenez"
 
@@ -2855,7 +2855,7 @@ msgstr "Ceux auprès de qui vous achetez. Chaque bon de commande appartient à u
 msgid "Who you buy this product from. The reorder list groups products by supplier."
 msgstr "Le fournisseur auprès duquel vous achetez ce produit. La liste de réapprovisionnement regroupe les produits par fournisseur."
 
-#: src/Admin/Screens.php:2202
+#: src/Admin/Screens.php:2203
 msgid "Wholesale group"
 msgstr "Groupe grossiste"
 
@@ -2871,7 +2871,7 @@ msgstr "Pourquoi ma liste de réapprovisionnement est-elle vide ?"
 msgid "Will be written"
 msgstr "Sera écrit"
 
-#: src/Admin/Screens.php:2331
+#: src/Admin/Screens.php:2332
 msgid "Will products added to the Suite later be included?"
 msgstr "Les produits ajoutés plus tard à la Suite seront-ils inclus ?"
 
@@ -2879,15 +2879,15 @@ msgstr "Les produits ajoutés plus tard à la Suite seront-ils inclus ?"
 msgid "Will update"
 msgstr "Sera mis à jour"
 
-#: src/Admin/Screens.php:1857 src/Admin/Screens.php:1930
+#: src/Admin/Screens.php:1858 src/Admin/Screens.php:1931
 msgid "Wool Scarf"
 msgstr "Écharpe en laine"
 
-#: src/Admin/Screens.php:2741 src/Mail/OrderMail.php:108
+#: src/Admin/Screens.php:2742 src/Mail/OrderMail.php:108
 msgid "WordPress could not send the email. Check your site's email settings — an SMTP plugin usually fixes this."
 msgstr "WordPress n'a pas pu envoyer l'e-mail. Vérifiez les réglages e-mail de votre site — une extension SMTP règle généralement le problème."
 
-#: src/Admin/Screens.php:2319
+#: src/Admin/Screens.php:2320
 msgid "Write to us before you buy the Suite and we will sort out what you already paid — the bundle checkout on its own cannot see your existing licence."
 msgstr "Écrivez-nous avant d’acheter la Suite et nous ferons le compte de ce que vous avez déjà payé – le paiement du pack, à lui seul, ne voit pas votre licence existante."
 
@@ -2899,7 +2899,7 @@ msgstr "Oui — PurchaseDesk → Réglages définit le préfixe et le nombre de 
 msgid "Yes — Settings → Product cost → \"Update the product cost when goods are received\". Turn it off and receiving moves stock only; the cost stays whatever you typed. The receipt still records the price you paid, so the history is complete either way."
 msgstr "Oui — Réglages → Coût du produit → « Mettre à jour le coût du produit à la réception des marchandises ». Désactivez-le et la réception ne déplace que le stock ; le coût reste celui que vous avez saisi. La réception enregistre malgré tout le prix que vous avez payé, l’historique est donc complet dans les deux cas."
 
-#: src/Admin/Screens.php:1753
+#: src/Admin/Screens.php:1754
 msgid "Yes — a 14-day money-back guarantee, no questions asked."
 msgstr "Oui — garantie de remboursement de 14 jours, sans justification."
 
@@ -2923,7 +2923,7 @@ msgstr "Oui. Annulez la réception : le niveau de stock et la commande reviennen
 msgid "Yes. The CSV import covers cost, supplier, supplier SKU, reorder point and default order quantity, matched on SKU or barcode, and it runs a dry run first: you see row by row exactly what will change, with the numbers already read the way they will be written, before anything is saved."
 msgstr "Oui. L’import CSV couvre le coût, le fournisseur, l’UGS fournisseur, le point de commande et la quantité de commande par défaut, avec correspondance sur l’UGS ou le code-barres, et il lance d’abord une simulation : vous voyez ligne par ligne exactement ce qui va changer, avec les nombres déjà interprétés tels qu’ils seront écrits, avant que quoi que ce soit ne soit enregistré."
 
-#: src/Admin/Screens.php:2332
+#: src/Admin/Screens.php:2333
 msgid "Yes. The bundle is sold as a membership, so a plugin added to it after you buy becomes available to you at no extra cost."
 msgstr "Oui. Le pack est vendu comme un abonnement : une extension qui y est ajoutée après votre achat vous est ouverte sans supplément."
 
@@ -2944,15 +2944,15 @@ msgstr "Vous n'avez pas l'autorisation de gérer les achats."
 msgid "You have booked %d deliveries into stock with PurchaseDesk."
 msgstr "Vous avez enregistré %d livraisons en stock avec PurchaseDesk."
 
-#: src/Admin/Screens.php:1944
+#: src/Admin/Screens.php:1945
 msgid "You have this"
 msgstr "Vous l’avez déjà"
 
-#: src/Admin/Screens.php:2274
+#: src/Admin/Screens.php:2275
 msgid "You keep"
 msgstr "Vous gardez"
 
-#: src/Admin/Screens.php:2737
+#: src/Admin/Screens.php:2738
 msgid "Your account is not allowed to change stock. An administrator sets this under PurchaseDesk → Settings."
 msgstr "Votre compte n'est pas autorisé à modifier le stock. Un administrateur le définit dans PurchaseDesk → Réglages."
 
@@ -2964,7 +2964,7 @@ msgstr "Vos données, non. Fournisseurs, commandes, coûts et réceptions resten
 msgid "Your purchase orders, what arrived and every stock movement, as CSV. These are your records — take them whenever you want, to a spreadsheet, an accountant, or another system."
 msgstr "Vos bons de commande, ce qui est arrivé et chaque mouvement de stock, au format CSV. Ce sont vos données — emportez-les quand vous voulez, vers un tableur, un comptable ou un autre système."
 
-#: src/Admin/Screens.php:1826
+#: src/Admin/Screens.php:1827
 msgid "Zone A"
 msgstr "Zone A"
 
@@ -3009,7 +3009,7 @@ msgstr[1] "dans %s commandes"
 msgid "in stock"
 msgstr "en stock"
 
-#: src/Admin/Screens.php:2121 src/Admin/Screens.php:2126 src/Admin/Screens.php:2131
+#: src/Admin/Screens.php:2122 src/Admin/Screens.php:2127 src/Admin/Screens.php:2132
 msgid "indexable"
 msgstr "indexable"
 
@@ -3058,7 +3058,7 @@ msgstr "commandé ou partiellement reçu"
 msgid "past their expected date"
 msgstr "au-delà de leur date prévue"
 
-#: src/Admin/Screens.php:2283
+#: src/Admin/Screens.php:2284
 msgid "per year, one site"
 msgstr "par an, un site"
 
@@ -3089,7 +3089,7 @@ msgstr "annulation"
 msgid "short %1$s − default order quantity %2$s"
 msgstr "manquant %1$s − quantité de commande par défaut %2$s"
 
-#: src/Admin/Screens.php:2068 src/Admin/Screens.php:2136
+#: src/Admin/Screens.php:2069 src/Admin/Screens.php:2137
 msgid "skipped"
 msgstr "ignoré"
 
@@ -3122,11 +3122,11 @@ msgstr "supplier@example.com"
 msgid "units due"
 msgstr "unités attendues"
 
-#: src/Admin/Screens.php:1674
+#: src/Admin/Screens.php:1675
 msgid "updated on receipt"
 msgstr "mis à jour à la réception"
 
-#: src/Admin/Screens.php:2443
+#: src/Admin/Screens.php:2444
 msgid "year"
 msgstr "an"
 
@@ -3142,7 +3142,7 @@ msgstr "— Fournisseur —"
 msgid "— not in this file —"
 msgstr "— absent de ce fichier —"
 
-#: src/Admin/Screens.php:2188
+#: src/Admin/Screens.php:2189
 msgid "•••••"
 msgstr "•••••"
 
@@ -3186,7 +3186,7 @@ msgstr "Instructions"
 msgid "Delivery instructions, payment terms, references they ask for."
 msgstr "Instructions de livraison, conditions de paiement, références demandées."
 
-#: src/Admin/Screens.php:1015 src/Admin/Screens.php:1605
+#: src/Admin/Screens.php:1015 src/Admin/Screens.php:1606
 msgid "Prices"
 msgstr "Prix"
 
@@ -3214,31 +3214,31 @@ msgstr "Privé"
 msgid "Only you see this. It never appears on a purchase order."
 msgstr "Vous seul voyez ceci. Cela n'apparaît jamais sur un bon de commande."
 
-#: src/Admin/Screens.php:1587
+#: src/Admin/Screens.php:1588
 msgid "The purchase order your supplier receives"
 msgstr "Le bon de commande que reçoit votre fournisseur"
 
-#: src/Admin/Screens.php:1588
+#: src/Admin/Screens.php:1589
 msgid "Used on every purchase order you send. Per-supplier details (your customer number, standing instructions) are on each supplier."
 msgstr "Utilisé sur chaque bon de commande que vous envoyez. Les informations propres à chaque fournisseur (votre numéro client, instructions permanentes) se trouvent sur sa fiche."
 
-#: src/Admin/Screens.php:1595
+#: src/Admin/Screens.php:1596
 msgid "Your company details"
 msgstr "Les informations de votre entreprise"
 
-#: src/Admin/Screens.php:1596
+#: src/Admin/Screens.php:1597
 msgid "Company name\nStreet address\nPostcode and city, country\nVAT or business ID"
 msgstr "Nom de l'entreprise\nAdresse\nCode postal et ville, pays\nN° de TVA ou SIRET"
 
-#: src/Admin/Screens.php:1598
+#: src/Admin/Screens.php:1599
 msgid "Shown as the buyer, one line each. Left empty, the store name and the store address from WooCommerce settings are used."
 msgstr "Affiché comme acheteur, une information par ligne. Laissé vide, le nom et l'adresse de la boutique des réglages WooCommerce sont utilisés."
 
-#: src/Admin/Screens.php:1607
+#: src/Admin/Screens.php:1608
 msgid "Show unit costs and totals to the supplier"
 msgstr "Afficher au fournisseur les coûts unitaires et les totaux"
 
-#: src/Admin/Screens.php:1608
+#: src/Admin/Screens.php:1609
 msgid "Turn this off to keep your costs to yourself even when they are entered. Each supplier can override it on its own screen. An order whose lines have no cost never shows prices."
 msgstr "Désactivez cette option pour garder vos coûts pour vous, même s'ils sont saisis. Chaque fournisseur peut avoir un autre réglage sur sa propre fiche. Une commande dont les lignes n'ont pas de coût n'affiche jamais de prix."
 
@@ -3254,11 +3254,11 @@ msgstr "Notre UGS"
 msgid "Undo this receipt? Stock and the order line go back, and a reversal row is added to the history. The product cost goes back too when nothing has changed since this delivery; otherwise it is left as it is."
 msgstr "Annuler cette réception ? Le stock et la ligne de commande reviennent en arrière et une ligne d'annulation est ajoutée à l'historique. Le coût du produit revient lui aussi en arrière si rien n'a changé depuis cette livraison ; sinon, il est laissé tel quel."
 
-#: src/Admin/Screens.php:2744
+#: src/Admin/Screens.php:2745
 msgid "The receipt was reversed. Stock and the order line are back where they were. The product cost was left as it is: it can only be put back when nothing has changed since the delivery. Check it if this delivery moved it."
 msgstr "La réception a été annulée. Le stock et la ligne de commande sont revenus à leur état précédent. Le coût du produit a été laissé tel quel : il ne peut être rétabli que si rien n'a changé depuis la livraison. Vérifiez-le si cette livraison l'a modifié."
 
-#: src/Admin/Screens.php:2745
+#: src/Admin/Screens.php:2746
 msgid "The receipt was reversed. Stock, the order line and the product cost are back where they were."
 msgstr "La réception a été annulée. Le stock, la ligne de commande et le coût du produit sont revenus à leur état précédent."
 
@@ -3278,7 +3278,7 @@ msgstr "rétabli par l'annulation"
 msgid "Each variation of this product keeps its own stock, so the product itself holds none. Pick the variation instead."
 msgstr "Chaque variation de ce produit gère son propre stock ; le produit lui-même n'en détient donc aucun. Choisissez plutôt la variation."
 
-#: src/Admin/Screens.php:2724 src/Stock/Receiver.php:247
+#: src/Admin/Screens.php:2725 src/Stock/Receiver.php:247
 msgid "Enter a unit cost of zero or more."
 msgstr "Saisissez un coût unitaire égal ou supérieur à zéro."
 
@@ -3296,26 +3296,26 @@ msgstr "%s restant à commander"
 msgid "This line has changed since the page was opened, so nothing was added. Check what is still outstanding and enter it again."
 msgstr "Cette ligne a changé depuis l’ouverture de la page ; rien n’a donc été ajouté. Vérifiez ce qui reste à recevoir et saisissez-le de nouveau."
 
-#: src/Admin/Screens.php:1569
+#: src/Admin/Screens.php:1570
 msgid "Only an administrator can change this."
 msgstr "Seul un administrateur peut modifier ce réglage."
 
-#: src/Admin/Screens.php:2721
+#: src/Admin/Screens.php:2722
 msgid "Nothing was received. The reason for each line is below."
 msgstr "Rien n'a été réceptionné. La raison pour chaque ligne figure ci-dessous."
 
-#: src/Admin/Screens.php:2827 src/Product/Fields.php:589
+#: src/Admin/Screens.php:2828 src/Product/Fields.php:589
 msgid "A cost or quantity was not a number of zero or more, so it kept its previous value."
 msgstr "Un coût ou une quantité n'était pas un nombre supérieur ou égal à zéro ; la valeur précédente a été conservée."
 
-#: src/Admin/Screens.php:2728
+#: src/Admin/Screens.php:2729
 msgid "Enter a quantity of zero or more."
 msgstr "Saisissez une quantité égale ou supérieure à zéro."
 
-#: src/Admin/Screens.php:2709
+#: src/Admin/Screens.php:2710
 msgid "Supplier saved, but the lead time was not a whole number of days, so it kept its previous value."
 msgstr "Fournisseur enregistré, mais le délai de livraison n’était pas un nombre entier de jours : il conserve sa valeur précédente."
 
-#: src/Admin/Screens.php:2736
+#: src/Admin/Screens.php:2737
 msgid "Settings saved, but a number was not a whole number, so it kept its previous value."
 msgstr "Réglages enregistrés, mais un nombre n’était pas un nombre entier : il conserve sa valeur précédente."

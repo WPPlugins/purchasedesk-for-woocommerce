@@ -1557,9 +1557,10 @@ final class Screens {
 		do_action( 'purchasedesk_settings_rows', $values );
 
 		echo '<tr><th scope="row"><label for="pdwc-receive-cap">' . esc_html__( 'Who can receive stock', 'purchasedesk-for-woocommerce' ) . '</label></th><td>';
-		// Only an administrator may change it (Settings::save() enforces that);
+		// Only an administrator may change it (Settings::save() enforces that,
+		// and a host may name its own role: Settings::may_set_receive_cap());
 		// anyone else sees the choice, greyed, and why.
-		$pdwc_cap_locked = ! current_user_can( 'manage_options' );
+		$pdwc_cap_locked = ! Settings::may_set_receive_cap();
 		echo $pdwc_cap_locked ? '<select name="receive_cap" id="pdwc-receive-cap" disabled="disabled">' : '<select name="receive_cap" id="pdwc-receive-cap">';
 		foreach ( Settings::receive_caps() as $key => $label ) {
 			printf( '<option value="%s"%s>%s</option>', esc_attr( $key ), selected( $values['receive_cap'], $key, false ), esc_html( $label ) );
