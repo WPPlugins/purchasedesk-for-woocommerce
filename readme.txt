@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.19
+Stable tag: 1.0.20
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -222,6 +222,10 @@ This plugin can connect to Freemius (freemius.com) to power the optional Pro upg
 * Freemius Privacy Policy: https://freemius.com/privacy/
 
 == Changelog ==
+
+
+= 1.0.20 =
+* Fixed: the translations that ship with the plugin, free and Pro, did not load on WordPress 6.4, so its screens stayed in English there. They now load on every supported WordPress version. Nothing else changes in this release.
 
 = 1.0.19 =
 * For developers: a new filter, purchasedesk_can_set_receive_cap, lets a plugin that embeds PurchaseDesk name who may change "Who can receive stock" (an administrator by default). The settings screen and the save both follow it. Nothing changes on a standalone site.
