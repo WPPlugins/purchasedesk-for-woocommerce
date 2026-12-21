@@ -139,10 +139,19 @@
 		} );
 
 		target.innerHTML = formatMoney( total );
+
+		// Goods plus freight and duty, shown only while there is a bill to add.
+		var extraInput = document.querySelector( '[data-pdwc-extra]' );
+		var landed = document.querySelector( '[data-pdwc-landed-total]' );
+		if ( extraInput && landed ) {
+			var extra = readNumber( extraInput );
+			landed.parentNode.hidden = ! ( extra > 0 );
+			landed.innerHTML = formatMoney( total + ( extra > 0 ? extra : 0 ) );
+		}
 	}
 
 	document.addEventListener( 'input', function ( event ) {
-		if ( event.target.closest( '.pdwc-wrap tr[data-pdwc-line]' ) ) {
+		if ( event.target.closest( '.pdwc-wrap tr[data-pdwc-line], .pdwc-wrap [data-pdwc-extra]' ) ) {
 			refreshTotal();
 		}
 	} );

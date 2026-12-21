@@ -14,6 +14,7 @@ namespace ErenLabs\PurchaseDesk\Data;
 
 use ErenLabs\PurchaseDesk\Bootstrap;
 use ErenLabs\PurchaseDesk\Support\Settings;
+use ErenLabs\PurchaseDesk\Vendor\Hakki\WooCore\Ecosystem\Cost;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -54,6 +55,24 @@ final class Orders {
 	}
 
 	/**
+	 * The statuses a person can choose for an order, plus the one it is in.
+	 *
+	 * "Partially received" and "Received" follow from the goods booked in. Offered
+	 * as a choice, "Received" was put back to "Ordered" by recalc() in the same
+	 * request, under a notice saying the order was saved.
+	 */
+	public static function choices( string $current ): array {
+		$out = self::statuses();
+		foreach ( array( self::STATUS_PARTIAL, self::STATUS_RECEIVED ) as $derived ) {
+			if ( $derived !== $current ) {
+				unset( $out[ $derived ] );
+			}
+		}
+
+		return $out;
+	}
+
+	/**
 	 * The statuses an OPEN order can be in: ordered, or part-received.
 	 *
 	 * The single definition every derived count and filter must go through.
@@ -90,6 +109,10 @@ final class Orders {
 			'created_at'    => $now,
 			'updated_at'    => $now,
 		);
+
+		if ( self::STATUS_ORDERED === $row['status'] ) {
+			$row = self::placed( $row, null );
+		}
 
 		$wpdb->insert( Tables::orders(), $row );
 		$id = (int) $wpdb->insert_id;
@@ -286,10 +309,25 @@ final class Orders {
 		return array( implode( ' AND ', $where ), $params );
 	}
 
+	/** The draft a buyer is most likely still filling for a supplier; 0 when there is none. */
+	public static function newest_draft( int $supplier_id ): int {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom-table lookup inside a form handler.
+		return (int) $wpdb->get_var(
+			$wpdb->prepare(
+				'SELECT id FROM %i WHERE status = %s AND supplier_id = %d ORDER BY id DESC LIMIT 1',
+				Tables::orders(),
+				self::STATUS_DRAFT,
+				$supplier_id
+			)
+		);
+	}
+
 	public static function update( int $id, array $data ): bool {
 		global $wpdb;
 
-		$allowed = array( 'supplier_id', 'status', 'currency', 'order_date', 'expected_date', 'notes', 'total' );
+		$allowed = array( 'supplier_id', 'status', 'currency', 'order_date', 'expected_date', 'notes', 'total', 'extra_cost' );
 		$row     = array();
 
 		foreach ( $allowed as $key ) {
@@ -312,6 +350,9 @@ final class Orders {
 				case 'total':
 					$row[ $key ] = (float) wc_format_decimal( $data[ $key ] );
 					break;
+				case 'extra_cost':
+					$row[ $key ] = max( 0.0, (float) wc_format_decimal( $data[ $key ] ) );
+					break;
 				default:
 					$row[ $key ] = empty( $data[ $key ] ) ? null : sanitize_text_field( $data[ $key ] );
 			}
@@ -321,9 +362,88 @@ final class Orders {
 			return false;
 		}
 
+		if ( self::STATUS_ORDERED === ( $row['status'] ?? '' ) ) {
+			$row = self::placed( $row, self::get( $id ) );
+		} elseif ( self::STATUS_DRAFT === ( $row['status'] ?? '' ) ) {
+			$row = self::withdrawn( $row, self::get( $id ) );
+		}
+
 		$row['updated_at'] = current_time( 'mysql' );
 
 		return false !== $wpdb->update( Tables::orders(), $row, array( 'id' => $id ) );
+	}
+
+	/**
+	 * Fill in the two dates that follow from placing an order.
+	 *
+	 * The order date is today. The expected date is today plus the supplier's lead
+	 * time: that was asked for on the supplier and used nowhere, so an order nobody
+	 * had typed a date on could never show as late. A date that is there is kept.
+	 *
+	 * @param array       $row   The values about to be written.
+	 * @param object|null $order The order as it stands; null for a new one.
+	 */
+	private static function placed( array $row, ?object $order ): array {
+		$first = ! $order || self::STATUS_DRAFT === $order->status;
+		// "New orders start as: Ordered" places an order before its supplier is
+		// picked; the lead time is known only once it is.
+		$named = ! $first && empty( $order->supplier_id ) && ! empty( $row['supplier_id'] );
+		if ( ! $first && ! $named ) {
+			return $row;
+		}
+
+		if ( empty( $row['order_date'] ) && empty( $order->order_date ) ) {
+			$row['order_date'] = current_time( 'Y-m-d' );
+		}
+
+		if ( empty( $row['expected_date'] ) && ( array_key_exists( 'expected_date', $row ) || empty( $order->expected_date ) ) ) {
+			$expected = self::expected_from( current_time( 'Y-m-d' ), (int) ( $row['supplier_id'] ?? ( $order->supplier_id ?? 0 ) ) );
+			if ( '' !== $expected ) {
+				$row['expected_date'] = $expected;
+			}
+		}
+
+		return $row;
+	}
+
+	/**
+	 * Take back the dates placed() filled in, when an order goes back to a draft.
+	 *
+	 * Kept, the order placed again next week carried last week's dates and was late
+	 * the moment it was sent. An expected date somebody typed is theirs, and stays.
+	 *
+	 * @param array       $row   The values about to be written.
+	 * @param object|null $order The order as it stands.
+	 */
+	private static function withdrawn( array $row, ?object $order ): array {
+		if ( ! $order || self::STATUS_DRAFT === $order->status || empty( $order->order_date ) ) {
+			return $row;
+		}
+
+		// With goods received it does not become a draft: recalc() puts it back to
+		// "partially received", and it still has a day to be late by.
+		if ( array_sum( wp_list_pluck( self::lines( (int) $order->id ), 'qty_received' ) ) > 0 ) {
+			return $row;
+		}
+
+		$expected = array_key_exists( 'expected_date', $row ) ? $row['expected_date'] : $order->expected_date;
+		if ( $expected && self::expected_from( substr( (string) $order->order_date, 0, 10 ), (int) $order->supplier_id ) === (string) $expected ) {
+			$row['expected_date'] = null;
+		}
+
+		if ( ! array_key_exists( 'order_date', $row ) ) {
+			$row['order_date'] = null;
+		}
+
+		return $row;
+	}
+
+	/** The day a supplier's goods arrive when ordered on $day; '' without a lead time. */
+	private static function expected_from( string $day, int $supplier_id ): string {
+		$fields = Suppliers::fields( $supplier_id );
+		$days   = (int) ( $fields['_pdwc_lead_days'] ?? 0 );
+
+		return $days > 0 ? gmdate( 'Y-m-d', (int) strtotime( $day . ' +' . min( $days, 3650 ) . ' days' ) ) : '';
 	}
 
 	/**
@@ -334,9 +454,9 @@ final class Orders {
 	 * purchasing plugin, so the copy carries the supplier, the currency, the
 	 * notes and every line at its ordered quantity and last cost.
 	 *
-	 * What it deliberately does NOT carry: received quantities, receipts, dates
-	 * and status. A copy is something you are about to order, not something that
-	 * has already arrived.
+	 * What it deliberately does NOT carry: received quantities, receipts, dates,
+	 * status and the freight bill (extra_cost). A copy is something you are about
+	 * to order, not something that has already arrived.
 	 *
 	 * The lines are inserted straight from the source ROWS rather than through
 	 * add_line(). Two reasons, both of which bit: add_line() resolves the product
@@ -801,6 +921,158 @@ final class Orders {
 			),
 			array( 'id' => $order_id )
 		);
+	}
+
+	/**
+	 * Whether an order may carry extra costs that are shared over its lines.
+	 *
+	 * A host that already spreads freight itself (through the
+	 * purchasedesk_receipt_unit_cost filter) must not have it added twice, so
+	 * the field is off inside another product unless that product asks for it.
+	 */
+	public static function landed_enabled(): bool {
+		/**
+		 * Offer the "Freight, duty and other costs" field and count it.
+		 *
+		 * @param bool $enabled True on a standalone site, false when embedded.
+		 */
+		return Tables::has_landed() && (bool) apply_filters( 'purchasedesk_landed_cost_enabled', ! Bootstrap::embedded() );
+	}
+
+	/** The order's freight, duty and handling; 0 when it has none. */
+	public static function extra_cost( object $order ): float {
+		$extra = (float) ( $order->extra_cost ?? 0 );
+
+		return ( $extra > 0 && is_finite( $extra ) && self::landed_enabled() ) ? $extra : 0.0;
+	}
+
+	/**
+	 * How much of the extra costs the receipts of an order have booked already.
+	 *
+	 * @return array<int, float> line_id => money. An undone receipt counts for nothing.
+	 */
+	public static function landed_booked( int $order_id ): array {
+		global $wpdb;
+
+		if ( ! Tables::has_landed() ) {
+			return array();
+		}
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom-table sum; must be current when a receipt is booked.
+		$rows = (array) $wpdb->get_results(
+			$wpdb->prepare(
+				'SELECT line_id, SUM( qty * landed_unit ) AS booked FROM %i WHERE order_id = %d AND landed_unit > 0 GROUP BY line_id',
+				Tables::receipts(),
+				$order_id
+			)
+		);
+
+		return array_map( 'floatval', wp_list_pluck( $rows, 'booked', 'line_id' ) );
+	}
+
+	/**
+	 * What the order's extra costs add to ONE unit of this line, received now.
+	 *
+	 * Freight and duty come as one bill for the whole order, shared by VALUE: a
+	 * line that is a third of the order carries a third of it, whichever box it
+	 * comes in. Where all the goods cost nothing (samples, warranty replacements)
+	 * it is shared by quantity.
+	 *
+	 * An order can change between two boxes. Two limits then hold. Never more than
+	 * is left of the bill: a line added after the freight was booked does not book
+	 * it again. And never more than the line's own part: a bill of 100 typed when
+	 * one unit of a hundred is still to come adds 1 to that unit, not 100. What
+	 * the goods received earlier should have carried is then in no product cost,
+	 * and the order screen says so.
+	 *
+	 * @param object                 $line   The order line.
+	 * @param object                 $order  Its order.
+	 * @param object[]|null          $lines  All lines of the order, when already loaded.
+	 * @param array<int, float>|null $booked landed_booked(), when already loaded.
+	 */
+	public static function landed_share( object $line, object $order, ?array $lines = null, ?array $booked = null ): float {
+		$extra = self::extra_cost( $order );
+
+		if ( $extra <= 0 ) {
+			return 0.0;
+		}
+
+		$left = $extra - array_sum( $booked ?? self::landed_booked( (int) $order->id ) );
+		if ( $left < self::EPSILON ) {
+			return 0.0;
+		}
+
+		$lines = $lines ?? self::lines( (int) $order->id );
+		$free  = array_sum( array_map( 'floatval', wp_list_pluck( $lines, 'unit_cost' ) ) ) <= 0;
+		$all   = 0.0; // What the order is worth, or its units when the goods are free.
+		$open  = 0.0; // The part of it still to come.
+		foreach ( $lines as $row ) {
+			$worth = $free ? 1.0 : (float) $row->unit_cost;
+			$all  += $worth * max( (float) $row->qty_ordered, (float) $row->qty_received );
+			$open += $worth * self::remaining( $row );
+		}
+
+		if ( $open <= 0 ) {
+			return 0.0;
+		}
+
+		return ( $free ? 1.0 : (float) $line->unit_cost ) * min( $extra / $all, $left / $open );
+	}
+
+	/**
+	 * A line's unit cost with its freight: what the next box will book, or for a
+	 * line that has arrived in full, what its boxes booked on average.
+	 *
+	 * @param object            $line   The order line.
+	 * @param object            $order  Its order.
+	 * @param object[]          $lines  All lines of the order.
+	 * @param array<int, float> $booked See landed_booked().
+	 */
+	public static function landed_unit( object $line, object $order, array $lines, array $booked ): float {
+		$received = (float) $line->qty_received;
+
+		if ( $received > 0 && self::remaining( $line ) <= 0 ) {
+			return (float) $line->unit_cost + ( $booked[ (int) $line->id ] ?? 0.0 ) / $received;
+		}
+
+		return (float) $line->unit_cost + self::landed_share( $line, $order, $lines, $booked );
+	}
+
+	/**
+	 * What the SUPPLIER charges for a product: the price a new order line starts from.
+	 *
+	 * Not the product's cost. After a delivery that is the landed cost (or an
+	 * average), and an order started from it asked the supplier for the freight as
+	 * well, a little more every time. While the cost is still the figure a delivery
+	 * left, the price on that delivery's order line is the answer (or, where the
+	 * order has been deleted since, the receipt's own cost without its freight); a
+	 * cost typed or imported since is newer than any order, and wins.
+	 */
+	public static function supplier_price( \WC_Product $product ): ?float {
+		global $wpdb;
+
+		$cost = Cost::get( $product );
+		if ( null === $cost || $cost <= 0 || ! Tables::has_landed() ) {
+			return $cost;
+		}
+
+		$variation = $product->is_type( 'variation' );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom-table lookup while an order line is being added.
+		$price = $wpdb->get_var(
+			$wpdb->prepare(
+				'SELECT COALESCE( l.unit_cost, r.unit_cost - r.landed_unit ) AS price FROM %i r LEFT JOIN %i l ON l.id = r.line_id
+				 WHERE r.product_id = %d AND r.variation_id = %d AND r.qty > 0 AND r.cost_written > 0
+				 AND ABS( r.cost_after - %f ) < 0.0001 AND COALESCE( l.unit_cost, r.unit_cost - r.landed_unit ) > 0
+				 ORDER BY r.id DESC LIMIT 1',
+				Tables::receipts(),
+				Tables::lines(),
+				$variation ? $product->get_parent_id() : $product->get_id(),
+				$variation ? $product->get_id() : 0,
+				$cost
+			)
+		);
+
+		return null === $price ? $cost : (float) $price;
 	}
 
 	/** How much of a line is still outstanding. */

@@ -68,7 +68,23 @@ final class Insights {
 		);
 	}
 
-	/** Orders whose expected date has passed but which are not fully received. */
+	/** How many orders overdue() is the first twenty of. */
+	public static function overdue_count(): int {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom-table count for a dashboard tile.
+		return (int) $wpdb->get_var(
+			$wpdb->prepare(
+				'SELECT COUNT(*) FROM %i WHERE status IN (%s, %s) AND expected_date IS NOT NULL AND expected_date < %s',
+				Tables::orders(),
+				Orders::STATUS_ORDERED,
+				Orders::STATUS_PARTIAL,
+				current_time( 'Y-m-d' )
+			)
+		);
+	}
+
+	/** Orders whose expected date has passed but which are not fully received: the oldest twenty. */
 	public static function overdue(): array {
 		global $wpdb;
 
@@ -86,6 +102,14 @@ final class Insights {
 				current_time( 'Y-m-d' )
 			)
 		);
+	}
+
+	/** Has a delivery ever been booked in? The first-run guide ends there. */
+	public static function anything_received(): bool {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-row existence probe on a custom table.
+		return (bool) $wpdb->get_var( $wpdb->prepare( 'SELECT 1 FROM %i LIMIT 1', Tables::receipts() ) );
 	}
 
 	/** Receipts in the last N days, as a count — free of any money figure. */

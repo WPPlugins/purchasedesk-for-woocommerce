@@ -393,7 +393,7 @@ final class Screens {
 
 		echo '<tr><th scope="row"><label for="pdwc-status">' . esc_html__( 'Status', 'purchasedesk-for-woocommerce' ) . '</label></th><td>';
 		echo '<select name="status" id="pdwc-status">';
-		foreach ( $statuses as $key => $label ) {
+		foreach ( Orders::choices( (string) $order->status ) as $key => $label ) {
 			printf(
 				'<option value="%s"%s>%s</option>',
 				esc_attr( $key ),
@@ -401,12 +401,13 @@ final class Screens {
 				esc_html( $label )
 			);
 		}
-		echo '</select> <span class="description">' . esc_html__( 'Receiving updates this automatically.', 'purchasedesk-for-woocommerce' ) . '</span></td></tr>';
+		echo '</select> <span class="description">' . esc_html__( 'Receiving updates this by itself. If the rest of an order is not coming, lower the ordered quantity to what arrived.', 'purchasedesk-for-woocommerce' ) . '</span></td></tr>';
 
 		printf(
-			'<tr><th scope="row"><label for="pdwc-expected">%s</label></th><td><input type="date" id="pdwc-expected" name="expected_date" value="%s" /></td></tr>',
+			'<tr><th scope="row"><label for="pdwc-expected">%s</label></th><td><input type="date" id="pdwc-expected" name="expected_date" value="%s" /> <span class="description">%s</span></td></tr>',
 			esc_html__( 'Expected', 'purchasedesk-for-woocommerce' ),
-			esc_attr( (string) $order->expected_date )
+			esc_attr( (string) $order->expected_date ),
+			esc_html__( 'Left empty, it is filled in from the supplier\'s lead time when the order is placed.', 'purchasedesk-for-woocommerce' )
 		);
 
 		// Internal: sending appends "Emailed … to …" here, and neither the email
@@ -496,6 +497,9 @@ final class Screens {
 
 		$pdwc_seen = array();
 
+		$extra_cost = Orders::extra_cost( $order );
+		$booked     = Orders::landed_enabled() ? Orders::landed_booked( (int) $order->id ) : array();
+
 		foreach ( $lines as $line ) {
 			$remaining = Orders::remaining( $line );
 
@@ -539,14 +543,25 @@ final class Screens {
 			);
 			printf( '<td>%s</td>', esc_html( (string) (float) $line->qty_received ) );
 			printf(
-				'<td><input type="text" name="cost[%d]" value="%s" data-pdwc-cost="%s" class="small-text" aria-label="%s" /></td>',
+				'<td><input type="text" name="cost[%d]" value="%s" data-pdwc-cost="%s" class="small-text" aria-label="%s" />%s</td>',
 				(int) $line->id,
 				esc_attr( wc_format_localized_price( (float) $line->unit_cost ) ),
 				// The canonical value, dot-decimal. The visible one is localised,
 				// and parseFloat( "12,50" ) is 12 — which silently ate every cent
 				// from the running total in comma-decimal locales.
 				esc_attr( (string) (float) $line->unit_cost ),
-				esc_attr__( 'Unit cost', 'purchasedesk-for-woocommerce' )
+				esc_attr__( 'Unit cost', 'purchasedesk-for-woocommerce' ),
+				// What receiving will book: this cost plus the line's share of the
+				// order's freight and duty.
+				$extra_cost > 0
+					? '<br /><span class="pdwc-sub">' . wp_kses_post(
+						sprintf(
+							/* translators: %s: the unit cost with its share of freight and duty, as money. */
+							__( 'Landed: %s', 'purchasedesk-for-woocommerce' ),
+							wc_price( Orders::landed_unit( $line, $order, $lines, $booked ) )
+						)
+					) . '</span>'
+					: ''
 			);
 
 			if ( $remaining > 0 ) {
@@ -602,6 +617,39 @@ final class Screens {
 				esc_html__( 'Order value:', 'purchasedesk-for-woocommerce' ),
 				wp_kses_post( wc_price( (float) $order->total ) )
 			);
+
+			// In THIS form, beside the quantities: typed here and followed by
+			// Receive, it is saved first and the receipt books it.
+			if ( Orders::landed_enabled() ) {
+				printf(
+					'<p class="pdwc-extra-cost"><label for="pdwc-extra-cost">%s</label> <input type="text" id="pdwc-extra-cost" name="extra_cost" value="%s" class="small-text" inputmode="decimal" data-pdwc-extra /> <span class="pdwc-landed-total"%s>%s <strong data-pdwc-landed-total>%s</strong></span></p><p class="description">%s</p>',
+					esc_html__( 'Freight, duty and other costs:', 'purchasedesk-for-woocommerce' ),
+					esc_attr( $extra_cost > 0 ? wc_format_localized_price( $extra_cost ) : '' ),
+					$extra_cost > 0 ? '' : ' hidden',
+					esc_html__( 'Landed value:', 'purchasedesk-for-woocommerce' ),
+					wp_kses_post( wc_price( (float) $order->total + $extra_cost ) ),
+					esc_html__( 'One amount for the whole order. It is shared over the lines by value and added to each unit cost as you receive, so the product carries its landed cost. Enter it before you receive: goods already received keep their cost. The supplier does not see it.', 'purchasedesk-for-woocommerce' )
+				);
+
+				// The bill came, or changed, after goods had been received. No receipt
+				// to come will make up for it, and silence would read as done.
+				$carried = array_sum( $booked );
+				$is_done = array_sum( wp_list_pluck( $lines, 'qty_received' ) ) > 0 && ! array_filter( array_map( array( Orders::class, 'remaining' ), $lines ) );
+				if ( $carried - $extra_cost >= 0.005 || ( $is_done && $extra_cost - $carried >= 0.005 ) ) {
+					printf(
+						'<p class="description pdwc-unbooked">%s</p>',
+						wp_kses_post(
+							sprintf(
+								/* translators: 1: the part the received goods carry, 2: the amount entered. */
+								esc_html__( 'The goods received carry %1$s of these costs, not %2$s. To correct that, undo the receipts and receive the goods again.', 'purchasedesk-for-woocommerce' ),
+								wc_price( $carried ),
+								wc_price( $extra_cost )
+							)
+						)
+					);
+				}
+			}
+
 			printf(
 				'<p><button type="submit" name="pdwc_do" value="receive" class="button button-primary">%s</button> <button type="button" class="button" data-pdwc-receive-all>%s</button> <button type="submit" name="pdwc_do" value="save" class="button">%s</button></p>',
 				esc_html__( 'Receive entered quantities', 'purchasedesk-for-woocommerce' ),
@@ -1288,7 +1336,7 @@ final class Screens {
 				) . '</span>'
 				: '';
 			printf(
-				'<td><strong>%s</strong><br /><span class="pdwc-sub">%s</span>%s</td>',
+				'<td><strong>%s</strong><br /><span class="pdwc-sub">%s</span>%s',
 				esc_html( (string) $row['suggested_qty'] ),
 				esc_html( $pdwc_why ),
 				wp_kses(
@@ -1299,6 +1347,14 @@ final class Screens {
 					)
 				)
 			);
+			if ( $pdwc_rest > 0 && $row['orderable'] ) {
+				printf(
+					'<br /><button type="submit" form="pdwc-order-%d" class="button button-small">%s</button>',
+					(int) $row['product_id'],
+					esc_html__( 'Add to order', 'purchasedesk-for-woocommerce' )
+				);
+			}
+			echo '</td>';
 
 			echo '<td>';
 			if ( $row['snoozed_until'] > 0 ) {
@@ -1328,7 +1384,7 @@ final class Screens {
 
 		echo '</tbody></table>';
 
-		// The snooze forms, one per row, outside the table: each button reaches
+		// The snooze and order forms of each row, outside the table: a button reaches
 		// its own through the form="" attribute, and each form carries all its
 		// own inputs.
 		foreach ( $due as $row ) {
@@ -1344,6 +1400,18 @@ final class Screens {
 			printf( '<input type="hidden" name="product_id" value="%s" />', esc_attr( (string) (int) $row['product_id'] ) );
 			printf( '<input type="hidden" name="mode" value="%s" />', esc_attr( $snoozing ? 'on' : 'off' ) );
 			echo '</form>';
+
+			if ( $row['orderable'] && Reorder::uncovered( $row ) > 0 ) {
+				printf(
+					'<form method="post" action="%s" id="pdwc-order-%d" class="pdwc-hidden-form">',
+					esc_url( admin_url( 'admin-post.php' ) ),
+					(int) $row['product_id']
+				);
+				wp_nonce_field( $this->core->nonce_action( 'reorder_add' ) );
+				printf( '<input type="hidden" name="action" value="%s" />', esc_attr( $this->core->id( 'reorder_add' ) ) );
+				printf( '<input type="hidden" name="product_id" value="%s" />', esc_attr( (string) (int) $row['product_id'] ) );
+				echo '</form>';
+			}
 		}
 
 		echo '</div>';
@@ -2713,6 +2781,7 @@ final class Screens {
 			'order_saved'            => array( 'success', __( 'Purchase order saved.', 'purchasedesk-for-woocommerce' ) ),
 			'order_deleted'          => array( 'success', __( 'Purchase order deleted.', 'purchasedesk-for-woocommerce' ) ),
 			'order_duplicated'       => array( 'success', __( 'Copied. This is the new draft — the original is untouched.', 'purchasedesk-for-woocommerce' ) ),
+			'reorder_covered'        => array( 'warning', __( 'Nothing was added: that product is already on order, on a draft, or back in stock.', 'purchasedesk-for-woocommerce' ) ),
 			'line_added'             => array( 'success', __( 'Product added to the order.', 'purchasedesk-for-woocommerce' ) ),
 			'lines_saved'            => array( 'success', __( 'Order lines saved.', 'purchasedesk-for-woocommerce' ) ),
 			'line_deleted'           => array( 'success', __( 'Line removed.', 'purchasedesk-for-woocommerce' ) ),
@@ -2723,6 +2792,7 @@ final class Screens {
 			// A unit cost that is not a number of zero or more. The line keeps the
 			// cost it had and nothing is received; Receiver says the same words.
 			'cost_invalid'           => array( 'error', __( 'Enter a unit cost of zero or more.', 'purchasedesk-for-woocommerce' ) ),
+			'extra_invalid'          => array( 'error', __( 'Enter the freight, duty and other costs as a number of zero or more. Nothing was received.', 'purchasedesk-for-woocommerce' ) ),
 			'nothing_to_receive'     => array( 'warning', __( 'Enter a quantity against at least one line first.', 'purchasedesk-for-woocommerce' ) ),
 			// "12abc" or "-5" in a quantity box: nothing is received, adjusted or
 			// drafted from it, and the line keeps the quantity it had.

@@ -64,6 +64,9 @@ final class Plugin {
 		}
 
 		add_action( 'admin_menu', array( $this, 'menu' ) );
+		if ( ! Bootstrap::embedded() ) {
+			add_filter( 'plugin_action_links_' . plugin_basename( dirname( __DIR__ ) . '/purchasedesk-for-woocommerce.php' ), array( $this, 'action_links' ) );
+		}
 		add_filter( 'submenu_file', array( $this, 'current_submenu' ) );
 		add_filter( 'admin_title', array( $this, 'screen_title' ), 10, 2 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
@@ -75,6 +78,22 @@ final class Plugin {
 		if ( is_readable( __DIR__ . '/Premium/Loader__premium_only.php' ) ) {
 			require __DIR__ . '/Premium/Loader__premium_only.php';
 		}
+	}
+
+	/**
+	 * "Open" beside Deactivate: the first thing anyone looks for after activating.
+	 *
+	 * @param string[] $links The row's links.
+	 * @return string[]
+	 */
+	public function action_links( $links ): array {
+		$open = sprintf(
+			'<a href="%s">%s</a>',
+			esc_url( admin_url( 'admin.php?page=' . $this->core->slug() ) ),
+			esc_html__( 'Open', 'purchasedesk-for-woocommerce' )
+		);
+
+		return array_merge( array( 'open' => $open ), (array) $links );
 	}
 
 	/** The capability every screen and handler is gated on. */

@@ -121,6 +121,12 @@ final class Reorder {
 				continue;
 			}
 
+			// A variation keeps the status "publish" when its product is taken off
+			// sale, so the scan still finds it: nobody restocks what is withdrawn.
+			if ( $product->is_type( 'variation' ) && 'publish' !== get_post_status( $product->get_parent_id() ) ) {
+				continue;
+			}
+
 			// A variation that draws on its product's stock holds none of its own.
 			// WooCommerce answers 'parent' for it, which is truthy, so the test above
 			// let it through - and the row then read the POOL's quantity under the
@@ -235,6 +241,9 @@ final class Reorder {
 	 * arrives — and two people acting on the same alarm order it twice. That is
 	 * the single most common real-world cause of duplicate purchasing.
 	 *
+	 * A variation that keeps no stock of its own is in the map under its own id as
+	 * well, for the order picker: the list never looks one up.
+	 *
 	 * @return array<int, float> keyed by the product/variation id that holds stock
 	 */
 	public static function on_order(): array {
@@ -270,6 +279,11 @@ final class Reorder {
 			$own_stock   = $row->variation_id && 'yes' === (string) $row->variation_manages;
 			$key         = $own_stock ? (int) $row->variation_id : (int) $row->product_id;
 			$map[ $key ] = ( $map[ $key ] ?? 0.0 ) + (float) $row->outstanding;
+
+			if ( $row->variation_id && ! $own_stock ) {
+				$own         = (int) $row->variation_id;
+				$map[ $own ] = ( $map[ $own ] ?? 0.0 ) + (float) $row->outstanding;
+			}
 		}
 
 		return $map;
@@ -423,6 +437,13 @@ final class Reorder {
 		// so a delivery in transit counts as covering the gap.
 		$shortfall = $point - ( $stock + $incoming );
 
+		// Standing exactly ON the point is due ("at or below"), and the sum above
+		// says zero for it, which dropped the row. Nothing on its way: at least one
+		// unit. With a delivery on its way that reaches the point, it is covered.
+		if ( $point > 0 && $incoming <= 0 && $shortfall <= 0 ) {
+			$shortfall = 1.0;
+		}
+
 		if ( $default_qty > 0 ) {
 			// A default order quantity still applies, but never suggest another
 			// box when the incoming delivery already clears the point.
@@ -452,6 +473,9 @@ final class Reorder {
 			'min_order_qty' => (float) wc_stock_amount( $default_qty ),
 			'supplier_id'   => $supplier_id,
 			'supplier'      => Suite::supplier_name( $supplier_id ),
+			// A product that holds the stock of all its options is a row, but which
+			// option to buy is the buyer's choice: no order line can name the product.
+			'orderable'     => ! $product->is_type( 'variable' ),
 			'snoozed_until' => (int) ( $snoozed[ $id ] ?? 0 ),
 		);
 	}

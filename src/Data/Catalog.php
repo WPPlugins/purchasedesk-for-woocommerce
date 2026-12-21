@@ -84,6 +84,12 @@ final class Catalog {
 			$ids[] = $id;
 		}
 
+		// ...and by NAME. A shop that sells a tee in five colours types "tee" or
+		// "tee blue"; the parent cannot be bought, so the box answered nothing.
+		foreach ( self::variation_ids_by_name( $term, $limit ) as $id ) {
+			$ids[] = $id;
+		}
+
 		$ids = array_values( array_unique( array_filter( $ids ) ) );
 
 		if ( ! $ids ) {
@@ -91,8 +97,8 @@ final class Catalog {
 		}
 
 		// One prime and one on-order query for the whole page, not per row. The
-		// candidate set is bounded by the two queries above plus the exact match,
-		// so this is at most 2 x $limit + 1 ids.
+		// candidate set is bounded by the three queries above plus the exact match,
+		// so this is at most 3 x $limit + 1 ids.
 		_prime_post_caches( $ids, false, true );
 		$on_order = Reorder::on_order();
 
@@ -300,13 +306,17 @@ final class Catalog {
 		// whole page, so there is no reason to withhold it.
 		$incoming = null === $on_order ? Reorder::on_order() : $on_order;
 
+		// A variation on its product's stock shares that pool, and the figure in
+		// the stock column is the pool's: so is the one on its way.
+		$pool = 'parent' === $product->get_manage_stock() ? $product->get_parent_id() : $product->get_id();
+
 		return array(
 			'id'       => $product->get_id(),
 			'name'     => $product->get_name(),
 			'sku'      => (string) $product->get_sku(),
 			'barcode'  => self::barcode_of( $product->get_id() ),
 			'stock'    => $product->managing_stock() ? (float) $product->get_stock_quantity() : null,
-			'on_order' => (float) ( $incoming[ $product->get_id() ] ?? 0 ),
+			'on_order' => (float) ( $incoming[ $pool ] ?? 0 ),
 			'cost'     => Cost::get( $product ),
 			'supplier' => Suite::supplier_name( $supplier_id ),
 			'thumb'    => self::thumb( $product ),
@@ -333,6 +343,42 @@ final class Catalog {
 		}
 
 		return $image_id ? (string) wp_get_attachment_image_url( $image_id, 'thumbnail' ) : '';
+	}
+
+	/**
+	 * Variations whose name or options contain every word typed.
+	 *
+	 * WooCommerce keeps the product's name in a variation's title and its options
+	 * ("Color: Blue") in the excerpt, and a post search reads both.
+	 *
+	 * @return int[]
+	 */
+	private static function variation_ids_by_name( string $term, int $limit ): array {
+		$ids = get_posts(
+			array(
+				'post_type'      => 'product_variation',
+				'post_status'    => array( 'publish', 'private' ),
+				's'              => $term,
+				'posts_per_page' => $limit,
+				'orderby'        => array(
+					'title'      => 'ASC',
+					'menu_order' => 'ASC',
+					'ID'         => 'ASC',
+				),
+				'fields'         => 'ids',
+			)
+		);
+
+		// Not the variations of a draft or trashed product: a simple product in
+		// that state is not offered either.
+		return array_values(
+			array_filter(
+				array_map( 'intval', $ids ),
+				static function ( int $id ): bool {
+					return in_array( get_post_status( (int) wp_get_post_parent_id( $id ) ), array( 'publish', 'private' ), true );
+				}
+			)
+		);
 	}
 
 	/**

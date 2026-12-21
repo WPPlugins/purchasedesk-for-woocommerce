@@ -54,6 +54,7 @@ final class Actions {
 			'adjust_stock'    => 'adjust_stock',
 			'save_settings'   => 'save_settings',
 			'snooze'          => 'snooze',
+			'reorder_add'     => 'reorder_add',
 			'send_order'      => 'send_order',
 			'reverse_receipt' => 'reverse_receipt',
 			'save_planning'   => 'save_planning',
@@ -759,6 +760,89 @@ final class Actions {
 		);
 	}
 
+	/**
+	 * One row of the reorder list onto its supplier's draft order.
+	 *
+	 * The newest draft of that supplier takes it, or a new one is started. The
+	 * quantity is worked out again here: the page may have been open for an hour,
+	 * and the row may have been ordered since.
+	 */
+	public function reorder_add(): void {
+		check_admin_referer( $this->core->nonce_action( 'reorder_add' ) );
+		$this->require_cap();
+
+		$product_id = isset( $_POST['product_id'] ) ? absint( wp_unslash( $_POST['product_id'] ) ) : 0;
+
+		// One at a time: two presses together both found nothing on a draft yet, and
+		// drafted the shortage twice.
+		if ( ! Receiver::acquire( 0, 20 ) ) {
+			$this->back( array( 'view' => 'reorder' ), 'error' );
+		}
+
+		try {
+			list( $args, $notice ) = $this->reorder_add_now( $product_id );
+		} finally {
+			Receiver::release( 0 );
+		}
+
+		$this->back( $args, $notice );
+	}
+
+	/**
+	 * reorder_add(), under its lock. Returns instead of redirecting: back() ends
+	 * the request, and the lock would stay behind.
+	 *
+	 * @return array{0: array, 1: string} Where to go, and what to say there.
+	 */
+	private function reorder_add_now( int $product_id ): array {
+		$row = null;
+		foreach ( Reorder::due( true ) as $candidate ) {
+			if ( $candidate['product_id'] === $product_id ) {
+				$row = $candidate;
+				break;
+			}
+		}
+
+		$qty = $row ? Reorder::uncovered( $row ) : 0.0;
+		if ( $qty <= 0 ) {
+			return array( array( 'view' => 'reorder' ), 'reorder_covered' );
+		}
+
+		// A variable product that holds the stock for all its options: which option
+		// to buy is the buyer's choice, and a line for the product is refused.
+		$product = wc_get_product( $product_id );
+		if ( $product instanceof \WC_Product && $product->is_type( 'variable' ) ) {
+			return array( array( 'view' => 'reorder' ), 'pick_variation' );
+		}
+
+		$order_id = Orders::newest_draft( $row['supplier_id'] );
+		if ( ! $order_id ) {
+			$order_id = Orders::create( array( 'supplier_id' => $row['supplier_id'] ) );
+		}
+
+		$cost    = $product instanceof \WC_Product ? Orders::supplier_price( $product ) : null;
+		$line_id = $order_id ? Orders::add_line(
+			$order_id,
+			array(
+				'product_id'  => $product_id,
+				'qty_ordered' => $qty,
+				'unit_cost'   => null === $cost ? 0 : $cost,
+			)
+		) : 0;
+
+		if ( ! $line_id ) {
+			return array( array( 'view' => 'reorder' ), 'error' );
+		}
+
+		return array(
+			array(
+				'view' => 'order',
+				'id'   => $order_id,
+			),
+			'line_added',
+		);
+	}
+
 	/* --------------------------------------------------------------------- *
 	 * Settings
 	 * --------------------------------------------------------------------- */
@@ -1015,14 +1099,14 @@ final class Actions {
 			);
 		}
 
-		$cost = \ErenLabs\PurchaseDesk\Vendor\Hakki\WooCore\Ecosystem\Cost::get( $product );
+		$cost = Orders::supplier_price( $product );
 
 		$line_id = Orders::add_line(
 			$order_id,
 			array(
 				'product_id'  => $product_id,
 				'qty_ordered' => $qty > 0 ? $qty : 1,
-				// Pre-fill from the cost the store already knows; the buyer can
+				// Pre-fill from what the store already knows; the buyer can
 				// correct it, and the correction is what the receipt records.
 				'unit_cost'   => null === $cost ? 0 : $cost,
 			)
@@ -1115,6 +1199,28 @@ final class Actions {
 			}
 		}
 
+		// Freight, duty and other costs travel with the lines, not with the order
+		// header: typed beside the delivery and followed by Receive, it has to be
+		// saved before the receipt reads it. An empty field means "none".
+		$bad_extra = false;
+		if ( isset( $_POST['extra_cost'] ) && Orders::landed_enabled() ) {
+			$typed = trim( sanitize_text_field( wp_unslash( $_POST['extra_cost'] ) ) );
+			$extra = '' === $typed ? 0.0 : Number::non_negative( $typed );
+
+			if ( null === $extra || $extra > 999999999 ) {
+				$bad_extra = true;
+			} elseif ( abs( $extra - (float) ( Orders::get( $order_id )->extra_cost ?? 0 ) ) > 0.000001 && ! Orders::update( $order_id, array( 'extra_cost' => $extra ) ) ) {
+				// Not saved: receiving now would book the goods without it.
+				$this->back(
+					array(
+						'view' => 'order',
+						'id'   => $order_id,
+					),
+					'error'
+				);
+			}
+		}
+
 		if ( $bad_qty ) {
 			$this->back(
 				array(
@@ -1132,6 +1238,16 @@ final class Actions {
 					'id'   => $order_id,
 				),
 				'cost_invalid'
+			);
+		}
+
+		if ( $bad_extra ) {
+			$this->back(
+				array(
+					'view' => 'order',
+					'id'   => $order_id,
+				),
+				'extra_invalid'
 			);
 		}
 

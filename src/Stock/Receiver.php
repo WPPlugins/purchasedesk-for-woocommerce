@@ -5,11 +5,9 @@
  * Three decisions here were made by looking at what the rest of the suite
  * already does, not by preference:
  *
- * 1. Stock is written through the CRUD object (`set_stock_quantity()` +
- *    `save()`), the same path Stocktake's apply-session uses. The one-line
- *    `wc_update_product_stock()` is atomic at SQL level but bypasses the CRUD
- *    object that Stocktake's backup/undo machinery depends on — and both
- *    plugins write the same field.
+ * 1. Stock is read fresh under the lock and written as a CHANGE (+5), not as a
+ *    result (17): shift_stock(). A sale takes no lock of ours, so a result
+ *    worked out from a figure read a moment ago put the sold units back.
  * 2. The delta is computed against LIVE stock and recorded on the line, so
  *    posting the same receipt twice cannot double-count.
  * 3. Cost goes through the shared resolver, so the number lands where SalesDesk
@@ -140,6 +138,8 @@ final class Receiver {
 		// but its COST still belongs to the variation.
 		$stocked = self::stocked_product( $costed );
 
+		$bill_lock = 0;
+
 		// Lock the PRODUCT, not the order. The contended resource is the stock
 		// field: two different purchase orders containing the same SKU, received
 		// at the same moment, would otherwise both read the same "before" and
@@ -185,7 +185,7 @@ final class Receiver {
 			}
 
 			// Re-read stock inside the lock too, for the same reason.
-			$stocked = wc_get_product( $stocked->get_id() );
+			$stocked = self::fresh( $stocked->get_id() );
 			if ( ! $stocked instanceof \WC_Product ) {
 				return new \WP_Error( 'pdwc_no_product', __( 'The product on this line no longer exists.', 'purchasedesk-for-woocommerce' ) );
 			}
@@ -195,7 +195,7 @@ final class Receiver {
 			// still holds the figure from before another delivery of the same
 			// product, and this receipt would then work from a cost that delivery
 			// has already replaced.
-			$costed = $costed->get_id() === $stocked->get_id() ? $stocked : wc_get_product( $costed->get_id() );
+			$costed = $costed->get_id() === $stocked->get_id() ? $stocked : self::fresh( $costed->get_id() );
 			if ( ! $costed instanceof \WC_Product ) {
 				return new \WP_Error( 'pdwc_no_product', __( 'The product on this line no longer exists.', 'purchasedesk-for-woocommerce' ) );
 			}
@@ -231,11 +231,27 @@ final class Receiver {
 			// that could not be booked was discovered with the delivery half done.
 			$unit_cost = isset( $args['unit_cost'] ) ? (float) wc_format_decimal( $args['unit_cost'] ) : (float) $line->unit_cost;
 
+			// The order's freight and duty land on the goods as they arrive. Added
+			// only to a cost that is valid by itself: a share must not turn a
+			// refused "-5" into an accepted figure.
+			$landed_unit = 0.0;
+			if ( $unit_cost >= 0 && Orders::extra_cost( $order ) > 0 ) {
+				// One bill, several products: two people booking in different lines of
+				// this order would each hand out the same rest of it. The product lock
+				// does not keep them apart, so the order has one too.
+				if ( ! self::acquire( -1 * (int) $order->id, 8 ) ) {
+					return new \WP_Error( 'pdwc_busy', __( 'Another receipt for this product is still being posted. Try again in a moment.', 'purchasedesk-for-woocommerce' ) );
+				}
+				$bill_lock   = -1 * (int) $order->id;
+				$landed_unit = Orders::landed_share( $line, $order );
+				$unit_cost  += $landed_unit;
+			}
+
 			/**
 			 * The unit cost this receipt books, before it is validated.
 			 *
-			 * For costs that are known only at the dock: freight or duty spread
-			 * over the delivery (landed cost).
+			 * For costs that are known only at the dock. The order's own extra costs
+			 * (landed cost) are already in it; see Orders::landed_share().
 			 *
 			 * @param float  $unit_cost Cost per unit, in the order's currency.
 			 * @param object $line      The order line being received.
@@ -282,14 +298,14 @@ final class Receiver {
 			// Its stock STATUS goes back too: the write turned "out of stock" into
 			// "in stock", and WooCommerce leaves the status alone once management
 			// is off again.
-			$put_back = static function () use ( $stocked, $before, $was_managed, $was_status ): void {
+			$put_back = static function () use ( $stocked, $qty, $was_managed, $was_status ): void {
 				if ( $was_managed ) {
-					$stocked->set_stock_quantity( $before );
-				} else {
-					$stocked->set_manage_stock( false );
-					$stocked->set_stock_quantity( null );
-					$stocked->set_stock_status( $was_status );
+					self::shift_stock( $stocked, -$qty );
+					return;
 				}
+				$stocked->set_manage_stock( false );
+				$stocked->set_stock_quantity( null );
+				$stocked->set_stock_status( $was_status );
 				$stocked->save();
 			};
 
@@ -319,8 +335,13 @@ final class Receiver {
 				$restore_how = 0;
 			}
 
-			$stocked->set_stock_quantity( $after );
-			$stocked->save();
+			$landed = self::shift_stock( $stocked, $qty );
+			if ( abs( $landed - $after ) > 0.000001 ) {
+				// Something was sold between the read above and the write: the
+				// receipt records what the stock really went from and to.
+				$before = (float) wc_stock_amount( $landed - $qty );
+				$after  = $landed;
+			}
 
 			// If the ledger write fails we must NOT leave inflated stock behind —
 			// the line would still read as outstanding and the same delivery could
@@ -362,6 +383,9 @@ final class Receiver {
 			if ( ! $was_managed ) {
 				$receipt_row['unmanaged_status'] = $was_status;
 			}
+			if ( $landed_unit > 0 ) {
+				$receipt_row['landed_unit'] = $landed_unit;
+			}
 			$receipt_id = self::log_receipt( $receipt_row, $has_cost_before );
 
 			if ( ! $receipt_id ) {
@@ -374,7 +398,12 @@ final class Receiver {
 				);
 			}
 
-			$cost_written = self::apply_cost(
+			// A line without a price carries only its freight. That is no more the
+			// product's cost than the zero alone is (see apply_cost()): five free
+			// replacements with 5 of postage made a product that costs 10 cost 1.
+			$only_freight = $landed_unit > 0 && $unit_cost - $landed_unit < 0.000001 && ! Cost::zero_is_known();
+
+			$cost_written = ! $only_freight && self::apply_cost(
 				$costed,
 				$unit_cost,
 				(int) $order->id
@@ -446,6 +475,9 @@ final class Receiver {
 				'unit_cost'  => $unit_cost,
 			);
 		} finally {
+			if ( $bill_lock ) {
+				self::unlock( $bill_lock );
+			}
 			// Must be the SAME id the lock was taken with, or the row is orphaned
 			// and that product can never be received against again.
 			self::unlock( $lock_id );
@@ -581,13 +613,13 @@ final class Receiver {
 				return new \WP_Error( 'pdwc_no_line', __( 'The order line for that receipt no longer exists.', 'purchasedesk-for-woocommerce' ) );
 			}
 
-			$stocked = wc_get_product( $lock_id );
+			$stocked = self::fresh( $lock_id );
 			if ( ! $stocked instanceof \WC_Product ) {
 				return new \WP_Error( 'pdwc_no_product', __( 'The product on that receipt no longer exists.', 'purchasedesk-for-woocommerce' ) );
 			}
 
 			// The cost is read off this object below, so it is read again too.
-			$product = wc_get_product( $product->get_id() );
+			$product = $product->get_id() === $lock_id ? $stocked : self::fresh( $product->get_id() );
 			if ( ! $product instanceof \WC_Product ) {
 				return new \WP_Error( 'pdwc_no_product', __( 'The product on that receipt no longer exists.', 'purchasedesk-for-woocommerce' ) );
 			}
@@ -608,16 +640,22 @@ final class Receiver {
 				$stocked->set_manage_stock( false );
 				$stocked->set_stock_quantity( null );
 				$stocked->set_stock_status( $unmanage );
+				$stocked->save();
 			} else {
-				$stocked->set_stock_quantity( $after );
+				$left = self::shift_stock( $stocked, -$qty );
+				if ( abs( $left - $after ) > 0.000001 ) {
+					$before = (float) wc_stock_amount( $left + $qty );
+					$after  = $left;
+				}
 			}
-			$stocked->save();
 
 			// Putting it back when the reversal cannot be completed.
-			$put_back = static function () use ( $stocked, $before, $unmanage ): void {
-				if ( null !== $unmanage ) {
-					$stocked->set_manage_stock( true );
+			$put_back = static function () use ( $stocked, $before, $qty, $unmanage ): void {
+				if ( null === $unmanage ) {
+					self::shift_stock( $stocked, $qty );
+					return;
 				}
+				$stocked->set_manage_stock( true );
 				$stocked->set_stock_quantity( $before );
 				$stocked->save();
 			};
@@ -638,9 +676,11 @@ final class Receiver {
 			// Decided under the lock, from the cost as it stands now.
 			$cost_now = Cost::get( $product );
 			$restore  = self::cost_to_restore( $receipt, $cost_now, $before );
+			// The freight it booked is open again, for the goods still to come.
+			$undo_landed = empty( $receipt->landed_unit ) ? array() : array( 'landed_unit' => (float) $receipt->landed_unit );
 
 			$reversal_id = self::log_receipt(
-				array(
+				$undo_landed + array(
 					'order_id'     => (int) $receipt->order_id,
 					'line_id'      => (int) $receipt->line_id,
 					'product_id'   => (int) $receipt->product_id,
@@ -974,14 +1014,60 @@ final class Receiver {
 	/**
 	 * Take the per-product stock mutex. Public so Adjuster serialises against
 	 * receiving on the same product rather than racing it.
+	 *
+	 * Two kinds of id no product has are used for other queues: 0 for writing
+	 * drafts from the reorder list, and an order's id with a minus for its freight.
+	 *
+	 * @param int $product_id What to lock.
+	 * @param int $tries      How often to try, a quarter of a second apart.
 	 */
-	public static function acquire( int $product_id ): bool {
-		return self::lock( $product_id );
+	public static function acquire( int $product_id, int $tries = 1 ): bool {
+		$locked = self::lock( $product_id );
+
+		while ( ! $locked && --$tries > 0 ) {
+			usleep( 250000 );
+			$locked = self::lock( $product_id );
+		}
+
+		return $locked;
 	}
 
 	/** Release the mutex taken by acquire(). */
 	public static function release( int $product_id ): void {
 		self::unlock( $product_id );
+	}
+
+	/**
+	 * A product as the DATABASE has it now.
+	 *
+	 * wc_get_product() alone answers from this request's own cache: loaded before
+	 * the lock, the "re-read" under it returned the same old figure, and three
+	 * units sold in between came back with the delivery.
+	 */
+	public static function fresh( int $product_id ): ?\WC_Product {
+		clean_post_cache( $product_id );
+		$product = wc_get_product( $product_id );
+
+		return $product instanceof \WC_Product ? $product : null;
+	}
+
+	/**
+	 * Add to (or take from) a product's stock and return what it became.
+	 *
+	 * One SQL "+ 5", the way WooCommerce books a sale, so neither can overwrite
+	 * the other. A product that is only now being switched to keeping stock has no
+	 * figure to add to, and one whose store keeps no stock is skipped by
+	 * WooCommerce's function: both are written through the object.
+	 */
+	public static function shift_stock( \WC_Product $stocked, float $delta ): float {
+		if ( $stocked->managing_stock() && ! $stocked->get_changes() && is_numeric( $stocked->get_stock_quantity() ) ) {
+			return (float) wc_update_product_stock( $stocked, abs( $delta ), $delta < 0 ? 'decrease' : 'increase' );
+		}
+
+		$stocked->set_stock_quantity( wc_stock_amount( (float) $stocked->get_stock_quantity() + $delta ) );
+		$stocked->save();
+
+		return (float) $stocked->get_stock_quantity();
 	}
 
 	/** The product the STOCK belongs to: the parent when a variation defers. */

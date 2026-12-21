@@ -65,7 +65,7 @@ final class Import {
 	 * @return array{header: string[], rows: array<int, string[]>, error: string, truncated: bool}
 	 */
 	public static function parse( string $csv ): array {
-		$csv = trim( $csv );
+		$csv = trim( self::to_utf8( $csv ) );
 		if ( '' === $csv ) {
 			return self::failure( __( 'That file is empty.', 'purchasedesk-for-woocommerce' ) );
 		}
@@ -93,7 +93,8 @@ final class Import {
 
 	/**
 	 * Parse straight off the uploaded temp file. Same result as parse(), without
-	 * holding the whole upload in a string as well as a stream.
+	 * holding the whole upload in a string as well as a stream - unless the file
+	 * is not UTF-8, which has to be converted as a whole.
 	 *
 	 * @return array{header: string[], rows: array<int, string[]>, error: string, truncated: bool}
 	 */
@@ -103,6 +104,21 @@ final class Import {
 		if ( ! $handle ) {
 			return self::failure( __( 'The file could not be read.', 'purchasedesk-for-woocommerce' ) );
 		}
+
+		// "CSV" (not "CSV UTF-8") in Excel saves in the computer's own code page.
+		// Such a cell is not valid UTF-8, WordPress empties it, and "Müller" was
+		// imported as no supplier at all, on a row reported as updated.
+		while ( ! feof( $handle ) ) {
+			$chunk = (string) fgets( $handle );
+			if ( ! mb_check_encoding( $chunk, 'UTF-8' ) || false !== strpos( $chunk, "\0" ) ) {
+				rewind( $handle );
+				$all = (string) stream_get_contents( $handle );
+				fclose( $handle );
+
+				return self::parse( $all );
+			}
+		}
+		rewind( $handle );
 
 		// Sniff the delimiter from the first line, then rewind and parse for real.
 		$first = (string) fgets( $handle );
@@ -206,6 +222,58 @@ final class Import {
 		$best = (string) array_key_first( $counts );
 
 		return $counts[ $best ] > 0 ? $best : ',';
+	}
+
+	/**
+	 * The text in UTF-8, whatever the spreadsheet saved it in.
+	 *
+	 * Excel writes "Unicode text" as UTF-16 with a mark, and a plain CSV in the
+	 * Windows code page of the computer's language. Nothing in the file names that
+	 * code page, so it is taken from the site's language.
+	 *
+	 * Only the lines that are not UTF-8 are converted. A UTF-8 file with one name
+	 * cut in the middle of a letter is still a UTF-8 file, and converting all of it
+	 * garbled every other name.
+	 */
+	private static function to_utf8( string $text ): string {
+		if ( 0 === strncmp( $text, "\xFF\xFE", 2 ) || 0 === strncmp( $text, "\xFE\xFF", 2 ) ) {
+			$from = "\xFF" === $text[0] ? 'UTF-16LE' : 'UTF-16BE';
+
+			return (string) mb_convert_encoding( substr( $text, 2 ), 'UTF-8', $from );
+		}
+
+		if ( self::strip_bom( $text ) !== $text || mb_check_encoding( $text, 'UTF-8' ) ) {
+			return $text;
+		}
+
+		$pages = array(
+			'1250' => array( 'pl', 'cs', 'sk', 'hu', 'sl', 'hr', 'ro', 'bs', 'sq' ),
+			'1251' => array( 'ru', 'uk', 'bg', 'sr', 'mk', 'be' ),
+			'1253' => array( 'el' ),
+			'1254' => array( 'tr', 'az' ),
+			'1255' => array( 'he' ),
+			'1256' => array( 'ar', 'fa', 'ur' ),
+			'1257' => array( 'lt', 'lv', 'et' ),
+		);
+		$lang  = substr( get_locale(), 0, 2 );
+		$page  = '1252';
+		foreach ( $pages as $code => $langs ) {
+			if ( in_array( $lang, $langs, true ) ) {
+				$page = (string) $code;
+			}
+		}
+
+		$lines = explode( "\n", $text );
+		foreach ( $lines as $i => $line ) {
+			if ( mb_check_encoding( $line, 'UTF-8' ) ) {
+				continue;
+			}
+			// iconv knows every page above; mbstring only some of them.
+			$out         = function_exists( 'iconv' ) ? iconv( 'CP' . $page, 'UTF-8//IGNORE', $line ) : false;
+			$lines[ $i ] = is_string( $out ) && '' !== $out ? $out : (string) mb_convert_encoding( $line, 'UTF-8', 'Windows-1252' );
+		}
+
+		return implode( "\n", $lines );
 	}
 
 	/**

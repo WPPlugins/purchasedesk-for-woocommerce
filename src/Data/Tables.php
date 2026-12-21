@@ -73,6 +73,7 @@ final class Tables {
 				expected_date DATE NULL DEFAULT NULL,
 				notes TEXT NULL,
 				total DOUBLE NOT NULL DEFAULT 0,
+				extra_cost DOUBLE NOT NULL DEFAULT 0,
 				created_by BIGINT UNSIGNED NOT NULL DEFAULT 0,
 				created_at DATETIME NOT NULL DEFAULT '0000-00-00 00:00:00',
 				updated_at DATETIME NOT NULL DEFAULT '0000-00-00 00:00:00',
@@ -112,6 +113,7 @@ final class Tables {
 				variation_id BIGINT UNSIGNED NOT NULL DEFAULT 0,
 				qty DOUBLE NOT NULL DEFAULT 0,
 				unit_cost DOUBLE NOT NULL DEFAULT 0,
+				landed_unit DOUBLE NOT NULL DEFAULT 0,
 				cost_before DOUBLE NULL DEFAULT NULL,
 				cost_after DOUBLE NULL DEFAULT NULL,
 				cost_written TINYINT(1) NOT NULL DEFAULT 0,
@@ -153,5 +155,30 @@ final class Tables {
 				KEY created_at (created_at)
 			) {$charset_collate};"
 		);
+
+		self::$landed = null;
+	}
+
+	/** @var bool|null Answer of has_landed(), once per request. */
+	private static $landed = null;
+
+	/**
+	 * Did this database get the two landed cost columns (1.0.21)?
+	 *
+	 * A database user who may not ALTER keeps the old tables. Everything else goes
+	 * on working there; a freight field that takes an amount and loses it must not
+	 * be offered.
+	 */
+	public static function has_landed(): bool {
+		global $wpdb;
+
+		if ( null === self::$landed ) {
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- the schema itself is the question; the answer is kept for the request.
+			self::$landed = $wpdb->get_var( $wpdb->prepare( 'SHOW COLUMNS FROM %i LIKE %s', self::orders(), 'extra_cost' ) )
+				&& $wpdb->get_var( $wpdb->prepare( 'SHOW COLUMNS FROM %i LIKE %s', self::receipts(), 'landed_unit' ) );
+			// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		}
+
+		return self::$landed;
 	}
 }

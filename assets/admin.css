@@ -549,6 +549,11 @@ a.pdwc-tile:focus {
 	line-height: 1.6;
 }
 
+.pdwc-wrap .pdwc-steps .pdwc-done {
+	color: #007017;
+	font-weight: 600;
+}
+
 /* --- pipeline ----------------------------------------------------------- */
 
 /* One bar, and only the three states a buyer can still act on. The widths are

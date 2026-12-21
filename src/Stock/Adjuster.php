@@ -85,7 +85,7 @@ final class Adjuster {
 		}
 
 		try {
-			$stocked = wc_get_product( $lock_id );
+			$stocked = Receiver::fresh( $lock_id );
 			if ( ! $stocked instanceof \WC_Product ) {
 				return new \WP_Error( 'pdwc_no_product', __( 'That product no longer exists.', 'purchasedesk-for-woocommerce' ) );
 			}
@@ -113,8 +113,12 @@ final class Adjuster {
 				);
 			}
 
-			$stocked->set_stock_quantity( $after );
-			$stocked->save();
+			$left = Receiver::shift_stock( $stocked, $delta );
+			if ( abs( $left - $after ) > 0.000001 ) {
+				// Sold in the moment between the read and the write: log the truth.
+				$before = (float) wc_stock_amount( $left - $delta );
+				$after  = $left;
+			}
 
 			$id = self::log(
 				array(
@@ -132,8 +136,7 @@ final class Adjuster {
 			if ( ! $id ) {
 				// Same contract as receiving: an unrecorded stock change is worse
 				// than no stock change, so put it back.
-				$stocked->set_stock_quantity( $before );
-				$stocked->save();
+				Receiver::shift_stock( $stocked, -$delta );
 
 				return new \WP_Error( 'pdwc_not_recorded', __( 'The stock change could not be recorded, so it was rolled back.', 'purchasedesk-for-woocommerce' ) );
 			}

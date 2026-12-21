@@ -1,8 +1,8 @@
 <?php return array(
     'root' => array(
         'name' => 'hakki/purchasedesk-for-woocommerce',
-        'pretty_version' => '1.0.20',
-        'version' => '1.0.20.0',
+        'pretty_version' => '1.0.21',
+        'version' => '1.0.21.0',
         'reference' => null,
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
@@ -11,8 +11,8 @@
     ),
     'versions' => array(
         'hakki/purchasedesk-for-woocommerce' => array(
-            'pretty_version' => '1.0.20',
-            'version' => '1.0.20.0',
+            'pretty_version' => '1.0.21',
+            'version' => '1.0.21.0',
             'reference' => null,
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',

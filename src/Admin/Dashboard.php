@@ -42,6 +42,7 @@ final class Dashboard {
 	public function render(): void {
 		$counts = Insights::order_counts();
 		$late   = Insights::overdue();
+		$late_n = count( $late ) < 20 ? count( $late ) : Insights::overdue_count();
 
 		// The tile needs a number, the panel needs six rows. Building the whole
 		// reorder list for that hydrates every reorder-pointed product in the
@@ -74,11 +75,22 @@ final class Dashboard {
 		$this->notice_slot();
 
 		if ( $fresh ) {
-			$this->first_run();
+			$this->first_run( array() );
 
 			echo '</div>';
 
 			return;
+		}
+
+		// The guide used to vanish with its first step done. It stays above the
+		// tiles until goods have been booked in once, each finished step ticked.
+		if ( ! Insights::anything_received() ) {
+			$this->first_run(
+				array(
+					'supplier' => (bool) Suppliers::all( array( 'posts_per_page' => 1 ) ),
+					'watch'    => $has_points,
+				)
+			);
 		}
 
 		/**
@@ -146,10 +158,10 @@ final class Dashboard {
 
 		$this->tile(
 			__( 'Late deliveries', 'purchasedesk-for-woocommerce' ),
-			(string) number_format_i18n( count( $late ) ),
+			(string) number_format_i18n( $late_n ),
 			__( 'past their expected date', 'purchasedesk-for-woocommerce' ),
 			'',
-			count( $late ) > 0 ? 'bad' : 'good'
+			$late_n > 0 ? 'bad' : 'good'
 		);
 
 		echo '</div>';
@@ -165,7 +177,7 @@ final class Dashboard {
 		echo '<div class="pdwc-cols">';
 
 		echo '<div class="pdwc-col">';
-		$this->late_panel( $late );
+		$this->late_panel( $late, $late_n );
 		$this->arrivals_panel( $arriving['rows'] );
 		$this->reorder_panel( $due );
 		echo '</div>';
@@ -201,28 +213,36 @@ final class Dashboard {
 	 * A green all-clear for a plugin that has never been used is not reassurance,
 	 * it is a dead end: nothing on the page even mentioned suppliers, which is
 	 * step one.
+	 *
+	 * @param array<string,bool> $done Steps already taken; the third ends the guide.
 	 */
-	private function first_run(): void {
+	private function first_run( array $done ): void {
+		$tick = static function ( string $step ) use ( $done ): string {
+			return empty( $done[ $step ] ) ? '' : '<span class="pdwc-done">✓ ' . esc_html__( 'Done', 'purchasedesk-for-woocommerce' ) . '</span> ';
+		};
+
 		echo '<div class="pdwc-panel pdwc-firstrun">';
 		printf( '<h2>%s</h2>', esc_html__( 'Three steps to get going', 'purchasedesk-for-woocommerce' ) );
 
 		echo '<ol class="pdwc-steps">';
 
 		printf(
-			'<li><a href="%1$s"><strong>%2$s</strong></a><br /><span class="pdwc-sub">%3$s</span></li>',
+			'<li>%4$s<a href="%1$s"><strong>%2$s</strong></a><br /><span class="pdwc-sub">%3$s</span></li>',
 			esc_url( $this->url( array( 'view' => 'suppliers' ) ) ),
 			esc_html__( 'Add your first supplier', 'purchasedesk-for-woocommerce' ),
-			esc_html__( 'Who you buy from. A purchase order belongs to one.', 'purchasedesk-for-woocommerce' )
+			esc_html__( 'Who you buy from. A purchase order belongs to one.', 'purchasedesk-for-woocommerce' ),
+			wp_kses( $tick( 'supplier' ), array( 'span' => array( 'class' => true ) ) )
 		);
 
 		printf(
-			'<li><strong>%1$s</strong><br /><span class="pdwc-sub">%2$s</span><br />%3$s &nbsp;·&nbsp; %4$s</li>',
+			'<li>%5$s<strong>%1$s</strong><br /><span class="pdwc-sub">%2$s</span><br />%3$s &nbsp;·&nbsp; %4$s</li>',
 			esc_html__( 'Tell PurchaseDesk what to watch', 'purchasedesk-for-woocommerce' ),
 			esc_html__( 'Reorder points and costs, so the reorder list can tell you what to buy.', 'purchasedesk-for-woocommerce' ),
 			'<a href="' . esc_url( $this->url( array( 'view' => 'planning' ) ) ) . '">'
 				. esc_html__( 'Fill them in on the planning grid', 'purchasedesk-for-woocommerce' ) . '</a>',
 			'<a href="' . esc_url( $this->url( array( 'view' => 'import' ) ) ) . '">'
-				. esc_html__( 'or import them from a spreadsheet', 'purchasedesk-for-woocommerce' ) . '</a>'
+				. esc_html__( 'or import them from a spreadsheet', 'purchasedesk-for-woocommerce' ) . '</a>',
+			wp_kses( $tick( 'watch' ), array( 'span' => array( 'class' => true ) ) )
 		);
 
 		printf(
@@ -481,7 +501,7 @@ final class Dashboard {
 		);
 	}
 
-	private function late_panel( array $late ): void {
+	private function late_panel( array $late, int $total ): void {
 		echo '<div class="pdwc-panel">';
 		printf( '<h2>%s</h2>', esc_html__( 'Late deliveries', 'purchasedesk-for-woocommerce' ) );
 
@@ -521,7 +541,23 @@ final class Dashboard {
 			);
 			echo '</tr>';
 		}
-		echo '</tbody></table></div>';
+		echo '</tbody></table>';
+
+		if ( $total > count( $late ) ) {
+			printf(
+				'<p class="pdwc-sub">%s</p>',
+				esc_html(
+					sprintf(
+						/* translators: 1: number of orders shown, 2: number of late orders in all. */
+						__( 'The %1$s longest overdue of %2$s.', 'purchasedesk-for-woocommerce' ),
+						number_format_i18n( count( $late ) ),
+						number_format_i18n( $total )
+					)
+				)
+			);
+		}
+
+		echo '</div>';
 	}
 
 	/**

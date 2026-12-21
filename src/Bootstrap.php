@@ -198,6 +198,19 @@ final class Bootstrap {
 
 					return true;
 				}
+			)
+			->add(
+				'0.8.0',
+				static function () {
+					// Adds orders.extra_cost: freight, duty and handling for the
+					// whole order, shared over its lines when goods are received
+					// (landed cost), and receipts.landed_unit: how much of it each
+					// receipt booked. 0 on every existing row, which books exactly
+					// what it booked before.
+					Tables::install();
+
+					return true;
+				}
 			);
 	}
 }

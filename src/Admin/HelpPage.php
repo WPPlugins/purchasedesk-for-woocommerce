@@ -309,6 +309,10 @@ final class HelpPage {
 				__( 'No. PurchaseDesk reads the cost keys the WooCommerce ecosystem already uses, and prefers WooCommerce core\'s value when that feature is switched on. Existing costs show up on day one; there is nothing to import.', 'purchasedesk-for-woocommerce' ),
 			),
 			array(
+				__( 'How do I add shipping and customs to the product cost (landed cost)?', 'purchasedesk-for-woocommerce' ),
+				__( 'Type the total under the order lines, in "Freight, duty and other costs", before you receive. PurchaseDesk shares it over the lines by their value and adds each share to the unit cost: on an order worth 200 with 20 of freight, a product bought at 10 is booked at 11. The receipt history shows the landed figure, and your next order still starts from the price the supplier charges. Goods already received keep the cost they were booked at.', 'purchasedesk-for-woocommerce' ),
+			),
+			array(
 				__( 'Can I stop receiving from changing the cost?', 'purchasedesk-for-woocommerce' ),
 				__( 'Yes — Settings → Product cost → "Update the product cost when goods are received". Turn it off and receiving moves stock only; the cost stays whatever you typed. The receipt still records the price you paid, so the history is complete either way.', 'purchasedesk-for-woocommerce' ),
 			),

@@ -71,7 +71,9 @@ final class Planning {
 		// "Not yet planned" is the view that matters on day one: everything with
 		// no reorder point is what the merchant still has to fill in.
 		if ( ! empty( $args['unplanned'] ) ) {
-			$where[] = "( rp.meta_value IS NULL OR rp.meta_value = '' )";
+			// A variation with an empty field follows its product's point, and the
+			// reorder list treats it so: it is planned.
+			$where[] = "( ( rp.meta_value IS NULL OR rp.meta_value = '' ) AND ( prp.meta_value IS NULL OR prp.meta_value = '' ) )";
 		}
 
 		// The other half of "not set up yet". A product with no supplier can be
@@ -116,6 +118,7 @@ final class Planning {
 			 INNER JOIN %i ms   ON ms.post_id   = p.ID AND ms.meta_key   = %s
 			 LEFT  JOIN %i sku  ON sku.post_id  = p.ID AND sku.meta_key  = %s
 			 LEFT  JOIN %i rp   ON rp.post_id   = p.ID AND rp.meta_key   = %s
+			 LEFT  JOIN %i prp  ON prp.post_id  = p.post_parent AND prp.meta_key = %s
 			 LEFT  JOIN %i sup  ON sup.post_id  = p.ID AND sup.meta_key  = %s
 			 LEFT  JOIN %i psup ON psup.post_id = p.post_parent AND psup.meta_key = %s';
 
@@ -127,6 +130,8 @@ final class Planning {
 				'_manage_stock',
 				$wpdb->postmeta,
 				'_sku',
+				$wpdb->postmeta,
+				Fields::META_REORDER,
 				$wpdb->postmeta,
 				Fields::META_REORDER,
 				$wpdb->postmeta,
@@ -163,7 +168,7 @@ final class Planning {
 	 *
 	 * @return array<int, array{
 	 *   id:int, name:string, sku:string, stock:float, reorder_point:string,
-	 *   min_order_qty:string, supplier_id:int, supplier_sku:string, cost:?float,
+	 *   min_order_qty:string, parent_point:string, supplier_id:int, supplier_sku:string, cost:?float,
 	 *   is_variation:bool
 	 * }>
 	 */
@@ -217,6 +222,8 @@ final class Planning {
 				'stock'         => (float) $product->get_stock_quantity(),
 				'reorder_point' => self::meta_string( $id, Fields::META_REORDER ),
 				'min_order_qty' => self::meta_string( $id, Fields::META_MIN_ORDER ),
+				// What an empty field follows: shown in it, greyed.
+				'parent_point'  => $product->is_type( 'variation' ) ? self::meta_string( $product->get_parent_id(), Fields::META_REORDER ) : '',
 				'supplier_id'   => $supplier_id,
 				'supplier_sku'  => (string) get_post_meta( $id, Suite::SUPPLIER_SKU_META, true ),
 				'cost'          => Cost::get( $product ),

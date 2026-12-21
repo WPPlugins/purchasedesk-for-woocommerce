@@ -1,15 +1,15 @@
-=== PurchaseDesk – Purchase Orders, Cost of Goods (COGS) & Suppliers for WooCommerce ===
+=== PurchaseDesk – Purchase Orders, Landed Cost, COGS & Suppliers for WooCommerce ===
 Contributors: erenlabs
-Tags: purchase order, cost of goods, cogs, goods received note, vendor management
+Tags: purchase order, cost of goods, landed cost, procurement, goods received note
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.20
+Stable tag: 1.0.21
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-PurchaseDesk for WooCommerce: purchase orders, supplier records, goods receipt and cost of goods (COGS) updated in the same step.
+Purchase orders for WooCommerce: suppliers, goods receipt, landed cost and cost of goods (COGS) in one step. Procurement without a spreadsheet.
 
 == Description ==
 
@@ -17,8 +17,8 @@ WooCommerce tracks what you sell. It has never tracked what you **buy** — so t
 purchasing side of a store ends up in a spreadsheet, and the cost of goods ends
 up out of date.
 
-PurchaseDesk closes that half of the loop: purchase order software for inventory
-purchasing that lives inside the store you already run. Raise a purchase order for a supplier, send it,
+PurchaseDesk closes that half of the loop: procurement and purchase order
+software that lives inside the store you already run. Raise a purchase order for a supplier, send it,
 then receive the goods when the box arrives — in full or a few units at a time.
 Receiving is the only step you take: stock goes up, the product's cost of goods
 (COGS) is updated, and the receipt is logged so you can see exactly who received
@@ -45,19 +45,30 @@ afterwards: no second system, no CSV round-trip, no month-end guess about what
 you actually paid. That is the whole point of keeping purchase management inside
 WooCommerce rather than beside it.
 
+= Landed cost: freight and duty belong in the product cost =
+
+A product bought at 10 that cost 1 to ship in did not cost 10. Type what the
+delivery cost you in freight, duty and other charges, one amount for the whole
+order, and PurchaseDesk shares it over the lines by their value as you receive.
+On an order worth 200 with 20 of freight, that product is booked at 11, and the
+receipt history and every margin you work out start from the real figure. Each
+line shows its landed unit cost before you receive anything.
+
 = Supplier management, and the reorder list that uses it =
 
 Supplier management here means real records — contact person, email, phone,
 address, lead time and notes — not a text field on an order. Set a default supplier and a
 supplier SKU per product, keep reorder points and default order quantities on
-the same screen, and the reorder list tells you what to buy next, with anything
-already on its way subtracted so you never order the same thing twice.
+the same screen, and stock replenishment becomes a list: what to buy next, with
+anything already on its way subtracted so you never order the same thing twice.
 
 = What it does =
 
 * **Suppliers** — real supplier records with contact person, email, phone, address, lead time and notes.
 * **Purchase orders** — search your catalogue by name, SKU or barcode and add lines in a click; set quantity and unit cost per line; track the order through draft → ordered → partially received → received. Search, filter and sort the order list.
 * **Goods receipt, in full or a few units at a time** — stock is written through WooCommerce's own product API, so every integration, low-stock notice and lookup table stays correct. Receiving the same delivery twice cannot double-count.
+* **Add to order** — one click on a reorder row puts the suggested quantity on that supplier's draft order.
+* **Landed cost** — freight, duty and other costs of an order, shared over its lines by value and added to each unit cost as goods arrive.
 * **Scan to receive** — a barcode scanner is just a fast keyboard. Scan a code and the matching line counts up.
 * **Stock adjustments** — record damage, loss, customer returns, goods sent back to a supplier or a plain correction, each with a reason and a note.
 * **Product cost the rest of your store can see** — cost is written where WooCommerce and the established cost-of-goods plugins read it, including WooCommerce's built-in Cost of Goods Sold field when you have it enabled.
@@ -95,6 +106,11 @@ A separate paid version is available from the plugin's home page and adds:
 * Scan barcodes with a phone camera while receiving, where the browser provides the Barcode Detection API: Chrome or Edge on Android, and Chrome on macOS (Windows, Linux and iOS browsers do not offer it today; a USB or Bluetooth scanner works everywhere and is free)
 * Email support answered on weekdays by the developer
 
+= Documentation and links =
+
+* [Documentation](https://erenlabs.net/purchasedesk-for-woocommerce/docs/): purchase orders, receiving, costs, the reorder list and the CSV import, step by step
+* [Plugin home page, free and Pro compared](https://erenlabs.net/plugins/purchasedesk/)
+
 == Installation ==
 
 1. Upload the `purchasedesk-for-woocommerce` folder to `/wp-content/plugins/`.
@@ -115,13 +131,14 @@ back to rather than a slip of paper in a drawer.
 
 = Does PurchaseDesk calculate landed cost? =
 
-Not today, and it is worth being clear about it. PurchaseDesk records the **unit
-cost** you actually paid on each purchase order line and writes that through as
-the product's cost of goods. It does not spread freight, duty, insurance or
-customs handling across the lines, which is what landed cost means. If your
-margins depend on landed cost you can enter a unit cost that already includes
-your own allocation — the field is yours — but the plugin will not do the
-allocation for you.
+Yes, since 1.0.21, in the free version. Under the order lines there is one field
+for freight, duty and other costs. Enter the amount before you receive: it is
+shared over the lines by their value and added to each unit cost, so the
+product's cost of goods is its landed cost. Received in full, the receipts of an
+order add up to the goods plus the freight. If the amount or a price changes
+after goods have been received, those goods keep their cost and the order screen
+tells you how much is missing or too much. The price on your next order is still what the
+supplier charges, and the supplier never sees the freight amount.
 
 = Can I use it for vendor management, not just purchasing? =
 
@@ -194,6 +211,7 @@ supplier records. Export first if you want to keep the history — purchase orde
 goods received and every stock movement export as CSV for free, at any time. If
 you have both the free and the paid build on disk, removing one leaves the
 other’s data alone.
+
 = Is this what we call goods inwards? =
 
 Yes. Goods inwards, goods receipt, a goods received note (GRN), booking in a
@@ -207,7 +225,7 @@ and at what price.
 == Screenshots ==
 
 1. The dashboard: open purchase orders, late deliveries, what arrives in the next seven days, what needs reordering and which suppliers you are waiting on.
-2. A purchase order: pick the supplier, search your catalogue by name, SKU or barcode, set quantity and unit cost per line, then email the order to your supplier from your own site.
+2. A purchase order: pick the supplier, search your catalogue by name, SKU or barcode, set quantity and unit cost per line, add freight and duty to see the landed value, then email the order to your supplier from your own site.
 3. Receive the delivery on the order itself, in full or a few units at a time — type the quantities or scan with a USB or Bluetooth barcode scanner. Stock goes up and the product cost follows.
 4. The planning grid: set reorder points, order quantities and suppliers for the ticked rows at once, with cost and supplier SKU edited inline — or import them from CSV with a dry run.
 5. The reorder list, with anything already on its way subtracted: a product your open orders already cover is not listed, so you never buy the same thing twice.
@@ -223,6 +241,19 @@ This plugin can connect to Freemius (freemius.com) to power the optional Pro upg
 
 == Changelog ==
 
+
+= 1.0.21 =
+* New: landed cost. One field under the order lines takes the freight, duty and other costs of a delivery. The amount is shared over the lines by their value and added to each unit cost as goods arrive, so the product's cost of goods is what it really cost to get it on the shelf. Each line shows its landed unit cost beforehand, and your next order still starts from the supplier's price. Free, and also in the CSV export of orders.
+* New: "Add to order" on every row of the reorder list puts the suggested quantity on that supplier's draft order, or starts one.
+* New: a placed order gets its expected date from the supplier's lead time (a date you type is kept), so late deliveries show up without extra typing.
+* New: the three-step guide stays on the dashboard until your first delivery is booked in, with finished steps ticked. An "Open" link on the Plugins page.
+* Fixed: a sale made in the same moment as a receipt, an undo or a stock adjustment could be overwritten, and the sold units came back into stock. Stock is now changed by the difference, the way WooCommerce books a sale.
+* Fixed: a product standing exactly at its reorder point was missing from the reorder list, although the list promises "at or below". Options of a product you have taken off sale are no longer on it.
+* Fixed: typing the name of a product with variations in the order picker found nothing. It now offers its variations, also by option ("tee blue"). Variations that share one stock show what is already on its way for it.
+* Fixed: a CSV saved by Excel in a Windows code page lost every name with an accented or non-Latin letter, on rows reported as updated. Such files, and Excel's "Unicode text", are now read correctly.
+* Fixed: "Received" and "Partially received" could be chosen for an order by hand and silently went back to "Ordered". They follow from the goods you book in and are no longer offered; the screen says how to close an order whose rest is not coming.
+* Fixed: set-up gaps counted variations that follow their product's reorder point, and the late deliveries tile stopped at 20.
+* Tested with WordPress 7.2 and WooCommerce 11.4.
 
 = 1.0.20 =
 * Fixed: the translations that ship with the plugin, free and Pro, did not load on WordPress 6.4, so its screens stayed in English there. They now load on every supported WordPress version. Nothing else changes in this release.

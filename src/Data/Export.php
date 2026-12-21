@@ -183,9 +183,13 @@ final class Export {
 
 			case 'orders':
 			default:
+				// Not named where the database never got it: the query would fail and
+				// the file come out empty.
+				$landed = Tables::has_landed();
+
 				return array(
-					array( 'reference', 'supplier', 'status', 'currency', 'order_date', 'expected_date', 'total', 'created_at', 'notes' ),
-					'SELECT o.reference, p.post_title, o.status, o.currency, o.order_date, o.expected_date, o.total, o.created_at, o.notes
+					array_merge( array( 'reference', 'supplier', 'status', 'currency', 'order_date', 'expected_date', 'total', 'created_at', 'notes' ), $landed ? array( 'extra_cost' ) : array() ),
+					'SELECT o.reference, p.post_title, o.status, o.currency, o.order_date, o.expected_date, o.total, o.created_at, o.notes' . ( $landed ? ', o.extra_cost' : '' ) . '
 					 FROM %i o LEFT JOIN %i p ON p.ID = o.supplier_id
 					 ORDER BY o.id ASC',
 					array( Tables::orders(), $wpdb->posts ),

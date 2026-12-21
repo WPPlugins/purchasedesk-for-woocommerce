@@ -319,10 +319,11 @@ final class PlanningScreen {
 			printf( '<td>%s</td>', esc_html( (string) $row['stock'] ) );
 
 			printf(
-				'<td><input type="number" name="reorder_point[%1$s]" value="%2$s" min="0" step="any" class="small-text" aria-label="%3$s" /></td>',
+				'<td><input type="number" name="reorder_point[%1$s]" value="%2$s" placeholder="%4$s" min="0" step="any" class="small-text" aria-label="%3$s" /></td>',
 				esc_attr( (string) $id ),
 				esc_attr( $row['reorder_point'] ),
-				esc_attr__( 'Reorder point', 'purchasedesk-for-woocommerce' )
+				esc_attr__( 'Reorder point', 'purchasedesk-for-woocommerce' ),
+				esc_attr( $row['parent_point'] )
 			);
 
 			printf(
