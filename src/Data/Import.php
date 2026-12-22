@@ -24,6 +24,7 @@
 namespace ErenLabs\PurchaseDesk\Data;
 
 use ErenLabs\PurchaseDesk\Product\Fields;
+use ErenLabs\PurchaseDesk\Support\Number;
 use ErenLabs\PurchaseDesk\Vendor\Hakki\WooCore\Ecosystem\Cost;
 use ErenLabs\PurchaseDesk\Vendor\Hakki\WooCore\Ecosystem\Suite;
 
@@ -469,6 +470,8 @@ final class Import {
 				if ( null === $cost || $cost < 0 ) {
 					/* translators: %s: the value from the file. */
 					$errors[] = sprintf( __( 'Cost "%s" is not a number.', 'purchasedesk-for-woocommerce' ), $raw_cost );
+				} elseif ( $cost > Number::MAX ) {
+					$errors[] = Number::message( 'number_large' );
 				} else {
 					$values['cost'] = $cost;
 				}
@@ -515,6 +518,12 @@ final class Import {
 						$raw
 					);
 					continue;
+				}
+
+				if ( $number > Number::MAX ) {
+					$errors[] = Number::message( 'number_large' );
+				} elseif ( 'min_order_qty' === $field && Number::whole_stock() && floor( $number ) !== $number ) {
+					$errors[] = Number::message( 'qty_fraction' );
 				}
 
 				$values[ $field ] = $number;

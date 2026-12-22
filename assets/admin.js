@@ -51,55 +51,64 @@
 	} );
 
 	/**
-	 * Read a money/quantity field the way the SERVER will read it on save, so
-	 * the running total is the figure the order will actually hold.
-	 *
-	 * A number input's value is always dot-decimal whatever the locale, so it
-	 * must never go through separator handling: stripping a "." thousands
-	 * separator turned a quantity of 1.5 into 15 on Turkish and German stores.
-	 * The server stores it through wc_stock_amount(), which is intval() unless
-	 * the store filters it, and PHP says which (qtyMode).
-	 *
-	 * A text (money) field mirrors wc_format_decimal(): the store's decimal
-	 * separator becomes a dot, then every dot but the last and every other
-	 * non-numeric character goes. parseFloat( "12,50" ) alone is 12 — it ate
-	 * every cent in comma-decimal locales. An empty cost field keeps the
-	 * recorded cost on save, so it reads as the canonical data-pdwc-cost.
+	 * Read typed money the way the SERVER does (Support\Number::read()): with both
+	 * marks the last is the decimal one; the mark that is not the shop's decimal
+	 * mark groups thousands only in the shape grouping has. NaN when it is not one
+	 * number.
+	 */
+	function readMoney( text ) {
+		var dec = config.decimalSep || '.';
+		var raw = text.trim();
+
+		if ( '.' !== dec && ',' !== dec ) {
+			raw = raw.split( dec ).join( '.' );
+			dec = '.';
+		}
+
+		raw = raw.replace( /^[1-9]\d{0,2}(?:[\s\u2019']\d{3})+(?=[.,]|$)/, function ( found ) {
+			return found.replace( /\D/g, '' );
+		} );
+
+		function grouped( part, mark ) {
+			return new RegExp( '^[1-9]\\d{0,2}(?:\\' + mark + '\\d{3})+$' ).test( part );
+		}
+
+		var comma = raw.lastIndexOf( ',' );
+		var dot = raw.lastIndexOf( '.' );
+		var mark = comma > dot ? ',' : '.';
+		var bits = raw.split( mark );
+
+		if ( comma > -1 && dot > -1 ) {
+			if ( 2 !== bits.length || ! grouped( bits[ 0 ], ',' === mark ? '.' : ',' ) ) {
+				return NaN;
+			}
+			raw = bits[ 0 ].replace( /[.,]/g, '' ) + '.' + bits[ 1 ];
+		} else if ( ( bits.length > 2 || mark !== dec ) && grouped( raw, mark ) ) {
+			raw = bits.join( '' );
+		} else if ( 2 === bits.length ) {
+			raw = bits.join( '.' );
+		}
+
+		return /^(\d+\.?\d*|\.\d+)$/.test( raw ) ? parseFloat( raw ) : NaN;
+	}
+
+	/**
+	 * A field of the order as a number. A number input's value is dot-decimal in
+	 * every shop, so it never goes through the shop's marks. An empty cost keeps
+	 * the recorded one on save, so it reads as the canonical data-pdwc-cost.
 	 */
 	function readNumber( input ) {
 		if ( ! input ) {
 			return NaN;
 		}
 
-		var raw = String( input.value == null ? '' : input.value ).trim();
+		var raw = input.value.trim();
 
-		if ( 'number' === input.type ) {
-			var n = parseFloat( raw );
-			if ( isNaN( n ) ) {
-				return n;
-			}
-			switch ( config.qtyMode ) {
-				case 'float':
-					return n;
-				case 'round':
-					return Math.round( n );
-				case 'ceil':
-					return Math.ceil( n );
-				default:
-					return Math.trunc( n );
-			}
+		if ( 'number' === input.type || '' === raw ) {
+			return parseFloat( raw || input.getAttribute( 'data-pdwc-cost' ) );
 		}
 
-		if ( '' === raw ) {
-			var canonical = input.getAttribute( 'data-pdwc-cost' );
-			return canonical ? parseFloat( canonical ) : NaN;
-		}
-
-		var decimal = config.decimalSep || '.';
-		var cleaned = raw.split( decimal ).join( '.' );
-		cleaned = cleaned.replace( /\.(?![^.]+$)|[^0-9.\-]/g, '' );
-
-		return parseFloat( cleaned );
+		return readMoney( raw );
 	}
 
 	/** Format a number the way the store shows money, so the two never disagree. */
@@ -155,6 +164,107 @@
 			refreshTotal();
 		}
 	} );
+
+	/* ------------------------------------------------------------------ *
+	 * The order form: one form, many buttons
+	 * ------------------------------------------------------------------ */
+
+	( function () {
+		var form = document.querySelector( '[data-pdwc-order-form]' );
+		if ( ! form ) {
+			return;
+		}
+
+		// Enter in the add-a-product box adds it; elsewhere Enter saves the order.
+		form.addEventListener( 'keydown', function ( event ) {
+			var add = event.target.closest( '[data-pdwc-add]' );
+			if ( add && 'Enter' === event.key && 'INPUT' === event.target.tagName ) {
+				event.preventDefault();
+				add.querySelector( 'button[formaction]' ).click();
+			}
+		} );
+
+		// data-pdwc-saved is what the order holds; a field that says otherwise has
+		// been typed in, scanned into or filled.
+		function changed( field ) {
+			return field.value !== field.getAttribute( 'data-pdwc-saved' );
+		}
+
+		// Of a long order only the lines that were touched are posted: PHP takes
+		// 1000 fields and drops the rest. The server reads a line that is not there
+		// as unchanged.
+		form.addEventListener( 'formdata', function ( event ) {
+			Array.prototype.forEach.call( form.querySelectorAll( 'tr[data-pdwc-line] [data-pdwc-saved]' ), function ( field ) {
+				if ( ! changed( field ) ) {
+					event.formData.delete( field.name );
+				}
+			} );
+		} );
+
+		// Every button saves what was typed. A link away from the page does not,
+		// so the browser asks first.
+		var leaving = false;
+		document.addEventListener( 'submit', function ( event ) {
+			var opener = event.submitter;
+			leaving = ! opener || '_blank' !== opener.getAttribute( 'formtarget' );
+		} );
+		window.addEventListener( 'pageshow', function () {
+			leaving = false;
+		} );
+		window.addEventListener( 'beforeunload', function ( event ) {
+			if ( ! leaving && Array.prototype.some.call( form.querySelectorAll( '[data-pdwc-saved]' ), changed ) ) {
+				event.preventDefault();
+				event.returnValue = '';
+			}
+		} );
+	} )();
+
+	/**
+	 * A page the browser kept whole and shows again with Back has done its work
+	 * already, and the server would refuse it: fetch it as it is now.
+	 */
+	( function () {
+		var sent = false;
+		document.addEventListener( 'submit', function ( event ) {
+			var opener = event.submitter;
+			if ( event.target.querySelector( '[name="pdwc_form"]' ) && ( ! opener || '_blank' !== opener.getAttribute( 'formtarget' ) ) ) {
+				sent = true;
+			}
+		} );
+		window.addEventListener( 'pageshow', function ( event ) {
+			if ( event.persisted && sent ) {
+				window.location.reload();
+			}
+		} );
+	} )();
+
+	/**
+	 * Stock adjustments: a reason that has a direction of its own sets the
+	 * direction box and locks it. (Locked, it is not posted; the server derives
+	 * the same direction from the reason.) Any other asks for a choice.
+	 */
+	( function () {
+		var reason = document.getElementById( 'pdwc-adj-reason' );
+		var direction = document.getElementById( 'pdwc-adj-dir' );
+		if ( ! reason || ! direction ) {
+			return;
+		}
+
+		function follow() {
+			var way = reason.options[ reason.selectedIndex ].getAttribute( 'data-direction' );
+			if ( way ) {
+				direction.value = way;
+			} else if ( direction.disabled ) {
+				direction.value = '';
+			}
+			direction.disabled = !! way;
+			direction.required = ! way;
+		}
+
+		reason.addEventListener( 'change', follow );
+		window.addEventListener( 'pageshow', follow );
+		follow();
+	} )();
 
 	/* ------------------------------------------------------------------ *
 	 * Product picker

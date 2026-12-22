@@ -147,14 +147,20 @@ final class Fields {
 			return;
 		}
 
-		if ( null !== Number::non_negative( $raw ) ) {
+		$typed = Number::non_negative( $raw );
+		if ( null !== $typed ) {
+			// Core drops a mark it does not expect: "3,75" in a shop that writes
+			// 3.75 was stored as 375. One reading of a typed cost, in every box.
+			if ( abs( $typed - (float) wc_format_decimal( $raw ) ) > 0.000001 ) {
+				$product->set_cogs_value( $typed );
+			}
 			return;
 		}
 
 		// get_data() is the value as loaded, before this save changed it.
 		$stored = $product->get_data()['cogs_value'] ?? null;
 		$product->set_cogs_value( null === $stored ? null : (float) $stored );
-		$this->reject_number();
+		$this->reject_number( $raw );
 	}
 
 	/**
@@ -308,7 +314,7 @@ final class Fields {
 				'label'             => __( 'Default order quantity', 'purchasedesk-for-woocommerce' ),
 				'type'              => 'number',
 				'custom_attributes' => array(
-					'step' => 'any',
+					'step' => Number::step( (float) $this->meta_number( $product->get_id(), self::META_MIN_ORDER ) ),
 					'min'  => '0',
 				),
 				'desc_tip'          => true,
@@ -441,8 +447,10 @@ final class Fields {
 			return false;
 		}
 
+		$typed = Number::non_negative( $posted );
+
 		if ( null !== $drawn ) {
-			return '' !== $drawn && ( $drawn === $posted || abs( (float) wc_format_decimal( $posted ) - (float) wc_format_decimal( $drawn ) ) < 0.000001 );
+			return '' !== $drawn && ( $drawn === $posted || ( null !== $typed && abs( $typed - (float) Number::non_negative( $drawn ) ) < 0.000001 ) );
 		}
 
 		// A page drawn before the form carried the figure: the product as it
@@ -452,7 +460,7 @@ final class Fields {
 			return false;
 		}
 
-		return wc_format_localized_price( $shown ) === $posted || abs( (float) wc_format_decimal( $posted ) - $shown ) < 0.000001;
+		return wc_format_localized_price( $shown ) === $posted || ( null !== $typed && abs( $typed - $shown ) < 0.000001 );
 	}
 
 	/**
@@ -507,7 +515,7 @@ final class Fields {
 			// Typed, but not a cost ("abc", "-5"): the product keeps the cost it
 			// has and the screen says why, instead of storing the 0 a cast made.
 			if ( '' !== $raw && null === $cost ) {
-				$this->reject_number();
+				$this->reject_number( $raw );
 			} else {
 				// apply(), not set(): we are inside the product's own save.
 				Cost::apply( $product, $cost );
@@ -564,9 +572,9 @@ final class Fields {
 				continue;
 			}
 
-			$number = Number::non_negative( $raw );
+			$number = self::typed_number( $meta, $raw, (string) $product->get_meta( $meta ) );
 			if ( null === $number ) {
-				$this->reject_number();
+				$this->reject_number( $raw );
 			} else {
 				$product->update_meta_data( $meta, $number );
 			}
@@ -580,13 +588,31 @@ final class Fields {
 	 * save (and after a variations save), so the merchant knows the field did
 	 * not take.
 	 */
-	private function reject_number(): void {
+	private function reject_number( string $raw ): void {
 		if ( $this->rejected_shown || ! class_exists( '\WC_Admin_Meta_Boxes' ) ) {
 			return;
 		}
 
 		$this->rejected_shown = true;
-		\WC_Admin_Meta_Boxes::add_error( __( 'A cost or quantity was not a number of zero or more, so it kept its previous value.', 'purchasedesk-for-woocommerce' ) );
+		$why                  = Number::message( Number::problem( $raw, '' ) );
+		\WC_Admin_Meta_Boxes::add_error( '' !== $why ? $why : __( 'A cost or quantity was not a number of zero or more, so it kept its previous value.', 'purchasedesk-for-woocommerce' ) );
+	}
+
+	/**
+	 * A reorder point or a default order quantity as posted by its number input.
+	 *
+	 * An order quantity becomes a line's quantity, so it is one the shop can
+	 * hold; a reorder point is only compared with the stock. A figure that was
+	 * there already is not an error of this save.
+	 */
+	private static function typed_number( string $meta, string $raw, string $current ): ?float {
+		$number = Number::from_input( $raw );
+
+		if ( self::META_MIN_ORDER === $meta && ( '' === $current || (float) $current !== $number ) ) {
+			return Number::quantity( $raw );
+		}
+
+		return $number;
 	}
 
 	/**
@@ -694,7 +720,7 @@ final class Fields {
 				'label'             => __( 'Default order quantity', 'purchasedesk-for-woocommerce' ),
 				'type'              => 'number',
 				'custom_attributes' => array(
-					'step' => 'any',
+					'step' => Number::step( (float) $this->meta_number( $id, self::META_MIN_ORDER ) ),
 					'min'  => '0',
 				),
 				'wrapper_class'     => 'form-row form-row-last',
@@ -723,7 +749,7 @@ final class Fields {
 			$cost   = '' === $posted ? null : Number::non_negative( $posted );
 
 			if ( '' !== $posted && null === $cost ) {
-				$this->reject_number();
+				$this->reject_number( $posted );
 			} else {
 				Cost::set(
 					$product,
@@ -764,9 +790,9 @@ final class Fields {
 				continue;
 			}
 
-			$number = Number::non_negative( $raw );
+			$number = self::typed_number( $meta, $raw, (string) get_post_meta( $variation_id, $meta, true ) );
 			if ( null === $number ) {
-				$this->reject_number();
+				$this->reject_number( $raw );
 			} else {
 				update_post_meta( $variation_id, $meta, $number );
 			}

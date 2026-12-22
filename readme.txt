@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.21
+Stable tag: 1.0.22
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -242,6 +242,17 @@ This plugin can connect to Freemius (freemius.com) to power the optional Pro upg
 == Changelog ==
 
 
+= 1.0.22 =
+* Fixed: every button on the purchase order now saves what you typed first. A quantity is no longer lost, and your supplier always gets the one on your screen.
+* Fixed: costs and quantities such as "3,75" and "1.000" are read the way your shop writes numbers. Anything unclear is refused, not guessed.
+* Fixed: a customer return always adds to stock, and a return to a supplier, a damaged or a lost item always takes away. Reasons that can go either way ask you which.
+* Fixed: going back in the browser and pressing Receive again no longer books the same goods twice.
+* Fixed: if a colleague removes a line while you are typing on it, you are told which one, and nothing is received.
+* Fixed: very long orders are saved, received and emailed in full, or refused with a reason.
+* Fixed: a fraction is no longer cut off in shops that count whole units.
+* Fixed: a cancelled order can no longer be emailed or received.
+* Fixed: a product without a cost shows a dash to the supplier instead of zero.
+* Improved: order lines and the receipt history are readable on a phone.
 = 1.0.21 =
 * New: landed cost. One field under the order lines takes the freight, duty and other costs of a delivery. The amount is shared over the lines by their value and added to each unit cost as goods arrive, so the product's cost of goods is what it really cost to get it on the shelf. Each line shows its landed unit cost beforehand, and your next order still starts from the supplier's price. Free, and also in the CSV export of orders.
 * New: "Add to order" on every row of the reorder list puts the suggested quantity on that supplier's draft order, or starts one.

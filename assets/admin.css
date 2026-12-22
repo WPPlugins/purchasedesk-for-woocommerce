@@ -22,6 +22,11 @@
 	border-radius: 4px;
 }
 
+/* Print is a button of the order form; it looks like the links beside it. */
+.pdwc-wrap button.page-title-action {
+	cursor: pointer;
+}
+
 .pdwc-wrap .pdwc-hidden-form {
 	display: none;
 }
@@ -104,6 +109,29 @@
 	.pdwc-wrap .wp-list-table {
 		display: block;
 		overflow-x: auto;
+	}
+
+	/* Order lines and receipts: one card per row. Core prints data-colname in
+	   front of each cell; this gives it the room. */
+	.pdwc-wrap .pdwc-stack thead {
+		display: none;
+	}
+
+	.pdwc-wrap .pdwc-stack,
+	.pdwc-wrap .pdwc-stack tbody,
+	.pdwc-wrap .pdwc-stack tr,
+	.pdwc-wrap .pdwc-stack td {
+		display: block;
+	}
+
+	.pdwc-wrap .pdwc-stack tr {
+		padding: 6px 0;
+		border-bottom: 1px solid #c3c4c7;
+	}
+
+	.pdwc-wrap .pdwc-stack td[data-colname] {
+		padding-block: 5px;
+		padding-inline: 35% 8px;
 	}
 }
 

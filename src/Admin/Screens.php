@@ -20,6 +20,7 @@ use ErenLabs\PurchaseDesk\Data\Reorder;
 use ErenLabs\PurchaseDesk\Data\Suppliers;
 use ErenLabs\PurchaseDesk\Data\Tables;
 use ErenLabs\PurchaseDesk\Stock\Adjuster;
+use ErenLabs\PurchaseDesk\Support\Number;
 use ErenLabs\PurchaseDesk\Support\Settings;
 use ErenLabs\PurchaseDesk\Vendor\Hakki\WooCore\Core;
 
@@ -319,6 +320,74 @@ final class Screens {
 		echo '</div>';
 	}
 
+	/**
+	 * Where a button of the order form posts: the action and its nonce travel in
+	 * the address, so one form can carry them all.
+	 */
+	public static function order_action( Core $core, string $action ): string {
+		return add_query_arg(
+			array(
+				'action'   => $core->id( $action ),
+				'_wpnonce' => wp_create_nonce( $core->nonce_action( $action ) ),
+			),
+			admin_url( 'admin-post.php' )
+		);
+	}
+
+	/**
+	 * Open the fields of a form that acts once. Its boxes are named with the token
+	 * returned (Actions::form_token()); form_end() goes last.
+	 */
+	public static function form_start(): string {
+		$token = 'f' . bin2hex( random_bytes( 6 ) );
+		printf( '<input type="hidden" name="pdwc_form" value="%s" />', esc_attr( $token ) );
+
+		return $token;
+	}
+
+	/** The last field of a form: without it, the server got only a part (Actions::form_cut()). */
+	public static function form_end(): void {
+		echo '<input type="hidden" name="pdwc_end" value="1" />';
+	}
+
+	/**
+	 * The order form as it is drawn, field by field ("status:1a2b3c4d,..."), so a
+	 * save can tell what was changed on the page (Actions::form_changed()).
+	 *
+	 * @param object   $order The order.
+	 * @param object[] $lines Its lines.
+	 * @param string   $email The address the order would go to.
+	 */
+	private static function drawn( object $order, array $lines, string $email ): string {
+		$extra = Orders::extra_cost( $order );
+		$drawn = array(
+			'supplier_id'   => (string) (int) $order->supplier_id,
+			'status'        => (string) $order->status,
+			'expected_date' => (string) $order->expected_date,
+			'notes'         => (string) $order->notes,
+			'extra'         => $extra > 0 ? wc_format_localized_price( $extra ) : '',
+			'to'            => $email,
+		);
+		foreach ( $lines as $line ) {
+			$drawn[ 'q' . (int) $line->id ] = (string) (float) $line->qty_ordered;
+			$drawn[ 'c' . (int) $line->id ] = wc_format_localized_price( (float) $line->unit_cost );
+		}
+
+		$out = array();
+		foreach ( $drawn as $key => $value ) {
+			$out[] = $key . ':' . Actions::mark( $value );
+		}
+
+		return implode( ',', $out );
+	}
+
+	/** Where this order would be emailed: its supplier's address, or ''. */
+	private static function supplier_email( object $order ): string {
+		$fields = (int) $order->supplier_id ? Suppliers::fields( (int) $order->supplier_id ) : array();
+
+		return (string) ( $fields['_pdwc_email'] ?? '' );
+	}
+
 	public function order( int $id ): void {
 		$order = Orders::get( $id );
 
@@ -351,12 +420,31 @@ final class Screens {
 		}
 		$line_errors = isset( $report['errors'] ) && is_array( $report['errors'] ) ? $report['errors'] : array();
 
+		// Typed on the last page and not saved or used (Actions::keep_order_form()).
+		$form_key = ( new Actions( $this->core ) )->order_form_key( $id );
+		$typed    = get_transient( $form_key );
+		$typed    = is_array( $typed ) ? $typed : array();
+		if ( $typed ) {
+			delete_transient( $form_key );
+		}
+
+		// Nothing can arrive against a cancelled order, or be sent for it.
+		$open = Orders::STATUS_CANCELLED !== $order->status;
+
 		echo '<div class="wrap pdwc-wrap">';
 		printf(
 			'<h1 class="wp-heading-inline">%s</h1> <a href="%s" class="page-title-action">%s</a>',
 			esc_html( $order->reference ),
 			esc_url( $this->url( array( 'view' => 'orders' ) ) ),
 			esc_html__( 'All orders', 'purchasedesk-for-woocommerce' )
+		);
+
+		// Enter in a field presses a form's FIRST button. That is this one, so
+		// Enter saves and never receives, sends or removes. Out of sight and out
+		// of the tab order: the visible "Save order" is the one to press.
+		printf(
+			'<button type="submit" form="pdwc-order-form" class="screen-reader-text" tabindex="-1" aria-hidden="true">%s</button>',
+			esc_html__( 'Save order', 'purchasedesk-for-woocommerce' )
 		);
 
 		/**
@@ -368,44 +456,73 @@ final class Screens {
 		do_action( 'purchasedesk_order_actions', $id );
 
 		$this->notice();
+		if ( ! empty( $typed['stopped'] ) ) {
+			printf(
+				'<div class="notice notice-warning"><p>%s</p></div>',
+				esc_html__( 'Nothing was sent, received, added or removed. What you typed is still on this page.', 'purchasedesk-for-woocommerce' )
+			);
+		}
+		if ( ! empty( $typed['gone'] ) ) {
+			printf(
+				'<div class="notice notice-warning"><p>%s</p></div>',
+				esc_html(
+					sprintf(
+						/* translators: %s: product names, each with what was typed for it. */
+						__( 'No longer on this order, so not saved or received: %s', 'purchasedesk-for-woocommerce' ),
+						implode( '; ', (array) $typed['gone'] )
+					)
+				)
+			);
+		}
+
+		// ONE form for the whole screen: each button posts all of it, and saves
+		// what was typed before doing its own work. As separate forms, a button of
+		// one threw away what was typed in the others (Actions::save_order_form()).
+		printf( '<form method="post" action="%s" id="pdwc-order-form" data-pdwc-order-form autocomplete="off">', esc_url( self::order_action( $this->core, 'save_order' ) ) );
+		printf( '<input type="hidden" name="id" value="%1$s" /><input type="hidden" name="order_id" value="%1$s" />', esc_attr( (string) $id ) );
+		$token = self::form_start();
+		// data-pdwc-saved on a field is what the order holds: the script leaves out
+		// of the post what a long order has unchanged, and warns before typed text
+		// is lost. The browser puts nothing back here (autocomplete): old text
+		// beside a new snapshot would read as a change.
+		printf( '<input type="hidden" name="drawn" value="%s" />', esc_attr( self::drawn( $order, $lines, self::supplier_email( $order ) ) ) );
 
 		// --- header -------------------------------------------------------
-		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="pdwc-card">';
-		wp_nonce_field( $this->core->nonce_action( 'save_order' ) );
-		printf( '<input type="hidden" name="action" value="%s" />', esc_attr( $this->core->id( 'save_order' ) ) );
-		printf( '<input type="hidden" name="id" value="%s" />', esc_attr( (string) $id ) );
+		echo '<div class="pdwc-card">';
 
 		echo '<table class="form-table"><tbody>';
 
 		echo '<tr><th scope="row"><label for="pdwc-supplier">' . esc_html__( 'Supplier', 'purchasedesk-for-woocommerce' ) . '</label></th><td>';
-		echo '<select name="supplier_id" id="pdwc-supplier">';
+		$supplier_id = (string) (int) $order->supplier_id;
+		printf( '<select name="supplier_id" id="pdwc-supplier" data-pdwc-saved="%s">', esc_attr( $supplier_id ) );
 		// options() keeps a trashed-but-selected supplier in the list; without it
 		// the browser would select "— None —" and the next save would wipe the link.
 		foreach ( Suppliers::options( (int) $order->supplier_id ) as $value => $label ) {
 			printf(
 				'<option value="%s"%s>%s</option>',
 				esc_attr( '' === $value ? '0' : $value ),
-				selected( (string) (int) $order->supplier_id, '' === $value ? '0' : $value, false ),
+				selected( (string) ( $typed['supplier_id'] ?? $supplier_id ), '' === $value ? '0' : (string) $value, false ),
 				esc_html( $label )
 			);
 		}
 		echo '</select></td></tr>';
 
 		echo '<tr><th scope="row"><label for="pdwc-status">' . esc_html__( 'Status', 'purchasedesk-for-woocommerce' ) . '</label></th><td>';
-		echo '<select name="status" id="pdwc-status">';
+		printf( '<select name="status" id="pdwc-status" data-pdwc-saved="%s">', esc_attr( $order->status ) );
 		foreach ( Orders::choices( (string) $order->status ) as $key => $label ) {
 			printf(
 				'<option value="%s"%s>%s</option>',
 				esc_attr( $key ),
-				selected( $order->status, $key, false ),
+				selected( $typed['status'] ?? $order->status, $key, false ),
 				esc_html( $label )
 			);
 		}
 		echo '</select> <span class="description">' . esc_html__( 'Receiving updates this by itself. If the rest of an order is not coming, lower the ordered quantity to what arrived.', 'purchasedesk-for-woocommerce' ) . '</span></td></tr>';
 
 		printf(
-			'<tr><th scope="row"><label for="pdwc-expected">%s</label></th><td><input type="date" id="pdwc-expected" name="expected_date" value="%s" /> <span class="description">%s</span></td></tr>',
+			'<tr><th scope="row"><label for="pdwc-expected">%s</label></th><td><input type="date" id="pdwc-expected" name="expected_date" value="%s" data-pdwc-saved="%s" /> <span class="description">%s</span></td></tr>',
 			esc_html__( 'Expected', 'purchasedesk-for-woocommerce' ),
+			esc_attr( (string) ( $typed['expected_date'] ?? $order->expected_date ) ),
 			esc_attr( (string) $order->expected_date ),
 			esc_html__( 'Left empty, it is filled in from the supplier\'s lead time when the order is placed.', 'purchasedesk-for-woocommerce' )
 		);
@@ -413,46 +530,44 @@ final class Screens {
 		// Internal: sending appends "Emailed … to …" here, and neither the email
 		// nor the printed order carries it. Say so where it is typed.
 		printf(
-			'<tr><th scope="row"><label for="pdwc-notes">%s</label></th><td><textarea id="pdwc-notes" name="notes" rows="2" class="large-text">%s</textarea><p class="description">%s</p></td></tr>',
+			'<tr><th scope="row"><label for="pdwc-notes">%s</label></th><td><textarea id="pdwc-notes" name="notes" rows="2" class="large-text" data-pdwc-saved="%s">%s</textarea><p class="description">%s</p></td></tr>',
 			esc_html__( 'Internal notes', 'purchasedesk-for-woocommerce' ),
-			esc_textarea( (string) $order->notes ),
+			esc_attr( (string) $order->notes ),
+			esc_textarea( (string) ( $typed['notes'] ?? $order->notes ) ),
 			esc_html__( 'For you only: never sent to the supplier. Each time the order is emailed, a line is added here.', 'purchasedesk-for-woocommerce' )
 		);
 
 		echo '</tbody></table>';
 		printf( '<button type="submit" class="button">%s</button>', esc_html__( 'Save order', 'purchasedesk-for-woocommerce' ) );
-		echo '</form>';
+		echo '</div>';
 
 		// --- add a product -------------------------------------------------
-		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="pdwc-inline-form">';
-		wp_nonce_field( $this->core->nonce_action( 'add_line' ) );
-		printf( '<input type="hidden" name="action" value="%s" />', esc_attr( $this->core->id( 'add_line' ) ) );
-		printf( '<input type="hidden" name="order_id" value="%s" />', esc_attr( (string) $id ) );
+		echo '<div class="pdwc-inline-form" data-pdwc-add>';
 		printf(
-			'<input type="text" name="product" class="regular-text pdwc-product-search" autocomplete="off" placeholder="%s" />
-			<input type="hidden" name="product_id" class="pdwc-product-id" value="" />
+			'<input type="text" name="product[%1$s]" value="%2$s" data-pdwc-saved="" class="regular-text pdwc-product-search" autocomplete="off" placeholder="%3$s" />
+			<input type="hidden" name="product_id[%1$s]" class="pdwc-product-id" value="%4$s" />
 			<div class="pdwc-search-results" hidden></div>',
-			esc_attr__( 'Search by name, SKU or barcode…', 'purchasedesk-for-woocommerce' )
+			esc_attr( $token ),
+			esc_attr( (string) ( $typed['product'] ?? '' ) ),
+			esc_attr__( 'Search by name, SKU or barcode…', 'purchasedesk-for-woocommerce' ),
+			esc_attr( (string) ( $typed['product_id'] ?? '' ) )
 		);
 		printf(
-			' <input type="number" name="qty" value="1" min="1" step="any" class="small-text" aria-label="%s" />',
+			' <input type="number" name="add_qty[%s]" value="%s" data-pdwc-saved="1" min="%s" step="%s" class="small-text" aria-label="%s" />',
+			esc_attr( $token ),
+			esc_attr( (string) ( $typed['add_qty'] ?? '1' ) ),
+			esc_attr( Number::whole_stock() ? '1' : '0' ),
+			esc_attr( Number::step() ),
 			esc_attr__( 'Quantity', 'purchasedesk-for-woocommerce' )
 		);
-		printf( ' <button type="submit" class="button">%s</button>', esc_html__( 'Add line', 'purchasedesk-for-woocommerce' ) );
-		echo '</form>';
+		printf(
+			' <button type="submit" formaction="%s" class="button">%s</button>',
+			esc_url( self::order_action( $this->core, 'add_line' ) ),
+			esc_html__( 'Add line', 'purchasedesk-for-woocommerce' )
+		);
+		echo '</div>';
 
 		// --- lines + receiving ---------------------------------------------
-		// ONE form for both buttons. An earlier version put the qty/cost inputs in
-		// this form and pointed the Save button at a sibling form with
-		// form="…": the HTML5 form attribute re-parents the BUTTON only, not the
-		// inputs, so Save posted an empty payload and still reported success.
-		// Saving and receiving now share a payload, which also means a unit cost
-		// corrected on the delivery note is the one the receipt records.
-		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
-		wp_nonce_field( $this->core->nonce_action( 'order_lines' ) );
-		printf( '<input type="hidden" name="action" value="%s" />', esc_attr( $this->core->id( 'order_lines' ) ) );
-		printf( '<input type="hidden" name="order_id" value="%s" />', esc_attr( (string) $id ) );
-
 		if ( $line_errors ) {
 			printf(
 				'<div class="notice notice-warning inline"><p>%s</p></div>',
@@ -469,7 +584,7 @@ final class Screens {
 
 		// Scan to receive. A scanner is a keyboard that types fast and hits Enter,
 		// so this needs no device support — just a field that is listening.
-		if ( $lines ) {
+		if ( $lines && $open ) {
 			printf(
 				'<p class="pdwc-scan"><label for="pdwc-scan">%s</label>
 				<input type="text" id="pdwc-scan" data-pdwc-scan autocomplete="off" placeholder="%s" />
@@ -480,7 +595,7 @@ final class Screens {
 
 		}
 
-		echo '<table class="wp-list-table widefat striped"><thead><tr>';
+		echo '<table class="wp-list-table widefat striped pdwc-stack"><thead><tr>';
 		printf( '<th>%s</th>', esc_html__( 'Product', 'purchasedesk-for-woocommerce' ) );
 		printf( '<th>%s</th>', esc_html__( 'Ordered', 'purchasedesk-for-woocommerce' ) );
 		printf( '<th>%s</th>', esc_html__( 'Received', 'purchasedesk-for-woocommerce' ) );
@@ -519,7 +634,7 @@ final class Screens {
 			// The supplier's code beside ours: it is what the supplier will read
 			// on the order, so the buyer sees it before sending.
 			printf(
-				'<td><strong>%s</strong>%s%s%s</td>',
+				'<td class="pdwc-stack-head"><strong>%s</strong>%s%s%s</td>',
 				esc_html( $line->name ),
 				$line->sku ? '<br /><code>' . esc_html( $line->sku ) . '</code>' : '',
 				'' !== $supplier_sku
@@ -536,15 +651,20 @@ final class Screens {
 					: ''
 			);
 			printf(
-				'<td><input type="number" name="qty[%d]" value="%s" min="0" step="any" class="small-text" aria-label="%s" /></td>',
+				'<td data-colname="%s"><input type="number" name="qty[%d]" value="%s" data-pdwc-saved="%s" min="0" step="%s" class="small-text" aria-label="%s" /></td>',
+				esc_attr__( 'Ordered', 'purchasedesk-for-woocommerce' ),
 				(int) $line->id,
+				esc_attr( (string) ( $typed['qty'][ (int) $line->id ] ?? (float) $line->qty_ordered ) ),
 				esc_attr( (string) (float) $line->qty_ordered ),
+				esc_attr( Number::step( (float) $line->qty_ordered ) ),
 				esc_attr__( 'Quantity ordered', 'purchasedesk-for-woocommerce' )
 			);
-			printf( '<td>%s</td>', esc_html( (string) (float) $line->qty_received ) );
+			printf( '<td data-colname="%s">%s</td>', esc_attr__( 'Received', 'purchasedesk-for-woocommerce' ), esc_html( (string) (float) $line->qty_received ) );
 			printf(
-				'<td><input type="text" name="cost[%d]" value="%s" data-pdwc-cost="%s" class="small-text" aria-label="%s" />%s</td>',
+				'<td data-colname="%s"><input type="text" name="cost[%d]" value="%s" data-pdwc-saved="%s" data-pdwc-cost="%s" class="small-text" aria-label="%s" />%s</td>',
+				esc_attr__( 'Unit cost', 'purchasedesk-for-woocommerce' ),
 				(int) $line->id,
+				esc_attr( (string) ( $typed['cost'][ (int) $line->id ] ?? wc_format_localized_price( (float) $line->unit_cost ) ) ),
 				esc_attr( wc_format_localized_price( (float) $line->unit_cost ) ),
 				// The canonical value, dot-decimal. The visible one is localised,
 				// and parseFloat( "12,50" ) is 12 — which silently ate every cent
@@ -564,21 +684,32 @@ final class Screens {
 					: ''
 			);
 
-			if ( $remaining > 0 ) {
-				// What this page shows as already received, posted in ONE field
-				// below. The receipt is refused when the line has moved since
-				// (Receiver::receive_line_now()), so a form posted twice does not
-				// book the same boxes twice.
-				$pdwc_seen[] = (int) $line->id . ':' . number_format( (float) $line->qty_received, 6, '.', '' );
+			// What this page shows as already received, posted in ONE field below.
+			// A receipt is refused when the line has moved since
+			// (Receiver::receive_line_now()), and so is removing the line.
+			$pdwc_seen[] = (int) $line->id . ':' . number_format( (float) $line->qty_received, 6, '.', '' );
+
+			if ( $remaining > 0 && $open ) {
 				printf(
-					'<td><input type="number" name="receive[%d]" value="" min="0" max="%s" step="any" class="small-text" placeholder="%s" aria-label="%s" /></td>',
+					'<td data-colname="%s"><input type="number" name="receive[%s][%d]" value="%s" data-pdwc-saved="" min="0" max="%s" step="%s" class="small-text" placeholder="%s" aria-label="%s" /></td>',
+					esc_attr__( 'Receive now', 'purchasedesk-for-woocommerce' ),
+					esc_attr( $token ),
 					(int) $line->id,
+					esc_attr( (string) ( $typed['receive'][ (int) $line->id ] ?? '' ) ),
 					esc_attr( (string) $remaining ),
+					esc_attr( Number::step( $remaining ) ),
 					esc_attr( (string) $remaining ),
 					esc_attr__( 'Quantity arriving now', 'purchasedesk-for-woocommerce' )
 				);
 			} else {
-				printf( '<td><span class="pdwc-complete">%s</span></td>', esc_html__( 'Complete', 'purchasedesk-for-woocommerce' ) );
+				// Nothing ordered, or cancelled with goods missing, is not complete.
+				$complete = $remaining <= 0 && (float) $line->qty_received > 0;
+				printf(
+					'<td data-colname="%s"><span class="%s">%s</span></td>',
+					esc_attr__( 'Receive now', 'purchasedesk-for-woocommerce' ),
+					$complete ? 'pdwc-complete' : 'pdwc-sub',
+					$complete ? esc_html__( 'Complete', 'purchasedesk-for-woocommerce' ) : '—'
+				);
 			}
 
 			// A line with arrivals against it is not a typo to be tidied away: its
@@ -595,10 +726,11 @@ final class Screens {
 				: '';
 
 			printf(
-				'<td><button type="submit" form="pdwc-delete-line-%1$d" class="button-link delete"%2$s>%3$s</button></td>',
+				'<td><button type="submit" formaction="%4$s" formnovalidate name="line_id" value="%1$d" class="button-link delete"%2$s>%3$s</button></td>',
 				(int) $line->id,
 				'' !== $confirm ? ' data-pdwc-confirm="' . esc_attr( $confirm ) . '"' : '',
-				esc_html__( 'Remove', 'purchasedesk-for-woocommerce' )
+				esc_html__( 'Remove', 'purchasedesk-for-woocommerce' ),
+				esc_url( self::order_action( $this->core, 'delete_line' ) )
 			);
 			echo '</tr>';
 		}
@@ -622,8 +754,9 @@ final class Screens {
 			// Receive, it is saved first and the receipt books it.
 			if ( Orders::landed_enabled() ) {
 				printf(
-					'<p class="pdwc-extra-cost"><label for="pdwc-extra-cost">%s</label> <input type="text" id="pdwc-extra-cost" name="extra_cost" value="%s" class="small-text" inputmode="decimal" data-pdwc-extra /> <span class="pdwc-landed-total"%s>%s <strong data-pdwc-landed-total>%s</strong></span></p><p class="description">%s</p>',
+					'<p class="pdwc-extra-cost"><label for="pdwc-extra-cost">%s</label> <input type="text" id="pdwc-extra-cost" name="extra_cost" value="%s" data-pdwc-saved="%s" class="small-text" inputmode="decimal" data-pdwc-extra /> <span class="pdwc-landed-total"%s>%s <strong data-pdwc-landed-total>%s</strong></span></p><p class="description">%s</p>',
 					esc_html__( 'Freight, duty and other costs:', 'purchasedesk-for-woocommerce' ),
+					esc_attr( (string) ( $typed['extra_cost'] ?? ( $extra_cost > 0 ? wc_format_localized_price( $extra_cost ) : '' ) ) ),
 					esc_attr( $extra_cost > 0 ? wc_format_localized_price( $extra_cost ) : '' ),
 					$extra_cost > 0 ? '' : ' hidden',
 					esc_html__( 'Landed value:', 'purchasedesk-for-woocommerce' ),
@@ -650,45 +783,36 @@ final class Screens {
 				}
 			}
 
+			$lines_url = self::order_action( $this->core, 'order_lines' );
+			echo '<p>';
+			if ( $open ) {
+				printf(
+					'<button type="submit" formaction="%s" name="pdwc_do" value="receive" class="button button-primary">%s</button> <button type="button" class="button" data-pdwc-receive-all>%s</button> ',
+					esc_url( $lines_url ),
+					esc_html__( 'Receive entered quantities', 'purchasedesk-for-woocommerce' ),
+					esc_html__( 'Fill with everything outstanding', 'purchasedesk-for-woocommerce' )
+				);
+			}
 			printf(
-				'<p><button type="submit" name="pdwc_do" value="receive" class="button button-primary">%s</button> <button type="button" class="button" data-pdwc-receive-all>%s</button> <button type="submit" name="pdwc_do" value="save" class="button">%s</button></p>',
-				esc_html__( 'Receive entered quantities', 'purchasedesk-for-woocommerce' ),
-				esc_html__( 'Fill with everything outstanding', 'purchasedesk-for-woocommerce' ),
+				'<button type="submit" formaction="%s" name="pdwc_do" value="save" class="button">%s</button></p>',
+				esc_url( $lines_url ),
 				esc_html__( 'Save quantities & costs', 'purchasedesk-for-woocommerce' )
 			);
 			echo '<p class="description">' . esc_html__( 'Receiving adds stock in WooCommerce and records what the units cost. Receiving the same delivery twice cannot double-count.', 'purchasedesk-for-woocommerce' ) . '</p>';
 		}
 
-		echo '</form>';
-
-		// Sibling forms for the per-line delete buttons. These DO work through the
-		// form="" attribute because they carry their own inputs — the button is the
-		// only thing that needs re-parenting.
-		foreach ( $lines as $line ) {
-			printf(
-				'<form method="post" action="%s" id="pdwc-delete-line-%d" class="pdwc-hidden-form">',
-				esc_url( admin_url( 'admin-post.php' ) ),
-				(int) $line->id
-			);
-			wp_nonce_field( $this->core->nonce_action( 'delete_line' ) );
-			printf( '<input type="hidden" name="action" value="%s" />', esc_attr( $this->core->id( 'delete_line' ) ) );
-			printf( '<input type="hidden" name="order_id" value="%s" />', esc_attr( (string) $id ) );
-			printf( '<input type="hidden" name="line_id" value="%s" />', esc_attr( (string) (int) $line->id ) );
-			echo '</form>';
+		if ( $lines && $open ) {
+			$this->send_panel( $order, $typed );
 		}
-
-		$this->send_panel( $order, $lines );
 
 		// Buying repeats. Rebuilding last week's order by hand, line by line, is
 		// the most tedious thing a merchant does in a purchasing plugin — so the
 		// copy button sits next to the order it copies.
 		if ( $lines ) {
-			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="pdwc-inline-form">';
-			wp_nonce_field( $this->core->nonce_action( 'duplicate_order' ) );
-			printf( '<input type="hidden" name="action" value="%s" />', esc_attr( $this->core->id( 'duplicate_order' ) ) );
-			printf( '<input type="hidden" name="order_id" value="%s" />', esc_attr( (string) $id ) );
+			echo '<div class="pdwc-inline-form">';
 			printf(
-				'<button type="submit" class="button">%s</button> <span class="pdwc-sub">%s</span>',
+				'<button type="submit" formaction="%s" class="button">%s</button> <span class="pdwc-sub">%s</span>',
+				esc_url( self::order_action( $this->core, 'duplicate_order' ) ),
 				esc_html__( 'Duplicate this order', 'purchasedesk-for-woocommerce' ),
 				esc_html(
 					sprintf(
@@ -703,8 +827,11 @@ final class Screens {
 					)
 				)
 			);
-			echo '</form>';
+			echo '</div>';
 		}
+
+		self::form_end();
+		echo '</form>';
 
 		$this->receipts( $id );
 
@@ -759,46 +886,42 @@ final class Screens {
 	 * often than not, and forcing an edit of the supplier record first would be
 	 * a detour on the one screen where speed matters.
 	 *
-	 * @param object   $order
-	 * @param object[] $lines
+	 * @param object $order The order.
+	 * @param array  $typed What was typed here before and not sent.
 	 */
-	private function send_panel( object $order, array $lines ): void {
-		if ( ! $lines ) {
-			return;
-		}
-
-		$supplier_id = (int) $order->supplier_id;
-		$fields      = $supplier_id ? Suppliers::fields( $supplier_id ) : array();
-		$email       = (string) ( $fields['_pdwc_email'] ?? '' );
-
+	private function send_panel( object $order, array $typed ): void {
 		echo '<div class="pdwc-card">';
 		printf( '<h2>%s</h2>', esc_html__( 'Send to supplier', 'purchasedesk-for-woocommerce' ) );
 
-		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
-		wp_nonce_field( $this->core->nonce_action( 'send_order' ) );
-		printf( '<input type="hidden" name="action" value="%s" />', esc_attr( $this->core->id( 'send_order' ) ) );
-		printf( '<input type="hidden" name="id" value="%s" />', esc_attr( (string) (int) $order->id ) );
+		// Not type="email": the browser would hold up every button of the form over
+		// a half-typed address. Only "Email this order" needs one, and it checks.
 
 		printf(
-			'<p><label for="pdwc-mail-to">%s</label><br /><input type="email" id="pdwc-mail-to" name="to" value="%s" class="regular-text" placeholder="%s" /></p>',
+			'<p><label for="pdwc-mail-to">%s</label><br /><input type="text" inputmode="email" id="pdwc-mail-to" name="to" value="%s" data-pdwc-saved="%s" class="regular-text" placeholder="%s" /></p>',
 			esc_html__( 'Send to', 'purchasedesk-for-woocommerce' ),
-			esc_attr( $email ),
+			esc_attr( (string) ( $typed['to'] ?? self::supplier_email( $order ) ) ),
+			esc_attr( self::supplier_email( $order ) ),
 			esc_attr__( 'supplier@example.com', 'purchasedesk-for-woocommerce' )
 		);
 
 		printf(
-			'<p><label for="pdwc-mail-msg">%s</label><br /><textarea id="pdwc-mail-msg" name="message" rows="3" class="large-text" placeholder="%s"></textarea></p>',
+			'<p><label for="pdwc-mail-msg">%s</label><br /><textarea id="pdwc-mail-msg" name="message" rows="3" class="large-text" data-pdwc-saved="" placeholder="%s">%s</textarea></p>',
 			esc_html__( 'Note to the supplier (optional)', 'purchasedesk-for-woocommerce' ),
-			esc_attr__( 'Anything they should know about this order.', 'purchasedesk-for-woocommerce' )
+			esc_attr__( 'Anything they should know about this order.', 'purchasedesk-for-woocommerce' ),
+			esc_textarea( (string) ( $typed['message'] ?? '' ) )
 		);
 
-		printf( '<button type="submit" class="button">%s</button>', esc_html__( 'Email this order', 'purchasedesk-for-woocommerce' ) );
+		printf(
+			'<button type="submit" formaction="%s" class="button">%s</button>',
+			esc_url( self::order_action( $this->core, 'send_order' ) ),
+			esc_html__( 'Email this order', 'purchasedesk-for-woocommerce' )
+		);
 
 		if ( Orders::STATUS_DRAFT === $order->status ) {
 			echo ' <span class="description">' . esc_html__( 'Sending also marks this order as Ordered.', 'purchasedesk-for-woocommerce' ) . '</span>';
 		}
 
-		echo '</form></div>';
+		echo '</div>';
 	}
 
 	/** The audit trail. Gating this would be user-hostile, so it ships in free. */
@@ -819,7 +942,7 @@ final class Screens {
 		}
 
 		printf( '<h2>%s</h2>', esc_html__( 'Receipt history', 'purchasedesk-for-woocommerce' ) );
-		echo '<table class="wp-list-table widefat striped"><thead><tr>';
+		echo '<table class="wp-list-table widefat striped pdwc-stack"><thead><tr>';
 		printf( '<th>%s</th>', esc_html__( 'When', 'purchasedesk-for-woocommerce' ) );
 		printf( '<th>%s</th>', esc_html__( 'Product', 'purchasedesk-for-woocommerce' ) );
 		printf( '<th>%s</th>', esc_html__( 'Quantity', 'purchasedesk-for-woocommerce' ) );
@@ -828,8 +951,6 @@ final class Screens {
 		printf( '<th scope="col">%s</th>', esc_html__( 'By', 'purchasedesk-for-woocommerce' ) );
 		printf( '<th scope="col">%s</th>', esc_html__( 'Undo', 'purchasedesk-for-woocommerce' ) );
 		echo '</tr></thead><tbody>';
-
-		$reversible = array();
 
 		// Which receipts have already been undone. A reversal always carries a
 		// higher id than the row it corrects, and this list is ordered id DESC, so
@@ -850,21 +971,23 @@ final class Screens {
 			$qty     = (float) $row->qty;
 
 			echo '<tr>';
-			printf( '<td>%s</td>', esc_html( mysql2date( get_option( 'date_format' ) . ' H:i', $row->created_at ) ) );
-			printf( '<td>%s</td>', esc_html( $product instanceof \WC_Product ? $product->get_name() : '#' . $target ) );
+			printf( '<td data-colname="%s">%s</td>', esc_attr__( 'When', 'purchasedesk-for-woocommerce' ), esc_html( mysql2date( get_option( 'date_format' ) . ' H:i', $row->created_at ) ) );
+			printf( '<td data-colname="%s">%s</td>', esc_attr__( 'Product', 'purchasedesk-for-woocommerce' ), esc_html( $product instanceof \WC_Product ? $product->get_name() : '#' . $target ) );
 			printf(
-				'<td class="%s">%s%s</td>',
+				'<td data-colname="%s" class="%s">%s%s</td>',
+				esc_attr__( 'Quantity', 'purchasedesk-for-woocommerce' ),
 				esc_attr( $qty < 0 ? 'pdwc-neg' : 'pdwc-pos' ),
 				esc_html( $qty > 0 ? '+' : '' ),
 				esc_html( (string) $qty )
 			);
-			printf( '<td>%s</td>', wp_kses_post( wc_price( (float) $row->unit_cost ) ) );
+			printf( '<td data-colname="%s">%s</td>', esc_attr__( 'Unit cost', 'purchasedesk-for-woocommerce' ), wp_kses_post( wc_price( (float) $row->unit_cost ) ) );
 			printf(
-				'<td>%s → %s</td>',
+				'<td data-colname="%s">%s → %s</td>',
+				esc_attr__( 'Stock', 'purchasedesk-for-woocommerce' ),
 				esc_html( (string) (float) $row->stock_before ),
 				esc_html( (string) (float) $row->stock_after )
 			);
-			printf( '<td>%s</td>', esc_html( $user ? $user->display_name : '—' ) );
+			printf( '<td data-colname="%s">%s</td>', esc_attr__( 'By', 'purchasedesk-for-woocommerce' ), esc_html( $user ? $user->display_name : '—' ) );
 
 			// Two kinds of row carry no Undo button, for different reasons. A
 			// reversal is itself a row and has nothing to undo — the note on it
@@ -872,7 +995,7 @@ final class Screens {
 			// undone would simply be refused by the server, and offering a button
 			// that cannot work sends the shopkeeper hunting for a fault that is
 			// not there.
-			echo '<td>';
+			printf( '<td data-colname="%s">', esc_attr__( 'Undo', 'purchasedesk-for-woocommerce' ) );
 			$was_undone = isset( $undone[ (int) $row->id ] );
 			// The same two answers the handler gives (Actions::reverse_receipt()),
 			// so the history never offers an undo the server would refuse.
@@ -882,9 +1005,9 @@ final class Screens {
 				// Undone on another screen, which says what it will do itself.
 				printf( '<a class="button-link delete" href="%s">%s</a>', esc_url( $undo_url ), esc_html__( 'Reverse', 'purchasedesk-for-woocommerce' ) );
 			} elseif ( $may_undo ) {
-				$reversible[] = (int) $row->id;
 				printf(
-					'<button type="submit" form="pdwc-reverse-%d" class="button-link delete" data-pdwc-confirm="%s">%s</button>',
+					'<button type="submit" form="pdwc-order-form" formaction="%1$s" id="pdwc-reverse-%2$d" name="receipt_id" value="%2$d" class="button-link delete" data-pdwc-confirm="%3$s">%4$s</button>',
+					esc_url( self::order_action( $this->core, 'reverse_receipt' ) ),
 					(int) $row->id,
 					esc_attr__( 'Undo this receipt? Stock and the order line go back, and a reversal row is added to the history. The product cost goes back too when nothing has changed since this delivery; otherwise it is left as it is.', 'purchasedesk-for-woocommerce' ),
 					esc_html__( 'Reverse', 'purchasedesk-for-woocommerce' )
@@ -900,20 +1023,6 @@ final class Screens {
 		}
 
 		echo '</tbody></table>';
-
-		// Sibling forms — a form cannot nest inside the receiving form above.
-		foreach ( $reversible as $receipt_id ) {
-			printf(
-				'<form method="post" action="%s" id="pdwc-reverse-%s" class="pdwc-hidden-form">',
-				esc_url( admin_url( 'admin-post.php' ) ),
-				esc_attr( (string) $receipt_id )
-			);
-			wp_nonce_field( $this->core->nonce_action( 'reverse_receipt' ) );
-			printf( '<input type="hidden" name="action" value="%s" />', esc_attr( $this->core->id( 'reverse_receipt' ) ) );
-			printf( '<input type="hidden" name="receipt_id" value="%s" />', esc_attr( (string) $receipt_id ) );
-			printf( '<input type="hidden" name="order_id" value="%s" />', esc_attr( (string) $order_id ) );
-			echo '</form>';
-		}
 	}
 
 	/* --------------------------------------------------------------------- *
@@ -1005,6 +1114,13 @@ final class Screens {
 		$editing = Suppliers::exists( $id );
 		$name    = $editing ? get_the_title( $id ) : '';
 		$fields  = $editing ? Suppliers::fields( $id ) : array();
+
+		// A form sent back for want of a name comes back filled in.
+		$kept = get_transient( $this->core->id( 'supplier_form_' ) . get_current_user_id() );
+		if ( is_array( $kept ) && isset( $kept[ $id ] ) ) {
+			$fields = array_merge( $fields, (array) $kept[ $id ] );
+			delete_transient( $this->core->id( 'supplier_form_' ) . get_current_user_id() );
+		}
 
 		echo '<div class="wrap pdwc-wrap">';
 		printf(
@@ -1438,39 +1554,45 @@ final class Screens {
 		echo '<p class="description">' . esc_html__( 'Record stock that was damaged, lost, returned or miscounted. The change is written to WooCommerce and kept here with a reason, so the movement is never a mystery later.', 'purchasedesk-for-woocommerce' ) . '</p>';
 
 		// --- the form ------------------------------------------------------
-		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="pdwc-card">';
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="pdwc-card" autocomplete="off">';
+		$token = self::form_start();
 		wp_nonce_field( $this->core->nonce_action( 'adjust_stock' ) );
 		printf( '<input type="hidden" name="action" value="%s" />', esc_attr( $this->core->id( 'adjust_stock' ) ) );
 
 		echo '<table class="form-table"><tbody>';
 
 		printf(
-			'<tr><th scope="row"><label for="pdwc-adj-product">%s</label></th><td>
-				<input type="text" id="pdwc-adj-product" name="product" class="regular-text pdwc-product-search" autocomplete="off" placeholder="%s" />
-				<input type="hidden" name="product_id" class="pdwc-product-id" value="" />
+			'<tr><th scope="row"><label for="pdwc-adj-product">%1$s</label></th><td>
+				<input type="text" id="pdwc-adj-product" name="product[%2$s]" class="regular-text pdwc-product-search" autocomplete="off" placeholder="%3$s" />
+				<input type="hidden" name="product_id[%2$s]" class="pdwc-product-id" value="" />
 				<div class="pdwc-search-results" hidden></div>
 			</td></tr>',
 			esc_html__( 'Product', 'purchasedesk-for-woocommerce' ),
+			esc_attr( $token ),
 			esc_attr__( 'Search by name, SKU or barcode…', 'purchasedesk-for-woocommerce' )
-		);
-
-		echo '<tr><th scope="row"><label for="pdwc-adj-dir">' . esc_html__( 'Direction', 'purchasedesk-for-woocommerce' ) . '</label></th><td>';
-		echo '<select name="direction" id="pdwc-adj-dir">';
-		printf( '<option value="out">%s</option>', esc_html__( 'Remove from stock', 'purchasedesk-for-woocommerce' ) );
-		printf( '<option value="in">%s</option>', esc_html__( 'Add to stock', 'purchasedesk-for-woocommerce' ) );
-		echo '</select></td></tr>';
-
-		printf(
-			'<tr><th scope="row"><label for="pdwc-adj-qty">%s</label></th><td><input type="number" id="pdwc-adj-qty" name="qty" value="1" min="0" step="any" class="small-text" required /></td></tr>',
-			esc_html__( 'Quantity', 'purchasedesk-for-woocommerce' )
 		);
 
 		echo '<tr><th scope="row"><label for="pdwc-adj-reason">' . esc_html__( 'Reason', 'purchasedesk-for-woocommerce' ) . '</label></th><td>';
 		echo '<select name="reason" id="pdwc-adj-reason">';
 		foreach ( $reasons as $key => $label ) {
-			printf( '<option value="%s">%s</option>', esc_attr( $key ), esc_html( $label ) );
+			// The direction box follows a reason that has a direction of its own.
+			printf( '<option value="%s" data-direction="%s">%s</option>', esc_attr( $key ), esc_attr( (string) Adjuster::direction( $key ) ), esc_html( $label ) );
 		}
 		echo '</select></td></tr>';
+
+		echo '<tr><th scope="row"><label for="pdwc-adj-dir">' . esc_html__( 'Direction', 'purchasedesk-for-woocommerce' ) . '</label></th><td>';
+		echo '<select name="direction" id="pdwc-adj-dir">';
+		printf( '<option value="">%s</option>', esc_html__( 'Choose…', 'purchasedesk-for-woocommerce' ) );
+		printf( '<option value="out">%s</option>', esc_html__( 'Remove from stock', 'purchasedesk-for-woocommerce' ) );
+		printf( '<option value="in">%s</option>', esc_html__( 'Add to stock', 'purchasedesk-for-woocommerce' ) );
+		echo '</select></td></tr>';
+
+		printf(
+			'<tr><th scope="row"><label for="pdwc-adj-qty">%s</label></th><td><input type="number" id="pdwc-adj-qty" name="qty[%s]" value="1" min="0" step="%s" class="small-text" required /></td></tr>',
+			esc_html__( 'Quantity', 'purchasedesk-for-woocommerce' ),
+			esc_attr( $token ),
+			esc_attr( Number::step() )
+		);
 
 		printf(
 			'<tr><th scope="row"><label for="pdwc-adj-note">%s</label></th><td><input type="text" id="pdwc-adj-note" name="note" class="regular-text" placeholder="%s" /></td></tr>',
@@ -1480,6 +1602,7 @@ final class Screens {
 
 		echo '</tbody></table>';
 		printf( '<button type="submit" class="button button-primary">%s</button>', esc_html__( 'Record adjustment', 'purchasedesk-for-woocommerce' ) );
+		self::form_end();
 		echo '</form>';
 
 		// --- history -------------------------------------------------------
@@ -2776,6 +2899,7 @@ final class Screens {
 		$messages = array(
 			'supplier_saved'         => array( 'success', __( 'Supplier saved.', 'purchasedesk-for-woocommerce' ) ),
 			'supplier_saved_lead'    => array( 'warning', __( 'Supplier saved, but the lead time was not a whole number of days, so it kept its previous value.', 'purchasedesk-for-woocommerce' ) ),
+			'supplier_saved_twin'    => array( 'warning', __( 'Supplier saved. Another supplier has the same name: check that you are not keeping one company twice.', 'purchasedesk-for-woocommerce' ) ),
 			'supplier_deleted'       => array( 'success', __( 'Supplier moved to trash.', 'purchasedesk-for-woocommerce' ) ),
 			'order_created'          => array( 'success', __( 'Purchase order created.', 'purchasedesk-for-woocommerce' ) ),
 			'order_saved'            => array( 'success', __( 'Purchase order saved.', 'purchasedesk-for-woocommerce' ) ),
@@ -2797,10 +2921,29 @@ final class Screens {
 			// "12abc" or "-5" in a quantity box: nothing is received, adjusted or
 			// drafted from it, and the line keeps the quantity it had.
 			'qty_invalid'            => array( 'error', __( 'Enter a quantity of zero or more.', 'purchasedesk-for-woocommerce' ) ),
+			'qty_fraction'           => array( 'error', Number::message( 'qty_fraction' ) ),
+			'number_large'           => array( 'error', Number::message( 'number_large' ) ),
+			'receive_too_many'       => array( 'error', __( 'That is more than is still outstanding, so nothing was received. If more arrived, raise the ordered quantity first.', 'purchasedesk-for-woocommerce' ) ),
+			'form_used'              => array( 'warning', __( 'This page had already been used once, so nothing was done a second time. Below is how things stand now.', 'purchasedesk-for-woocommerce' ) ),
+			'form_cut'               => array(
+				'error',
+				sprintf(
+					/* translators: %s: a number, the server's limit. */
+					__( 'This page has more fields than your server accepts at once (max_input_vars is %s), so nothing was saved or done. Text typed near the end of the page may be missing. Work on a shorter list, or ask your host to raise the limit.', 'purchasedesk-for-woocommerce' ),
+					(string) ini_get( 'max_input_vars' )
+				),
+			),
+			'line_gone'              => array( 'error', __( 'A line you filled in has been removed from this order since you opened the page.', 'purchasedesk-for-woocommerce' ) ),
+			'line_received'          => array( 'error', __( 'The line was not removed: goods have been received on it since you opened the page.', 'purchasedesk-for-woocommerce' ) ),
+			'mail_bad_address'       => array( 'error', __( 'That is not a complete email address, so nothing was sent.', 'purchasedesk-for-woocommerce' ) ),
+			'adjust_choose'          => array( 'error', __( 'Choose whether this adds to stock or takes it out. Nothing was changed.', 'purchasedesk-for-woocommerce' ) ),
+			'line_pending'           => array( 'warning', __( 'The product in the search box is not on this order yet. Press "Add line", or empty the box, and try again.', 'purchasedesk-for-woocommerce' ) ),
 			'product_not_found'      => array( 'error', __( 'No product matched that name, SKU or barcode.', 'purchasedesk-for-woocommerce' ) ),
 			'product_ambiguous'      => array( 'warning', __( 'Several products match that text. Pick one from the suggestions, or type its SKU or barcode.', 'purchasedesk-for-woocommerce' ) ),
 			'adjusted'               => array( 'success', __( 'Stock adjustment recorded.', 'purchasedesk-for-woocommerce' ) ),
 			'adjust_negative'        => array( 'error', __( 'That would take stock below zero. Check the quantity, or record a correction instead.', 'purchasedesk-for-woocommerce' ) ),
+			'adjust_zero'            => array( 'error', __( 'Enter how many units to add or remove.', 'purchasedesk-for-woocommerce' ) ),
+			'adjust_direction'       => array( 'error', __( 'That reason moves stock the other way: a customer return adds to stock; damaged, lost and returned to supplier take it out. Nothing was changed.', 'purchasedesk-for-woocommerce' ) ),
 			'pick_variation'         => array( 'error', __( 'Pick a specific variation — a variable product does not hold stock itself.', 'purchasedesk-for-woocommerce' ) ),
 			'busy'                   => array( 'warning', __( 'Another stock change for that product was still being written. Nothing was lost — try again.', 'purchasedesk-for-woocommerce' ) ),
 			'settings_saved'         => array( 'success', __( 'Settings saved.', 'purchasedesk-for-woocommerce' ) ),
@@ -2809,6 +2952,7 @@ final class Screens {
 			'mail_sent'              => array( 'success', __( 'The purchase order was emailed to the supplier.', 'purchasedesk-for-woocommerce' ) ),
 			'mail_no_address'        => array( 'error', __( 'No email address to send to. Add one on the supplier, or type an address above.', 'purchasedesk-for-woocommerce' ) ),
 			'mail_no_lines'          => array( 'error', __( 'Add at least one product before sending this order.', 'purchasedesk-for-woocommerce' ) ),
+			'mail_cancelled'         => array( 'error', __( 'This purchase order was cancelled, so it was not sent. To send it, set its status back to Draft or Ordered first.', 'purchasedesk-for-woocommerce' ) ),
 			'mail_failed'            => array( 'error', __( 'WordPress could not send the email. Check your site\'s email settings — an SMTP plugin usually fixes this.', 'purchasedesk-for-woocommerce' ) ),
 			// Two outcomes, said apart: an undo that also put the cost back, and
 			// one that could not (see Receiver::cost_to_restore()).
@@ -2822,6 +2966,7 @@ final class Screens {
 			// them looking for a reversal row that is not the one they clicked.
 			'receipt_already_undone' => array( 'warning', __( 'That receipt has already been reversed — its stock went back at the time. The reversal is the row above it in the history.', 'purchasedesk-for-woocommerce' ) ),
 			'no_receipt_line'        => array( 'error', __( 'The order line for that receipt was removed, so the receipt can no longer be reversed. The stock it added is still in WooCommerce — correct it with a stock adjustment.', 'purchasedesk-for-woocommerce' ) ),
+			'receipt_no_product'     => array( 'error', __( 'The product on that receipt no longer exists.', 'purchasedesk-for-woocommerce' ) ),
 			'no_receipt_order'       => array( 'error', __( 'The purchase order for that receipt no longer exists.', 'purchasedesk-for-woocommerce' ) ),
 			'planning_saved'         => array( 'success', __( 'Planning saved.', 'purchasedesk-for-woocommerce' ) ),
 			'snoozed'                => array( 'success', __( 'Hidden from the reorder list for 14 days.', 'purchasedesk-for-woocommerce' ) ),
@@ -2893,9 +3038,12 @@ final class Screens {
 		$rejected     = (bool) get_transient( $rejected_key );
 		if ( $rejected ) {
 			delete_transient( $rejected_key );
+			$problem_key = $this->core->id( 'planning_problem_' ) . get_current_user_id();
+			$why         = Number::message( (string) get_transient( $problem_key ) );
+			delete_transient( $problem_key );
 			printf(
 				'<div class="notice notice-error is-dismissible"><p>%s</p></div>',
-				esc_html__( 'A cost or quantity was not a number of zero or more, so it kept its previous value.', 'purchasedesk-for-woocommerce' )
+				esc_html( trim( __( 'A cost or quantity was not a number of zero or more, so it kept its previous value.', 'purchasedesk-for-woocommerce' ) . ' ' . $why ) )
 			);
 		}
 

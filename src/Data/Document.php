@@ -178,6 +178,33 @@ final class Document {
 		return false;
 	}
 
+	/**
+	 * A line's unit cost or total, as money. A dash while no cost is known: the
+	 * supplier read "$0.00" as an order to deliver for nothing.
+	 *
+	 * @param object $line  The order line.
+	 * @param string $field 'unit_cost' or 'line_total'.
+	 */
+	public static function money( object $line, string $field ): string {
+		return (float) $line->unit_cost > 0 ? wc_price( (float) $line->$field ) : self::cell( '' );
+	}
+
+	/**
+	 * What the figure under the prices is: the order's total only when every
+	 * line has a price.
+	 *
+	 * @param object[] $lines
+	 */
+	public static function total_label( array $lines ): string {
+		foreach ( $lines as $line ) {
+			if ( (float) $line->unit_cost <= 0 && (float) $line->qty_ordered > 0 ) {
+				return __( 'Total of the lines with a price', 'purchasedesk-for-woocommerce' );
+			}
+		}
+
+		return __( 'Order total', 'purchasedesk-for-woocommerce' );
+	}
+
 	private static function settings(): Settings {
 		return new Settings( Bootstrap::core() );
 	}

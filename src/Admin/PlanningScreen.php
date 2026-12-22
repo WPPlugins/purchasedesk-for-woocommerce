@@ -18,6 +18,7 @@ namespace ErenLabs\PurchaseDesk\Admin;
 
 use ErenLabs\PurchaseDesk\Data\Planning;
 use ErenLabs\PurchaseDesk\Data\Suppliers;
+use ErenLabs\PurchaseDesk\Support\Number;
 use ErenLabs\PurchaseDesk\Vendor\Hakki\WooCore\Core;
 
 defined( 'ABSPATH' ) || exit;
@@ -97,7 +98,8 @@ final class PlanningScreen {
 		$this->filters( $filters, $suppliers );
 		$this->pager( $total, $paged, $pages, $filters );
 
-		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" autocomplete="off">';
+		Screens::form_start();
 		wp_nonce_field( $this->core->nonce_action( 'save_planning' ) );
 		printf( '<input type="hidden" name="action" value="%s" />', esc_attr( $this->core->id( 'save_planning' ) ) );
 
@@ -112,6 +114,7 @@ final class PlanningScreen {
 			);
 		}
 
+		Screens::form_end();
 		echo '</form>';
 
 		$this->pager( $total, $paged, $pages, $filters );
@@ -250,8 +253,9 @@ final class PlanningScreen {
 			esc_html__( 'Reorder point', 'purchasedesk-for-woocommerce' )
 		);
 		printf(
-			'<label for="pdwc-bulk-moq">%s</label> <input type="number" id="pdwc-bulk-moq" name="bulk_min_order_qty" min="0" step="any" class="small-text" /> ',
-			esc_html__( 'Order qty', 'purchasedesk-for-woocommerce' )
+			'<label for="pdwc-bulk-moq">%s</label> <input type="number" id="pdwc-bulk-moq" name="bulk_min_order_qty" min="0" step="%s" class="small-text" /> ',
+			esc_html__( 'Order qty', 'purchasedesk-for-woocommerce' ),
+			esc_attr( Number::step() )
 		);
 
 		printf(
@@ -327,10 +331,11 @@ final class PlanningScreen {
 			);
 
 			printf(
-				'<td><input type="number" name="min_order_qty[%1$s]" value="%2$s" min="0" step="any" class="small-text" aria-label="%3$s" /></td>',
+				'<td><input type="number" name="min_order_qty[%1$s]" value="%2$s" min="0" step="%4$s" class="small-text" aria-label="%3$s" /></td>',
 				esc_attr( (string) $id ),
 				esc_attr( $row['min_order_qty'] ),
-				esc_attr__( 'Default order quantity', 'purchasedesk-for-woocommerce' )
+				esc_attr__( 'Default order quantity', 'purchasedesk-for-woocommerce' ),
+				esc_attr( Number::step( (float) $row['min_order_qty'] ) )
 			);
 
 			printf(

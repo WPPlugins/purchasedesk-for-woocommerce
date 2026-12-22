@@ -40,6 +40,10 @@ final class OrderMail {
 			return new \WP_Error( 'pdwc_no_order', __( 'That purchase order no longer exists.', 'purchasedesk-for-woocommerce' ) );
 		}
 
+		if ( Orders::STATUS_CANCELLED === $order->status ) {
+			return new \WP_Error( 'pdwc_cancelled', __( 'This purchase order was cancelled, so it was not sent. To send it, set its status back to Draft or Ordered first.', 'purchasedesk-for-woocommerce' ) );
+		}
+
 		$lines = Orders::lines( $order_id );
 
 		if ( ! $lines ) {
@@ -218,15 +222,15 @@ final class OrderMail {
 			$out .= '<td style="white-space:nowrap;">' . esc_html( Document::cell( (string) $line->sku ) ) . '</td>';
 			$out .= '<td style="text-align:right;">' . esc_html( (string) (float) $line->qty_ordered ) . '</td>';
 			if ( $prices ) {
-				$out .= '<td style="text-align:right;">' . wp_strip_all_tags( wc_price( (float) $line->unit_cost ) ) . '</td>';
-				$out .= '<td style="text-align:right;">' . wp_strip_all_tags( wc_price( (float) $line->line_total ) ) . '</td>';
+				$out .= '<td style="text-align:right;">' . wp_strip_all_tags( Document::money( $line, 'unit_cost' ) ) . '</td>';
+				$out .= '<td style="text-align:right;">' . wp_strip_all_tags( Document::money( $line, 'line_total' ) ) . '</td>';
 			}
 			$out .= '</tr>';
 		}
 
 		if ( $prices ) {
 			$out .= '<tr><td colspan="' . esc_attr( (string) ( $codes ? 5 : 4 ) ) . '" style="text-align:right;font-weight:700;padding-top:10px;">'
-				. esc_html__( 'Order total', 'purchasedesk-for-woocommerce' ) . '</td>';
+				. esc_html( Document::total_label( $lines ) ) . '</td>';
 			$out .= '<td style="text-align:right;font-weight:700;padding-top:10px;">'
 				. wp_strip_all_tags( wc_price( (float) $order->total ) ) . '</td></tr>';
 		}

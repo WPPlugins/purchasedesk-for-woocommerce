@@ -633,6 +633,8 @@ final class Orders {
 	public static function delete( int $id ): bool {
 		global $wpdb;
 
+		delete_transient( Bootstrap::core()->id( 'gone_lines_' ) . $id );
+
 		if ( $id <= 0 ) {
 			return false;
 		}
@@ -836,6 +838,18 @@ final class Orders {
 		return $ok;
 	}
 
+	/**
+	 * Lines removed from an order in the last day, by name: a page drawn before
+	 * that can still post to them, and has to be told which one is gone.
+	 *
+	 * @return array<int, string> line_id => product name.
+	 */
+	public static function gone_lines( int $order_id ): array {
+		$gone = get_transient( Bootstrap::core()->id( 'gone_lines_' ) . $order_id );
+
+		return is_array( $gone ) ? $gone : array();
+	}
+
 	public static function delete_line( int $line_id ): bool {
 		global $wpdb;
 
@@ -845,6 +859,10 @@ final class Orders {
 		}
 
 		$ok = false !== $wpdb->delete( Tables::lines(), array( 'id' => $line_id ) );
+		if ( $ok ) {
+			$key = Bootstrap::core()->id( 'gone_lines_' ) . (int) $line->order_id;
+			set_transient( $key, self::gone_lines( (int) $line->order_id ) + array( $line_id => (string) $line->name ), DAY_IN_SECONDS );
+		}
 		self::recalc( (int) $line->order_id );
 
 		return $ok;

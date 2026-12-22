@@ -104,12 +104,20 @@ final class Actions {
 			$this->back( array( 'view' => 'adjustments' ), 'cannot_receive' );
 		}
 
-		$product_id = isset( $_POST['product_id'] ) ? absint( wp_unslash( $_POST['product_id'] ) ) : 0;
-		$typed      = isset( $_POST['product'] ) ? sanitize_text_field( wp_unslash( $_POST['product'] ) ) : '';
-		$qty        = isset( $_POST['qty'] ) ? Number::quantity( sanitize_text_field( wp_unslash( $_POST['qty'] ) ) ) : 0.0;
-		$direction  = isset( $_POST['direction'] ) ? sanitize_key( wp_unslash( $_POST['direction'] ) ) : 'out';
+		if ( $this->form_used() ) {
+			$this->back( array( 'view' => 'adjustments' ), 'form_used' );
+		}
+
+		$product_id = absint( self::drawn_text( 'product_id' ) );
+		$typed      = self::drawn_text( 'product' );
+		$typed_qty  = self::drawn_text( 'qty' );
+		$qty        = isset( $_POST['qty'] ) ? Number::quantity( $typed_qty ) : 0.0;
 		$reason     = isset( $_POST['reason'] ) ? sanitize_key( wp_unslash( $_POST['reason'] ) ) : 'correction';
-		$note       = isset( $_POST['note'] ) ? sanitize_text_field( wp_unslash( $_POST['note'] ) ) : '';
+		// The screen locks the direction (and then does not post it) for a reason
+		// that has one of its own. One posted against it is refused by adjust().
+		$direction = isset( $_POST['direction'] ) ? sanitize_key( wp_unslash( $_POST['direction'] ) ) : '';
+		$direction = '' !== $direction ? $direction : Adjuster::direction( Adjuster::sanitize_reason( $reason ) );
+		$note      = isset( $_POST['note'] ) ? sanitize_text_field( wp_unslash( $_POST['note'] ) ) : '';
 
 		// Same rule as the order screen: resolve what was typed rather than
 		// refusing anyone who did not click a suggestion.
@@ -132,7 +140,17 @@ final class Actions {
 		// "12abc" or "-5" is not an amount of stock: nothing moves, and the
 		// screen says why (the direction box, not the sign, says in or out).
 		if ( null === $qty ) {
-			$this->back( array( 'view' => 'adjustments' ), 'qty_invalid' );
+			$this->back( array( 'view' => 'adjustments' ), Number::problem( $typed_qty, 'qty_invalid' ) );
+		}
+
+		// "Found" and "Manual correction" go either way. The box used to stand on
+		// "Remove", and found stock was taken out.
+		if ( ! in_array( $direction, array( 'in', 'out' ), true ) ) {
+			$this->back( array( 'view' => 'adjustments' ), 'adjust_choose' );
+		}
+
+		if ( ! $this->claim_form() ) {
+			$this->back( array( 'view' => 'adjustments' ), 'form_used' );
 		}
 
 		$delta  = 'in' === $direction ? abs( $qty ) : -abs( $qty );
@@ -202,11 +220,19 @@ final class Actions {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified above.
 		$id = isset( $_POST['order_id'] ) ? absint( wp_unslash( $_POST['order_id'] ) ) : 0;
 
+		$this->refuse_used_form( $id );
+
+		// From the order screen: the copy is made of what the screen shows.
+		$this->save_order_form( $id, true );
+		$this->refuse_used_form( $id, true );
+
 		$copy = Orders::duplicate( $id );
 
 		if ( ! $copy ) {
 			$this->back( array( 'view' => 'orders' ), 'error' );
 		}
+
+		$this->keep_order_form( $id );
 
 		// Land on the copy, not the original — the merchant duplicated it in
 		// order to edit it.
@@ -429,6 +455,10 @@ final class Actions {
 		check_admin_referer( $this->core->nonce_action( 'save_planning' ) );
 		$this->require_cap();
 
+		if ( self::form_cut() ) {
+			$this->back( array( 'view' => 'planning' ), 'form_cut' );
+		}
+
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- verified above.
 		$ticked = isset( $_POST['rows'] ) ? array_map( 'absint', (array) wp_unslash( $_POST['rows'] ) ) : array();
 		$ticked = array_filter( $ticked );
@@ -453,6 +483,7 @@ final class Actions {
 		// Values that were not a number of zero or more: each keeps what it had,
 		// and the notice says so instead of reporting a plain "saved".
 		$rejected = 0;
+		$problem  = '';
 
 		foreach ( $page_ids as $id ) {
 			$product = wc_get_product( $id );
@@ -468,8 +499,8 @@ final class Actions {
 			$point = ( $is_ticked && '' !== $bulk_point ) ? $bulk_point : ( isset( $points[ $id ] ) ? sanitize_text_field( (string) $points[ $id ] ) : null );
 			$moq   = ( $is_ticked && '' !== $bulk_moq ) ? $bulk_moq : ( isset( $moqs[ $id ] ) ? sanitize_text_field( (string) $moqs[ $id ] ) : null );
 
-			$changed = $this->write_number_meta( $id, Fields::META_REORDER, $point, $rejected ) || $changed;
-			$changed = $this->write_number_meta( $id, Fields::META_MIN_ORDER, $moq, $rejected ) || $changed;
+			$changed = $this->write_number_meta( $id, Fields::META_REORDER, $point, $rejected, $problem ) || $changed;
+			$changed = $this->write_number_meta( $id, Fields::META_MIN_ORDER, $moq, $rejected, $problem ) || $changed;
 
 			$supplier = ( $is_ticked && '' !== $bulk_sup )
 				? absint( $bulk_sup )
@@ -510,6 +541,7 @@ final class Actions {
 				$bad = ( '' !== $raw && null === $next );
 				if ( $bad ) {
 					++$rejected;
+					$problem = Number::problem( $raw, $problem );
 				}
 
 				// Only write when it actually differs: every Cost::set fires the
@@ -537,6 +569,7 @@ final class Actions {
 		set_transient( $this->core->id( 'planning_saved_' ) . get_current_user_id(), $touched, MINUTE_IN_SECONDS );
 		if ( $rejected > 0 ) {
 			set_transient( $this->core->id( 'planning_rejected_' ) . get_current_user_id(), $rejected, MINUTE_IN_SECONDS );
+			set_transient( $this->core->id( 'planning_problem_' ) . get_current_user_id(), $problem, MINUTE_IN_SECONDS );
 		}
 
 		// Both dashboard caches are derived from exactly the fields this screen
@@ -557,9 +590,10 @@ final class Actions {
 	 * @param string|null $value    Null means the field was not posted at all.
 	 * @param int         $rejected Counts a value that is not a number of zero
 	 *                              or more; the meta then keeps what it had.
+	 * @param string      $problem  Why, as Number::problem() has it.
 	 * @return bool Whether anything changed.
 	 */
-	private function write_number_meta( int $id, string $key, ?string $value, int &$rejected ): bool {
+	private function write_number_meta( int $id, string $key, ?string $value, int &$rejected, string &$problem ): bool {
 		if ( null === $value ) {
 			return false;
 		}
@@ -575,14 +609,21 @@ final class Actions {
 			return true;
 		}
 
-		$next = Number::non_negative( $value );
+		$next = Number::from_input( $value );
 
-		if ( null === $next ) {
-			++$rejected;
+		if ( null !== $next && '' !== $current && abs( (float) $current - $next ) < 0.0001 ) {
 			return false;
 		}
 
-		if ( '' !== $current && abs( (float) $current - $next ) < 0.0001 ) {
+		// An order quantity becomes a line's quantity, so it is one of the shop's
+		// own; a reorder point is only compared with the stock.
+		if ( Fields::META_MIN_ORDER === $key ) {
+			$next = Number::quantity( $value );
+		}
+
+		if ( null === $next ) {
+			++$rejected;
+			$problem = Number::problem( $value, $problem );
 			return false;
 		}
 
@@ -629,6 +670,9 @@ final class Actions {
 			$this->back( array( 'view' => 'orders' ), 'cannot_receive' );
 		}
 
+		// The history sits under the order form: what was typed there is saved first.
+		$this->save_order_form( isset( $_POST['order_id'] ) ? absint( wp_unslash( $_POST['order_id'] ) ) : 0 );
+
 		// A host that reverses on a screen of its own (see undo_url()) gets every
 		// request - a stale form or a bookmark included - sent there, so its
 		// screen cannot be walked around.
@@ -641,18 +685,12 @@ final class Actions {
 		$result = Receiver::reverse_receipt( $receipt_id );
 
 		if ( is_wp_error( $result ) ) {
-			$notice = $this->notice_for( $result->get_error_code() );
+			$notice = 'pdwc_no_product' === $result->get_error_code() ? 'receipt_no_product' : $this->notice_for( $result->get_error_code() );
 		} else {
 			$notice = empty( $result['cost_restored'] ) ? 'receipt_reversed' : 'receipt_reversed_cost';
 		}
 
-		$this->back(
-			array(
-				'view' => 'order',
-				'id'   => $order_id,
-			),
-			$notice
-		);
+		$this->back_to_order( $order_id, $notice );
 	}
 
 	/**
@@ -698,8 +736,27 @@ final class Actions {
 		$this->require_cap();
 
 		$order_id = isset( $_POST['id'] ) ? absint( wp_unslash( $_POST['id'] ) ) : 0;
-		$to       = isset( $_POST['to'] ) ? sanitize_email( wp_unslash( $_POST['to'] ) ) : '';
+		$typed_to = isset( $_POST['to'] ) ? sanitize_text_field( wp_unslash( $_POST['to'] ) ) : '';
 		$message  = isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['message'] ) ) : '';
+
+		$this->refuse_used_form( $order_id );
+
+		// The supplier gets what the screen shows, not what was saved before it.
+		$this->save_order_form( $order_id, true );
+
+		// An address nobody touched is the supplier's own - of the supplier just
+		// saved, who may be another than the one the box was filled in for.
+		// One that was typed over is used as typed, or refused: emptied or
+		// mistyped, it does not turn into the supplier's own.
+		$to = '';
+		if ( $this->form_changed( 'to', $typed_to ) && ( '' !== $typed_to || isset( $_POST['drawn'] ) ) ) {
+			$to = sanitize_email( $typed_to );
+			if ( ! is_email( $to ) ) {
+				$this->back_to_order( $order_id, '' === $typed_to ? 'mail_no_address' : 'mail_bad_address' );
+			}
+		}
+
+		$this->refuse_used_form( $order_id, true );
 
 		$result = OrderMail::send( $order_id, $to, $message );
 
@@ -708,15 +765,10 @@ final class Actions {
 				'pdwc_no_email'    => 'mail_no_address',
 				'pdwc_no_lines'    => 'mail_no_lines',
 				'pdwc_mail_failed' => 'mail_failed',
+				'pdwc_cancelled'   => 'mail_cancelled',
 			);
 
-			$this->back(
-				array(
-					'view' => 'order',
-					'id'   => $order_id,
-				),
-				$codes[ $result->get_error_code() ] ?? 'error'
-			);
+			$this->back_to_order( $order_id, $codes[ $result->get_error_code() ] ?? 'error' );
 		}
 
 		// Sending is the moment a draft becomes a real commitment, so move it on
@@ -726,13 +778,7 @@ final class Actions {
 			Orders::update( $order_id, array( 'status' => Orders::STATUS_ORDERED ) );
 		}
 
-		$this->back(
-			array(
-				'view' => 'order',
-				'id'   => $order_id,
-			),
-			'mail_sent'
-		);
+		$this->back_to_order( $order_id, 'mail_sent', array( 'to', 'message' ) );
 	}
 
 	/* --------------------------------------------------------------------- *
@@ -894,7 +940,8 @@ final class Actions {
 			'pdwc_busy'             => 'busy',
 			'pdwc_variable'         => 'pick_variation',
 			'pdwc_no_product'       => 'product_not_found',
-			'pdwc_bad_qty'          => 'nothing_to_receive',
+			'pdwc_bad_qty'          => 'adjust_zero',
+			'pdwc_direction'        => 'adjust_direction',
 			'pdwc_not_recorded'     => 'error',
 			'pdwc_no_receipt'       => 'no_receipt',
 			'pdwc_already_reversed' => 'already_reversed',
@@ -928,6 +975,8 @@ final class Actions {
 		}
 
 		if ( '' === $name ) {
+			// Everything else typed is put back in the form.
+			set_transient( $this->core->id( 'supplier_form_' ) . get_current_user_id(), array( $id => $fields ), HOUR_IN_SECONDS );
 			$this->back(
 				array(
 					'view' => 'supplier',
@@ -951,6 +1000,10 @@ final class Actions {
 			Suppliers::update( $id, $name, $fields );
 		} else {
 			$id = Suppliers::create( $name, $fields );
+		}
+
+		if ( 'supplier_saved' === $notice && count( Suppliers::all( array( 'title' => $name ) ) ) > 1 ) {
+			$notice = 'supplier_saved_twin';
 		}
 
 		$this->back(
@@ -1006,28 +1059,26 @@ final class Actions {
 		check_admin_referer( $this->core->nonce_action( 'save_order' ) );
 		$this->require_cap();
 
-		$id = isset( $_POST['id'] ) ? absint( wp_unslash( $_POST['id'] ) ) : 0;
+		$id   = isset( $_POST['id'] ) ? absint( wp_unslash( $_POST['id'] ) ) : 0;
+		$next = isset( $_GET['next'] ) ? sanitize_key( wp_unslash( $_GET['next'] ) ) : '';
 
-		Orders::update(
-			$id,
-			array(
-				'supplier_id'   => isset( $_POST['supplier_id'] ) ? absint( wp_unslash( $_POST['supplier_id'] ) ) : 0,
-				'status'        => isset( $_POST['status'] ) ? sanitize_key( wp_unslash( $_POST['status'] ) ) : Orders::STATUS_DRAFT,
-				'expected_date' => isset( $_POST['expected_date'] ) ? sanitize_text_field( wp_unslash( $_POST['expected_date'] ) ) : '',
-				'notes'         => isset( $_POST['notes'] ) ? sanitize_textarea_field( wp_unslash( $_POST['notes'] ) ) : '',
-			)
-		);
+		$this->save_order_form( $id, '' !== $next );
 
 		// Status is otherwise derived from the lines; recalc keeps the two honest.
 		Orders::recalc( $id );
 
-		$this->back(
-			array(
-				'view' => 'order',
-				'id'   => $id,
-			),
-			'order_saved'
-		);
+		// A button that opens another view of this order, once it is saved.
+		if ( '' !== $next ) {
+			$this->back(
+				array(
+					'view' => $next,
+					'id'   => $id,
+				),
+				'order_saved'
+			);
+		}
+
+		$this->back_to_order( $id, 'order_saved' );
 	}
 
 	public function delete_order(): void {
@@ -1049,36 +1100,32 @@ final class Actions {
 		$this->require_cap();
 
 		$order_id = isset( $_POST['order_id'] ) ? absint( wp_unslash( $_POST['order_id'] ) ) : 0;
-		$search   = isset( $_POST['product'] ) ? sanitize_text_field( wp_unslash( $_POST['product'] ) ) : '';
-		$qty      = isset( $_POST['qty'] ) ? Number::quantity( sanitize_text_field( wp_unslash( $_POST['qty'] ) ) ) : 1.0;
+		$this->refuse_used_form( $order_id );
+
+		$search = self::drawn_text( 'product' );
+		// 'qty' is the lines' own field on the order screen; alone, it is this one.
+		$typed = isset( $_POST['add_qty'] )
+			? self::drawn_text( 'add_qty' )
+			: ( isset( $_POST['qty'] ) ? sanitize_text_field( wp_unslash( $_POST['qty'] ) ) : '1' );
+		$qty   = Number::quantity( $typed );
+
+		$this->save_order_form( $order_id );
 
 		if ( null === $qty ) {
-			$this->back(
-				array(
-					'view' => 'order',
-					'id'   => $order_id,
-				),
-				'qty_invalid'
-			);
+			$this->back_to_order( $order_id, Number::problem( $typed, 'qty_invalid' ) );
 		}
 
 		// The picker fills the hidden id. When it did not — JavaScript off, or the
 		// buyer simply typed a name and hit Add — resolve the text instead of
 		// refusing, which is what made this fail on every ordinary use.
-		$product_id = isset( $_POST['product_id'] ) ? absint( wp_unslash( $_POST['product_id'] ) ) : 0;
+		$product_id = absint( self::drawn_text( 'product_id' ) );
 
 		if ( ! $product_id ) {
 			$resolved   = Catalog::resolve( $search );
 			$product_id = $resolved['id'];
 
 			if ( ! $product_id ) {
-				$this->back(
-					array(
-						'view' => 'order',
-						'id'   => $order_id,
-					),
-					'ambiguous' === $resolved['reason'] ? 'product_ambiguous' : 'product_not_found'
-				);
+				$this->back_to_order( $order_id, 'ambiguous' === $resolved['reason'] ? 'product_ambiguous' : 'product_not_found' );
 			}
 		}
 
@@ -1090,16 +1137,12 @@ final class Actions {
 		// OWN sku is an exact hit, which is what a buyer types when the parent is
 		// the thing printed on the shelf label.
 		if ( $product instanceof \WC_Product && $product->is_type( 'variable' ) ) {
-			$this->back(
-				array(
-					'view' => 'order',
-					'id'   => $order_id,
-				),
-				'pick_variation'
-			);
+			$this->back_to_order( $order_id, 'pick_variation' );
 		}
 
 		$cost = Orders::supplier_price( $product );
+
+		$this->refuse_used_form( $order_id, true );
 
 		$line_id = Orders::add_line(
 			$order_id,
@@ -1117,22 +1160,10 @@ final class Actions {
 		// the order." notice regardless, so a refused line was reported as a
 		// success and the buyer went looking for a row that was never written.
 		if ( ! $line_id ) {
-			$this->back(
-				array(
-					'view' => 'order',
-					'id'   => $order_id,
-				),
-				'product_not_found'
-			);
+			$this->back_to_order( $order_id, 'product_not_found' );
 		}
 
-		$this->back(
-			array(
-				'view' => 'order',
-				'id'   => $order_id,
-			),
-			'line_added'
-		);
+		$this->back_to_order( $order_id, 'line_added', array( 'product', 'product_id', 'add_qty' ) );
 	}
 
 	/**
@@ -1149,119 +1180,21 @@ final class Actions {
 		$this->require_cap();
 
 		$order_id = isset( $_POST['order_id'] ) ? absint( wp_unslash( $_POST['order_id'] ) ) : 0;
-		$qty      = isset( $_POST['qty'] ) ? array_map( 'sanitize_text_field', (array) wp_unslash( $_POST['qty'] ) ) : array();
-		$cost     = isset( $_POST['cost'] ) ? array_map( 'sanitize_text_field', (array) wp_unslash( $_POST['cost'] ) ) : array();
 		$do       = isset( $_POST['pdwc_do'] ) ? sanitize_key( wp_unslash( $_POST['pdwc_do'] ) ) : 'save';
 
-		$lines = Orders::lines( $order_id );
-		$owned = array();
-		foreach ( $lines as $line ) {
-			$owned[ (int) $line->id ] = true;
+		if ( 'receive' === $do ) {
+			$this->refuse_used_form( $order_id );
 		}
 
-		$bad_cost = false;
-		$bad_qty  = false;
-
-		foreach ( $qty as $line_id => $value ) {
-			$line_id = absint( $line_id );
-			// Only touch lines that belong to THIS order — a posted id from
-			// elsewhere must not be editable through this form.
-			if ( ! $line_id || ! isset( $owned[ $line_id ] ) ) {
-				continue;
-			}
-
-			$fields  = array();
-			$ordered = Number::quantity( sanitize_text_field( $value ) );
-			// "-5" used to be saved as an ordered quantity and "12abc" as 12: the
-			// line keeps the quantity it had, and nothing is received this time.
-			if ( null === $ordered ) {
-				$bad_qty = true;
-			} else {
-				$fields['qty_ordered'] = $ordered;
-			}
-
-			// Only overwrite the cost when one was actually posted; an absent
-			// field must not silently zero a cost that was already recorded.
-			if ( isset( $cost[ $line_id ] ) && '' !== trim( (string) $cost[ $line_id ] ) ) {
-				$unit = Number::non_negative( sanitize_text_field( $cost[ $line_id ] ) );
-				// "abc" or "-5" used to be saved as a cost of 0 and then received
-				// at that cost, rewriting the product's cost. The line keeps the
-				// cost it had, and nothing is received until it is corrected.
-				if ( null === $unit ) {
-					$bad_cost = true;
-				} else {
-					$fields['unit_cost'] = $unit;
-				}
-			}
-
-			if ( $fields ) {
-				Orders::update_line( $line_id, $fields );
-			}
-		}
-
-		// Freight, duty and other costs travel with the lines, not with the order
-		// header: typed beside the delivery and followed by Receive, it has to be
-		// saved before the receipt reads it. An empty field means "none".
-		$bad_extra = false;
-		if ( isset( $_POST['extra_cost'] ) && Orders::landed_enabled() ) {
-			$typed = trim( sanitize_text_field( wp_unslash( $_POST['extra_cost'] ) ) );
-			$extra = '' === $typed ? 0.0 : Number::non_negative( $typed );
-
-			if ( null === $extra || $extra > 999999999 ) {
-				$bad_extra = true;
-			} elseif ( abs( $extra - (float) ( Orders::get( $order_id )->extra_cost ?? 0 ) ) > 0.000001 && ! Orders::update( $order_id, array( 'extra_cost' => $extra ) ) ) {
-				// Not saved: receiving now would book the goods without it.
-				$this->back(
-					array(
-						'view' => 'order',
-						'id'   => $order_id,
-					),
-					'error'
-				);
-			}
-		}
-
-		if ( $bad_qty ) {
-			$this->back(
-				array(
-					'view' => 'order',
-					'id'   => $order_id,
-				),
-				'qty_invalid'
-			);
-		}
-
-		if ( $bad_cost ) {
-			$this->back(
-				array(
-					'view' => 'order',
-					'id'   => $order_id,
-				),
-				'cost_invalid'
-			);
-		}
-
-		if ( $bad_extra ) {
-			$this->back(
-				array(
-					'view' => 'order',
-					'id'   => $order_id,
-				),
-				'extra_invalid'
-			);
-		}
+		$this->save_order_form( $order_id );
 
 		if ( 'receive' !== $do ) {
-			$this->back(
-				array(
-					'view' => 'order',
-					'id'   => $order_id,
-				),
-				'lines_saved'
-			);
+			$this->back_to_order( $order_id, 'lines_saved' );
 		}
 
-		$posted     = isset( $_POST['receive'] ) ? array_map( 'sanitize_text_field', (array) wp_unslash( $_POST['receive'] ) ) : array();
+		$owned = array_column( Orders::lines( $order_id ), null, 'id' );
+
+		$posted     = self::receive_boxes();
 		$quantities = array();
 
 		foreach ( $posted as $line_id => $value ) {
@@ -1275,13 +1208,7 @@ final class Actions {
 			// quantity stops the whole receipt: half a delivery booked from a
 			// typo is harder to untangle than a form sent back.
 			if ( null === $amount ) {
-				$this->back(
-					array(
-						'view' => 'order',
-						'id'   => $order_id,
-					),
-					'qty_invalid'
-				);
+				$this->back_to_order( $order_id, Number::problem( $value, 'qty_invalid' ) );
 			}
 
 			if ( $amount > 0 ) {
@@ -1290,26 +1217,14 @@ final class Actions {
 		}
 
 		if ( ! $quantities ) {
-			$this->back(
-				array(
-					'view' => 'order',
-					'id'   => $order_id,
-				),
-				'nothing_to_receive'
-			);
+			$this->back_to_order( $order_id, 'nothing_to_receive' );
 		}
 
 		// The "Who can receive stock" setting is enforced HERE, not merely
 		// displayed. Editing an order is a different privilege from moving real
 		// stock, which is the distinction the setting exists to express.
 		if ( ! ( new Settings( $this->core ) )->can_receive() ) {
-			$this->back(
-				array(
-					'view' => 'order',
-					'id'   => $order_id,
-				),
-				'cannot_receive'
-			);
+			$this->back_to_order( $order_id, 'cannot_receive' );
 		}
 
 		// What each line showed as already received when the page was drawn. A
@@ -1322,6 +1237,19 @@ final class Actions {
 				$seen[ $line_id ] = $value;
 			}
 		}
+
+		// More than is outstanding used to be cut down to it under a plain
+		// "received". (A line that moved since the page was drawn is refused by
+		// the receiver, which says that instead.)
+		foreach ( $quantities as $line_id => $amount ) {
+			$line = $owned[ $line_id ];
+			if ( $amount > Orders::remaining( $line ) + 0.000001 && Orders::remaining( $line ) > 0
+				&& ( ! isset( $seen[ $line_id ] ) || abs( $seen[ $line_id ] - (float) $line->qty_received ) < 0.000001 ) ) {
+				$this->back_to_order( $order_id, 'receive_too_many' );
+			}
+		}
+
+		$this->refuse_used_form( $order_id, true );
 
 		$result = Receiver::receive_order( $order_id, $quantities, $seen );
 
@@ -1359,13 +1287,7 @@ final class Actions {
 			$notice = 'received_none';
 		}
 
-		$this->back(
-			array(
-				'view' => 'order',
-				'id'   => $order_id,
-			),
-			$notice
-		);
+		$this->back_to_order( $order_id, $notice, array( 'receive' ) );
 	}
 
 	/**
@@ -1399,14 +1321,393 @@ final class Actions {
 		$line_id  = isset( $_POST['line_id'] ) ? absint( wp_unslash( $_POST['line_id'] ) ) : 0;
 		$order_id = isset( $_POST['order_id'] ) ? absint( wp_unslash( $_POST['order_id'] ) ) : 0;
 
+		$this->save_order_form( $order_id, false, $line_id );
+
+		// The page warns before a line with arrivals is removed; one that was
+		// drawn before they came could not.
+		$line = Orders::get_line( $line_id );
+		$seen = self::pairs( isset( $_POST['seen'] ) ? sanitize_text_field( wp_unslash( $_POST['seen'] ) ) : '' );
+		if ( $line && isset( $seen[ $line_id ] ) && (float) $line->qty_received > $seen[ $line_id ] + 0.000001 ) {
+			$this->back_to_order( $order_id, 'line_received' );
+		}
+
 		Orders::delete_line( $line_id );
+
+		$this->back_to_order( $order_id, 'line_deleted' );
+	}
+
+	/* --------------------------------------------------------------------- *
+	 * The order screen
+	 *
+	 * ONE form with many buttons. Each of them posts the whole screen, so each
+	 * saves what was typed before it does its own work: "Add line" threw away a
+	 * quantity typed beside it, and "Email this order" sent the supplier the
+	 * quantity from before.
+	 * --------------------------------------------------------------------- */
+
+	/**
+	 * The one-time name of the page that posted, or '' for a form without one.
+	 *
+	 * Browsers put typed text back into a page reached with Back, by field name -
+	 * beside what the server drew just now. "3" in a receive box then stood next to
+	 * a snapshot that already counted those three, and they were booked twice. The
+	 * boxes a button uses up carry this name in theirs, so nothing is put back.
+	 */
+	public static function form_token(): string {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- every caller verified its own nonce first.
+		return isset( $_POST['pdwc_form'] ) ? sanitize_key( wp_unslash( $_POST['pdwc_form'] ) ) : '';
+	}
+
+	/** Did PHP drop the end of the form? It keeps max_input_vars fields and says nothing. */
+	public static function form_cut(): bool {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- every caller verified its own nonce first.
+		return '' !== self::form_token() && ! isset( $_POST['pdwc_end'] );
+	}
+
+	/** A text posted under the page's one-time name, or under its plain one. */
+	private static function drawn_text( string $field ): string {
+		$form = self::form_token();
+
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- every caller verified its own nonce first.
+		if ( '' !== $form ) {
+			return isset( $_POST[ $field ][ $form ] ) ? sanitize_text_field( wp_unslash( $_POST[ $field ][ $form ] ) ) : '';
+		}
+
+		return isset( $_POST[ $field ] ) ? sanitize_text_field( wp_unslash( $_POST[ $field ] ) ) : '';
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+	}
+
+	/**
+	 * The "Receive now" boxes, as posted.
+	 *
+	 * @return array<int|string, string> line_id => text.
+	 */
+	private static function receive_boxes(): array {
+		$form = self::form_token();
+
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- every caller verified its own nonce first.
+		if ( '' !== $form ) {
+			return isset( $_POST['receive'][ $form ] ) ? array_map( 'sanitize_text_field', (array) wp_unslash( $_POST['receive'][ $form ] ) ) : array();
+		}
+
+		return isset( $_POST['receive'] ) ? array_map( 'sanitize_text_field', (array) wp_unslash( $_POST['receive'] ) ) : array();
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+	}
+
+	/** Has this drawn page received, sent, added, copied or adjusted already? */
+	private function form_used(): bool {
+		$form = self::form_token();
+
+		return '' !== $form && false !== get_transient( $this->core->id( 'form_' ) . $form );
+	}
+
+	/**
+	 * Use the drawn page up. One of two presses gets it: what a page did once, the
+	 * same page (a double click, a copy the browser kept) does not do again.
+	 */
+	private function claim_form(): bool {
+		$form = self::form_token();
+		if ( '' === $form ) {
+			return true;
+		}
+
+		if ( ! Receiver::acquire( 0, 20 ) ) {
+			return false;
+		}
+
+		try {
+			if ( $this->form_used() ) {
+				return false;
+			}
+			set_transient( $this->core->id( 'form_' ) . $form, 1, DAY_IN_SECONDS );
+		} finally {
+			Receiver::release( 0 );
+		}
+
+		return true;
+	}
+
+	/**
+	 * Send a used page of an order back. What it holds has been done, so none of it
+	 * is offered again.
+	 *
+	 * @param int  $order_id The order.
+	 * @param bool $claim    Use the page up now: the next line of the caller acts.
+	 */
+	private function refuse_used_form( int $order_id, bool $claim = false ): void {
+		if ( $claim ? $this->claim_form() : ! $this->form_used() ) {
+			return;
+		}
 
 		$this->back(
 			array(
 				'view' => 'order',
 				'id'   => $order_id,
 			),
-			'line_deleted'
+			'form_used'
+		);
+	}
+
+	/** A field as the screen drew it, short enough to post beside every other. */
+	public static function mark( string $value ): string {
+		return substr( md5( trim( str_replace( "\r\n", "\n", $value ) ) ), 0, 8 );
+	}
+
+	/** Where typed text that is not saved waits for the screen to be drawn again. */
+	public function order_form_key( int $order_id ): string {
+		return $this->core->id( 'order_form_' ) . get_current_user_id() . '_' . $order_id;
+	}
+
+	/**
+	 * Was this field changed on the page that posted it?
+	 *
+	 * Only what was changed is written. A page left open while a colleague worked
+	 * on the same order would otherwise put every old value back. A post without
+	 * the marks (a host's own form) changes what it posts.
+	 */
+	private function form_changed( string $key, string $value ): bool {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- every caller verified its own nonce first.
+		$drawn = isset( $_POST['drawn'] ) ? sanitize_text_field( wp_unslash( $_POST['drawn'] ) ) : '';
+
+		return '' === $drawn || false === strpos( ',' . $drawn . ',', ',' . $key . ':' . self::mark( $value ) . ',' );
+	}
+
+	/**
+	 * Save what the order screen posted, before what its button asked for. When
+	 * something cannot be saved this does not return: the button then does
+	 * nothing, and the screen says why with the typed text still in it.
+	 *
+	 * @param int  $order_id The order.
+	 * @param bool $complete The button hands the order over (sends, copies or
+	 *                       prints it): a product still in the search box stops it.
+	 * @param int  $leaving  A line about to be removed; what it holds is not read.
+	 */
+	private function save_order_form( int $order_id, bool $complete = false, int $leaving = 0 ): void {
+		$order = Orders::get( $order_id );
+		if ( ! $order ) {
+			return;
+		}
+
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- every caller verified its own nonce first.
+		$header = array();
+		if ( isset( $_POST['supplier_id'] ) ) {
+			$header['supplier_id'] = (string) absint( wp_unslash( $_POST['supplier_id'] ) );
+		}
+		if ( isset( $_POST['status'] ) ) {
+			$header['status'] = sanitize_key( wp_unslash( $_POST['status'] ) );
+		}
+		if ( isset( $_POST['expected_date'] ) ) {
+			$header['expected_date'] = sanitize_text_field( wp_unslash( $_POST['expected_date'] ) );
+		}
+		if ( isset( $_POST['notes'] ) ) {
+			$header['notes'] = sanitize_textarea_field( wp_unslash( $_POST['notes'] ) );
+		}
+
+		$header = array_filter(
+			$header,
+			function ( string $value, string $key ): bool {
+				return $this->form_changed( $key, $value );
+			},
+			ARRAY_FILTER_USE_BOTH
+		);
+
+		// A form that arrived without its end is not acted on at all; the part that
+		// did arrive goes back into the boxes.
+		$cut    = self::form_cut();
+		$failed = false;
+		// What could not be used, to be shown again as it was typed.
+		$refused = $cut ? $header : array();
+		$problem = $cut ? array( 'form_cut' ) : array();
+
+		if ( $header && ! $cut ) {
+			// The dates follow from the status and the supplier together.
+			$header += array(
+				'supplier_id'   => $order->supplier_id,
+				'status'        => $order->status,
+				'expected_date' => (string) $order->expected_date,
+			);
+			$failed  = ! Orders::update( $order_id, $header );
+			Orders::recalc( $order_id );
+		}
+
+		$qty   = isset( $_POST['qty'] ) ? array_map( 'sanitize_text_field', (array) wp_unslash( $_POST['qty'] ) ) : array();
+		$cost  = isset( $_POST['cost'] ) ? array_map( 'sanitize_text_field', (array) wp_unslash( $_POST['cost'] ) ) : array();
+		$lines = array_column( Orders::lines( $order_id ), null, 'id' );
+
+		// Typed on a line somebody else removed since: it used to be passed over in
+		// silence, under "Order lines saved."
+		$gone  = array();
+		$names = Orders::gone_lines( $order_id );
+		foreach ( array(
+			array( __( 'Ordered', 'purchasedesk-for-woocommerce' ), $this->changed_on( 'q', $qty ) ),
+			array( __( 'Unit cost', 'purchasedesk-for-woocommerce' ), $this->changed_on( 'c', $cost ) ),
+			array( __( 'Receive now', 'purchasedesk-for-woocommerce' ), array_filter( self::receive_boxes(), 'strlen' ) ),
+		) as list( $label, $texts ) ) {
+			foreach ( array_diff_key( $texts, $lines, array( $leaving => true ) ) as $id => $text ) {
+				if ( isset( $_POST['drawn'] ) ) {
+					$gone[ $id ][] = $label . ': ' . $text;
+				}
+			}
+		}
+		foreach ( $gone as $id => $texts ) {
+			$refused['gone'][] = ( $names[ $id ] ?? '#' . $id ) . ' (' . implode( ', ', $texts ) . ')';
+			$problem[]         = 'line_gone';
+		}
+
+		// Only lines of THIS order: a posted id from elsewhere is not looked at.
+		foreach ( $lines as $line ) {
+			$id     = (int) $line->id;
+			$fields = array();
+			if ( $id === $leaving ) {
+				continue;
+			}
+
+			if ( $cut ) {
+				foreach ( array(
+					'qty'  => $this->changed_on( 'q', $qty ),
+					'cost' => $this->changed_on( 'c', $cost ),
+				) as $field => $texts ) {
+					if ( isset( $texts[ $id ] ) ) {
+						$refused[ $field ][ $id ] = $texts[ $id ];
+					}
+				}
+				continue;
+			}
+
+			// "-5" used to be saved as an ordered quantity and "12abc" as 12: the
+			// line keeps the quantity it had.
+			if ( isset( $qty[ $id ] ) && $this->form_changed( 'q' . $id, $qty[ $id ] ) ) {
+				$fields['qty_ordered'] = Number::quantity( $qty[ $id ] );
+				if ( null === $fields['qty_ordered'] ) {
+					$refused['qty'][ $id ] = $qty[ $id ];
+					$problem[]             = Number::problem( $qty[ $id ], 'qty_invalid' );
+				}
+			}
+
+			// An empty cost keeps the one recorded. "abc" or "-5" used to be saved
+			// as a cost of 0, received at, and written to the product.
+			if ( isset( $cost[ $id ] ) && '' !== trim( $cost[ $id ] ) && $this->form_changed( 'c' . $id, $cost[ $id ] ) ) {
+				$fields['unit_cost'] = Number::non_negative( $cost[ $id ] );
+				if ( null === $fields['unit_cost'] ) {
+					$refused['cost'][ $id ] = $cost[ $id ];
+					$problem[]              = Number::problem( $cost[ $id ], 'cost_invalid' );
+				}
+			}
+
+			$fields = array_filter( $fields, 'is_float' );
+			if ( $fields && ! Orders::update_line( $id, $fields ) ) {
+				$failed = true;
+			}
+		}
+
+		// Freight, duty and other costs: saved before a receipt reads them. An
+		// empty field means "none".
+		if ( isset( $_POST['extra_cost'] ) && Orders::landed_enabled() ) {
+			$typed = trim( sanitize_text_field( wp_unslash( $_POST['extra_cost'] ) ) );
+			$extra = '' === $typed ? 0.0 : Number::non_negative( $typed );
+
+			if ( ! $this->form_changed( 'extra', $typed ) ) {
+				$extra = (float) $order->extra_cost;
+			}
+
+			if ( $cut ) {
+				$refused['extra_cost'] = $typed;
+			} elseif ( null === $extra ) {
+				$refused['extra_cost'] = $typed;
+				$problem[]             = Number::problem( $typed, 'extra_invalid' );
+			} elseif ( abs( $extra - (float) ( $order->extra_cost ?? 0 ) ) > 0.000001 && ! Orders::update( $order_id, array( 'extra_cost' => $extra ) ) ) {
+				$failed = true;
+			}
+		}
+
+		if ( $complete && isset( $_POST['drawn'] ) && '' !== trim( self::drawn_text( 'product' ) ) ) {
+			$problem[] = 'line_pending';
+		}
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+
+		if ( $failed || $problem ) {
+			$this->keep_order_form( $order_id, array(), $refused + array( 'stopped' => true ) );
+			$this->back(
+				array(
+					'view' => 'order',
+					'id'   => $order_id,
+				),
+				$failed ? 'error' : $problem[0]
+			);
+		}
+	}
+
+	/**
+	 * The texts of one line column that were changed on the page.
+	 *
+	 * @param string                    $column 'q' or 'c', as in the marks.
+	 * @param array<int|string, string> $texts  line_id => text.
+	 * @return array<int|string, string>
+	 */
+	private function changed_on( string $column, array $texts ): array {
+		return array_filter(
+			$texts,
+			function ( string $text, $id ) use ( $column ): bool {
+				return '' !== trim( $text ) && $this->form_changed( $column . $id, $text );
+			},
+			ARRAY_FILTER_USE_BOTH
+		);
+	}
+
+	/**
+	 * Hold the typed text that has not been used yet - a product being added,
+	 * boxes being counted in, a message to the supplier - for the next time the
+	 * order is drawn.
+	 *
+	 * @param int      $order_id The order.
+	 * @param string[] $done     Fields the button has used.
+	 * @param array    $keep     Refused text to show again.
+	 */
+	private function keep_order_form( int $order_id, array $done = array(), array $keep = array() ): void {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- every caller verified its own nonce first.
+		if ( ! isset( $_POST['drawn'] ) ) {
+			return;
+		}
+
+		$typed = array(
+			'product'    => self::drawn_text( 'product' ),
+			'product_id' => (string) absint( self::drawn_text( 'product_id' ) ),
+			'add_qty'    => self::drawn_text( 'add_qty' ),
+			'to'         => isset( $_POST['to'] ) ? sanitize_text_field( wp_unslash( $_POST['to'] ) ) : '',
+			'message'    => isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['message'] ) ) : '',
+			'receive'    => array_filter( self::receive_boxes(), 'strlen' ),
+		);
+		// An emptied address is an answer too: it comes back empty.
+		if ( isset( $_POST['to'] ) && ! in_array( 'to', $done, true ) && $this->form_changed( 'to', $typed['to'] ) ) {
+			$keep['to'] = $typed['to'];
+		}
+		unset( $typed['to'] );
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+
+		$keep += array_filter( array_diff_key( $typed, array_flip( $done ) ) );
+
+		if ( $keep ) {
+			set_transient( $this->order_form_key( $order_id ), $keep, HOUR_IN_SECONDS );
+		} else {
+			delete_transient( $this->order_form_key( $order_id ) );
+		}
+	}
+
+	/**
+	 * Back to the order, with what was typed and not used still in the form.
+	 *
+	 * @param int      $order_id The order.
+	 * @param string   $notice   Notice key.
+	 * @param string[] $done     Fields the button has used.
+	 */
+	private function back_to_order( int $order_id, string $notice, array $done = array() ): void {
+		$this->keep_order_form( $order_id, $done );
+		$this->back(
+			array(
+				'view' => 'order',
+				'id'   => $order_id,
+			),
+			$notice
 		);
 	}
 

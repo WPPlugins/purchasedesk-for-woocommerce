@@ -16,21 +16,21 @@ msgstr ""
 "X-Domain: purchasedesk-for-woocommerce\n"
 
 #. translators: %s: formatted price per site, e.g. $49.80.
-#: src/Admin/Screens.php:2525
+#: src/Admin/Screens.php:2648
 msgid "$%s per site, billed annually"
 msgstr "Site başına $%s, yıllık faturalandırılır"
 
 #. translators: 1: column label, 2: the value from the file.
-#: src/Data/Import.php:513
+#: src/Data/Import.php:516
 msgid "%1$s \"%2$s\" is not a number."
 msgstr "%1$s \"%2$s\" bir sayı değil."
 
-#: src/Admin/Screens.php:1866
+#: src/Admin/Screens.php:1989
 msgid "%1$s a year, all six, one site. Bought separately: %2$s."
 msgstr "Yılda %1$s; altısı birden, tek site. Ayrı ayrı alınsa: %2$s."
 
 #. translators: 1: current page, 2: total pages.
-#: src/Admin/PlanningScreen.php:408 src/Admin/Screens.php:2685
+#: src/Admin/PlanningScreen.php:413 src/Admin/Screens.php:2808
 msgid "%1$s of %2$s"
 msgstr "%1$s / %2$s"
 
@@ -40,7 +40,7 @@ msgid "%1$s of %2$s have no supplier, so no purchase order can be raised for the
 msgstr "%2$s ürünün %1$s tanesinin tedarikçisi yok, bu yüzden onlar için satın alma siparişi oluşturulamaz."
 
 #. translators: 1: lines received, 2: lines attempted.
-#: src/Admin/Screens.php:462
+#: src/Admin/Screens.php:577
 msgid "%1$s of %2$s lines were received. The ones that failed are marked below."
 msgstr "%2$s satırdan %1$s tanesi teslim alındı. Başarısız olanlar aşağıda işaretlendi."
 
@@ -55,20 +55,20 @@ msgid "%1$s of %2$s stock-managed products have no reorder point, so they can ne
 msgstr "Stok takibi yapılan %2$s üründen %1$s tanesinin yeniden sipariş noktası yok, bu yüzden yeniden sipariş listesine hiç düşmezler."
 
 #. translators: 1: number of products, 2: link to the unplanned filter.
-#: src/Admin/PlanningScreen.php:140
+#: src/Admin/PlanningScreen.php:143
 msgid "%1$s stock-managed product has no reorder point yet, so it can never appear on the reorder list. %2$s"
 msgid_plural "%1$s stock-managed products have no reorder point yet, so they can never appear on the reorder list. %2$s"
 msgstr[0] "Stok takibi yapılan %1$s ürünün henüz yeniden sipariş noktası yok, bu yüzden yeniden sipariş listesinde asla görünemez. %2$s"
 msgstr[1] "Stok takibi yapılan %1$s ürünün henüz yeniden sipariş noktası yok, bu yüzden yeniden sipariş listesinde asla görünemez. %2$s"
 
 #. translators: %d: number of days.
-#: src/Admin/Screens.php:996
+#: src/Admin/Screens.php:1105
 msgid "%d day"
 msgid_plural "%d days"
 msgstr[0] "%d gün"
 msgstr[1] "%d gün"
 
-#: src/Admin/Screens.php:2454 src/Admin/Screens.php:2465
+#: src/Admin/Screens.php:2577 src/Admin/Screens.php:2588
 msgid "%d sites"
 msgstr "%d site"
 
@@ -78,7 +78,7 @@ msgid "%s (in trash)"
 msgstr "%s (çöpte)"
 
 #. translators: %s: number of stock adjustments.
-#: src/Admin/Screens.php:2648
+#: src/Admin/Screens.php:2771
 msgid "%s adjustment"
 msgid_plural "%s adjustments"
 msgstr[0] "%s düzeltme"
@@ -126,13 +126,13 @@ msgid_plural "%s lines"
 msgstr[0] "%s satır"
 msgstr[1] "%s satır"
 
-#: src/Admin/Screens.php:1941 src/Admin/Screens.php:2015 src/Admin/Screens.php:2081
-#: src/Admin/Screens.php:2149 src/Admin/Screens.php:2217 src/Admin/Screens.php:2285
+#: src/Admin/Screens.php:2064 src/Admin/Screens.php:2138 src/Admin/Screens.php:2204
+#: src/Admin/Screens.php:2272 src/Admin/Screens.php:2340 src/Admin/Screens.php:2408
 msgid "%s on its own"
 msgstr "tek başına %s"
 
 #. translators: %s: number of products.
-#: src/Admin/PlanningScreen.php:381
+#: src/Admin/PlanningScreen.php:386
 msgid "%s product"
 msgid_plural "%s products"
 msgstr[0] "%s ürün"
@@ -145,44 +145,44 @@ msgstr[0] "Şu ana kadar %s ürün güncellendi."
 msgstr[1] "Şu ana kadar %s ürün güncellendi."
 
 #. translators: %s: number of products.
-#: src/Admin/Screens.php:2933 src/Admin/Screens.php:2959
+#: src/Admin/Screens.php:3081 src/Admin/Screens.php:3107
 msgid "%s product updated."
 msgid_plural "%s products updated."
 msgstr[0] "%s ürün güncellendi."
 msgstr[1] "%s ürün güncellendi."
 
 #. translators: %s: number of purchase orders.
-#: src/Admin/Screens.php:2653
+#: src/Admin/Screens.php:2776
 msgid "%s purchase order"
 msgid_plural "%s purchase orders"
 msgstr[0] "%s satın alma siparişi"
 msgstr[1] "%s satın alma siparişi"
 
-#: src/Admin/Screens.php:3020
+#: src/Admin/Screens.php:3168
 msgid "%s purchase order cancelled."
 msgid_plural "%s purchase orders cancelled."
 msgstr[0] "%s satın alma siparişi iptal edildi."
 msgstr[1] "%s satın alma siparişi iptal edildi."
 
-#: src/Admin/Screens.php:3008
+#: src/Admin/Screens.php:3156
 msgid "%s purchase order deleted."
 msgid_plural "%s purchase orders deleted."
 msgstr[0] "%s satın alma siparişi silindi."
 msgstr[1] "%s satın alma siparişi silindi."
 
-#: src/Admin/Screens.php:3012
+#: src/Admin/Screens.php:3160
 msgid "%s purchase order marked as ordered."
 msgid_plural "%s purchase orders marked as ordered."
 msgstr[0] "%s satın alma siparişi sipariş edildi olarak işaretlendi."
 msgstr[1] "%s satın alma siparişi sipariş edildi olarak işaretlendi."
 
-#: src/Admin/Screens.php:3016
+#: src/Admin/Screens.php:3164
 msgid "%s purchase order moved back to draft."
 msgid_plural "%s purchase orders moved back to draft."
 msgstr[0] "%s satın alma siparişi taslağa geri alındı."
 msgstr[1] "%s satın alma siparişi taslağa geri alındı."
 
-#: src/Admin/Screens.php:3024
+#: src/Admin/Screens.php:3172
 msgid "%s purchase order updated."
 msgid_plural "%s purchase orders updated."
 msgstr[0] "%s satın alma siparişi güncellendi."
@@ -196,114 +196,114 @@ msgstr[0] "%s teslim alındı"
 msgstr[1] "%s teslim alındı"
 
 #. translators: %s: number of rows.
-#: src/Admin/Screens.php:2983
+#: src/Admin/Screens.php:3131
 msgid "%s row could not be imported."
 msgid_plural "%s rows could not be imported."
 msgstr[0] "%s satır içe aktarılamadı."
 msgstr[1] "%s satır içe aktarılamadı."
 
 #. translators: %s: number of rows.
-#: src/Admin/Screens.php:2975
+#: src/Admin/Screens.php:3123
 msgid "%s row had nothing to change."
 msgid_plural "%s rows had nothing to change."
 msgstr[0] "%s satırda değişecek bir şey yoktu."
 msgstr[1] "%s satırda değişecek bir şey yoktu."
 
 #. translators: %s: number of suppliers.
-#: src/Admin/Screens.php:2967
+#: src/Admin/Screens.php:3115
 msgid "%s supplier created."
 msgid_plural "%s suppliers created."
 msgstr[0] "%s tedarikçi oluşturuldu."
 msgstr[1] "%s tedarikçi oluşturuldu."
 
 #. translators: %s: number of purchase orders.
-#: src/Admin/Screens.php:3034
+#: src/Admin/Screens.php:3182
 msgid "%s was left alone because stock has already been received against it."
 msgid_plural "%s were left alone because stock has already been received against them."
 msgstr[0] "%s değiştirilmedi çünkü karşılığında zaten stok girişi yapılmış."
 msgstr[1] "%s değiştirilmedi çünkü karşılığında zaten stok girişi yapılmış."
 
-#: src/Data/Import.php:300
+#: src/Data/Import.php:301
 msgid "1,234.56 — dot is the decimal point"
 msgstr "1,234.56 — ondalık ayırıcı noktadır"
 
-#: src/Data/Import.php:301
+#: src/Data/Import.php:302
 msgid "1.234,56 — comma is the decimal point"
 msgstr "1.234,56 — ondalık ayırıcı virgüldür"
 
-#: src/Admin/Screens.php:2561
+#: src/Admin/Screens.php:2684
 msgid "14-day money-back guarantee"
 msgstr "14 gün para iade garantisi"
 
-#: src/Admin/Screens.php:2362
+#: src/Admin/Screens.php:2485
 msgid "14-day money-back guarantee. Cancel renewal any time."
 msgstr "14 gün koşulsuz iade garantisi. Yenilemeyi dilediğiniz zaman iptal edin."
 
-#: src/Admin/Screens.php:1870
+#: src/Admin/Screens.php:1993
 msgid "14-day refund. Cancel any time."
 msgstr "14 gün içinde iade. Dilediğiniz zaman iptal edin."
 
-#: src/Admin/Screens.php:1721
+#: src/Admin/Screens.php:1844
 msgid "2 orders open"
 msgstr "2 sipariş açık"
 
-#: src/Admin/Screens.php:1738
+#: src/Admin/Screens.php:1861
 msgid "2 suppliers"
 msgstr "2 tedarikçi"
 
-#: src/Admin/Screens.php:1896
+#: src/Admin/Screens.php:2019
 msgid "3 counters"
 msgstr "3 sayım görevlisi"
 
-#: src/Admin/Screens.php:2245
+#: src/Admin/Screens.php:2368
 msgid "3 groups"
 msgstr "3 grup"
 
-#: src/Admin/Screens.php:2142
+#: src/Admin/Screens.php:2265
 msgid "32 of 214 variations match. A row a teammate changed after your run is skipped, never clobbered."
 msgstr "214 varyasyonun 32’si eşleşiyor. Siz çalıştırdıktan sonra bir ekip arkadaşınızın değiştirdiği satır atlanır, asla ezilmez."
 
-#: src/Admin/Screens.php:1970
+#: src/Admin/Screens.php:2093
 msgid "4 lines"
 msgstr "4 satır"
 
-#: src/Admin/Screens.php:1720
+#: src/Admin/Screens.php:1843
 msgid "4 suppliers"
 msgstr "4 tedarikçi"
 
-#: src/Admin/Screens.php:2226
+#: src/Admin/Screens.php:2349
 msgid "A category you made yourself is never adopted or overwritten, and removing the generator leaves the pages as normal categories you own"
 msgstr "Kendi oluşturduğunuz bir kategori asla sahiplenilmez ya da üzerine yazılmaz; üreteci kaldırdığınızda sayfalar size ait normal kategoriler olarak kalır"
 
-#: src/Admin/Screens.php:1757
+#: src/Admin/Screens.php:1880
 msgid "A clean document to send your supplier. Print it, or save it as a PDF straight from your browser."
 msgstr "Tedarikçinize göndereceğiniz sade bir belge. Yazdırın veya doğrudan tarayıcınızdan PDF olarak kaydedin."
 
-#: src/Admin/Screens.php:2084
+#: src/Admin/Screens.php:2207
 msgid "A cloud till bills every month, per register, forever — and keeps your sales somewhere else. This one runs inside your own WordPress, and every sale is an ordinary WooCommerce order."
 msgstr "Bulut kasa her ay, her kasa başına, sonsuza kadar fatura keser — ve satışlarınızı başka bir yerde tutar. Bu kasa sizin WordPress’inizin içinde çalışır ve her satış sıradan bir WooCommerce siparişidir."
 
-#: src/Admin/Screens.php:2089
+#: src/Admin/Screens.php:2212
 msgid "A counter price separate from your website price, plus a library of ready-made discount campaigns"
 msgstr "Web sitesi fiyatınızdan ayrı bir kasa fiyatı ve hazır indirim kampanyalarından oluşan bir kitaplık"
 
-#: src/Admin/Screens.php:2018
+#: src/Admin/Screens.php:2141
 msgid "A margin report is only as honest as the cost behind it. Purchase orders, part deliveries and freight all move that number, and a spreadsheet loses track of it by the second delivery."
 msgstr "Bir kâr marjı raporu, arkasındaki maliyet kadar dürüsttür. Satın alma siparişleri, kısmi teslimatlar ve navlun bu sayıyı oynatır; bir hesap tablosu ikinci teslimatta izini kaybeder."
 
-#: src/Admin/Screens.php:2210
+#: src/Admin/Screens.php:2333
 msgid "A page for every combination worth ranking. Empty ones are skipped, so no thin page ever ships."
 msgstr "Sıralamaya değer her kombinasyon için bir sayfa. Boş olanlar atlanır, böylece içi boş bir sayfa asla yayına çıkmaz."
 
-#: src/Admin/Screens.php:2090
+#: src/Admin/Screens.php:2213
 msgid "A partial payment books the remainder to the customer’s account, with the balance, aging and reminders carried for you"
 msgstr "Kısmi ödeme, kalanı müşterinin hesabına yazar; bakiye, yaşlandırma ve hatırlatmalar sizin için takip edilir"
 
-#: src/Admin/Screens.php:2093
+#: src/Admin/Screens.php:2216
 msgid "A physical counter that should not need a second system."
 msgstr "İkinci bir sisteme ihtiyaç duymaması gereken fiziksel bir satış noktası."
 
-#: src/Admin/Screens.php:1757
+#: src/Admin/Screens.php:1880
 msgid "A printable purchase order"
 msgstr "Yazdırılabilir satın alma siparişi"
 
@@ -311,7 +311,7 @@ msgstr "Yazdırılabilir satın alma siparişi"
 msgid "A product will not appear in the order picker."
 msgstr "Bir ürün sipariş seçicisinde görünmüyor."
 
-#: src/Admin/Screens.php:2222
+#: src/Admin/Screens.php:2345
 msgid "A real category page for every attribute combination worth ranking"
 msgstr "Sıralamaya değer her öznitelik kombinasyonu için gerçek bir kategori sayfası"
 
@@ -324,52 +324,52 @@ msgstr "Mal kabul, bir satın alma siparişine karşılık gelen stoktur. Düzel
 msgid "A spreadsheet fills both in at once — %s."
 msgstr "Bir hesap tablosu ikisini birden doldurur — %s."
 
-#: src/Admin/Screens.php:2829
+#: src/Admin/Screens.php:2974
 msgid "A supplier needs a name."
 msgstr "Tedarikçinin bir adı olmalı."
 
-#: src/Admin/Screens.php:2177
+#: src/Admin/Screens.php:2300
 msgid "AND"
 msgstr "VE"
 
-#: src/Admin/Screens.php:2252
+#: src/Admin/Screens.php:2375
 msgid "Action"
 msgstr "İşlem"
 
-#: src/Admin/Screens.php:1833
+#: src/Admin/Screens.php:1956
 msgid "Activate in WordPress"
 msgstr "WordPress’te etkinleştirin"
 
 #. translators: %s: link to the suppliers screen.
-#: src/Admin/Screens.php:112
+#: src/Admin/Screens.php:113
 msgid "Add a supplier first — %s."
 msgstr "Önce bir tedarikçi ekleyin — %s."
 
-#: src/Admin/Screens.php:2811 src/Mail/OrderMail.php:46
+#: src/Admin/Screens.php:2954 src/Mail/OrderMail.php:50
 msgid "Add at least one product before sending this order."
 msgstr "Bu siparişi göndermeden önce en az bir ürün ekleyin."
 
-#: src/Admin/Screens.php:441
+#: src/Admin/Screens.php:566
 msgid "Add line"
 msgstr "Satır ekle"
 
-#: src/Admin/Screens.php:938 src/Admin/Screens.php:1012
+#: src/Admin/Screens.php:1047 src/Admin/Screens.php:1128
 msgid "Add supplier"
 msgstr "Tedarikçi ekle"
 
-#: src/Admin/Screens.php:2263 src/Admin/Screens.php:2268 src/Admin/Screens.php:2273
+#: src/Admin/Screens.php:2386 src/Admin/Screens.php:2391 src/Admin/Screens.php:2396
 msgid "Add to cart"
 msgstr "Sepete ekle"
 
-#: src/Admin/Screens.php:1460
+#: src/Admin/Screens.php:1587
 msgid "Add to stock"
 msgstr "Stoğa ekle"
 
-#: src/Admin/Dashboard.php:232 src/Admin/Screens.php:967
+#: src/Admin/Dashboard.php:232 src/Admin/Screens.php:1076
 msgid "Add your first supplier"
 msgstr "İlk tedarikçinizi ekleyin"
 
-#: src/Admin/Screens.php:1036
+#: src/Admin/Screens.php:1152
 msgid "Address"
 msgstr "Adres"
 
@@ -385,7 +385,7 @@ msgstr "Düzeltmeler"
 msgid "Administrators only"
 msgstr "Yalnızca yöneticiler"
 
-#: src/Admin/Screens.php:128
+#: src/Admin/Screens.php:129
 msgid "All"
 msgstr "Tümü"
 
@@ -393,23 +393,23 @@ msgstr "Tümü"
 msgid "All open orders"
 msgstr "Tüm açık siparişler"
 
-#: src/Admin/Screens.php:334 src/Admin/Screens.php:359
+#: src/Admin/Screens.php:403 src/Admin/Screens.php:439
 msgid "All orders"
 msgstr "Tüm siparişler"
 
-#: src/Plugin.php:354
+#: src/Plugin.php:349
 msgid "All rows on this page selected."
 msgstr "Bu sayfadaki tüm satırlar seçildi."
 
-#: src/Admin/Screens.php:2354
+#: src/Admin/Screens.php:2477
 msgid "All six plugins, every Pro feature"
 msgstr "Altı eklentinin tamamı, her Pro özellik"
 
-#: src/Admin/Screens.php:170
+#: src/Admin/Screens.php:171
 msgid "All statuses"
 msgstr "Tüm durumlar"
 
-#: src/Admin/PlanningScreen.php:214 src/Admin/Screens.php:187
+#: src/Admin/PlanningScreen.php:217 src/Admin/Screens.php:188
 msgid "All suppliers"
 msgstr "Tüm tedarikçiler"
 
@@ -417,7 +417,7 @@ msgstr "Tüm tedarikçiler"
 msgid "Almost always because no reorder point has been set: a product without one can never appear on it. The dashboard says how many products are in that position and links straight to the filtered grid. The list also skips anything already covered by an open purchase order, and anything you have snoozed."
 msgstr "Neredeyse her zaman yeniden sipariş noktası tanımlanmadığı için: noktası olmayan bir ürün bu listede asla görünemez. Panel, kaç ürünün bu durumda olduğunu söyler ve doğrudan filtrelenmiş tabloya bağlanır. Liste ayrıca açık bir satın alma siparişiyle zaten karşılanmış olan her şeyi ve ertelediklerinizi atlar."
 
-#: src/Admin/Screens.php:893
+#: src/Admin/Screens.php:1016
 msgid "Already reversed"
 msgstr "Zaten geri alınmış"
 
@@ -425,23 +425,23 @@ msgstr "Zaten geri alınmış"
 msgid "Another receipt for this product is still being posted. Try again in a moment."
 msgstr "Bu ürün için başka bir mal kabul işlemi hâlâ kaydediliyor. Birazdan tekrar deneyin."
 
-#: src/Admin/Screens.php:2805
+#: src/Admin/Screens.php:2948
 msgid "Another stock change for that product was still being written. Nothing was lost — try again."
 msgstr "O ürün için başka bir stok değişikliği hâlâ yazılıyordu. Hiçbir şey kaybolmadı — tekrar deneyin."
 
-#: src/Stock/Adjuster.php:84 src/Stock/Receiver.php:593
+#: src/Stock/Adjuster.php:104 src/Stock/Receiver.php:593
 msgid "Another stock change for this product is still being written. Try again in a moment."
 msgstr "Bu ürün için başka bir stok değişikliği hâlâ yazılıyor. Birazdan tekrar deneyin."
 
-#: src/Admin/Screens.php:792
+#: src/Admin/Screens.php:910
 msgid "Anything they should know about this order."
 msgstr "Bu siparişle ilgili bilmeleri gereken her şey."
 
-#: src/Admin/Screens.php:225
+#: src/Admin/Screens.php:226
 msgid "Apply"
 msgstr "Uygula"
 
-#: src/Admin/PlanningScreen.php:246
+#: src/Admin/PlanningScreen.php:249
 msgid "Apply to ticked rows:"
 msgstr "İşaretli satırlara uygula:"
 
@@ -453,19 +453,19 @@ msgstr "Önümüzdeki yedi günde gelecekler"
 msgid "Arriving this week"
 msgstr "Bu hafta gelecek"
 
-#: src/Admin/Screens.php:2250
+#: src/Admin/Screens.php:2373
 msgid "Audience"
 msgstr "Kitle"
 
-#: src/Admin/Screens.php:2357
+#: src/Admin/Screens.php:2480
 msgid "Automatic updates and priority support"
 msgstr "Otomatik güncellemeler ve öncelikli destek"
 
-#: src/Admin/Screens.php:1092
+#: src/Admin/Screens.php:1208
 msgid "Back"
 msgstr "Geri"
 
-#: src/Admin/Screens.php:2828
+#: src/Admin/Screens.php:2973
 msgid "Back on the reorder list."
 msgstr "Yeniden sipariş listesine geri döndü."
 
@@ -477,36 +477,36 @@ msgstr "Panele dön"
 msgid "Because nobody has sent it. If drafts counted, the reorder list would stop asking for products that were never actually ordered — which is exactly how a shelf runs empty while the system says stock is coming. Move the order to Ordered when you send it, and it starts counting immediately."
 msgstr "Çünkü kimse onu göndermemiştir. Taslaklar sayılsaydı, yeniden sipariş listesi gerçekte hiç sipariş edilmemiş ürünleri istemeyi bırakırdı — sistem stok yolda derken rafın boşalması tam olarak böyle olur. Siparişi gönderdiğinizde durumunu Sipariş edildi yapın; anında sayılmaya başlar."
 
-#: src/Admin/Screens.php:2155
+#: src/Admin/Screens.php:2278
 msgid "Before a single value is saved, the run snapshots every field it is about to touch"
 msgstr "Tek bir değer kaydedilmeden önce, çalışma dokunacağı her alanın anlık görüntüsünü alır"
 
-#: src/Admin/Screens.php:1953 src/Admin/Screens.php:2027 src/Admin/Screens.php:2093
-#: src/Admin/Screens.php:2161 src/Admin/Screens.php:2229 src/Admin/Screens.php:2297
+#: src/Admin/Screens.php:2076 src/Admin/Screens.php:2150 src/Admin/Screens.php:2216
+#: src/Admin/Screens.php:2284 src/Admin/Screens.php:2352 src/Admin/Screens.php:2420
 msgid "Best for"
 msgstr "Şunlar için ideal:"
 
-#: src/Admin/Screens.php:2533
+#: src/Admin/Screens.php:2656
 msgid "Billed annually"
 msgstr "Yıllık faturalandırılır"
 
-#: src/Admin/Screens.php:1754
+#: src/Admin/Screens.php:1877
 msgid "Blend the cost of what you already hold with what just arrived — the number every honest margin report needs."
 msgstr "Elinizdeki stoğun maliyetini yeni gelenle harmanlayın — dürüst her kâr marjı raporunun ihtiyaç duyduğu sayı."
 
-#: src/Admin/Screens.php:1897
+#: src/Admin/Screens.php:2020
 msgid "Blind count"
 msgstr "Kör sayım"
 
-#: src/Admin/Screens.php:2135
+#: src/Admin/Screens.php:2258
 msgid "Blue / M — edited by Ayşe"
 msgstr "Mavi / M — Ayşe düzenledi"
 
-#: src/Admin/Screens.php:2130
+#: src/Admin/Screens.php:2253
 msgid "Blue / S"
 msgstr "Mavi / S"
 
-#: src/Admin/Screens.php:2339
+#: src/Admin/Screens.php:2462
 msgid "Bought separately"
 msgstr "Ayrı ayrı alınsa"
 
@@ -514,31 +514,31 @@ msgstr "Ayrı ayrı alınsa"
 msgid "Bring cost, supplier and reorder settings in from a spreadsheet. Nothing is written until you have seen exactly what will change."
 msgstr "Maliyet, tedarikçi ve yeniden sipariş ayarlarını bir hesap tablosundan alın. Tam olarak neyin değişeceğini görmeden hiçbir şey yazılmaz."
 
-#: src/Admin/Screens.php:2151
+#: src/Admin/Screens.php:2274
 msgid "Build and bulk-edit variations without touching them one at a time."
 msgstr "Varyasyonları tek tek elle düzenlemeden oluşturun ve toplu düzenleyin."
 
-#: src/Admin/Screens.php:217
+#: src/Admin/Screens.php:218
 msgid "Bulk action"
 msgstr "Toplu eylem"
 
-#: src/Admin/Screens.php:220
+#: src/Admin/Screens.php:221
 msgid "Bulk actions"
 msgstr "Toplu eylemler"
 
-#: src/Admin/Screens.php:1787
+#: src/Admin/Screens.php:1910
 msgid "Bulk actions & duplicate an order"
 msgstr "Toplu eylemler & bir siparişi çoğaltma"
 
-#: src/Admin/Screens.php:2368
+#: src/Admin/Screens.php:2491
 msgid "Buy once"
 msgstr "Bir kez satın alın"
 
-#: src/Admin/Screens.php:828 src/Admin/Screens.php:1509
+#: src/Admin/Screens.php:951 src/Admin/Screens.php:990 src/Admin/Screens.php:1632
 msgid "By"
 msgstr "Yapan"
 
-#: src/Admin/Screens.php:1759
+#: src/Admin/Screens.php:1882
 msgid "CSV export"
 msgstr "CSV dışa aktarma"
 
@@ -546,11 +546,11 @@ msgstr "CSV dışa aktarma"
 msgid "CSV file"
 msgstr "CSV dosyası"
 
-#: src/Admin/Screens.php:1785
+#: src/Admin/Screens.php:1908
 msgid "CSV import with a dry run"
 msgstr "Deneme çalıştırmalı CSV içe aktarma"
 
-#: src/Admin/Screens.php:2575
+#: src/Admin/Screens.php:2698
 msgid "Camera scan-to-receive"
 msgstr "Kamerayla tarayarak mal kabul"
 
@@ -574,7 +574,7 @@ msgstr "Siparişi tedarikçime gönderebilir miyim?"
 msgid "Can I stop receiving from changing the cost?"
 msgstr "Mal kabulün maliyeti değiştirmesini engelleyebilir miyim?"
 
-#: src/Admin/Screens.php:1819
+#: src/Admin/Screens.php:1942
 msgid "Can I try the reporting before I buy?"
 msgstr "Satın almadan önce raporlamayı deneyebilir miyim?"
 
@@ -590,35 +590,35 @@ msgstr "İptal edildi"
 msgid "Cannot import"
 msgstr "İçe aktarılamıyor"
 
-#: src/Admin/Screens.php:2067
+#: src/Admin/Screens.php:2190
 msgid "Cash 50.00 + Card 29.97"
 msgstr "Nakit 50,00 + Kart 29,97"
 
-#: src/Admin/Screens.php:2087
+#: src/Admin/Screens.php:2210
 msgid "Cash register with opening float, cash-ins and expenses; close the day against a counted total"
 msgstr "Açılış kasası, kasa girişleri ve giderleriyle kasa yönetimi; günü sayılan toplamla kapatın"
 
-#: src/Admin/Screens.php:2105
+#: src/Admin/Screens.php:2228
 msgid "Catalog Bulk Editor"
 msgstr "Katalog Toplu Düzenleyici"
 
-#: src/Admin/Screens.php:2161
+#: src/Admin/Screens.php:2284
 msgid "Catalogues where one product means twenty rows."
 msgstr "Bir ürünün yirmi satır demek olduğu kataloglar."
 
-#: src/Admin/Screens.php:2229
+#: src/Admin/Screens.php:2352
 msgid "Catalogues with attributes people actually search by."
 msgstr "İnsanların gerçekten arattığı özniteliklere sahip kataloglar."
 
-#: src/Admin/Screens.php:1506
+#: src/Admin/Screens.php:1629
 msgid "Change"
 msgstr "Değişiklik"
 
-#: src/Admin/Screens.php:2154
+#: src/Admin/Screens.php:2277
 msgid "Change price, cost, stock, tax, taxonomy and text across everything matching your filters, with an exact preview first"
 msgstr "Filtrelerinize uyan her şeyde fiyatı, maliyeti, stoğu, vergiyi, taksonomiyi ve metni değiştirin — önce birebir önizlemeyle"
 
-#: src/Admin/Screens.php:2152
+#: src/Admin/Screens.php:2275
 msgid "Changing four hundred variation prices by hand is a day of work and one wrong click from a disaster. The dangerous part is not making the edit — it is not being able to take it back."
 msgstr "Dört yüz varyasyon fiyatını elle değiştirmek bir günlük iştir ve felakete tek yanlış tık uzaklıktadır. Tehlikeli olan düzenlemeyi yapmak değil — onu geri alamamaktır."
 
@@ -631,15 +631,15 @@ msgstr "Dosyayı denetle"
 msgid "Checking %1$s, uploaded %2$s ago."
 msgstr "%1$s denetleniyor, %2$s önce yüklendi."
 
-#: src/Admin/Screens.php:2831
+#: src/Admin/Screens.php:2976
 msgid "Choose a CSV file first."
 msgstr "Önce bir CSV dosyası seçin."
 
-#: src/Admin/PlanningScreen.php:231 src/Admin/Screens.php:199
+#: src/Admin/PlanningScreen.php:234 src/Admin/Screens.php:200
 msgid "Clear"
 msgstr "Temizle"
 
-#: src/Admin/Screens.php:2176
+#: src/Admin/Screens.php:2299
 msgid "Colour is Red"
 msgstr "Renk: Kırmızı"
 
@@ -652,19 +652,19 @@ msgstr "Sütun %d"
 msgid "Columns"
 msgstr "Sütunlar"
 
-#: src/Admin/Screens.php:2224
+#: src/Admin/Screens.php:2347
 msgid "Combinations with no products are skipped, so you never ship a thin page"
 msgstr "Ürünü olmayan kombinasyonlar atlanır, böylece içi boş bir sayfa yayınlamazsınız"
 
-#: src/Admin/Screens.php:581
+#: src/Admin/Screens.php:711
 msgid "Complete"
 msgstr "Tamamlandı"
 
-#: src/Admin/Screens.php:944
+#: src/Admin/Screens.php:1053
 msgid "Contact"
 msgstr "İletişim"
 
-#: src/Admin/Screens.php:1030
+#: src/Admin/Screens.php:1146
 msgid "Contact person"
 msgstr "İlgili kişi"
 
@@ -672,23 +672,23 @@ msgstr "İlgili kişi"
 msgid "Continue"
 msgstr "Devam et"
 
-#: src/Admin/Screens.php:2783
+#: src/Admin/Screens.php:2907
 msgid "Copied. This is the new draft — the original is untouched."
 msgstr "Kopyalandı. Bu yeni taslak — aslına dokunulmadı."
 
-#: src/Admin/PlanningScreen.php:283 src/Data/Import.php:47
+#: src/Admin/PlanningScreen.php:287 src/Data/Import.php:48
 msgid "Cost"
 msgstr "Maliyet"
 
-#: src/Data/Import.php:471
+#: src/Data/Import.php:472
 msgid "Cost \"%s\" is not a number."
 msgstr "\"%s\" maliyeti bir sayı değil."
 
-#: src/Product/Fields.php:343
+#: src/Product/Fields.php:349
 msgid "Cost became"
 msgstr "Yeni maliyet"
 
-#: src/Product/Fields.php:336
+#: src/Product/Fields.php:342
 msgid "Cost history"
 msgstr "Maliyet geçmişi"
 
@@ -696,32 +696,32 @@ msgstr "Maliyet geçmişi"
 msgid "Cost of goods"
 msgstr "Mal maliyeti"
 
-#: src/Admin/PlanningScreen.php:363
+#: src/Admin/PlanningScreen.php:368
 msgid "Cost per unit"
 msgstr "Birim maliyet"
 
 #. translators: %s: currency symbol.
-#: src/Product/Fields.php:224
+#: src/Product/Fields.php:230
 msgid "Cost per unit (%s)"
 msgstr "Birim maliyet (%s)"
 
-#: src/Admin/Screens.php:1920 src/Admin/Screens.php:1993 src/Admin/Screens.php:2062
+#: src/Admin/Screens.php:2043 src/Admin/Screens.php:2116 src/Admin/Screens.php:2185
 msgid "Cotton Tee — S"
 msgstr "Pamuklu Tişört — S"
 
-#: src/Admin/Screens.php:1948
+#: src/Admin/Screens.php:2071
 msgid "Count box by box across several passes, or book a delivery straight into stock with receiving mode"
 msgstr "Birkaç turda kutu kutu sayın ya da mal kabul kipiyle bir teslimatı doğrudan stoğa işleyin"
 
-#: src/Admin/Screens.php:1943
+#: src/Admin/Screens.php:2066
 msgid "Count your shelves and reconcile what you find against what WooCommerce thinks."
 msgstr "Raflarınızı sayın ve bulduğunuzu WooCommerce’in bildiğiyle karşılaştırın."
 
-#: src/Admin/Screens.php:1903
+#: src/Admin/Screens.php:2026
 msgid "Counted"
 msgstr "Sayılan"
 
-#: src/Admin/Screens.php:2043
+#: src/Admin/Screens.php:2166
 msgid "Counter price"
 msgstr "Kasa fiyatı"
 
@@ -729,30 +729,30 @@ msgstr "Kasa fiyatı"
 msgid "Create suppliers named in the file that do not exist yet"
 msgstr "Dosyada adı geçen ve henüz var olmayan tedarikçileri oluştur"
 
-#: src/Admin/Screens.php:238
+#: src/Admin/Screens.php:239
 msgid "Created"
 msgstr "Oluşturuldu"
 
 #. translators: %s: number of lines.
-#: src/Admin/Screens.php:696
+#: src/Admin/Screens.php:820
 msgid "Creates a new draft with the same supplier and the same %s line, at its last cost."
 msgid_plural "Creates a new draft with the same supplier and the same %s lines, at their last costs."
 msgstr[0] "Aynı tedarikçi ve aynı %s kalemle, son maliyetiyle yeni bir taslak oluşturur."
 msgstr[1] "Aynı tedarikçi ve aynı %s kalemle, son maliyetleriyle yeni bir taslak oluşturur."
 
-#: src/Admin/Screens.php:2290
+#: src/Admin/Screens.php:2413
 msgid "Customer groups with their own pricing, consistent across storefront, Store API, REST and GraphQL"
 msgstr "Kendi fiyatlandırması olan müşteri grupları; vitrinde, Store API’de, REST’te ve GraphQL’de tutarlı"
 
-#: src/Stock/Adjuster.php:39
+#: src/Stock/Adjuster.php:38
 msgid "Customer return (back into stock)"
 msgstr "Müşteri iadesi (stoğa geri)"
 
-#: src/Admin/Screens.php:2293
+#: src/Admin/Screens.php:2416
 msgid "Customers collect several products into one request instead of sending a form per product"
 msgstr "Müşteriler her ürün için ayrı form göndermek yerine birkaç ürünü tek bir talepte toplar"
 
-#: src/Stock/Adjuster.php:37
+#: src/Stock/Adjuster.php:36
 msgid "Damaged"
 msgstr "Hasarlı"
 
@@ -760,11 +760,11 @@ msgstr "Hasarlı"
 msgid "Dashboard"
 msgstr "Panel"
 
-#: src/Data/Import.php:51
+#: src/Data/Import.php:52
 msgid "Default order qty"
 msgstr "Varsayılan sipariş mik."
 
-#: src/Admin/PlanningScreen.php:333 src/Product/Fields.php:308 src/Product/Fields.php:694
+#: src/Admin/PlanningScreen.php:337 src/Product/Fields.php:314 src/Product/Fields.php:720
 msgid "Default order quantity"
 msgstr "Varsayılan sipariş miktarı"
 
@@ -773,21 +773,21 @@ msgid "Delete"
 msgstr "Sil"
 
 #. translators: 1: order reference, 2: number of lines.
-#: src/Admin/Screens.php:733
+#: src/Admin/Screens.php:860
 msgid "Delete %1$s and its %2$s lines? Nothing has been received against it. This cannot be undone."
 msgstr "%1$s ve ona ait %2$s satır silinsin mi? Bunun için hiç mal kabulü yapılmamış. Bu işlem geri alınamaz."
 
 #. translators: 1: order reference, 2: number of lines, 3: number of receipts, 4: units of stock.
-#: src/Admin/Screens.php:725
+#: src/Admin/Screens.php:852
 msgid "Delete %1$s? Its %2$s lines go. %3$s receipts already added %4$s units to WooCommerce stock — that stock STAYS, and the receipt history is kept but detached. This cannot be undone."
 msgstr "%1$s silinsin mi? Ona ait %2$s satır gider. %3$s mal kabulü WooCommerce stoğuna zaten %4$s adet ekledi — bu stok KALIR ve mal kabul geçmişi saklanır ama bağlantısı kopar. Bu işlem geri alınamaz."
 
 #. translators: %s: order reference — the verb names its object.
-#: src/Admin/Screens.php:744
+#: src/Admin/Screens.php:871
 msgid "Delete %s permanently"
 msgstr "%s kaydını kalıcı olarak sil"
 
-#: src/Plugin.php:358
+#: src/Plugin.php:353
 msgid "Delete %s purchase orders? Receipts already recorded against them are kept."
 msgstr "%s satın alma siparişi silinsin mi? Bunlar için kaydedilmiş mal kabulleri saklanır."
 
@@ -800,15 +800,15 @@ msgstr "Silinmiş ürün (#%d)"
 msgid "Deleting PurchaseDesk removes what it created: its tables, its settings, its supplier records and the reorder-point and supplier links it wrote onto products. Export first if you want to keep the history."
 msgstr "PurchaseDesk'i silmek, kendi oluşturduklarını kaldırır: tablolarını, ayarlarını, tedarikçi kayıtlarını ve ürünlere yazdığı yeniden sipariş noktası ile tedarikçi bağlantılarını. Geçmişi saklamak istiyorsanız önce dışa aktarın."
 
-#: src/Data/Import.php:299
+#: src/Data/Import.php:300
 msgid "Detect automatically"
 msgstr "Otomatik algıla"
 
-#: src/Admin/Screens.php:1904
+#: src/Admin/Screens.php:2027
 msgid "Diff"
 msgstr "Fark"
 
-#: src/Admin/Screens.php:1457
+#: src/Admin/Screens.php:1583
 msgid "Direction"
 msgstr "Yön"
 
@@ -816,11 +816,11 @@ msgstr "Yön"
 msgid "Discard this file and upload a different one"
 msgstr "Bu dosyayı bırakıp başka bir dosya yükleyin"
 
-#: src/Admin/Screens.php:2383
+#: src/Admin/Screens.php:2506
 msgid "Do I have to install all six?"
 msgstr "Altısını da kurmak zorunda mıyım?"
 
-#: src/Admin/Screens.php:1817
+#: src/Admin/Screens.php:1940
 msgid "Do I have to re-enter my suppliers and orders?"
 msgstr "Tedarikçilerimi ve siparişlerimi yeniden girmem gerekir mi?"
 
@@ -828,15 +828,15 @@ msgstr "Tedarikçilerimi ve siparişlerimi yeniden girmem gerekir mi?"
 msgid "Do I need to change anything in WooCommerce first?"
 msgstr "Önce WooCommerce'te bir şey değiştirmem gerekir mi?"
 
-#: src/Admin/Screens.php:1822
+#: src/Admin/Screens.php:1945
 msgid "Do you offer a refund?"
 msgstr "Para iadesi sunuyor musunuz?"
 
-#: src/Admin/Screens.php:1823
+#: src/Admin/Screens.php:1946
 msgid "Does Pro replace the free plugin?"
 msgstr "Pro, ücretsiz eklentinin yerini alır mı?"
 
-#: src/Admin/HelpPage.php:365 src/Admin/Screens.php:1820
+#: src/Admin/HelpPage.php:365 src/Admin/Screens.php:1943
 msgid "Does anything leave my server?"
 msgstr "Sunucumdan dışarı bir şey çıkıyor mu?"
 
@@ -872,56 +872,56 @@ msgstr "Taslak"
 msgid "Draft is raised but not sent, and counts as nothing: its lines are not \"on order\" anywhere. Ordered is placed and waiting. Partially received means some of it has arrived. Received means every line is complete. Cancelled is abandoned, and is never counted again."
 msgstr "Taslak, oluşturulmuş ama gönderilmemiştir ve hiç sayılmaz: satırları hiçbir yerde \"siparişte\" değildir. Sipariş edildi, verilmiş ve beklemededir. Kısmen teslim alındı, bir bölümünün geldiği anlamına gelir. Gelen, her satırın tamamlandığı anlamına gelir. İptal edildi ise bırakılmıştır ve bir daha asla sayılmaz."
 
-#: src/Admin/Screens.php:2108
+#: src/Admin/Screens.php:2231
 msgid "Dresses"
 msgstr "Elbiseler"
 
-#: src/Admin/Screens.php:1969
+#: src/Admin/Screens.php:2092
 msgid "Due 12 Sep"
 msgstr "Termin 12 Eyl"
 
-#: src/Admin/Screens.php:286
+#: src/Admin/Screens.php:287
 msgid "Duplicate"
 msgstr "Çoğalt"
 
-#: src/Admin/Screens.php:692
+#: src/Admin/Screens.php:816
 msgid "Duplicate this order"
 msgstr "Bu siparişi çoğalt"
 
-#: src/Admin/Screens.php:2376
+#: src/Admin/Screens.php:2499
 msgid "Each plugin activates itself"
 msgstr "Her eklenti kendini etkinleştirir"
 
-#: src/Admin/Screens.php:2007
+#: src/Admin/Screens.php:2130
 msgid "Each receipt re-blends the weighted-average cost, so margin is measured against what you really paid."
 msgstr "Her mal kabul, ağırlıklı ortalama maliyeti yeniden harmanlar; böylece kâr marjı gerçekte ödediğinize göre ölçülür."
 
-#: src/Admin/Screens.php:1012
+#: src/Admin/Screens.php:1128
 msgid "Edit supplier"
 msgstr "Tedarikçiyi düzenle"
 
-#: src/Admin/Screens.php:948 src/Admin/Screens.php:1031
+#: src/Admin/Screens.php:1057 src/Admin/Screens.php:1147
 msgid "Email"
 msgstr "E-posta"
 
-#: src/Admin/Screens.php:1762
+#: src/Admin/Screens.php:1885
 msgid "Email support answered on weekdays by the person who wrote the plugin — not a queue."
 msgstr "Hafta içi, eklentiyi yazan kişinin yanıtladığı e-posta desteği — sıra bekletme değil."
 
-#: src/Admin/Screens.php:1789
+#: src/Admin/Screens.php:1912
 msgid "Email the order to your supplier"
 msgstr "Siparişi tedarikçinize e-postayla gönderin"
 
-#: src/Admin/Screens.php:795
+#: src/Admin/Screens.php:917
 msgid "Email this order"
 msgstr "Bu siparişi e-postayla gönder"
 
 #. translators: 1: date and time, 2: email address.
-#: src/Mail/OrderMail.php:133
+#: src/Mail/OrderMail.php:137
 msgid "Emailed %1$s to %2$s"
 msgstr "%1$s tarihinde %2$s adresine e-postayla gönderildi"
 
-#: src/Admin/Screens.php:2796
+#: src/Admin/Screens.php:2920
 msgid "Enter a quantity against at least one line first."
 msgstr "Önce en az bir satıra miktar girin."
 
@@ -929,27 +929,27 @@ msgstr "Önce en az bir satıra miktar girin."
 msgid "Enter how many units arrived."
 msgstr "Kaç adet geldiğini girin."
 
-#: src/Stock/Adjuster.php:73
+#: src/Admin/Screens.php:2945 src/Stock/Adjuster.php:89
 msgid "Enter how many units to add or remove."
 msgstr "Eklenecek veya çıkarılacak adedi girin."
 
-#: src/Admin/Screens.php:2317
+#: src/Admin/Screens.php:2440
 msgid "Enter the key once. Every Suite plugin already installed activates itself from it, and so does the next one you install."
 msgstr "Anahtarı bir kez girin. Kurulu olan her Store Suite eklentisi kendini bu anahtarla etkinleştirir; sonra kuracağınız da öyle."
 
-#: src/Admin/Screens.php:1834
+#: src/Admin/Screens.php:1957
 msgid "Enter the key. Nothing is re-installed and no data moves: the plugin you already use unlocks."
 msgstr "Anahtarı girin. Hiçbir şey yeniden kurulmaz ve hiçbir veri taşınmaz: hâlihazırda kullandığınız eklentinin kilidi açılır."
 
-#: src/Admin/Screens.php:1862
+#: src/Admin/Screens.php:1985
 msgid "Eren Labs Store Suite"
 msgstr "Eren Labs Mağaza Paketi"
 
-#: src/Admin/Screens.php:1949
+#: src/Admin/Screens.php:2072
 msgid "Every apply keeps a restore point: browse the whole history and roll back to any of them, not just the last one"
 msgstr "Her uygulama bir geri yükleme noktası bırakır: tüm geçmişe göz atın ve yalnızca sonuncusuna değil, herhangi birine geri dönün"
 
-#: src/Admin/Screens.php:2309
+#: src/Admin/Screens.php:2432
 msgid "Every one of them reads and writes WooCommerce’s own products, orders and stock. Nothing is copied into a second system, and nothing stops working if you switch one off."
 msgstr "Hepsi WooCommerce’in kendi ürünlerini, siparişlerini ve stoğunu okur ve yazar. Hiçbir şey ikinci bir sisteme kopyalanmaz ve birini kapattığınızda hiçbir şey çalışmayı bırakmaz."
 
@@ -961,11 +961,11 @@ msgstr "Her mal kabul ve her düzeltme; kullanıcıyı, zamanı, miktarı ve ön
 msgid "Every screen"
 msgstr "Tüm ekranlar"
 
-#: src/Admin/Screens.php:1944
+#: src/Admin/Screens.php:2067
 msgid "Every shop’s stock number drifts. The question is never whether it is wrong — it is by how much, on which shelf, and whether the correction can be undone when somebody counts the same box twice."
 msgstr "Her mağazanın stok sayısı kayar. Soru asla yanlış olup olmadığı değil — ne kadar yanlış olduğu, hangi rafta olduğu ve aynı kutuyu biri iki kez saydığında düzeltmenin geri alınıp alınamayacağıdır."
 
-#: src/Admin/Screens.php:1705
+#: src/Admin/Screens.php:1828
 msgid "Everything in the free plugin, plus the automation that turns purchasing from a chore into a system."
 msgstr "Ücretsiz eklentideki her şey ve satın almayı angarya olmaktan çıkarıp bir sisteme dönüştüren otomasyon."
 
@@ -973,15 +973,15 @@ msgstr "Ücretsiz eklentideki her şey ve satın almayı angarya olmaktan çıka
 msgid "Everything support gets asked, answered once. Nothing here is a summary of somewhere else — if an answer sends you to a screen, it names the screen."
 msgstr "Desteğe sorulan her şey, bir kez yanıtlandı. Buradaki hiçbir şey başka bir yerin özeti değil — bir yanıt sizi bir ekrana yönlendiriyorsa, o ekranın adını da söyler."
 
-#: src/Admin/Screens.php:2088
+#: src/Admin/Screens.php:2211
 msgid "Exchange and return at the counter without doing the arithmetic by hand"
 msgstr "Kasada değişim ve iade — hesabı elle yapmadan"
 
-#: src/Admin/Screens.php:408
+#: src/Admin/Screens.php:524
 msgid "Expected"
 msgstr "Beklenen"
 
-#: src/Admin/Screens.php:1786
+#: src/Admin/Screens.php:1909
 msgid "Export your orders, receipts and movements"
 msgstr "Siparişlerinizi, mal kabullerinizi ve hareketlerinizi dışa aktarın"
 
@@ -989,11 +989,11 @@ msgstr "Siparişlerinizi, mal kabullerinizi ve hareketlerinizi dışa aktarın"
 msgid "Export your records"
 msgstr "Kayıtlarınızı dışa aktarın"
 
-#: src/Admin/Screens.php:1800
+#: src/Admin/Screens.php:1923
 msgid "Feature"
 msgstr "Özellik"
 
-#: src/Admin/Screens.php:2842
+#: src/Admin/Screens.php:2987
 msgid "File read — check the columns below, then start the import."
 msgstr "Dosya okundu — aşağıdaki sütunları kontrol edin, sonra içe aktarmayı başlatın."
 
@@ -1001,19 +1001,19 @@ msgstr "Dosya okundu — aşağıdaki sütunları kontrol edin, sonra içe aktar
 msgid "Fill them in on the planning grid"
 msgstr "Bunları planlama tablosunda doldurun"
 
-#: src/Admin/Screens.php:656
+#: src/Admin/Screens.php:793
 msgid "Fill with everything outstanding"
 msgstr "Kalan tüm miktarlarla doldur"
 
-#: src/Admin/PlanningScreen.php:225 src/Admin/Screens.php:193
+#: src/Admin/PlanningScreen.php:228 src/Admin/Screens.php:194
 msgid "Filter"
 msgstr "Filtre"
 
-#: src/Stock/Adjuster.php:41
+#: src/Stock/Adjuster.php:40
 msgid "Found / recount"
 msgstr "Bulundu / yeniden sayım"
 
-#: src/Admin/Screens.php:1801
+#: src/Admin/Screens.php:1924
 msgid "Free"
 msgstr "Ücretsiz"
 
@@ -1021,11 +1021,11 @@ msgstr "Ücretsiz"
 msgid "Free support is on the WordPress.org forum, and we read it."
 msgstr "Ücretsiz destek WordPress.org forumunda ve orayı okuyoruz."
 
-#: src/Admin/Screens.php:2182
+#: src/Admin/Screens.php:2305
 msgid "Generated page"
 msgstr "Üretilen sayfa"
 
-#: src/Admin/Screens.php:1868 src/Admin/Screens.php:2360 src/Admin/Screens.php:2409
+#: src/Admin/Screens.php:1991 src/Admin/Screens.php:2483 src/Admin/Screens.php:2532
 msgid "Get the Store Suite"
 msgstr "Mağaza Paketini alın"
 
@@ -1033,7 +1033,7 @@ msgstr "Mağaza Paketini alın"
 msgid "Getting started"
 msgstr "Başlarken"
 
-#: src/Admin/Screens.php:1778
+#: src/Admin/Screens.php:1901
 msgid "Goods receipt (full & partial)"
 msgstr "Mal kabul (tam & kısmi)"
 
@@ -1045,11 +1045,11 @@ msgstr "Teslim alınan mallar"
 msgid "Goods received (the movement ledger)"
 msgstr "Teslim alınan mallar (hareket defteri)"
 
-#: src/Admin/Screens.php:2256
+#: src/Admin/Screens.php:2379
 msgid "Guest"
 msgstr "Ziyaretçi"
 
-#: src/Admin/Screens.php:1759
+#: src/Admin/Screens.php:1882
 msgid "Hand the spend report for the period on screen to your accountant as a clean CSV."
 msgstr "Ekranda görünen döneme ait harcama raporunu muhasebecinize temiz bir CSV olarak verin."
 
@@ -1057,23 +1057,23 @@ msgstr "Ekranda görünen döneme ait harcama raporunu muhasebecinize temiz bir 
 msgid "Help & FAQ"
 msgstr "Yardım ve SSS"
 
-#: src/Admin/Screens.php:2244
+#: src/Admin/Screens.php:2367
 msgid "Hidden for guests"
 msgstr "Ziyaretçilere gizli"
 
-#: src/Admin/Screens.php:2827
+#: src/Admin/Screens.php:2972
 msgid "Hidden from the reorder list for 14 days."
 msgstr "Yeniden sipariş listesinden 14 gün boyunca gizlendi."
 
-#: src/Admin/Screens.php:2292
+#: src/Admin/Screens.php:2415
 msgid "Hide only chosen categories or products, or everything except them, and whitelist the roles that always see prices"
 msgstr "Yalnızca seçtiğiniz kategorileri ya da ürünleri gizleyin veya onlar dışındaki her şeyi; fiyatları her zaman görecek rolleri beyaz listeye alın"
 
-#: src/Admin/Screens.php:2287
+#: src/Admin/Screens.php:2410
 msgid "Hide prices from the public and take quote requests instead."
 msgstr "Fiyatları herkese kapatın, yerine teklif talebi alın."
 
-#: src/Admin/Screens.php:1188
+#: src/Admin/Screens.php:1304
 msgid "Hide snoozed products"
 msgstr "Ertelenen ürünleri gizle"
 
@@ -1081,27 +1081,27 @@ msgstr "Ertelenen ürünleri gizle"
 msgid "Hides it from the reorder list for a fortnight without touching its reorder point — for the case where you know why it is low and do not want to be told again every morning. Snoozed rows are still one toggle away."
 msgstr "Ürünü, yeniden sipariş noktasına hiç dokunmadan iki hafta boyunca yeniden sipariş listesinden gizler — neden azaldığını bildiğiniz ve her sabah yeniden hatırlatılmak istemediğiniz durumlar için. Ertelenen satırlar yine tek bir düğme uzağınızdadır."
 
-#: src/Admin/Screens.php:1486
+#: src/Admin/Screens.php:1609
 msgid "History"
 msgstr "Geçmiş"
 
-#: src/Admin/Screens.php:2365
+#: src/Admin/Screens.php:2488
 msgid "How it works"
 msgstr "Nasıl çalışır"
 
-#: src/Admin/Screens.php:2391
+#: src/Admin/Screens.php:2514
 msgid "How many sites does one Suite key cover?"
 msgstr "Bir Store Suite anahtarı kaç siteyi kapsar?"
 
-#: src/Product/Fields.php:315
+#: src/Product/Fields.php:321
 msgid "How many you usually buy at once. The reorder list suggests this quantity when the product is low."
 msgstr "Genellikle bir seferde kaç adet aldığınız. Ürün azaldığında yeniden sipariş listesi bu miktarı önerir."
 
-#: src/Admin/Screens.php:2305
+#: src/Admin/Screens.php:2428
 msgid "How they fit together"
 msgstr "Birlikte nasıl çalışırlar"
 
-#: src/Admin/Screens.php:2387
+#: src/Admin/Screens.php:2510
 msgid "I already bought one of them. What now?"
 msgstr "Birini zaten satın aldım. Şimdi ne olacak?"
 
@@ -1113,7 +1113,7 @@ msgstr "Maliyeti zaten başka bir eklentiyle takip ediyorum. Verileri taşımam 
 msgid "I received the wrong quantity. Can I undo it?"
 msgstr "Yanlış miktarı teslim aldım. Bunu geri alabilir miyim?"
 
-#: src/Admin/Screens.php:2562
+#: src/Admin/Screens.php:2685
 msgid "If Pro does not do what this page says it does and we cannot put it right, we refund you in full."
 msgstr "Pro bu sayfada yazanı yapmazsa ve bunu düzeltemezsek, ödemenizin tamamını iade ederiz."
 
@@ -1121,7 +1121,7 @@ msgstr "Pro bu sayfada yazanı yapmazsa ve bunu düzeltemezsek, ödemenizin tama
 msgid "If WooCommerce's own Cost of Goods Sold feature is enabled (WooCommerce → Settings → Advanced → Features), that is the value PurchaseDesk writes. It also mirrors the cost to the meta keys established cost-of-goods plugins read, so reports elsewhere in your store agree with it."
 msgstr "WooCommerce'in kendi Satılan Malın Maliyeti özelliği açıksa (WooCommerce → Ayarlar → Gelişmiş → Özellikler), PurchaseDesk'in yazdığı değer odur. Maliyeti ayrıca köklü mal maliyeti eklentilerinin okuduğu meta anahtarlarına da yansıtır; böylece mağazanızın başka yerlerindeki raporlar bu değerle uyuşur."
 
-#: src/Admin/Screens.php:2157
+#: src/Admin/Screens.php:2280
 msgid "If a teammate edited a row after your run, undo skips exactly that row: nothing newer is ever lost"
 msgstr "Siz çalıştırdıktan sonra bir ekip arkadaşınız bir satırı düzenlediyse, geri alma tam olarak o satırı atlar: daha yeni hiçbir şey kaybolmaz"
 
@@ -1144,7 +1144,7 @@ msgstr "İçe / Dışa Aktarma"
 msgid "Import and export"
 msgstr "İçe ve dışa aktarma"
 
-#: src/Admin/PlanningScreen.php:86
+#: src/Admin/PlanningScreen.php:87
 msgid "Import from CSV"
 msgstr "CSV'den içe aktar"
 
@@ -1152,7 +1152,7 @@ msgstr "CSV'den içe aktar"
 msgid "Import, export and your data"
 msgstr "İçe aktarma, dışa aktarma ve verileriniz"
 
-#: src/Admin/Screens.php:2843
+#: src/Admin/Screens.php:2988
 msgid "Importing — this page carries on by itself."
 msgstr "İçe aktarılıyor — bu sayfa kendi kendine devam eder."
 
@@ -1160,11 +1160,11 @@ msgstr "İçe aktarılıyor — bu sayfa kendi kendine devam eder."
 msgid "Importing…"
 msgstr "İçe aktarılıyor…"
 
-#: src/Admin/PlanningScreen.php:278 src/Admin/Screens.php:1232
+#: src/Admin/PlanningScreen.php:282 src/Admin/Screens.php:1348
 msgid "In stock"
 msgstr "Stokta"
 
-#: src/Admin/Screens.php:2312
+#: src/Admin/Screens.php:2435
 msgid "Install only what you need"
 msgstr "Yalnızca ihtiyacınız olanı kurun"
 
@@ -1172,7 +1172,7 @@ msgstr "Yalnızca ihtiyacınız olanı kurun"
 msgid "Is it compatible with HPOS and current WooCommerce?"
 msgstr "HPOS ve güncel WooCommerce ile uyumlu mu?"
 
-#: src/Admin/Screens.php:1821
+#: src/Admin/Screens.php:1944
 msgid "Is my data locked in?"
 msgstr "Verilerim kilitleniyor mu?"
 
@@ -1192,7 +1192,7 @@ msgstr "Yeniden sipariş noktası tanımlı en fazla iki bin ürünü tarar; bu,
 msgid "It should not. A tile is a link only where the order list can show exactly the set it counted; the ones it cannot — units on the way, what is arriving inside seven days, late deliveries — are deliberately not links, and the panel underneath lists those rows instead. Two figures are cached for sixty seconds, the reorder count and the set-up gap counts, so a change you just made can take a minute to show; everything else is read live. If a figure is still wrong after a reload, that is worth a support post."
 msgstr "Uyuşmazlık olmamalı. Bir kutucuk, yalnızca satın alma siparişi listesi tam olarak onun saydığı kümeyi gösterebildiğinde bağlantıdır; kümesini gösteremediği kutucuklar — yoldaki adet, önümüzdeki yedi günde gelecekler, geciken teslimatlar — bilerek bağlantı değildir ve o satırları bunun yerine hemen altındaki bölüm listeler. İki sayı altmış saniye önbelleğe alınır — yeniden sipariş sayısı ve kurulum eksiği sayıları — bu yüzden az önce yaptığınız bir değişikliğin görünmesi bir dakika sürebilir; geri kalan her şey canlı okunur. Sayfayı yenilemenize rağmen bir sayı hâlâ yanlışsa, bu bir destek gönderisine değer."
 
-#: src/Admin/Screens.php:1974 src/Admin/Screens.php:2048
+#: src/Admin/Screens.php:2097 src/Admin/Screens.php:2171
 msgid "Item"
 msgstr "Ürün"
 
@@ -1200,11 +1200,11 @@ msgstr "Ürün"
 msgid "Its lines go with it. Goods receipts already recorded against it do NOT: each one describes stock that is still on your shelf, so deleting them would leave WooCommerce with a number nobody can explain. They are detached instead — the movement stays in the history, it just no longer points at an order that is gone. The confirmation tells you how many before you press it."
 msgstr "Satırları da onunla birlikte gider. Ona karşılık kaydedilmiş mal kabuller ise GİTMEZ: her biri hâlâ rafınızda duran stoğu anlatır, dolayısıyla onları silmek WooCommerce'te kimsenin açıklayamayacağı bir sayı bırakırdı. Bunun yerine bağlantıları koparılır — hareket geçmişte kalır, yalnızca artık ortada olmayan bir siparişi göstermez. Onay uyarısı, siz basmadan önce kaç tane olduğunu söyler."
 
-#: src/Admin/Screens.php:1719
+#: src/Admin/Screens.php:1842
 msgid "Last 30 days"
 msgstr "Son 30 gün"
 
-#: src/Admin/Screens.php:1782
+#: src/Admin/Screens.php:1905
 msgid "Last-cost update on receipt"
 msgstr "Mal kabulünde son maliyeti güncelleme"
 
@@ -1212,19 +1212,19 @@ msgstr "Mal kabulünde son maliyeti güncelleme"
 msgid "Late deliveries"
 msgstr "Geciken teslimatlar"
 
-#: src/Admin/Screens.php:949
+#: src/Admin/Screens.php:1058
 msgid "Lead time"
 msgstr "Teslim süresi"
 
-#: src/Admin/Screens.php:1037
+#: src/Admin/Screens.php:1153
 msgid "Lead time (days)"
 msgstr "Teslim süresi (gün)"
 
-#: src/Admin/PlanningScreen.php:267
+#: src/Admin/PlanningScreen.php:271
 msgid "Leave a box empty to leave that field alone. A bulk value overrides the row values below."
 msgstr "Bir alanı değiştirmemek için kutuyu boş bırakın. Toplu değer, aşağıdaki satır değerlerini geçersiz kılar."
 
-#: src/Product/Fields.php:684
+#: src/Product/Fields.php:710
 msgid "Leave empty to inherit the parent product value."
 msgstr "Üst ürünün değerini devralmak için boş bırakın."
 
@@ -1236,35 +1236,35 @@ msgstr "Önizlemede bir değer yanlış çıkmadıkça bunu otomatik bırakın �
 msgid "Leave this page open. Nothing is lost if you close it — reopening Import carries on from here."
 msgstr "Bu sayfayı açık bırakın. Kapatırsanız hiçbir şey kaybolmaz — İçe Aktar sayfasını yeniden açtığınızda buradan devam eder."
 
-#: src/Admin/Screens.php:1950
+#: src/Admin/Screens.php:2073
 msgid "Let staff count without admin access, see who counted what, and require approval before anything touches live stock"
 msgstr "Personel yönetici erişimi olmadan saysın, kimin ne saydığını görün ve canlı stoğa dokunulmadan önce onay isteyin"
 
-#: src/Admin/ImportScreen.php:313 src/Admin/Screens.php:2050
+#: src/Admin/ImportScreen.php:313 src/Admin/Screens.php:2173
 msgid "Line"
 msgstr "Satır"
 
-#: src/Admin/Screens.php:2787
+#: src/Admin/Screens.php:2911
 msgid "Line removed."
 msgstr "Satır kaldırıldı."
 
-#: src/Admin/Screens.php:1914 src/Admin/Screens.php:1987
+#: src/Admin/Screens.php:2037 src/Admin/Screens.php:2110
 msgid "Linen Shirt — L"
 msgstr "Keten Gömlek — L"
 
-#: src/Admin/Screens.php:1908 src/Admin/Screens.php:1981 src/Admin/Screens.php:2057
+#: src/Admin/Screens.php:2031 src/Admin/Screens.php:2104 src/Admin/Screens.php:2180
 msgid "Linen Shirt — M"
 msgstr "Keten Gömlek — M"
 
-#: src/Stock/Adjuster.php:38
+#: src/Stock/Adjuster.php:37
 msgid "Lost or stolen"
 msgstr "Kayıp veya çalıntı"
 
-#: src/Stock/Adjuster.php:42
+#: src/Stock/Adjuster.php:41
 msgid "Manual correction"
 msgstr "Elle düzeltme"
 
-#: src/Admin/Screens.php:2110
+#: src/Admin/Screens.php:2233
 msgid "Margin < 30%"
 msgstr "Kâr marjı < %30"
 
@@ -1272,7 +1272,7 @@ msgstr "Kâr marjı < %30"
 msgid "Mark as ordered"
 msgstr "Sipariş edildi olarak işaretle"
 
-#: src/Admin/Screens.php:2266
+#: src/Admin/Screens.php:2389
 msgid "Market group"
 msgstr "Pazar grubu"
 
@@ -1280,7 +1280,7 @@ msgstr "Pazar grubu"
 msgid "Maybe later"
 msgstr "Daha sonra"
 
-#: src/Admin/Screens.php:2503
+#: src/Admin/Screens.php:2626
 msgid "Most popular"
 msgstr "En popüler"
 
@@ -1292,7 +1292,7 @@ msgstr "Taslağa geri al"
 msgid "My column headings are not in English. Will it still match them?"
 msgstr "Sütun başlıklarım İngilizce değil. Yine de eşleştirebilir mi?"
 
-#: src/Admin/Screens.php:943 src/Admin/Screens.php:1025
+#: src/Admin/Screens.php:1052 src/Admin/Screens.php:1141
 msgid "Name"
 msgstr "Ad"
 
@@ -1300,15 +1300,15 @@ msgstr "Ad"
 msgid "Needs reordering"
 msgstr "Yeniden sipariş gerekiyor"
 
-#: src/Admin/Screens.php:2116
+#: src/Admin/Screens.php:2239
 msgid "New"
 msgstr "Yeni"
 
-#: src/Admin/Screens.php:1588
+#: src/Admin/Screens.php:1711
 msgid "New orders start as"
 msgstr "Yeni siparişlerin başlangıç durumu"
 
-#: src/Admin/Screens.php:104
+#: src/Admin/Screens.php:105
 msgid "New purchase order"
 msgstr "Yeni satın alma siparişi"
 
@@ -1316,31 +1316,31 @@ msgstr "Yeni satın alma siparişi"
 msgid "New suppliers"
 msgstr "Yeni tedarikçiler"
 
-#: src/Data/Import.php:440
+#: src/Data/Import.php:441
 msgid "No SKU or barcode in this row."
 msgstr "Bu satırda SKU veya barkod yok."
 
-#: src/Admin/Screens.php:1516
+#: src/Admin/Screens.php:1639
 msgid "No adjustments recorded yet. Use the form above when stock is damaged, lost, returned or miscounted — every change is kept here with its reason."
 msgstr "Henüz kayıtlı düzeltme yok. Stok hasar gördüğünde, kaybolduğunda, iade edildiğinde veya yanlış sayıldığında yukarıdaki formu kullanın — her değişiklik, gerekçesiyle birlikte burada saklanır."
 
-#: src/Admin/Screens.php:2810
+#: src/Admin/Screens.php:2953
 msgid "No email address to send to. Add one on the supplier, or type an address above."
 msgstr "Gönderilecek e-posta adresi yok. Tedarikçiye bir adres ekleyin veya yukarıya bir adres yazın."
 
-#: src/Admin/Screens.php:2800
+#: src/Admin/Screens.php:2941
 msgid "No product matched that name, SKU or barcode."
 msgstr "Bu ad, SKU veya barkodla eşleşen ürün yok."
 
-#: src/Plugin.php:347
+#: src/Plugin.php:342
 msgid "No product matched."
 msgstr "Eşleşen ürün yok."
 
-#: src/Data/Import.php:456
+#: src/Data/Import.php:457
 msgid "No product matches %s."
 msgstr "%s ile eşleşen ürün yok."
 
-#: src/Admin/Screens.php:494
+#: src/Admin/Screens.php:609
 msgid "No products on this order yet. Search for one above by name, SKU or barcode."
 msgstr "Bu siparişte henüz ürün yok. Yukarıdan ad, SKU veya barkodla arayın."
 
@@ -1348,37 +1348,37 @@ msgstr "Bu siparişte henüz ürün yok. Yukarıdan ad, SKU veya barkodla arayı
 msgid "No purchase order is open or in draft."
 msgstr "Açık veya taslak hâlde satın alma siparişi yok."
 
-#: src/Admin/Screens.php:246
+#: src/Admin/Screens.php:247
 msgid "No purchase orders match those filters."
 msgstr "Bu filtrelerle eşleşen satın alma siparişi yok."
 
 #. translators: %s: link to the suppliers screen.
-#: src/Admin/Screens.php:249
+#: src/Admin/Screens.php:250
 msgid "No purchase orders yet. Pick a supplier above and create your first one — or %s."
 msgstr "Henüz satın alma siparişi yok. Yukarıdan bir tedarikçi seçip ilkini oluşturun — veya %s."
 
-#: src/Admin/Screens.php:1248
+#: src/Admin/Screens.php:1364
 msgid "No reorder points set yet. Open a product, go to the Inventory tab, and set \"Reorder point\" — products at or below it appear here."
 msgstr "Henüz yeniden sipariş noktası tanımlanmadı. Bir ürünü açın, Envanter sekmesine gidin ve \"Yeniden sipariş noktası\" değerini girin — bu değerde veya altındaki ürünler burada görünür."
 
-#: src/Admin/PlanningScreen.php:289
+#: src/Admin/PlanningScreen.php:293
 msgid "No stock-managed products match. Turn on Manage stock on a product and it appears here."
 msgstr "Stok yönetimi açık eşleşen ürün yok. Bir üründe Stok yönetimi seçeneğini açın, ürün burada görünür."
 
-#: src/Data/Import.php:492
+#: src/Data/Import.php:495
 msgid "No supplier named \"%s\". Tick \"create missing suppliers\" or add it first."
 msgstr "\"%s\" adında tedarikçi yok. \"eksik tedarikçileri oluştur\" seçeneğini işaretleyin veya önce ekleyin."
 
-#: src/Admin/Dashboard.php:646 src/Admin/Dashboard.php:970 src/Admin/Screens.php:1260
+#: src/Admin/Dashboard.php:646 src/Admin/Dashboard.php:970 src/Admin/Screens.php:1376
 msgid "No supplier set"
 msgstr "Tedarikçi atanmamış"
 
 #. translators: %s: link that opens the new-supplier form.
-#: src/Admin/Screens.php:958
+#: src/Admin/Screens.php:1067
 msgid "No suppliers yet. %s to start buying — a supplier is who a purchase order is addressed to."
 msgstr "Henüz tedarikçi yok. Satın almaya başlamak için %s — tedarikçi, satın alma siparişinin gönderildiği taraftır."
 
-#: src/Admin/Screens.php:1821
+#: src/Admin/Screens.php:1944
 msgid "No. Everything lives in your own WooCommerce database, and product cost is written where the whole ecosystem reads it. Cancel any time and your purchasing history stays put."
 msgstr "Hayır. Her şey kendi WooCommerce veritabanınızda durur ve ürün maliyeti tüm ekosistemin okuduğu yere yazılır. İstediğiniz zaman iptal edin, satın alma geçmişiniz yerinde kalır."
 
@@ -1386,11 +1386,11 @@ msgstr "Hayır. Her şey kendi WooCommerce veritabanınızda durur ve ürün mal
 msgid "No. If a product is not stock-managed yet, receiving a delivery into it — or adjusting it — switches WooCommerce's stock management on for that product and starts counting from zero, so you can buy first and tidy the catalogue afterwards. The one thing that is refused is a variable parent, which holds no stock of its own: receive its variations instead."
 msgstr "Hayır. Bir ürünün stok takibi henüz yapılmıyorsa, o ürüne mal kabul yapmak — ya da onu düzeltmek — WooCommerce'in stok yönetimini o ürün için açar ve sıfırdan saymaya başlar; yani önce satın alıp kataloğu sonra düzene sokabilirsiniz. Reddedilen tek şey, kendisi stok tutmayan değişken üst üründür: onun yerine varyasyonlarını teslim alın."
 
-#: src/Admin/Screens.php:2384
+#: src/Admin/Screens.php:2507
 msgid "No. Install what you need today; the licence already covers the rest, so adding one later costs nothing and needs no new key."
 msgstr "Hayır. Bugün ihtiyacınız olanı kurun; lisans geri kalanını zaten kapsıyor, bu yüzden sonradan bir tane eklemek ne ücret ne de yeni bir anahtar gerektirir."
 
-#: src/Admin/Screens.php:1817
+#: src/Admin/Screens.php:1940
 msgid "No. Pro unlocks on top of the plugin you are already using: the same suppliers, the same purchase orders, the same history."
 msgstr "Hayır. Pro, hâlihazırda kullandığınız eklentinin üzerine açılır: aynı tedarikçiler, aynı satın alma siparişleri, aynı geçmiş."
 
@@ -1406,7 +1406,7 @@ msgstr "Hayır. PurchaseDesk, WooCommerce ekosisteminin zaten kullandığı mali
 msgid "No. Stock is written through WooCommerce's own product API, exactly the way the product screen does it, so anything that listens for stock changes keeps working."
 msgstr "Hayır. Stok, tam olarak ürün ekranının yaptığı gibi WooCommerce'in kendi ürün API'si üzerinden yazılır; bu yüzden stok değişikliklerini dinleyen her şey çalışmayı sürdürür."
 
-#: src/Admin/Screens.php:1820
+#: src/Admin/Screens.php:1943
 msgid "No. Suppliers, orders, costs and receipts stay in your own database. The single exception is the licence check itself."
 msgstr "Hayır. Tedarikçiler, siparişler, maliyetler ve mal kabuller kendi veritabanınızda kalır. Tek istisna lisans kontrolünün kendisidir."
 
@@ -1418,23 +1418,23 @@ msgstr "İzin verilmedi."
 msgid "Not sent yet"
 msgstr "Henüz gönderilmedi"
 
-#: src/Admin/Screens.php:1477 src/Admin/Screens.php:1510
+#: src/Admin/Screens.php:1599 src/Admin/Screens.php:1633
 msgid "Note"
 msgstr "Not"
 
-#: src/Admin/Screens.php:791
+#: src/Admin/Screens.php:909
 msgid "Note to the supplier (optional)"
 msgstr "Tedarikçiye not (isteğe bağlı)"
 
-#: src/Admin/Screens.php:1085
+#: src/Admin/Screens.php:1201
 msgid "Notes"
 msgstr "Notlar"
 
-#: src/Admin/Screens.php:2922
+#: src/Admin/Screens.php:3070
 msgid "Nothing changed. To apply a bulk value, tick the rows you want it applied to first."
 msgstr "Hiçbir şey değişmedi. Toplu değer uygulamak için önce uygulanacak satırları işaretleyin."
 
-#: src/Admin/Screens.php:2834
+#: src/Admin/Screens.php:2979
 msgid "Nothing could be read from that file. It needs a header row and at least one data row."
 msgstr "Bu dosyadan hiçbir şey okunamadı. Bir başlık satırı ve en az bir veri satırı gerekir."
 
@@ -1446,7 +1446,7 @@ msgstr "Henüz hareket yok."
 msgid "Nothing has reached its reorder point."
 msgstr "Hiçbir ürün yeniden sipariş noktasına ulaşmadı."
 
-#: src/Admin/Screens.php:2397
+#: src/Admin/Screens.php:2520
 msgid "Nothing is deleted and nothing is taken away from your data. The Pro features lock and the free plugins keep running, exactly as they do today."
 msgstr "Hiçbir şey silinmez ve verinizden hiçbir şey alınmaz. Pro özellikler kilitlenir, ücretsiz eklentiler bugün olduğu gibi çalışmayı sürdürür."
 
@@ -1458,7 +1458,7 @@ msgstr "Önümüzdeki yedi günde beklenen bir şey yok."
 msgid "Nothing is overdue. "
 msgstr "Geciken bir şey yok. "
 
-#: src/Admin/Screens.php:1247
+#: src/Admin/Screens.php:1363
 msgid "Nothing needs reordering right now — anything low is already on its way."
 msgstr "Şu anda yeniden sipariş gereken bir şey yok — azalanlar zaten yolda."
 
@@ -1466,11 +1466,11 @@ msgstr "Şu anda yeniden sipariş gereken bir şey yok — azalanlar zaten yolda
 msgid "Nothing to change"
 msgstr "Değiştirilecek bir şey yok"
 
-#: src/Admin/Screens.php:1934
+#: src/Admin/Screens.php:2057
 msgid "Nothing touches live stock until you apply — and the apply writes a restore point first."
 msgstr "Siz uygulayana kadar canlı stoğa hiçbir şey dokunmaz — ve uygulama önce bir geri yükleme noktası yazar."
 
-#: src/Admin/Screens.php:2115
+#: src/Admin/Screens.php:2238
 msgid "Now"
 msgstr "Şimdi"
 
@@ -1478,47 +1478,47 @@ msgstr "Şimdi"
 msgid "Numbers"
 msgstr "Sayılar"
 
-#: src/Admin/Screens.php:1758
+#: src/Admin/Screens.php:1881
 msgid "On its way"
 msgstr "Yolda"
 
-#: src/Admin/Screens.php:2572
+#: src/Admin/Screens.php:2695
 msgid "On its way — outstanding per product"
 msgstr "Yolda — ürün başına bekleyen"
 
-#: src/Admin/Screens.php:1233
+#: src/Admin/Screens.php:1349
 msgid "On order"
 msgstr "Siparişte"
 
-#: src/Admin/Screens.php:2109
+#: src/Admin/Screens.php:2232
 msgid "On sale"
 msgstr "İndirimde"
 
-#: src/Admin/Screens.php:2278
+#: src/Admin/Screens.php:2401
 msgid "One catalogue, four audiences — consistent on the storefront, the Store API, REST and GraphQL."
 msgstr "Tek katalog, dört kitle — vitrinde, Store API’de, REST’te ve GraphQL’de tutarlı."
 
-#: src/Admin/Screens.php:2369
+#: src/Admin/Screens.php:2492
 msgid "One checkout for the whole Suite, not six."
 msgstr "Altı ayrı ödeme değil, tüm Store Suite için tek ödeme."
 
-#: src/Admin/Screens.php:2372
+#: src/Admin/Screens.php:2495
 msgid "One key arrives"
 msgstr "Tek anahtar gelir"
 
-#: src/Admin/Screens.php:2316
+#: src/Admin/Screens.php:2439
 msgid "One key does all of it"
 msgstr "Tek anahtar hepsini açar"
 
-#: src/Admin/Screens.php:2355
+#: src/Admin/Screens.php:2478
 msgid "One licence key activates them all"
 msgstr "Tek lisans anahtarı hepsini etkinleştirir"
 
-#: src/Admin/Screens.php:2074
+#: src/Admin/Screens.php:2197
 msgid "One sale, two tenders, each recorded separately — and it lands as an ordinary WooCommerce order."
 msgstr "Tek satış, iki ödeme türü, her biri ayrı kaydedilir — ve sıradan bir WooCommerce siparişi olarak düşer."
 
-#: src/Admin/Screens.php:2405
+#: src/Admin/Screens.php:2528
 msgid "One shop, one back office, one key"
 msgstr "Tek mağaza, tek arka ofis, tek anahtar"
 
@@ -1530,11 +1530,11 @@ msgstr "Tek bir şey çıkıyor, hem ücretsiz hem ücretli sürümde: eklenti, 
 msgid "One thing is left out on purpose: a variable parent, because it holds no stock — search for the variation instead. Anything else missing is a search miss. The picker matches on name, SKU and barcode and answers \"No product matched.\" without saying why, so try the SKU if the name is not finding it. A product with stock management switched off IS offered: it is listed as \"stock not tracked\" until the first receipt, which switches counting on."
 msgstr "Bilerek dışarıda bırakılan tek şey var: değişken üst ürün, çünkü stok tutmaz — onun yerine varyasyonu arayın. Eksik görünen başka her şey bir arama ıskasıdır. Seçici; ad, SKU ve barkod üzerinden eşleştirir ve nedenini söylemeden \"Eşleşen ürün yok.\" yanıtını verir; bu yüzden ad ürünü bulmuyorsa SKU'yu deneyin. Stok yönetimi kapalı bir ürün listede YİNE DE SUNULUR: ilk mal kabul yapılana kadar \"stok takip edilmiyor\" olarak listelenir; saymayı başlatan da o mal kabuldür."
 
-#: src/Admin/Screens.php:1830
+#: src/Admin/Screens.php:1953
 msgid "One, five or twenty sites — every plan carries every Pro feature."
 msgstr "Bir, beş veya yirmi site — her plan tüm Pro özellikleri taşır."
 
-#: src/Admin/Screens.php:1791
+#: src/Admin/Screens.php:1914
 msgid "One-click reorder → purchase orders"
 msgstr "Tek tıkla yeniden sipariş → satın alma siparişleri"
 
@@ -1542,11 +1542,11 @@ msgstr "Tek tıkla yeniden sipariş → satın alma siparişleri"
 msgid "Only the SKU column is required. Leave out any column you do not want to change; an empty cell is left alone, never cleared."
 msgstr "Yalnızca SKU sütunu zorunludur. Değiştirmek istemediğiniz sütunları dosyaya koymayın; boş hücreye dokunulmaz, asla temizlenmez."
 
-#: src/Admin/PlanningScreen.php:111
+#: src/Admin/PlanningScreen.php:113
 msgid "Only the rows shown here are saved."
 msgstr "Yalnızca burada görünen satırlar kaydedilir."
 
-#: src/Admin/Screens.php:178
+#: src/Admin/Screens.php:179
 msgid "Open (ordered or part-received)"
 msgstr "Açık (sipariş edildi veya kısmen geldi)"
 
@@ -1562,15 +1562,15 @@ msgstr "Açık siparişleri ve bunlarda hâlâ bekleyen adetleri, önümüzdeki 
 msgid "Open the support forum"
 msgstr "Destek forumunu aç"
 
-#: src/Admin/Screens.php:1478
+#: src/Admin/Screens.php:1600
 msgid "Optional — what happened"
 msgstr "İsteğe bağlı — ne oldu"
 
-#: src/Product/Fields.php:340
+#: src/Product/Fields.php:346
 msgid "Order"
 msgstr "Sipariş"
 
-#: src/Admin/Screens.php:2017
+#: src/Admin/Screens.php:2140
 msgid "Order from suppliers, receive the goods, and know what each item really cost."
 msgstr "Tedarikçilerden sipariş verin, malı teslim alın ve her kalemin gerçekte kaça mal olduğunu bilin."
 
@@ -1578,39 +1578,40 @@ msgstr "Tedarikçilerden sipariş verin, malı teslim alın ve her kalemin gerç
 msgid "Order lines"
 msgstr "Sipariş satırları"
 
-#: src/Admin/Screens.php:2786
+#: src/Admin/Screens.php:2910
 msgid "Order lines saved."
 msgstr "Sipariş satırları kaydedildi."
 
-#: src/Admin/PlanningScreen.php:254 src/Admin/PlanningScreen.php:280
+#: src/Admin/PlanningScreen.php:257 src/Admin/PlanningScreen.php:284
 msgid "Order qty"
 msgstr "Sipariş adedi"
 
-#: src/Mail/OrderMail.php:229
+#: src/Data/Document.php:205
 msgid "Order total"
 msgstr "Sipariş toplamı"
 
-#: src/Admin/Screens.php:617
+#: src/Admin/Screens.php:749
 msgid "Order value:"
 msgstr "Sipariş tutarı:"
 
-#: src/Admin/Screens.php:485 src/Admin/Screens.php:1975 src/Data/Orders.php:50
+#: src/Admin/Actions.php:1542 src/Admin/Screens.php:600 src/Admin/Screens.php:655
+#: src/Admin/Screens.php:2098 src/Data/Orders.php:50
 msgid "Ordered"
 msgstr "Sipariş edildi"
 
-#: src/Admin/Screens.php:1645
+#: src/Admin/Screens.php:1768
 msgid "Orders per page"
 msgstr "Sayfa başına sipariş"
 
-#: src/Product/Fields.php:342
+#: src/Product/Fields.php:348
 msgid "Paid"
 msgstr "Ödendi"
 
-#: src/Admin/Screens.php:1968 src/Data/Orders.php:51
+#: src/Admin/Screens.php:2091 src/Data/Orders.php:51
 msgid "Partially received"
 msgstr "Kısmen teslim alındı"
 
-#: src/Admin/Screens.php:2377
+#: src/Admin/Screens.php:2500
 msgid "Paste it into any Suite plugin. The others pick it up on their own."
 msgstr "Herhangi bir Store Suite eklentisine yapıştırın. Diğerleri kendiliğinden alır."
 
@@ -1618,28 +1619,28 @@ msgstr "Herhangi bir Store Suite eklentisine yapıştırın. Diğerleri kendili�
 msgid "Paste this into your support post. Versions, switch positions and row counts only — no site address, no customer or supplier details."
 msgstr "Bunu destek gönderinize yapıştırın. Yalnızca sürümler, ayarların açık/kapalı durumları ve satır sayıları — site adresi yok, müşteri veya tedarikçi bilgisi yok."
 
-#: src/Admin/Screens.php:947 src/Admin/Screens.php:1032
+#: src/Admin/Screens.php:1056 src/Admin/Screens.php:1148
 msgid "Phone"
 msgstr "Telefon"
 
-#: src/Admin/Screens.php:2804 src/Stock/Adjuster.php:68 src/Stock/Receiver.php:217
+#: src/Admin/Screens.php:2947 src/Stock/Adjuster.php:84 src/Stock/Receiver.php:217
 msgid "Pick a specific variation — a variable product does not hold stock itself."
 msgstr "Belirli bir varyasyon seçin — değişken ürün kendisi stok tutmaz."
 
-#: src/Admin/Screens.php:1829
+#: src/Admin/Screens.php:1952
 msgid "Pick your licence"
 msgstr "Lisansınızı seçin"
 
-#: src/Admin/HelpPage.php:129 src/Admin/PlanningScreen.php:71 src/Plugin.php:226
+#: src/Admin/HelpPage.php:129 src/Admin/PlanningScreen.php:72 src/Plugin.php:226
 #: src/Plugin.php:227
 msgid "Planning"
 msgstr "Planlama"
 
-#: src/Admin/Screens.php:1784
+#: src/Admin/Screens.php:1907
 msgid "Planning grid (bulk reorder points & suppliers)"
 msgstr "Planlama tablosu (toplu yeniden sipariş noktaları & tedarikçiler)"
 
-#: src/Admin/Screens.php:2826 src/Admin/Screens.php:2905
+#: src/Admin/Screens.php:2971 src/Admin/Screens.php:3053
 msgid "Planning saved."
 msgstr "Planlama kaydedildi."
 
@@ -1647,12 +1648,12 @@ msgstr "Planlama kaydedildi."
 msgid "Point the \"SKU or barcode\" row at a column before importing — that is how each line finds its product."
 msgstr "İçe aktarmadan önce \"SKU veya barkod\" satırını bir sütuna eşleyin — her satır ürününü böyle bulur."
 
-#: src/Admin/Screens.php:2836
+#: src/Admin/Screens.php:2981
 msgid "Point the \"SKU or barcode\" row at a column first — that is how each line finds its product."
 msgstr "Önce \"SKU veya barkod\" satırını bir sütuna eşleyin — her satır ürününü böyle bulur."
 
 #. translators: %s: an example reference.
-#: src/Admin/Screens.php:1581
+#: src/Admin/Screens.php:1704
 msgid "Prefix and how many digits. Existing orders keep their number. Example: %s"
 msgstr "Ön ek ve kaç basamak olacağı. Mevcut siparişler numarasını korur. Örnek: %s"
 
@@ -1661,25 +1662,26 @@ msgstr "Ön ek ve kaç basamak olacağı. Mevcut siparişler numarasını korur.
 msgid "Preview — first %1$s of %2$s rows"
 msgstr "Önizleme — %2$s satırın ilk %1$s tanesi"
 
-#: src/Admin/Screens.php:2158
+#: src/Admin/Screens.php:2281
 msgid "Price straight from cost and a target margin with charm endings, then save the recipe and re-run it"
 msgstr "Maliyet ve hedef kâr marjından, cazip fiyat sonlarıyla doğrudan fiyatlandırın; sonra tarifi kaydedip yeniden çalıştırın"
 
-#: src/Admin/Screens.php:1794 src/Admin/Screens.php:2573
+#: src/Admin/Screens.php:1917 src/Admin/Screens.php:2696
 msgid "Printable purchase order"
 msgstr "Yazdırılabilir satın alma siparişi"
 
-#: src/Admin/Screens.php:1802
+#: src/Admin/Screens.php:1925
 msgid "Pro"
 msgstr "Pro"
 
-#: src/Admin/Screens.php:1823
+#: src/Admin/Screens.php:1946
 msgid "Pro is the same plugin with the paid features unlocked. You keep everything you already set up."
 msgstr "Pro, ücretli özelliklerin açıldığı aynı eklentidir. Halihazırda kurduğunuz her şeyi korursunuz."
 
-#: src/Admin/ImportScreen.php:314 src/Admin/PlanningScreen.php:277 src/Admin/Screens.php:484
-#: src/Admin/Screens.php:824 src/Admin/Screens.php:1230 src/Admin/Screens.php:1453
-#: src/Admin/Screens.php:1505 src/Admin/Screens.php:1901 src/Mail/OrderMail.php:200
+#: src/Admin/ImportScreen.php:314 src/Admin/PlanningScreen.php:281 src/Admin/Screens.php:599
+#: src/Admin/Screens.php:947 src/Admin/Screens.php:975 src/Admin/Screens.php:1346
+#: src/Admin/Screens.php:1570 src/Admin/Screens.php:1628 src/Admin/Screens.php:2024
+#: src/Mail/OrderMail.php:204
 msgid "Product"
 msgstr "Ürün"
 
@@ -1687,69 +1689,69 @@ msgstr "Ürün"
 msgid "Product COST is deliberately left alone. It lives in WooCommerce's own field and in the shared meta keys the rest of the ecosystem reads, so it is not ours to delete on the way out. If you have both the free and the paid build on disk, removing one leaves the other's data untouched."
 msgstr "Ürün MALİYETİ bilinçli olarak olduğu gibi bırakılır. O veri, WooCommerce'in kendi alanında ve ekosistemin geri kalanının okuduğu ortak meta anahtarlarında durur; dolayısıyla çıkarken onu silmek bize düşmez. Diskinizde hem ücretsiz hem ücretli sürüm varsa, birini kaldırmak diğerinin verisine dokunmaz."
 
-#: src/Admin/Screens.php:2785
+#: src/Admin/Screens.php:2909
 msgid "Product added to the order."
 msgstr "Ürün siparişe eklendi."
 
-#: src/Admin/Screens.php:1610
+#: src/Admin/Screens.php:1733
 msgid "Product cost"
 msgstr "Ürün maliyeti"
 
-#: src/Admin/PlanningScreen.php:207
+#: src/Admin/PlanningScreen.php:210
 msgid "Product name or SKU"
 msgstr "Ürün adı veya SKU"
 
-#: src/Admin/Screens.php:2241
+#: src/Admin/Screens.php:2364
 msgid "Product page — who sees what"
 msgstr "Ürün sayfası — kim neyi görüyor"
 
-#: src/Admin/Screens.php:1777
+#: src/Admin/Screens.php:1900
 msgid "Product search by name, SKU or barcode"
 msgstr "Ada, SKU'ya veya barkoda göre ürün arama"
 
-#: src/Admin/Screens.php:2183
+#: src/Admin/Screens.php:2306
 msgid "Products"
 msgstr "Ürünler"
 
-#: src/Admin/Screens.php:2356
+#: src/Admin/Screens.php:2479
 msgid "Products added to the Suite later included"
 msgstr "Store Suite’e sonradan eklenen ürünler dâhil"
 
-#: src/Admin/Screens.php:2223
+#: src/Admin/Screens.php:2346
 msgid "Products flow in on their own: add a new colour and its page appears, filled and indexable"
 msgstr "Ürünler kendiliğinden akar: yeni bir renk ekleyin, sayfası dolu ve dizine eklenebilir hâlde belirsin"
 
-#: src/Admin/Screens.php:1180
+#: src/Admin/Screens.php:1296
 msgid "Products that have reached the reorder point you set on the product, minus anything already on its way. Set a reorder point under a product's Inventory tab."
 msgstr "Üründe belirlediğiniz yeniden sipariş noktasına ulaşan ürünler, yolda olanlar düşülerek. Yeniden sipariş noktasını ürünün Envanter sekmesinde belirleyin."
 
-#: src/Admin/Screens.php:332
+#: src/Admin/Screens.php:401
 msgid "Purchase order"
 msgstr "Satın alma siparişi"
 
 #. translators: 1: purchase order reference, 2: store name.
-#: src/Mail/OrderMail.php:86
+#: src/Mail/OrderMail.php:90
 msgid "Purchase order %1$s from %2$s"
 msgstr "%2$s mağazasının %1$s numaralı satın alma siparişi"
 
 #. translators: %s: purchase order reference.
-#: src/Mail/OrderMail.php:166
+#: src/Mail/OrderMail.php:170
 msgid "Purchase order %s"
 msgstr "%s numaralı satın alma siparişi"
 
-#: src/Admin/Screens.php:1965
+#: src/Admin/Screens.php:2088
 msgid "Purchase order PO-1042 — Anadolu Tekstil"
 msgstr "Satın alma siparişi PO-1042 — Anadolu Tekstil"
 
-#: src/Admin/Screens.php:2780
+#: src/Admin/Screens.php:2904
 msgid "Purchase order created."
 msgstr "Satın alma siparişi oluşturuldu."
 
-#: src/Admin/Screens.php:2782
+#: src/Admin/Screens.php:2906
 msgid "Purchase order deleted."
 msgstr "Satın alma siparişi silindi."
 
-#: src/Admin/Screens.php:1575
+#: src/Admin/Screens.php:1698
 msgid "Purchase order numbers"
 msgstr "Satın alma siparişi numaraları"
 
@@ -1757,12 +1759,12 @@ msgstr "Satın alma siparişi numaraları"
 msgid "Purchase order pipeline"
 msgstr "Satın alma siparişi akışı"
 
-#: src/Admin/Screens.php:2781
+#: src/Admin/Screens.php:2905
 msgid "Purchase order saved."
 msgstr "Satın alma siparişi kaydedildi."
 
 #: src/Admin/Dashboard.php:263 src/Admin/HelpPage.php:127 src/Admin/HelpPage.php:252
-#: src/Admin/Screens.php:88 src/Data/Export.php:29 src/Plugin.php:208
+#: src/Admin/Screens.php:89 src/Data/Export.php:29 src/Plugin.php:208
 #: src/Plugin.php:209
 msgid "Purchase orders"
 msgstr "Satın alma siparişleri"
@@ -1771,7 +1773,7 @@ msgstr "Satın alma siparişleri"
 msgid "Purchase orders, their lines, every goods receipt and every stock adjustment, as CSV, in the free build, at any time. Nothing here is a paid export."
 msgstr "Satın alma siparişleri, satırları, her mal kabul ve her stok düzeltmesi; CSV olarak, ücretsiz sürümde, istediğiniz zaman. Buradaki hiçbir dışa aktarma ücretli değil."
 
-#: src/Admin/Screens.php:1756 src/Admin/Screens.php:1793
+#: src/Admin/Screens.php:1879 src/Admin/Screens.php:1916
 msgid "Purchase reports"
 msgstr "Satın alma raporları"
 
@@ -1779,7 +1781,7 @@ msgstr "Satın alma raporları"
 msgid "PurchaseDesk"
 msgstr "PurchaseDesk"
 
-#: src/Admin/Screens.php:1702
+#: src/Admin/Screens.php:1825
 msgid "PurchaseDesk Pro"
 msgstr "PurchaseDesk Pro"
 
@@ -1787,52 +1789,52 @@ msgstr "PurchaseDesk Pro"
 msgid "PurchaseDesk for WooCommerce: vendor/autoload.php is missing — this is an incomplete build. Reinstall the plugin from a release zip (or run composer install in development)."
 msgstr "PurchaseDesk for WooCommerce: vendor/autoload.php eksik — bu, tamamlanmamış bir derleme. Eklentiyi bir sürüm zip'inden yeniden kurun (veya geliştirme ortamında composer install çalıştırın)."
 
-#: src/Admin/Screens.php:1561
+#: src/Admin/Screens.php:1684
 msgid "PurchaseDesk settings"
 msgstr "PurchaseDesk ayarları"
 
-#: src/Admin/Screens.php:1716 src/Admin/Screens.php:1761
+#: src/Admin/Screens.php:1839 src/Admin/Screens.php:1884
 msgid "Purchasing dashboard"
 msgstr "Satın alma panosu"
 
-#: src/Admin/Screens.php:1792
+#: src/Admin/Screens.php:1915
 msgid "Purchasing dashboard (stock value, spend, trend)"
 msgstr "Satın alma panosu (stok değeri, harcama, eğilim)"
 
-#: src/Admin/Screens.php:2571
+#: src/Admin/Screens.php:2694
 msgid "Purchasing dashboard and purchase reports"
 msgstr "Satın alma panosu ve satın alma raporları"
 
-#: src/Admin/Screens.php:2049 src/Product/Fields.php:341
+#: src/Admin/Screens.php:2172 src/Product/Fields.php:347
 msgid "Qty"
 msgstr "Miktar"
 
-#: src/Admin/Screens.php:439 src/Admin/Screens.php:825 src/Admin/Screens.php:1465
-#: src/Mail/OrderMail.php:205
+#: src/Admin/Screens.php:561 src/Admin/Screens.php:948 src/Admin/Screens.php:978
+#: src/Admin/Screens.php:1592 src/Mail/OrderMail.php:209
 msgid "Quantity"
 msgstr "Miktar"
 
-#: src/Admin/Screens.php:578
+#: src/Admin/Screens.php:702
 msgid "Quantity arriving now"
 msgstr "Şimdi gelen miktar"
 
-#: src/Admin/Screens.php:542
+#: src/Admin/Screens.php:660
 msgid "Quantity ordered"
 msgstr "Sipariş edilen miktar"
 
-#: src/Admin/Screens.php:1842
+#: src/Admin/Screens.php:1965
 msgid "Questions"
 msgstr "Sorular"
 
-#: src/Admin/Screens.php:2380
+#: src/Admin/Screens.php:2503
 msgid "Questions about the Suite"
 msgstr "Store Suite hakkında sorular"
 
-#: src/Admin/Screens.php:2294
+#: src/Admin/Screens.php:2417
 msgid "Quotes expire on the date you set, with a reminder 48 hours before, so no deal dies of silence"
 msgstr "Teklifler belirlediğiniz tarihte sona erer, 48 saat önce hatırlatma gider; böylece hiçbir iş sessizlikten ölmez"
 
-#: src/Admin/Screens.php:2246
+#: src/Admin/Screens.php:2369
 msgid "Quotes on"
 msgstr "Teklifler açık"
 
@@ -1848,11 +1850,11 @@ msgstr "Bu sütunlarla yeniden denetle"
 msgid "Ready"
 msgstr "Hazır"
 
-#: src/Admin/Screens.php:1468 src/Admin/Screens.php:1507
+#: src/Admin/Screens.php:1575 src/Admin/Screens.php:1630
 msgid "Reason"
 msgstr "Neden"
 
-#: src/Admin/Screens.php:821
+#: src/Admin/Screens.php:944
 msgid "Receipt history"
 msgstr "Mal kabul geçmişi"
 
@@ -1860,23 +1862,25 @@ msgstr "Mal kabul geçmişi"
 msgid "Receipt reversed"
 msgstr "Mal kabul geri alındı"
 
-#: src/Admin/Screens.php:1760
+#: src/Admin/Screens.php:1883
 msgid "Receive a delivery with the phone in your pocket — no scanner, no app, and no frame ever leaves the device. Needs a browser that provides the Barcode Detection API: Chrome or Edge on Android, and Chrome on macOS. Windows, Linux and iOS browsers do not offer it today — there a USB or Bluetooth scanner works instead, and that is free."
 msgstr "Cebinizdeki telefonla sevkiyatı teslim alın — barkod okuyucu yok, uygulama yok ve hiçbir görüntü karesi cihazdan çıkmıyor. Barcode Detection API sunan bir web tarayıcısı gerekir: Android'de Chrome veya Edge, macOS'ta Chrome. Windows, Linux ve iOS tarayıcıları bunu bugün sunmuyor — orada bunun yerine USB veya Bluetooth barkod okuyucu çalışır ve o da ücretsizdir."
 
-#: src/Admin/Screens.php:2024
+#: src/Admin/Screens.php:2147
 msgid "Receive a delivery with your phone camera: no scanner, no app, and no frame ever leaves the device"
 msgstr "Teslimatı telefon kameranızla alın: el terminali yok, uygulama yok ve hiçbir kare cihazdan çıkmaz"
 
-#: src/Admin/Screens.php:655
+#: src/Admin/Screens.php:792
 msgid "Receive entered quantities"
 msgstr "Girilen miktarları teslim al"
 
-#: src/Admin/Screens.php:488
+#: src/Admin/Actions.php:1544 src/Admin/Screens.php:603 src/Admin/Screens.php:695
+#: src/Admin/Screens.php:709
 msgid "Receive now"
 msgstr "Şimdi teslim al"
 
-#: src/Admin/Screens.php:486 src/Admin/Screens.php:1976 src/Data/Orders.php:52
+#: src/Admin/Screens.php:601 src/Admin/Screens.php:662 src/Admin/Screens.php:2099
+#: src/Data/Orders.php:52
 msgid "Received"
 msgstr "Teslim alındı"
 
@@ -1885,7 +1889,7 @@ msgstr "Teslim alındı"
 msgid "Received on %s"
 msgstr "%s üzerinden teslim alındı"
 
-#: src/Admin/Screens.php:659
+#: src/Admin/Screens.php:801
 msgid "Receiving adds stock in WooCommerce and records what the units cost. Receiving the same delivery twice cannot double-count."
 msgstr "Mal kabul, WooCommerce'te stok ekler ve birimlerin maliyetini kaydeder. Aynı sevkiyatı iki kez teslim almak çift sayıma yol açamaz."
 
@@ -1897,73 +1901,73 @@ msgstr "Mal kabul"
 msgid "Recent stock movements"
 msgstr "Son stok hareketleri"
 
-#: src/Admin/Screens.php:1482
+#: src/Admin/Screens.php:1604
 msgid "Record adjustment"
 msgstr "Düzeltme kaydet"
 
-#: src/Admin/Screens.php:1438
+#: src/Admin/Screens.php:1554
 msgid "Record stock that was damaged, lost, returned or miscounted. The change is written to WooCommerce and kept here with a reason, so the movement is never a mystery later."
 msgstr "Hasarlı, kayıp, iade edilmiş veya yanlış sayılmış stoğu kaydedin. Değişiklik WooCommerce'e yazılır ve burada bir gerekçeyle saklanır, böylece hareket sonradan muamma olmaz."
 
-#: src/Product/Fields.php:391
+#: src/Product/Fields.php:397
 msgid "Recorded automatically each time goods are received."
 msgstr "Her mal kabulünde otomatik olarak kaydedilir."
 
-#: src/Admin/Screens.php:2125
+#: src/Admin/Screens.php:2248
 msgid "Red / M"
 msgstr "Kırmızı / M"
 
-#: src/Admin/Screens.php:2120
+#: src/Admin/Screens.php:2243
 msgid "Red / S"
 msgstr "Kırmızı / S"
 
-#: src/Admin/Screens.php:2188
+#: src/Admin/Screens.php:2311
 msgid "Red Dresses"
 msgstr "Kırmızı Elbiseler"
 
-#: src/Admin/Screens.php:2193
+#: src/Admin/Screens.php:2316
 msgid "Red Midi Dresses"
 msgstr "Kırmızı Midi Elbiseler"
 
-#: src/Admin/Screens.php:2198
+#: src/Admin/Screens.php:2321
 msgid "Red Summer Dresses"
 msgstr "Kırmızı Yazlık Elbiseler"
 
-#: src/Admin/Screens.php:2203
+#: src/Admin/Screens.php:2326
 msgid "Red XL Dresses"
 msgstr "Kırmızı XL Elbiseler"
 
-#: src/Admin/Screens.php:234
+#: src/Admin/Screens.php:235
 msgid "Reference"
 msgstr "Referans"
 
-#: src/Admin/Screens.php:165
+#: src/Admin/Screens.php:166
 msgid "Reference or note…"
 msgstr "Referans veya not…"
 
-#: src/Admin/Screens.php:601
+#: src/Admin/Screens.php:732
 msgid "Remove"
 msgstr "Kaldır"
 
 #. translators: 1: supplier name, 2: number of purchase orders, 3: number of products.
-#: src/Admin/Screens.php:1113
+#: src/Admin/Screens.php:1229
 msgid "Remove %1$s? %2$s purchase orders and %3$s products stay linked to it and will show it as missing. There is no supplier trash screen, so this cannot be undone from the admin."
 msgstr "%1$s kaldırılsın mı? %2$s satın alma siparişi ve %3$s ürün ona bağlı kalır ve onu eksik olarak gösterir. Tedarikçiler için çöp kutusu ekranı yoktur, bu nedenle bu işlem yönetim panelinden geri alınamaz."
 
 #. translators: 1: product name, 2: units already received.
-#: src/Admin/Screens.php:591
+#: src/Admin/Screens.php:722
 msgid "Remove %1$s? %2$s units have already been received against this line. That stock STAYS in WooCommerce, and the receipts can no longer be reversed once the line is gone."
 msgstr "%1$s kaldırılsın mı? Bu satır için zaten %2$s birim teslim alındı. O stok WooCommerce'te KALIR ve satır silindikten sonra mal kabuller artık geri alınamaz."
 
-#: src/Admin/Screens.php:1459
+#: src/Admin/Screens.php:1586
 msgid "Remove from stock"
 msgstr "Stoktan çıkar"
 
-#: src/Admin/Screens.php:1119
+#: src/Admin/Screens.php:1235
 msgid "Remove this supplier"
 msgstr "Bu tedarikçiyi kaldır"
 
-#: src/Plugin.php:345
+#: src/Plugin.php:340
 msgid "Remove this?"
 msgstr "Bu kaldırılsın mı?"
 
@@ -1971,21 +1975,21 @@ msgstr "Bu kaldırılsın mı?"
 msgid "Reorder"
 msgstr "Yeniden sipariş ver"
 
-#: src/Admin/Screens.php:1755
+#: src/Admin/Screens.php:1878
 msgid "Reorder automation"
 msgstr "Yeniden sipariş otomasyonu"
 
-#: src/Admin/Screens.php:1177 src/Admin/Screens.php:1783
+#: src/Admin/Screens.php:1293 src/Admin/Screens.php:1906
 msgid "Reorder list"
 msgstr "Yeniden sipariş listesi"
 
-#: src/Admin/Screens.php:2570
+#: src/Admin/Screens.php:2693
 msgid "Reorder list to draft orders in one click"
 msgstr "Tek tıkla yeniden sipariş listesinden taslak siparişlere"
 
-#: src/Admin/PlanningScreen.php:250 src/Admin/PlanningScreen.php:279 src/Admin/PlanningScreen.php:325
-#: src/Admin/Screens.php:1234 src/Data/Import.php:50 src/Product/Fields.php:293
-#: src/Product/Fields.php:678
+#: src/Admin/PlanningScreen.php:253 src/Admin/PlanningScreen.php:283 src/Admin/PlanningScreen.php:329
+#: src/Admin/Screens.php:1350 src/Data/Import.php:51 src/Product/Fields.php:299
+#: src/Product/Fields.php:704
 msgid "Reorder point"
 msgstr "Yeniden sipariş noktası"
 
@@ -1997,11 +2001,11 @@ msgstr "Yeniden sipariş noktaları ve maliyetler, böylece yeniden sipariş lis
 msgid "Reordering and planning"
 msgstr "Yeniden sipariş ve planlama"
 
-#: src/Admin/Screens.php:2258
+#: src/Admin/Screens.php:2381
 msgid "Request a quote"
 msgstr "Teklif iste"
 
-#: src/Mail/OrderMail.php:184
+#: src/Mail/OrderMail.php:188
 msgid "Requested delivery:"
 msgstr "İstenen teslimat:"
 
@@ -2009,11 +2013,11 @@ msgstr "İstenen teslimat:"
 msgid "Result"
 msgstr "Sonuç"
 
-#: src/Admin/Screens.php:2261
+#: src/Admin/Screens.php:2384
 msgid "Retail customer"
 msgstr "Perakende müşteri"
 
-#: src/Stock/Adjuster.php:40
+#: src/Stock/Adjuster.php:39
 msgid "Returned to supplier"
 msgstr "Tedarikçiye iade edildi"
 
@@ -2022,11 +2026,11 @@ msgstr "Tedarikçiye iade edildi"
 msgid "Reversal of receipt #%d"
 msgstr "#%d numaralı mal kabulün geri alınması"
 
-#: src/Admin/Screens.php:883 src/Admin/Screens.php:890
+#: src/Admin/Screens.php:1006 src/Admin/Screens.php:1013
 msgid "Reverse"
 msgstr "Geri al"
 
-#: src/Admin/Screens.php:1788
+#: src/Admin/Screens.php:1911
 msgid "Reverse a receipt"
 msgstr "Bir mal kabulü geri al"
 
@@ -2038,7 +2042,7 @@ msgstr "Dosyanın alt kısmındaki satırlarda da sorun olabilir; yukarıdaki sa
 msgid "Rows read"
 msgstr "Okunan satırlar"
 
-#: src/Admin/Screens.php:2173
+#: src/Admin/Screens.php:2296
 msgid "Rule → generated pages"
 msgstr "Kural → üretilen sayfalar"
 
@@ -2046,39 +2050,39 @@ msgstr "Kural → üretilen sayfalar"
 msgid "Running low"
 msgstr "Azalıyor"
 
-#: src/Mail/OrderMail.php:204
+#: src/Mail/OrderMail.php:208
 msgid "SKU"
 msgstr "SKU"
 
-#: src/Data/Import.php:46
+#: src/Data/Import.php:47
 msgid "SKU or barcode"
 msgstr "SKU veya barkod"
 
-#: src/Admin/Screens.php:423
+#: src/Admin/Screens.php:447 src/Admin/Screens.php:541
 msgid "Save order"
 msgstr "Siparişi kaydet"
 
-#: src/Admin/Screens.php:657
+#: src/Admin/Screens.php:799
 msgid "Save quantities & costs"
 msgstr "Miktarları & maliyetleri kaydet"
 
-#: src/Admin/Screens.php:1681
+#: src/Admin/Screens.php:1804
 msgid "Save settings"
 msgstr "Ayarları kaydet"
 
-#: src/Admin/Screens.php:1088
+#: src/Admin/Screens.php:1204
 msgid "Save supplier"
 msgstr "Tedarikçiyi kaydet"
 
-#: src/Admin/PlanningScreen.php:110
+#: src/Admin/PlanningScreen.php:112
 msgid "Save this page"
 msgstr "Bu sayfayı kaydet"
 
-#: src/Product/Fields.php:405
+#: src/Product/Fields.php:411
 msgid "Saved to WooCommerce's built-in Cost of Goods Sold, and mirrored where other cost plugins read it."
 msgstr "WooCommerce'in yerleşik Satılan Malın Maliyeti alanına kaydedilir ve diğer maliyet eklentilerinin okuduğu yerlere de yazılır."
 
-#: src/Product/Fields.php:408
+#: src/Product/Fields.php:414
 msgid "Saved where WooCommerce cost-of-goods plugins read it, so reports across your store agree."
 msgstr "WooCommerce maliyet eklentilerinin okuduğu yere kaydedilir; böylece mağazanızdaki raporlar birbiriyle uyuşur."
 
@@ -2086,55 +2090,55 @@ msgstr "WooCommerce maliyet eklentilerinin okuduğu yere kaydedilir; böylece ma
 msgid "Say which screen you were on, what you expected and what happened instead, and paste the snapshot below. That usually halves the back-and-forth."
 msgstr "Hangi ekranda olduğunuzu, ne beklediğinizi ve bunun yerine ne olduğunu yazın; aşağıdaki anlık görüntüyü de yapıştırın. Bu genellikle gidip gelmeleri yarıya indirir."
 
-#: src/Admin/Screens.php:477
+#: src/Admin/Screens.php:592
 msgid "Scan a barcode to count it in:"
 msgstr "Saymak için bir barkod okutun:"
 
-#: src/Admin/Screens.php:1947
+#: src/Admin/Screens.php:2070
 msgid "Scan a product at the shelf, see the live per-variant breakdown, and fix a wrong quantity on the spot — audit-logged"
 msgstr "Rafta bir ürünü okutun, varyant bazında canlı dökümü görün ve yanlış miktarı yerinde düzeltin — denetim kaydıyla"
 
-#: src/Admin/Screens.php:478
+#: src/Admin/Screens.php:593
 msgid "Scan or type a code, then Enter"
 msgstr "Bir kod okutun veya yazın, sonra Enter"
 
-#: src/Admin/Screens.php:1779
+#: src/Admin/Screens.php:1902
 msgid "Scan to receive (barcode scanner)"
 msgstr "Okutarak mal kabul (barkod okuyucu)"
 
-#: src/Admin/Screens.php:1780
+#: src/Admin/Screens.php:1903
 msgid "Scan to receive with a phone camera (Android, and Chrome on macOS)"
 msgstr "Telefon kamerasıyla okutarak mal kabul (Android ve macOS'ta Chrome)"
 
-#: src/Admin/Screens.php:1760
+#: src/Admin/Screens.php:1883
 msgid "Scan with your phone camera"
 msgstr "Telefon kameranızla okutun"
 
-#: src/Plugin.php:352
+#: src/Plugin.php:347
 msgid "Scanned"
 msgstr "Okutuldu"
 
-#: src/Admin/Screens.php:2044
+#: src/Admin/Screens.php:2167
 msgid "Scanning"
 msgstr "Okutuluyor"
 
-#: src/Admin/Screens.php:435 src/Admin/Screens.php:1454
+#: src/Admin/Screens.php:552 src/Admin/Screens.php:1572
 msgid "Search by name, SKU or barcode…"
 msgstr "Ada, SKU'ya veya barkoda göre ara…"
 
-#: src/Admin/PlanningScreen.php:205
+#: src/Admin/PlanningScreen.php:208
 msgid "Search products"
 msgstr "Ürünlerde ara"
 
-#: src/Admin/Screens.php:163
+#: src/Admin/Screens.php:164
 msgid "Search purchase orders"
 msgstr "Satın alma siparişlerinde ara"
 
-#: src/Plugin.php:346
+#: src/Plugin.php:341
 msgid "Searching…"
 msgstr "Aranıyor…"
 
-#: src/Admin/Screens.php:2551
+#: src/Admin/Screens.php:2674
 msgid "Secure checkout — cards & PayPal"
 msgstr "Güvenli ödeme — kart ve PayPal"
 
@@ -2142,61 +2146,61 @@ msgstr "Güvenli ödeme — kart ve PayPal"
 msgid "See all"
 msgstr "Tümünü gör"
 
-#: src/Admin/Screens.php:1956 src/Admin/Screens.php:2030 src/Admin/Screens.php:2096
-#: src/Admin/Screens.php:2164 src/Admin/Screens.php:2232 src/Admin/Screens.php:2300
+#: src/Admin/Screens.php:2079 src/Admin/Screens.php:2153 src/Admin/Screens.php:2219
+#: src/Admin/Screens.php:2287 src/Admin/Screens.php:2355 src/Admin/Screens.php:2423
 msgid "See the full page"
 msgstr "Ürün sayfasını görün"
 
-#: src/Admin/Screens.php:2022
+#: src/Admin/Screens.php:2145
 msgid "See what is still outstanding per product across every open order, so you never re-buy something already on a truck"
 msgstr "Her açık siparişte ürün bazında hâlâ neyin beklediğini görün; böylece yolda olan bir şeyi yeniden satın almazsınız"
 
-#: src/Admin/Screens.php:1758
+#: src/Admin/Screens.php:1881
 msgid "See what is still outstanding per product across every open order, so you never re-buy something already on a truck."
 msgstr "Açık satın alma siparişlerinin tümünde her ürün için bekleyen miktarı görün; böylece zaten yolda olan bir ürünü yeniden sipariş etmezsiniz."
 
-#: src/Admin/Screens.php:2251
+#: src/Admin/Screens.php:2374
 msgid "Sees"
 msgstr "Gördüğü"
 
 #. translators: %s: product name.
-#: src/Admin/PlanningScreen.php:304 src/Admin/Screens.php:268
+#: src/Admin/PlanningScreen.php:308 src/Admin/Screens.php:269
 msgid "Select %s"
 msgstr "%s satırını seç"
 
-#: src/Admin/Screens.php:232
+#: src/Admin/Screens.php:233
 msgid "Select all purchase orders on this page"
 msgstr "Bu sayfadaki tüm satın alma siparişlerini seç"
 
-#: src/Admin/PlanningScreen.php:275
+#: src/Admin/PlanningScreen.php:279
 msgid "Select all rows on this page"
 msgstr "Bu sayfadaki tüm satırları seç"
 
-#: src/Plugin.php:355
+#: src/Plugin.php:350
 msgid "Selection cleared."
 msgstr "Seçim temizlendi."
 
-#: src/Admin/Screens.php:2083
+#: src/Admin/Screens.php:2206
 msgid "Sell at the counter on the same products, stock and orders as your shop."
 msgstr "Kasada, mağazanızla aynı ürünler, stok ve siparişler üzerinden satış yapın."
 
-#: src/Admin/Screens.php:784
+#: src/Admin/Screens.php:901
 msgid "Send to"
 msgstr "Şuraya gönder"
 
-#: src/Admin/Screens.php:775
+#: src/Admin/Screens.php:894
 msgid "Send to supplier"
 msgstr "Tedarikçiye gönder"
 
-#: src/Admin/Screens.php:798
+#: src/Admin/Screens.php:921
 msgid "Sending also marks this order as Ordered."
 msgstr "Gönderim, bu siparişi ayrıca “Sipariş edildi” olarak işaretler."
 
-#: src/Admin/Screens.php:2291
+#: src/Admin/Screens.php:2414
 msgid "Set line prices in WooCommerce’s own editor, pick an expiry and send — the customer accepts from a secure link and it becomes a payable order"
 msgstr "Satır fiyatlarını WooCommerce’in kendi düzenleyicisinde belirleyin, bir son tarih seçip gönderin — müşteri güvenli bir bağlantıdan kabul eder ve teklif ödenebilir bir siparişe dönüşür"
 
-#: src/Admin/PlanningScreen.php:94
+#: src/Admin/PlanningScreen.php:95
 msgid "Set reorder points, order quantities and suppliers for a whole page at once, and edit each product's cost and supplier SKU on its own row. This is the same data as the product screen."
 msgstr "Yeniden sipariş noktalarını, sipariş miktarlarını ve tedarikçileri bir sayfanın tamamı için tek seferde ayarlayın; her ürünün maliyetini ve tedarikçi SKU'sunu kendi satırında düzenleyin. Bunlar ürün ekranındaki verilerin aynısıdır."
 
@@ -2212,15 +2216,15 @@ msgstr "Bir sayfa dolusu ürün için yeniden sipariş noktasını, varsayılan 
 msgid "Settings"
 msgstr "Ayarlar"
 
-#: src/Admin/Screens.php:2806
+#: src/Admin/Screens.php:2949
 msgid "Settings saved."
 msgstr "Ayarlar kaydedildi."
 
-#: src/Admin/Screens.php:2086
+#: src/Admin/Screens.php:2209
 msgid "Settle one sale with several tenders, each recorded separately instead of forced into a single box"
 msgstr "Tek satışı birkaç ödeme türüyle kapatın; her biri tek bir kutuya sıkıştırılmak yerine ayrı kaydedilir"
 
-#: src/Admin/Screens.php:2801
+#: src/Admin/Screens.php:2942
 msgid "Several products match that text. Pick one from the suggestions, or type its SKU or barcode."
 msgstr "Bu metinle eşleşen birden çok ürün var. Önerilerden birini seçin ya da ürünün SKU'sunu veya barkodunu yazın."
 
@@ -2232,87 +2236,87 @@ msgstr "Mağaza müdürleri ve yöneticiler"
 msgid "Shop managers and administrators by default; Settings can narrow it to administrators only. An administrator is never locked out whatever the setting says, so a mis-set option cannot strand the one person who can fix it."
 msgstr "Varsayılan olarak mağaza müdürleri ve yöneticiler; Ayarlar bunu yalnızca yöneticilerle sınırlayabilir. Ayar ne derse desin bir yönetici asla dışarıda kalmaz; böylece yanlış ayarlanmış bir seçenek, durumu düzeltebilecek tek kişiyi kapıda bırakamaz."
 
-#: src/Admin/Screens.php:2220
+#: src/Admin/Screens.php:2343
 msgid "Shoppers do not search “dresses”. They search “red xl dress” and “beige summer dress”. Those long-tail queries convert — and building a page for each of them by hand is impossible."
 msgstr "Alıcılar “elbise” aramaz. “kırmızı xl elbise” ve “bej yazlık elbise” arar. Bu uzun kuyruklu aramalar satışa dönüşür — ve her biri için elle sayfa kurmak imkânsızdır."
 
-#: src/Admin/Screens.php:2027
+#: src/Admin/Screens.php:2150
 msgid "Shops that buy to resell and need a cost they can defend."
 msgstr "Satmak için satın alan ve savunabileceği bir maliyete ihtiyaç duyan mağazalar."
 
-#: src/Admin/Screens.php:1953
+#: src/Admin/Screens.php:2076
 msgid "Shops whose stock number has stopped matching the shelf."
 msgstr "Stok sayısı rafla örtüşmeyi bırakmış mağazalar."
 
 #. translators: %s: number of snoozed products.
-#: src/Admin/Screens.php:1204
+#: src/Admin/Screens.php:1320
 msgid "Show %s snoozed product"
 msgid_plural "Show %s snoozed products"
 msgstr[0] "%s ertelenmiş ürünü göster"
 msgstr[1] "%s ertelenmiş ürünü göster"
 
-#: src/Admin/Dashboard.php:958 src/Admin/PlanningScreen.php:164
+#: src/Admin/Dashboard.php:958 src/Admin/PlanningScreen.php:167
 msgid "Show just those"
 msgstr "Yalnızca bunları göster"
 
-#: src/Admin/Screens.php:1371
+#: src/Admin/Screens.php:1487
 msgid "Show now"
 msgstr "Şimdi göster"
 
-#: src/Admin/Screens.php:2489
+#: src/Admin/Screens.php:2612
 msgid "Simple annual pricing"
 msgstr "Basit yıllık fiyatlandırma"
 
-#: src/Admin/Screens.php:2446
+#: src/Admin/Screens.php:2569
 msgid "Single site"
 msgstr "Tek site"
 
-#: src/Admin/Screens.php:2347
+#: src/Admin/Screens.php:2470
 msgid "Single-site prices. The 5-site and 20-site tiers of each plugin work the same way — ask and we will quote the Suite at your tier."
 msgstr "Tek site fiyatlarıdır. Her eklentinin 5 ve 20 siteli kademeleri de aynı şekilde çalışır — yazın, Store Suite’i kendi kademenizde fiyatlayalım."
 
-#: src/Admin/Screens.php:2407
+#: src/Admin/Screens.php:2530
 msgid "Six plugins that already know your WooCommerce data, for %s a year."
 msgstr "WooCommerce verinizi zaten bilen altı eklenti, yılda %s."
 
-#: src/Admin/Screens.php:1863
+#: src/Admin/Screens.php:1986
 msgid "Six plugins. One licence key."
 msgstr "Altı eklenti. Tek lisans anahtarı."
 
-#: src/Admin/Screens.php:1885
+#: src/Admin/Screens.php:2008
 msgid "Six separate plugins. Install the ones you need, when you need them — the licence already covers all of them."
 msgstr "Altı ayrı eklenti. İhtiyacınız olanı, ihtiyacınız olduğunda kurun — lisans hepsini zaten kapsıyor."
 
-#: src/Admin/Screens.php:1236
+#: src/Admin/Screens.php:1352
 msgid "Snooze"
 msgstr "Ertele"
 
-#: src/Admin/Screens.php:1377
+#: src/Admin/Screens.php:1493
 msgid "Snooze 14 days"
 msgstr "14 gün ertele"
 
-#: src/Admin/Screens.php:2288
+#: src/Admin/Screens.php:2411
 msgid "Some catalogues should not show one price to everyone — trade pricing, project work, anything negotiated. The difficulty is doing it without breaking the shop for the customers who should see a price."
 msgstr "Bazı kataloglar herkese tek fiyat göstermemeli — bayi fiyatı, proje işi, pazarlığa açık ne varsa. Zor olan, bunu fiyatı görmesi gereken müşteriler için mağazayı bozmadan yapmaktır."
 
-#: src/Admin/Screens.php:2789
+#: src/Admin/Screens.php:2913
 msgid "Some lines were received; others could not be. Check the receipt history below."
 msgstr "Bazı satırlar teslim alındı, bazıları alınamadı. Aşağıdaki mal kabul geçmişini inceleyin."
 
-#: src/Admin/Screens.php:1731
+#: src/Admin/Screens.php:1854
 msgid "Spend"
 msgstr "Harcama"
 
-#: src/Admin/Screens.php:1795 src/Admin/Screens.php:2574
+#: src/Admin/Screens.php:1918 src/Admin/Screens.php:2697
 msgid "Spend report CSV export"
 msgstr "Harcama raporu CSV dışa aktarımı"
 
-#: src/Admin/Screens.php:168 src/Admin/Screens.php:236 src/Admin/Screens.php:394
-#: src/Admin/Screens.php:2184
+#: src/Admin/Screens.php:169 src/Admin/Screens.php:237 src/Admin/Screens.php:510
+#: src/Admin/Screens.php:2307
 msgid "Status"
 msgstr "Durum"
 
-#: src/Admin/Screens.php:1736
+#: src/Admin/Screens.php:1859
 msgid "Still on order"
 msgstr "Hâlâ siparişte"
 
@@ -2320,24 +2324,24 @@ msgstr "Hâlâ siparişte"
 msgid "Still stuck?"
 msgstr "Hâlâ takıldınız mı?"
 
-#: src/Admin/Screens.php:827 src/Admin/Screens.php:1508
+#: src/Admin/Screens.php:950 src/Admin/Screens.php:986 src/Admin/Screens.php:1631
 msgid "Stock"
 msgstr "Stok"
 
-#: src/Admin/Screens.php:1946
+#: src/Admin/Screens.php:2069
 msgid "Stock Pulse: total units and value, what is selling, what is about to run out, and what has sat still for months"
 msgstr "Stok Nabzı: toplam adet ve değer, ne satıyor, ne bitmek üzere ve aylardır ne kıpırdamıyor"
 
-#: src/Admin/Screens.php:2802
+#: src/Admin/Screens.php:2943
 msgid "Stock adjustment recorded."
 msgstr "Stok düzeltmesi kaydedildi."
 
-#: src/Admin/HelpPage.php:131 src/Admin/Screens.php:1436 src/Data/Export.php:32
+#: src/Admin/HelpPage.php:131 src/Admin/Screens.php:1552 src/Data/Export.php:32
 #: src/Plugin.php:244
 msgid "Stock adjustments"
 msgstr "Stok düzeltmeleri"
 
-#: src/Admin/Screens.php:1781
+#: src/Admin/Screens.php:1904
 msgid "Stock adjustments (damage, loss, returns)"
 msgstr "Stok düzeltmeleri (hasar, kayıp, iade)"
 
@@ -2345,81 +2349,81 @@ msgstr "Stok düzeltmeleri (hasar, kayıp, iade)"
 msgid "Stock moved but I cannot see who did it."
 msgstr "Stok değişti ama bunu kimin yaptığını göremiyorum."
 
-#: src/Admin/Screens.php:2788
+#: src/Admin/Screens.php:2912
 msgid "Stock received and costs recorded."
 msgstr "Stok teslim alındı ve maliyetler kaydedildi."
 
-#: src/Admin/Screens.php:1726
+#: src/Admin/Screens.php:1849
 msgid "Stock value at cost"
 msgstr "Maliyet bazında stok değeri"
 
-#: src/Admin/Screens.php:2023
+#: src/Admin/Screens.php:2146
 msgid "Stock value at cost, spend by supplier and the value still on order — numbers you would otherwise rebuild by hand"
 msgstr "Maliyetle stok değeri, tedarikçi bazında harcama ve hâlâ siparişte olan değer — yoksa elle yeniden kuracağınız sayılar"
 
-#: src/Admin/Screens.php:1756
+#: src/Admin/Screens.php:1879
 msgid "Stock value at cost, spend by supplier, and the value still on order — the numbers you would otherwise rebuild in a spreadsheet."
 msgstr "Maliyet bazında stok değeri, tedarikçi bazında harcama ve hâlâ sipariş hâlindeki değer — aksi hâlde bir hesap tablosunda yeniden kurmanız gereken sayılar."
 
-#: src/Admin/Screens.php:1761
+#: src/Admin/Screens.php:1884
 msgid "Stock value at cost, what you spent against the period before, what is still on order, and a receipts trend."
 msgstr "Maliyet bazında stok değeri, önceki döneme göre harcamanız, hâlâ sipariş hâlinde olanlar ve mal kabul eğilimi."
 
-#: src/Admin/Screens.php:1892
+#: src/Admin/Screens.php:2015
 msgid "Stocktake — Session #48"
 msgstr "Stocktake — Sayım #48"
 
-#: src/Admin/Screens.php:2341 src/Admin/Screens.php:2350
+#: src/Admin/Screens.php:2464 src/Admin/Screens.php:2473
 msgid "Store Suite"
 msgstr "Store Suite"
 
-#: src/Admin/Screens.php:1235
+#: src/Admin/Screens.php:1351
 msgid "Suggested"
 msgstr "Önerilen"
 
-#: src/Admin/PlanningScreen.php:212 src/Admin/PlanningScreen.php:259 src/Admin/PlanningScreen.php:281
-#: src/Admin/PlanningScreen.php:339 src/Admin/Screens.php:95 src/Admin/Screens.php:185
-#: src/Admin/Screens.php:235 src/Admin/Screens.php:380 src/Admin/Screens.php:1231
-#: src/Data/Suppliers.php:65 src/Product/Fields.php:270
+#: src/Admin/PlanningScreen.php:215 src/Admin/PlanningScreen.php:263 src/Admin/PlanningScreen.php:285
+#: src/Admin/PlanningScreen.php:344 src/Admin/Screens.php:96 src/Admin/Screens.php:186
+#: src/Admin/Screens.php:236 src/Admin/Screens.php:495 src/Admin/Screens.php:1347
+#: src/Data/Suppliers.php:65 src/Product/Fields.php:276
 msgid "Supplier"
 msgstr "Tedarikçi"
 
-#: src/Admin/PlanningScreen.php:282 src/Admin/PlanningScreen.php:356 src/Data/Import.php:49
-#: src/Mail/OrderMail.php:202
+#: src/Admin/PlanningScreen.php:286 src/Admin/PlanningScreen.php:361 src/Data/Import.php:50
+#: src/Mail/OrderMail.php:206
 msgid "Supplier SKU"
 msgstr "Tedarikçi SKU'su"
 
-#: src/Admin/Screens.php:2779
+#: src/Admin/Screens.php:2903
 msgid "Supplier moved to trash."
 msgstr "Tedarikçi çöpe taşındı."
 
-#: src/Data/Import.php:48
+#: src/Data/Import.php:49
 msgid "Supplier name"
 msgstr "Tedarikçi adı"
 
-#: src/Admin/Screens.php:2777
+#: src/Admin/Screens.php:2900
 msgid "Supplier saved."
 msgstr "Tedarikçi kaydedildi."
 
-#: src/Product/Fields.php:283 src/Product/Fields.php:668
+#: src/Product/Fields.php:289 src/Product/Fields.php:694
 msgid "Supplier's SKU"
 msgstr "Tedarikçinin SKU'su"
 
 #: src/Admin/Dashboard.php:268 src/Admin/HelpPage.php:128 src/Admin/ImportScreen.php:90
-#: src/Admin/ImportScreen.php:255 src/Admin/Screens.php:113 src/Admin/Screens.php:929
+#: src/Admin/ImportScreen.php:255 src/Admin/Screens.php:114 src/Admin/Screens.php:1038
 #: src/Data/Suppliers.php:64 src/Plugin.php:217 src/Plugin.php:218
 msgid "Suppliers"
 msgstr "Tedarikçiler"
 
-#: src/Admin/Screens.php:1776
+#: src/Admin/Screens.php:1899
 msgid "Suppliers & purchase orders"
 msgstr "Tedarikçiler & satın alma siparişleri"
 
-#: src/Admin/Screens.php:1796 src/Admin/Screens.php:2576
+#: src/Admin/Screens.php:1919 src/Admin/Screens.php:2699
 msgid "Support direct from the developer"
 msgstr "Doğrudan geliştiriciden destek"
 
-#: src/Admin/Screens.php:1762
+#: src/Admin/Screens.php:1885
 msgid "Support from the developer"
 msgstr "Geliştiriciden destek"
 
@@ -2427,7 +2431,7 @@ msgstr "Geliştiriciden destek"
 msgid "Support snapshot"
 msgstr "Destek anlık görüntüsü"
 
-#: src/Admin/Screens.php:1902
+#: src/Admin/Screens.php:2025
 msgid "System"
 msgstr "Sistem"
 
@@ -2435,27 +2439,27 @@ msgstr "Sistem"
 msgid "Tell PurchaseDesk what to watch"
 msgstr "PurchaseDesk'in neyi izleyeceğini belirtin"
 
-#: src/Plugin.php:351
+#: src/Plugin.php:346
 msgid "That code is not on this order."
 msgstr "Bu kod bu siparişte yok."
 
-#: src/Admin/Screens.php:2845
+#: src/Admin/Screens.php:2990
 msgid "That did not work. Please try again."
 msgstr "Bu işlem başarısız oldu. Lütfen tekrar deneyin."
 
-#: src/Admin/Screens.php:2833
+#: src/Admin/Screens.php:2978
 msgid "That does not look like a CSV file. Export your spreadsheet as CSV and try again."
 msgstr "Bu bir CSV dosyasına benzemiyor. Hesap tablonuzu CSV olarak dışa aktarıp tekrar deneyin."
 
-#: src/Data/Import.php:70
+#: src/Data/Import.php:71
 msgid "That file is empty."
 msgstr "Bu dosya boş."
 
-#: src/Admin/Screens.php:2835
+#: src/Admin/Screens.php:2980
 msgid "That file is no longer waiting to be imported. Upload it again."
 msgstr "Bu dosya artık içe aktarılmayı beklemiyor. Yeniden yükleyin."
 
-#: src/Admin/Screens.php:2832
+#: src/Admin/Screens.php:2977
 msgid "That file is too large to preview in one go. Split it and import it in parts."
 msgstr "Bu dosya tek seferde önizlenemeyecek kadar büyük. Bölüp parça parça içe aktarın."
 
@@ -2463,7 +2467,7 @@ msgstr "Bu dosya tek seferde önizlenemeyecek kadar büyük. Bölüp parça par�
 msgid "That order line no longer exists."
 msgstr "Bu sipariş satırı artık mevcut değil."
 
-#: src/Stock/Adjuster.php:64 src/Stock/Adjuster.php:90
+#: src/Stock/Adjuster.php:80 src/Stock/Adjuster.php:110
 msgid "That product no longer exists."
 msgstr "Bu ürün artık mevcut değil."
 
@@ -2471,11 +2475,11 @@ msgstr "Bu ürün artık mevcut değil."
 msgid "That purchase order no longer exists."
 msgstr "Bu satın alma siparişi artık mevcut değil."
 
-#: src/Admin/Screens.php:336
+#: src/Admin/Screens.php:405
 msgid "That purchase order no longer exists. It may have been deleted in another tab."
 msgstr "Bu satın alma siparişi artık mevcut değil. Başka bir sekmede silinmiş olabilir."
 
-#: src/Admin/Screens.php:2823
+#: src/Admin/Screens.php:2967
 msgid "That receipt has already been reversed — its stock went back at the time. The reversal is the row above it in the history."
 msgstr "Bu mal kabul zaten geri alınmış — stoğu o sırada geri döndü. Geri alma, geçmişte hemen üstündeki satırdır."
 
@@ -2483,44 +2487,44 @@ msgstr "Bu mal kabul zaten geri alınmış — stoğu o sırada geri döndü. Ge
 msgid "That receipt has already been reversed."
 msgstr "Bu mal kabul zaten geri alınmış."
 
-#: src/Admin/Screens.php:2817 src/Stock/Receiver.php:543 src/Stock/Receiver.php:552
+#: src/Admin/Screens.php:2961 src/Stock/Receiver.php:543 src/Stock/Receiver.php:552
 msgid "That receipt no longer exists."
 msgstr "Bu mal kabul artık mevcut değil."
 
-#: src/Admin/Screens.php:2818 src/Stock/Receiver.php:556
+#: src/Admin/Screens.php:2962 src/Stock/Receiver.php:556
 msgid "That row is itself a reversal, so there is nothing to undo."
 msgstr "Bu satırın kendisi bir geri alma kaydı, dolayısıyla geri alınacak bir şey yok."
 
 #. translators: 1: requested quantity, 2: quantity in stock.
-#: src/Stock/Adjuster.php:109
+#: src/Stock/Adjuster.php:129
 msgid "That would remove %1$s units but only %2$s are in stock."
 msgstr "Bu işlem %1$s adet düşürür ancak stokta yalnızca %2$s var."
 
-#: src/Admin/Screens.php:2803
+#: src/Admin/Screens.php:2944
 msgid "That would take stock below zero. Check the quantity, or record a correction instead."
 msgstr "Bu işlem stoğu sıfırın altına düşürür. Miktarı kontrol edin veya bunun yerine bir düzeltme kaydedin."
 
-#: src/Admin/Screens.php:2393
+#: src/Admin/Screens.php:2516
 msgid "The %s tier is one site, the same as each plugin’s single-site tier. Larger tiers exist; ask and we will quote them."
 msgstr "%s kademesi tek sitedir; her eklentinin tek site kademesiyle aynıdır. Daha büyük kademeler de var; yazın, fiyatlayalım."
 
-#: src/Admin/Screens.php:1837
+#: src/Admin/Screens.php:1960
 msgid "The Pro screens appear"
 msgstr "Pro ekranları belirir"
 
-#: src/Admin/Screens.php:2320
+#: src/Admin/Screens.php:2443
 msgid "The arithmetic"
 msgstr "Hesap"
 
-#: src/Admin/Screens.php:1864
+#: src/Admin/Screens.php:1987
 msgid "The back office of a real shop is not one job. Counting, purchasing, the till, variations, categories and quotes are six of them, and every Eren Labs plugin does exactly one. The Suite is all six for less than half the price of four."
 msgstr "Gerçek bir mağazanın arka ofisi tek bir iş değildir. Sayım, satın alma, kasa, varyasyonlar, kategoriler ve teklifler bunlardan altısıdır ve her Eren Labs eklentisi tam olarak birini yapar. Store Suite, altısının tamamını dördünün yarısından az fiyata verir."
 
-#: src/Product/Fields.php:285
+#: src/Product/Fields.php:291
 msgid "The code your supplier uses for this product, if it differs from yours."
 msgstr "Tedarikçinizin bu ürün için kullandığı kod, sizinkinden farklıysa."
 
-#: src/Admin/Screens.php:1818
+#: src/Admin/Screens.php:1941
 msgid "The cost already written to your products stays written — it lives in WooCommerce, not in the plugin. New receipts simply stop recalculating it until the licence is active again."
 msgstr "Ürünlerinize yazılmış maliyet yazılı kalır — o veri eklentide değil, WooCommerce’te durur. Lisans yeniden etkin olana kadar yeni mal kabuller yalnızca onu yeniden hesaplamayı bırakır."
 
@@ -2528,11 +2532,11 @@ msgstr "Ürünlerinize yazılmış maliyet yazılı kalır — o veri eklentide 
 msgid "The dashboard number disagrees with the list it opens."
 msgstr "Paneldeki sayı, açtığı listeyle uyuşmuyor."
 
-#: src/Data/Import.php:79 src/Data/Import.php:105
+#: src/Data/Import.php:80 src/Data/Import.php:106
 msgid "The file could not be read."
 msgstr "Dosya okunamadı."
 
-#: src/Data/Import.php:192
+#: src/Data/Import.php:193
 msgid "The file has a header row but no data rows."
 msgstr "Dosyada başlık satırı var ancak veri satırı yok."
 
@@ -2541,19 +2545,19 @@ msgstr "Dosyada başlık satırı var ancak veri satırı yok."
 msgid "The file is longer than %s rows. Only the first rows were read — split the file and import it in parts."
 msgstr "Dosya %s satırdan uzun. Yalnızca ilk satırlar okundu — dosyayı bölüp parça parça içe aktarın."
 
-#: src/Admin/Screens.php:2844
+#: src/Admin/Screens.php:2989
 msgid "The file was discarded. Nothing was changed."
 msgstr "Dosya atıldı. Hiçbir şey değiştirilmedi."
 
-#: src/Data/Import.php:157
+#: src/Data/Import.php:158
 msgid "The first line could not be read as a header row."
 msgstr "İlk satır başlık satırı olarak okunamadı."
 
-#: src/Admin/Screens.php:1819
+#: src/Admin/Screens.php:1942
 msgid "The free build already shows you the reorder list and your full receipt history, which is the data the Pro reports summarise. If it does not do what this page says, tell us within 14 days and you get a full refund."
 msgstr "Ücretsiz sürüm size yeniden sipariş listesini ve tüm mal kabul geçmişinizi zaten gösteriyor; Pro raporlarının özetlediği veri bu. Bu sayfada yazanı yapmıyorsa 14 gün içinde bize yazın, paranızı tam iade edelim."
 
-#: src/Admin/Screens.php:1748
+#: src/Admin/Screens.php:1871
 msgid "The numbers you would otherwise rebuild in a spreadsheet"
 msgstr "Yoksa bir hesap tablosunda yeniden kuracağınız sayılar"
 
@@ -2561,7 +2565,7 @@ msgstr "Yoksa bir hesap tablosunda yeniden kuracağınız sayılar"
 msgid "The order line for that receipt no longer exists."
 msgstr "Bu mal kabule ait sipariş satırı artık mevcut değil."
 
-#: src/Admin/Screens.php:2824
+#: src/Admin/Screens.php:2968
 msgid "The order line for that receipt was removed, so the receipt can no longer be reversed. The stock it added is still in WooCommerce — correct it with a stock adjustment."
 msgstr "Bu mal kabule ait sipariş satırı kaldırıldı, bu nedenle mal kabul artık geri alınamaz. Eklediği stok hâlâ WooCommerce'te — bir stok düzeltmesiyle düzeltin."
 
@@ -2569,7 +2573,8 @@ msgstr "Bu mal kabule ait sipariş satırı kaldırıldı, bu nedenle mal kabul 
 msgid "The price on the receipt — the last cost you paid."
 msgstr "Mal kabuldeki fiyat — ödediğiniz son maliyet."
 
-#: src/Stock/Receiver.php:585 src/Stock/Receiver.php:618 src/Stock/Receiver.php:624
+#: src/Admin/Screens.php:2969 src/Stock/Receiver.php:585 src/Stock/Receiver.php:618
+#: src/Stock/Receiver.php:624
 msgid "The product on that receipt no longer exists."
 msgstr "Bu mal kabul kaydındaki ürün artık mevcut değil."
 
@@ -2577,11 +2582,11 @@ msgstr "Bu mal kabul kaydındaki ürün artık mevcut değil."
 msgid "The product on this line no longer exists."
 msgstr "Bu satırdaki ürün artık mevcut değil."
 
-#: src/Admin/Screens.php:2825
+#: src/Admin/Screens.php:2970
 msgid "The purchase order for that receipt no longer exists."
 msgstr "Bu mal kabule ait satın alma siparişi artık mevcut değil."
 
-#: src/Admin/Screens.php:2809
+#: src/Admin/Screens.php:2952
 msgid "The purchase order was emailed to the supplier."
 msgstr "Satın alma siparişi tedarikçiye e-postayla gönderildi."
 
@@ -2589,11 +2594,11 @@ msgstr "Satın alma siparişi tedarikçiye e-postayla gönderildi."
 msgid "The reversal could not be recorded, so it was rolled back."
 msgstr "Geri alma kaydedilemedi, bu yüzden işlem geri çevrildi."
 
-#: src/Admin/Screens.php:2373
+#: src/Admin/Screens.php:2496
 msgid "The same licence key covers every product in the bundle."
 msgstr "Aynı lisans anahtarı paketteki her ürünü kapsar."
 
-#: src/Stock/Adjuster.php:141
+#: src/Stock/Adjuster.php:161
 msgid "The stock change could not be recorded, so it was rolled back."
 msgstr "Stok değişikliği kaydedilemedi, bu yüzden geri alındı."
 
@@ -2601,7 +2606,7 @@ msgstr "Stok değişikliği kaydedilemedi, bu yüzden geri alındı."
 msgid "The stock change could not be recorded, so it was rolled back. Nothing was received."
 msgstr "Stok değişikliği kaydedilemedi, bu yüzden geri alındı. Hiçbir şey teslim alınmadı."
 
-#: src/Admin/Screens.php:2225
+#: src/Admin/Screens.php:2348
 msgid "The template composer shows a live example and the exact page count before you commit"
 msgstr "Şablon düzenleyici, siz onaylamadan önce canlı bir örnek ve tam sayfa sayısını gösterir"
 
@@ -2609,11 +2614,11 @@ msgstr "Şablon düzenleyici, siz onaylamadan önce canlı bir örnek ve tam say
 msgid "Then receive it when the box arrives — stock and cost update in that one step."
 msgstr "Kutu geldiğinde mal kabulünü yapın — stok ve maliyet bu tek adımda güncellenir."
 
-#: src/Admin/Screens.php:2313
+#: src/Admin/Screens.php:2436
 msgid "They are six separate plugins, not one big one. Activate the rest the day you need them — the licence already covers them."
 msgstr "Bunlar tek bir büyük eklenti değil, altı ayrı eklentidir. Geri kalanını ihtiyacınız olduğu gün etkinleştirin — lisans onları zaten kapsıyor."
 
-#: src/Admin/Screens.php:2308
+#: src/Admin/Screens.php:2431
 msgid "They run on your own shop data"
 msgstr "Kendi mağaza verinizin üzerinde çalışırlar"
 
@@ -2625,7 +2630,7 @@ msgstr "Bu satır zaten tamamen teslim alındı."
 msgid "This purchase order was cancelled, so nothing can be received against it."
 msgstr "Bu satın alma siparişi iptal edildi, bu yüzden karşılığında hiçbir şey teslim alınamaz."
 
-#: src/Mail/OrderMail.php:61
+#: src/Mail/OrderMail.php:65
 msgid "This supplier has no email address. Add one on the supplier, or type an address to send to."
 msgstr "Bu tedarikçinin e-posta adresi yok. Tedarikçiye bir adres ekleyin veya göndermek için bir adres yazın."
 
@@ -2637,15 +2642,15 @@ msgstr "Başlamak için üç adım"
 msgid "Three steps, in this order: add a supplier under PurchaseDesk → Suppliers; give your products a cost, a supplier and a reorder point on the Planning grid (or import them from a spreadsheet); then raise your first purchase order. The dashboard shows those three steps until the first one is done."
 msgstr "Şu sırayla üç adım: PurchaseDesk → Tedarikçiler altından bir tedarikçi ekleyin; Planlama tablosunda ürünlerinize maliyet, tedarikçi ve yeniden sipariş noktası verin (ya da bunları bir hesap tablosundan içe aktarın); sonra ilk satın alma siparişinizi oluşturun. Panel, ilki tamamlanana kadar bu üç adımı gösterir."
 
-#: src/Admin/Screens.php:2830 src/Plugin.php:356
+#: src/Admin/Screens.php:2975 src/Plugin.php:351
 msgid "Tick at least one purchase order and pick a bulk action first."
 msgstr "Önce en az bir satın alma siparişi işaretleyin ve bir toplu işlem seçin."
 
-#: src/Admin/Screens.php:2039
+#: src/Admin/Screens.php:2162
 msgid "Till — Register 1"
 msgstr "Satış ekranı — 1. Kasa"
 
-#: src/Mail/OrderMail.php:176
+#: src/Mail/OrderMail.php:180
 msgid "To:"
 msgstr "Kime:"
 
@@ -2657,44 +2662,45 @@ msgstr "Bugün"
 msgid "Tomorrow"
 msgstr "Yarın"
 
-#: src/Admin/Screens.php:237 src/Mail/OrderMail.php:208
+#: src/Admin/Screens.php:238 src/Mail/OrderMail.php:212
 msgid "Total"
 msgstr "Toplam"
 
-#: src/Admin/Screens.php:2297
+#: src/Admin/Screens.php:2420
 msgid "Trade, B2B, and anything priced per deal."
 msgstr "Bayi, B2B ve anlaşma başına fiyatlanan her şey."
 
-#: src/Admin/Screens.php:2219
+#: src/Admin/Screens.php:2342
 msgid "Turn one category into hundreds of self-updating landing pages."
 msgstr "Tek bir kategoriyi kendi kendini güncelleyen yüzlerce açılış sayfasına dönüştürün."
 
-#: src/Admin/Screens.php:2021
+#: src/Admin/Screens.php:2144
 msgid "Turn the reorder list into draft purchase orders in one click, grouped by supplier"
 msgstr "Yeniden sipariş listesini tek tıkla, tedarikçiye göre gruplanmış taslak satın alma siparişlerine dönüştürün"
 
-#: src/Admin/Screens.php:1755
+#: src/Admin/Screens.php:1878
 msgid "Turn the reorder list into draft purchase orders in one click, grouped by supplier."
 msgstr "Yeniden sipariş listesini tek tıkla, tedarikçiye göre gruplanmış taslak satın alma siparişlerine dönüştürün."
 
-#: src/Admin/Screens.php:1613
+#: src/Admin/Screens.php:1736
 msgid "Turn this off if another system owns your cost figures."
 msgstr "Maliyet verileriniz başka bir sistemde tutuluyorsa bunu kapatın."
 
-#: src/Admin/Screens.php:2178
+#: src/Admin/Screens.php:2301
 msgid "Type is Dress"
 msgstr "Tür: Elbise"
 
-#: src/Admin/Screens.php:829
+#: src/Admin/Screens.php:952 src/Admin/Screens.php:998
 msgid "Undo"
 msgstr "Geri al"
 
-#: src/Admin/Screens.php:2156
+#: src/Admin/Screens.php:2279
 msgid "Undo restores a field only if its current value still matches what the run wrote — verified with a hash"
 msgstr "Geri alma bir alanı yalnızca mevcut değeri çalışmanın yazdığıyla hâlâ eşleşiyorsa geri yükler — bir özetle doğrulanır"
 
-#: src/Admin/Screens.php:487 src/Admin/Screens.php:553 src/Admin/Screens.php:826
-#: src/Admin/Screens.php:1977 src/Mail/OrderMail.php:207
+#: src/Admin/Actions.php:1543 src/Admin/Screens.php:602 src/Admin/Screens.php:665
+#: src/Admin/Screens.php:673 src/Admin/Screens.php:949 src/Admin/Screens.php:983
+#: src/Admin/Screens.php:2100 src/Mail/OrderMail.php:211
 msgid "Unit cost"
 msgstr "Birim maliyet"
 
@@ -2707,7 +2713,7 @@ msgstr "Yoldaki adet"
 msgid "Up to %s rows. The first line must be a header row; column names are matched automatically and you can correct them on the next screen."
 msgstr "En fazla %s satır. İlk satır başlık satırı olmalıdır; sütun adları otomatik eşleştirilir ve bir sonraki ekranda düzeltebilirsiniz."
 
-#: src/Admin/Screens.php:1612
+#: src/Admin/Screens.php:1735
 msgid "Update the product cost when goods are received"
 msgstr "Mal kabulünde ürün maliyetini güncelle"
 
@@ -2715,43 +2721,43 @@ msgstr "Mal kabulünde ürün maliyetini güncelle"
 msgid "Upgrade"
 msgstr "Yükselt"
 
-#: src/Admin/Screens.php:2546
+#: src/Admin/Screens.php:2669
 msgid "Upgrade now"
 msgstr "Şimdi yükselt"
 
-#: src/Admin/Screens.php:1710
+#: src/Admin/Screens.php:1833
 msgid "Upgrade to Pro"
 msgstr "Pro'ya yükselt"
 
-#: src/Admin/Screens.php:1854
+#: src/Admin/Screens.php:1977
 msgid "Upgrade to PurchaseDesk Pro"
 msgstr "PurchaseDesk Pro'ya yükseltin"
 
-#: src/Admin/Screens.php:1826
+#: src/Admin/Screens.php:1949
 msgid "Upgrading takes a minute"
 msgstr "Yükseltmek bir dakika sürer"
 
-#: src/Admin/Screens.php:2114
+#: src/Admin/Screens.php:2237
 msgid "Variation"
 msgstr "Varyasyon"
 
-#: src/Admin/Screens.php:2042
+#: src/Admin/Screens.php:2165
 msgid "Walk-in"
 msgstr "Gelen müşteri"
 
-#: src/Admin/Screens.php:1741
+#: src/Admin/Screens.php:1864
 msgid "Weighted-average cost"
 msgstr "Ağırlıklı ortalama maliyet"
 
-#: src/Admin/Screens.php:2020
+#: src/Admin/Screens.php:2143
 msgid "Weighted-average cost that blends what you already hold with what just arrived — the number an honest margin needs"
 msgstr "Elinizdekiyle yeni geleni harmanlayan ağırlıklı ortalama maliyet — dürüst bir kâr marjının ihtiyaç duyduğu sayı"
 
-#: src/Admin/Screens.php:1754 src/Admin/Screens.php:1790 src/Admin/Screens.php:2569
+#: src/Admin/Screens.php:1877 src/Admin/Screens.php:1913 src/Admin/Screens.php:2692
 msgid "Weighted-average costing"
 msgstr "Ağırlıklı ortalama maliyet"
 
-#: src/Admin/Screens.php:1838
+#: src/Admin/Screens.php:1961
 msgid "Weighted-average costing, the purchasing dashboard, the reports and the inbound table join the same menu."
 msgstr "Ağırlıklı ortalama maliyetlendirme, satın alma panosu, raporlar ve gelen mal tablosu aynı menüye katılır."
 
@@ -2783,11 +2789,11 @@ msgstr "Bir satın alma siparişini silersem ne olur?"
 msgid "What happens to my data if I delete the plugin?"
 msgstr "Eklentiyi silersem verilerime ne olur?"
 
-#: src/Admin/Screens.php:1818
+#: src/Admin/Screens.php:1941
 msgid "What happens to weighted-average cost if the licence lapses?"
 msgstr "Lisans sona ererse ağırlıklı ortalama maliyete ne olur?"
 
-#: src/Admin/Screens.php:2396
+#: src/Admin/Screens.php:2519
 msgid "What happens when the licence expires?"
 msgstr "Lisans sona erdiğinde ne olur?"
 
@@ -2811,11 +2817,12 @@ msgstr "Dosya nasıl görünmeli"
 msgid "What to export"
 msgstr "Dışa aktarılacaklar"
 
-#: src/Admin/Screens.php:1884
+#: src/Admin/Screens.php:2007
 msgid "What you get"
 msgstr "Neler alıyorsunuz"
 
-#: src/Admin/Screens.php:823 src/Admin/Screens.php:1504 src/Product/Fields.php:339
+#: src/Admin/Screens.php:946 src/Admin/Screens.php:974 src/Admin/Screens.php:1627
+#: src/Product/Fields.php:345
 msgid "When"
 msgstr "Ne zaman"
 
@@ -2823,7 +2830,7 @@ msgstr "Ne zaman"
 msgid "When something looks wrong"
 msgstr "Bir şey yanlış göründüğünde"
 
-#: src/Product/Fields.php:300
+#: src/Product/Fields.php:306
 msgid "When stock reaches this level, the product appears on the reorder list."
 msgstr "Stok bu seviyeye düştüğünde ürün yeniden sipariş listesinde görünür."
 
@@ -2831,7 +2838,7 @@ msgstr "Stok bu seviyeye düştüğünde ürün yeniden sipariş listesinde gör
 msgid "Where is the product cost stored?"
 msgstr "Ürün maliyeti nerede saklanıyor?"
 
-#: src/Admin/Screens.php:1627
+#: src/Admin/Screens.php:1750
 msgid "Who can receive stock"
 msgstr "Kimler mal kabul yapabilir"
 
@@ -2847,11 +2854,11 @@ msgstr "Kimi bekliyorsunuz"
 msgid "Who you buy from. A purchase order belongs to one."
 msgstr "Kimden satın aldığınız. Her satın alma siparişi bir tedarikçiye aittir."
 
-#: src/Product/Fields.php:275
+#: src/Product/Fields.php:281
 msgid "Who you buy this product from. The reorder list groups products by supplier."
 msgstr "Bu ürünü kimden satın aldığınız. Yeniden sipariş listesi ürünleri tedarikçiye göre gruplar."
 
-#: src/Admin/Screens.php:2271
+#: src/Admin/Screens.php:2394
 msgid "Wholesale group"
 msgstr "Toptan grubu"
 
@@ -2867,7 +2874,7 @@ msgstr "Yeniden sipariş listem neden boş?"
 msgid "Will be written"
 msgstr "Yazılacak"
 
-#: src/Admin/Screens.php:2400
+#: src/Admin/Screens.php:2523
 msgid "Will products added to the Suite later be included?"
 msgstr "Store Suite’e sonradan eklenen ürünler dâhil olacak mı?"
 
@@ -2875,15 +2882,15 @@ msgstr "Store Suite’e sonradan eklenen ürünler dâhil olacak mı?"
 msgid "Will update"
 msgstr "Güncellenecek"
 
-#: src/Admin/Screens.php:1926 src/Admin/Screens.php:1999
+#: src/Admin/Screens.php:2049 src/Admin/Screens.php:2122
 msgid "Wool Scarf"
 msgstr "Yün Atkı"
 
-#: src/Admin/Screens.php:2812 src/Mail/OrderMail.php:108
+#: src/Admin/Screens.php:2956 src/Mail/OrderMail.php:112
 msgid "WordPress could not send the email. Check your site's email settings — an SMTP plugin usually fixes this."
 msgstr "WordPress e-postayı gönderemedi. Sitenizin e-posta ayarlarını kontrol edin — bunu genellikle bir SMTP eklentisi çözer."
 
-#: src/Admin/Screens.php:2388
+#: src/Admin/Screens.php:2511
 msgid "Write to us before you buy the Suite and we will sort out what you already paid — the bundle checkout on its own cannot see your existing licence."
 msgstr "Store Suite’i almadan önce bize yazın, ödediğinizi mahsup edelim — paket ödemesi tek başına mevcut lisansınızı göremez."
 
@@ -2895,7 +2902,7 @@ msgstr "Evet — PurchaseDesk → Ayarlar, ön eki ve numaranın kaç haneye tam
 msgid "Yes — Settings → Product cost → \"Update the product cost when goods are received\". Turn it off and receiving moves stock only; the cost stays whatever you typed. The receipt still records the price you paid, so the history is complete either way."
 msgstr "Evet — Ayarlar → Ürün maliyeti → \"Mal kabulünde ürün maliyetini güncelle\". Bunu kapatın, mal kabul yalnızca stoğu hareket ettirsin; maliyet ne yazdıysanız o kalır. Mal kabul yine de ödediğiniz fiyatı kaydeder, böylece geçmiş her iki durumda da eksiksiz olur."
 
-#: src/Admin/Screens.php:1822
+#: src/Admin/Screens.php:1945
 msgid "Yes — a 14-day money-back guarantee, no questions asked."
 msgstr "Evet — 14 gün içinde koşulsuz para iade garantisi."
 
@@ -2919,7 +2926,7 @@ msgstr "Evet. Mal kabulü geri alın; hem stok seviyesi hem sipariş eski hâlin
 msgid "Yes. The CSV import covers cost, supplier, supplier SKU, reorder point and default order quantity, matched on SKU or barcode, and it runs a dry run first: you see row by row exactly what will change, with the numbers already read the way they will be written, before anything is saved."
 msgstr "Evet. CSV içe aktarma; maliyeti, tedarikçiyi, tedarikçi SKU'sunu, yeniden sipariş noktasını ve varsayılan sipariş miktarını kapsar, eşleştirmeyi SKU veya barkod üzerinden yapar ve önce bir deneme çalıştırması yürütür: hiçbir şey kaydedilmeden önce, sayılar da yazılacakları biçimde okunmuş hâlde, satır satır tam olarak neyin değişeceğini görürsünüz."
 
-#: src/Admin/Screens.php:2401
+#: src/Admin/Screens.php:2524
 msgid "Yes. The bundle is sold as a membership, so a plugin added to it after you buy becomes available to you at no extra cost."
 msgstr "Evet. Paket bir üyelik olarak satılır; bu yüzden siz aldıktan sonra pakete eklenen bir eklenti size ek ücret olmadan açılır."
 
@@ -2931,7 +2938,7 @@ msgstr "Evet. Sipariş — ürünler, miktarlar ve fiyatlar — kendi sitenizden
 msgid "Yes. The plugin declares High-Performance Order Storage compatibility, and its own data lives in its own tables rather than in WooCommerce's order storage, so neither setting changes anything here. The snapshot in this sidebar tells you which mode your site is on."
 msgstr "Evet. Eklenti, Yüksek Performanslı Sipariş Depolama (HPOS) uyumluluğunu bildirir ve kendi verisi WooCommerce'in sipariş deposunda değil, kendi tablolarında durur; bu yüzden iki ayardan hiçbiri burada bir şey değiştirmez. Bu kenar çubuğundaki anlık görüntü, sitenizin hangi modda olduğunu söyler."
 
-#: src/Admin/Actions.php:1425
+#: src/Admin/Actions.php:1726
 msgid "You do not have permission to manage purchasing."
 msgstr "Satın almayı yönetme izniniz yok."
 
@@ -2940,15 +2947,15 @@ msgstr "Satın almayı yönetme izniniz yok."
 msgid "You have booked %d deliveries into stock with PurchaseDesk."
 msgstr "PurchaseDesk ile %d teslimatı stoğa işlediniz."
 
-#: src/Admin/Screens.php:2013
+#: src/Admin/Screens.php:2136
 msgid "You have this"
 msgstr "Bu sizde var"
 
-#: src/Admin/Screens.php:2343
+#: src/Admin/Screens.php:2466
 msgid "You keep"
 msgstr "Cebinizde kalan"
 
-#: src/Admin/Screens.php:2808
+#: src/Admin/Screens.php:2951
 msgid "Your account is not allowed to change stock. An administrator sets this under PurchaseDesk → Settings."
 msgstr "Hesabınızın stok değiştirme izni yok. Bunu bir yönetici PurchaseDesk → Ayarlar altından belirler."
 
@@ -2960,15 +2967,15 @@ msgstr "Verileriniz çıkmaz. Tedarikçiler, siparişler, maliyetler ve mal kabu
 msgid "Your purchase orders, what arrived and every stock movement, as CSV. These are your records — take them whenever you want, to a spreadsheet, an accountant, or another system."
 msgstr "Satın alma siparişleriniz, gelenler ve her stok hareketi, CSV olarak. Bunlar sizin kayıtlarınız — istediğiniz zaman bir hesap tablosuna, muhasebecinize veya başka bir sisteme taşıyın."
 
-#: src/Admin/Screens.php:1895
+#: src/Admin/Screens.php:2018
 msgid "Zone A"
 msgstr "A Bölgesi"
 
-#: src/Admin/Screens.php:251
+#: src/Admin/Screens.php:252
 msgid "add a supplier first"
 msgstr "önce bir tedarikçi ekleyin"
 
-#: src/Plugin.php:350
+#: src/Plugin.php:345
 msgid "already on order"
 msgstr "zaten siparişte"
 
@@ -2990,7 +2997,7 @@ msgid "expected within seven days"
 msgstr "yedi gün içinde bekleniyor"
 
 #. translators: %s: human-readable time until the row returns.
-#: src/Admin/Screens.php:1366
+#: src/Admin/Screens.php:1482
 msgid "hidden for %s"
 msgstr "%s süreyle gizli"
 
@@ -3001,15 +3008,15 @@ msgid_plural "in %s orders"
 msgstr[0] "%s siparişte"
 msgstr[1] "%s siparişte"
 
-#: src/Plugin.php:348
+#: src/Plugin.php:343
 msgid "in stock"
 msgstr "stokta"
 
-#: src/Admin/Screens.php:2190 src/Admin/Screens.php:2195 src/Admin/Screens.php:2200
+#: src/Admin/Screens.php:2313 src/Admin/Screens.php:2318 src/Admin/Screens.php:2323
 msgid "indexable"
 msgstr "dizine eklenebilir"
 
-#: src/Admin/PlanningScreen.php:261
+#: src/Admin/PlanningScreen.php:265
 msgid "leave as is"
 msgstr "olduğu gibi bırak"
 
@@ -3026,7 +3033,7 @@ msgstr "beklenen tarih girilmemiş"
 msgid "no reorder points set yet"
 msgstr "henüz sipariş noktası belirlenmemiş"
 
-#: src/Product/Fields.php:380
+#: src/Product/Fields.php:386
 msgid "not recorded"
 msgstr "kaydedilmemiş"
 
@@ -3038,7 +3045,7 @@ msgstr "bu hafta beklenen yok"
 msgid "nothing on order"
 msgstr "sipariş edilmiş bir şey yok"
 
-#: src/Admin/Dashboard.php:244 src/Admin/PlanningScreen.php:174
+#: src/Admin/Dashboard.php:244 src/Admin/PlanningScreen.php:177
 msgid "or import them from a spreadsheet"
 msgstr "veya bir hesap tablosundan içe aktarın"
 
@@ -3054,12 +3061,12 @@ msgstr "sipariş edilmiş veya kısmen teslim alınmış"
 msgid "past their expected date"
 msgstr "beklenen tarihi geçmiş"
 
-#: src/Admin/Screens.php:2352
+#: src/Admin/Screens.php:2475
 msgid "per year, one site"
 msgstr "yıllık, tek site"
 
 #. translators: 1: reorder point, 2: stock, 3: quantity already on order.
-#: src/Admin/Screens.php:1320
+#: src/Admin/Screens.php:1436
 msgid "point %1$s − stock %2$s − on order %3$s"
 msgstr "nokta %1$s − stok %2$s − siparişte %3$s"
 
@@ -3068,7 +3075,7 @@ msgstr "nokta %1$s − stok %2$s − siparişte %3$s"
 msgid "point %s"
 msgstr "nokta %s"
 
-#: src/Plugin.php:353
+#: src/Plugin.php:348
 msgid "products found"
 msgstr "ürün bulundu"
 
@@ -3076,16 +3083,16 @@ msgstr "ürün bulundu"
 msgid "reorder at %s"
 msgstr "%s olduğunda yeniden sipariş verin"
 
-#: src/Product/Fields.php:359
+#: src/Product/Fields.php:365
 msgid "reversal"
 msgstr "ters kayıt"
 
 #. translators: 1: how many units short, 2: the default order quantity.
-#: src/Admin/Screens.php:1314
+#: src/Admin/Screens.php:1430
 msgid "short %1$s − default order quantity %2$s"
 msgstr "eksik %1$s − varsayılan sipariş miktarı %2$s"
 
-#: src/Admin/Screens.php:2137 src/Admin/Screens.php:2205
+#: src/Admin/Screens.php:2260 src/Admin/Screens.php:2328
 msgid "skipped"
 msgstr "atlandı"
 
@@ -3093,7 +3100,7 @@ msgstr "atlandı"
 msgid "still outstanding"
 msgstr "hâlâ bekliyor"
 
-#: src/Plugin.php:349
+#: src/Plugin.php:344
 msgid "stock not tracked"
 msgstr "stok takip edilmiyor"
 
@@ -3110,7 +3117,7 @@ msgstr "tedarikçi %s (yeni)"
 msgid "supplier SKU %s"
 msgstr "tedarikçi stok kodu %s"
 
-#: src/Admin/Screens.php:786
+#: src/Admin/Screens.php:904
 msgid "supplier@example.com"
 msgstr "supplier@example.com"
 
@@ -3118,11 +3125,11 @@ msgstr "supplier@example.com"
 msgid "units due"
 msgstr "birim bekleniyor"
 
-#: src/Admin/Screens.php:1743
+#: src/Admin/Screens.php:1866
 msgid "updated on receipt"
 msgstr "mal kabulde güncellenir"
 
-#: src/Admin/Screens.php:2512
+#: src/Admin/Screens.php:2635
 msgid "year"
 msgstr "yıl"
 
@@ -3130,7 +3137,7 @@ msgstr "yıl"
 msgid "— None —"
 msgstr "— Yok —"
 
-#: src/Admin/Screens.php:97
+#: src/Admin/Screens.php:98
 msgid "— Supplier —"
 msgstr "— Tedarikçi —"
 
@@ -3138,7 +3145,7 @@ msgstr "— Tedarikçi —"
 msgid "— not in this file —"
 msgstr "— bu dosyada yok —"
 
-#: src/Admin/Screens.php:2257
+#: src/Admin/Screens.php:2380
 msgid "•••••"
 msgstr "•••••"
 
@@ -3146,127 +3153,127 @@ msgstr "•••••"
 msgid "⭐ Leave a review"
 msgstr "⭐ Değerlendirme yazın"
 
-#: src/Admin/Screens.php:417
+#: src/Admin/Screens.php:534
 msgid "Internal notes"
 msgstr "İç notlar"
 
-#: src/Admin/Screens.php:419
+#: src/Admin/Screens.php:537
 msgid "For you only: never sent to the supplier. Each time the order is emailed, a line is added here."
 msgstr "Yalnız sizin için: tedarikçiye asla gönderilmez. Sipariş her e-postayla gönderildiğinde buraya bir satır eklenir."
 
-#: src/Admin/Screens.php:529
+#: src/Admin/Screens.php:644
 msgid "Supplier: %s"
 msgstr "Tedarikçi: %s"
 
-#: src/Admin/Screens.php:1046
+#: src/Admin/Screens.php:1162
 msgid "On purchase orders to this supplier"
 msgstr "Bu tedarikçiye giden satın alma siparişlerinde"
 
-#: src/Admin/Screens.php:1047
+#: src/Admin/Screens.php:1163
 msgid "The supplier sees these on every purchase order you send them."
 msgstr "Tedarikçi bunları gönderdiğiniz her satın alma siparişinde görür."
 
-#: src/Admin/Screens.php:1051
+#: src/Admin/Screens.php:1167
 msgid "Your customer number"
 msgstr "Müşteri numaranız"
 
-#: src/Admin/Screens.php:1051
+#: src/Admin/Screens.php:1167
 msgid "The number this supplier gave your shop."
 msgstr "Bu tedarikçinin mağazanıza verdiği numara."
 
-#: src/Admin/Screens.php:1054 src/Mail/OrderMail.php:190
+#: src/Admin/Screens.php:1170 src/Mail/OrderMail.php:194
 msgid "Instructions"
 msgstr "Talimatlar"
 
-#: src/Admin/Screens.php:1055
+#: src/Admin/Screens.php:1171
 msgid "Delivery instructions, payment terms, references they ask for."
 msgstr "Teslimat talimatları, ödeme koşulları, istedikleri referanslar."
 
-#: src/Admin/Screens.php:1063 src/Admin/Screens.php:1674
+#: src/Admin/Screens.php:1179 src/Admin/Screens.php:1797
 msgid "Prices"
 msgstr "Fiyatlar"
 
-#: src/Admin/Screens.php:1066
+#: src/Admin/Screens.php:1182
 msgid "Use the store setting"
 msgstr "Mağaza ayarını kullan"
 
-#: src/Admin/Screens.php:1067
+#: src/Admin/Screens.php:1183
 msgid "Show prices to this supplier"
 msgstr "Bu tedarikçiye fiyatları göster"
 
-#: src/Admin/Screens.php:1068
+#: src/Admin/Screens.php:1184
 msgid "Hide prices from this supplier"
 msgstr "Fiyatları bu tedarikçiden gizle"
 
-#: src/Admin/Screens.php:1074
+#: src/Admin/Screens.php:1190
 msgid "Hidden prices leave out the cost columns and the total, even when the lines have costs. An order without costs never shows prices."
 msgstr "Fiyatlar gizliyse, satırlarda maliyet olsa bile maliyet sütunları ve toplam yer almaz. Maliyeti olmayan bir siparişte fiyat hiç görünmez."
 
-#: src/Admin/Screens.php:1081
+#: src/Admin/Screens.php:1197
 msgid "Private"
 msgstr "Özel"
 
-#: src/Admin/Screens.php:1082
+#: src/Admin/Screens.php:1198
 msgid "Only you see this. It never appears on a purchase order."
 msgstr "Bunu yalnız siz görürsünüz. Satın alma siparişinde asla yer almaz."
 
-#: src/Admin/Screens.php:1656
+#: src/Admin/Screens.php:1779
 msgid "The purchase order your supplier receives"
 msgstr "Tedarikçinize giden satın alma siparişi"
 
-#: src/Admin/Screens.php:1657
+#: src/Admin/Screens.php:1780
 msgid "Used on every purchase order you send. Per-supplier details (your customer number, standing instructions) are on each supplier."
 msgstr "Gönderdiğiniz her satın alma siparişinde kullanılır. Tedarikçiye özel bilgiler (müşteri numaranız, sabit talimatlar) her tedarikçinin kendi ekranındadır."
 
-#: src/Admin/Screens.php:1664
+#: src/Admin/Screens.php:1787
 msgid "Your company details"
 msgstr "Şirket bilgileriniz"
 
-#: src/Admin/Screens.php:1665
+#: src/Admin/Screens.php:1788
 msgid "Company name\nStreet address\nPostcode and city, country\nVAT or business ID"
 msgstr "Şirket adı\nAdres\nPosta kodu ve şehir, ülke\nVergi dairesi ve vergi numarası"
 
-#: src/Admin/Screens.php:1667
+#: src/Admin/Screens.php:1790
 msgid "Shown as the buyer, one line each. Left empty, the store name and the store address from WooCommerce settings are used."
 msgstr "Alıcı olarak gösterilir, her bilgi bir satırda. Boş bırakılırsa mağaza adı ve WooCommerce ayarlarındaki mağaza adresi kullanılır."
 
-#: src/Admin/Screens.php:1676
+#: src/Admin/Screens.php:1799
 msgid "Show unit costs and totals to the supplier"
 msgstr "Birim maliyetleri ve toplamları tedarikçiye göster"
 
-#: src/Admin/Screens.php:1677
+#: src/Admin/Screens.php:1800
 msgid "Turn this off to keep your costs to yourself even when they are entered. Each supplier can override it on its own screen. An order whose lines have no cost never shows prices."
 msgstr "Maliyetler girilmiş olsa bile kendinize saklamak için bunu kapatın. Her tedarikçi için kendi ekranında farklı seçim yapılabilir. Satırlarında maliyet olmayan bir siparişte fiyat hiç görünmez."
 
-#: src/Mail/OrderMail.php:180
+#: src/Mail/OrderMail.php:184
 msgid "Customer number:"
 msgstr "Müşteri numarası:"
 
-#: src/Mail/OrderMail.php:204
+#: src/Mail/OrderMail.php:208
 msgid "Our SKU"
 msgstr "Bizim stok kodumuz"
 
-#: src/Admin/Screens.php:889
+#: src/Admin/Screens.php:1012
 msgid "Undo this receipt? Stock and the order line go back, and a reversal row is added to the history. The product cost goes back too when nothing has changed since this delivery; otherwise it is left as it is."
 msgstr "Bu mal kabul geri alınsın mı? Stok ve sipariş satırı eski durumuna döner ve geçmişe bir geri alma satırı eklenir. Bu teslimattan sonra hiçbir şey değişmediyse ürün maliyeti de eski değerine döner; aksi halde olduğu gibi bırakılır."
 
-#: src/Admin/Screens.php:2815
+#: src/Admin/Screens.php:2959
 msgid "The receipt was reversed. Stock and the order line are back where they were. The product cost was left as it is: it can only be put back when nothing has changed since the delivery. Check it if this delivery moved it."
 msgstr "Mal kabul geri alındı. Stok ve sipariş satırı eski durumuna döndü. Ürün maliyeti olduğu gibi bırakıldı: yalnızca teslimattan sonra hiçbir şey değişmediyse eski değerine döndürülebilir. Bu teslimat maliyeti değiştirdiyse kontrol edin."
 
-#: src/Admin/Screens.php:2816
+#: src/Admin/Screens.php:2960
 msgid "The receipt was reversed. Stock, the order line and the product cost are back where they were."
 msgstr "Mal kabul geri alındı. Stok, sipariş satırı ve ürün maliyeti eski durumuna döndü."
 
-#: src/Product/Fields.php:377
+#: src/Product/Fields.php:383
 msgid "unchanged — this reversal returned the stock, not the cost"
 msgstr "değişmedi — bu ters kayıt stoğu geri verdi, maliyeti değil"
 
-#: src/Product/Fields.php:370
+#: src/Product/Fields.php:376
 msgid "none, as before the delivery"
 msgstr "yok, teslimattan önceki gibi"
 
-#: src/Product/Fields.php:372
+#: src/Product/Fields.php:378
 msgid "put back by the reversal"
 msgstr "ters kayıtla geri getirildi"
 
@@ -3274,17 +3281,17 @@ msgstr "ters kayıtla geri getirildi"
 msgid "Each variation of this product keeps its own stock, so the product itself holds none. Pick the variation instead."
 msgstr "Bu ürünün her varyasyonu kendi stoğunu tutuyor, dolayısıyla ürünün kendisinde stok yok. Bunun yerine varyasyonu seçin."
 
-#: src/Admin/Screens.php:2794 src/Stock/Receiver.php:263
+#: src/Admin/Screens.php:2918 src/Stock/Receiver.php:263
 msgid "Enter a unit cost of zero or more."
 msgstr "Sıfır veya daha büyük bir birim maliyet girin."
 
 #. translators: %s: a quantity.
-#: src/Admin/Screens.php:1296
+#: src/Admin/Screens.php:1412
 msgid "%s on a draft order"
 msgstr "%s adet taslak siparişte"
 
 #. translators: %s: a quantity. Shown under the suggested quantity when a draft order already holds part of it.
-#: src/Admin/Screens.php:1333
+#: src/Admin/Screens.php:1449
 msgid "%s still to order"
 msgstr "%s adet daha sipariş edilecek"
 
@@ -3292,31 +3299,31 @@ msgstr "%s adet daha sipariş edilecek"
 msgid "This line has changed since the page was opened, so nothing was added. Check what is still outstanding and enter it again."
 msgstr "Sayfa açıldıktan sonra bu satır değişmiş, bu yüzden hiçbir şey eklenmedi. Kalan miktarı kontrol edip yeniden girin."
 
-#: src/Admin/Screens.php:1638
+#: src/Admin/Screens.php:1761
 msgid "Only an administrator can change this."
 msgstr "Bu ayarı yalnızca bir yönetici değiştirebilir."
 
-#: src/Admin/Screens.php:2791
+#: src/Admin/Screens.php:2915
 msgid "Nothing was received. The reason for each line is below."
 msgstr "Hiçbir şey teslim alınmadı. Her satırın nedeni aşağıda."
 
-#: src/Admin/Screens.php:2898 src/Product/Fields.php:589
+#: src/Admin/Screens.php:3046 src/Product/Fields.php:598
 msgid "A cost or quantity was not a number of zero or more, so it kept its previous value."
 msgstr "Bir maliyet veya miktar sıfır ya da daha büyük bir sayı değildi; bu yüzden önceki değerini korudu."
 
-#: src/Admin/Screens.php:2799
+#: src/Admin/Screens.php:2923
 msgid "Enter a quantity of zero or more."
 msgstr "Sıfır veya daha büyük bir miktar girin."
 
-#: src/Admin/Screens.php:2778
+#: src/Admin/Screens.php:2901
 msgid "Supplier saved, but the lead time was not a whole number of days, so it kept its previous value."
 msgstr "Tedarikçi kaydedildi, ancak teslim süresi tam sayı gün olmadığı için önceki değerini korudu."
 
-#: src/Admin/Screens.php:2807
+#: src/Admin/Screens.php:2950
 msgid "Settings saved, but a number was not a whole number, so it kept its previous value."
 msgstr "Ayarlar kaydedildi, ancak bir sayı tam sayı olmadığı için önceki değerini korudu."
 
-#: src/Admin/Screens.php:1354
+#: src/Admin/Screens.php:1470
 msgid "Add to order"
 msgstr "Siparişe ekle"
 
@@ -3328,11 +3335,11 @@ msgstr "Tamam"
 msgid "Open"
 msgstr "Aç"
 
-#: src/Admin/Screens.php:2795
+#: src/Admin/Screens.php:2919
 msgid "Enter the freight, duty and other costs as a number of zero or more. Nothing was received."
 msgstr "Nakliye, gümrük ve diğer masrafları sıfır veya daha büyük bir sayı olarak girin. Hiçbir şey teslim alınmadı."
 
-#: src/Admin/Screens.php:626
+#: src/Admin/Screens.php:758
 msgid "Freight, duty and other costs:"
 msgstr "Nakliye, gümrük ve diğer masraflar:"
 
@@ -3340,24 +3347,24 @@ msgstr "Nakliye, gümrük ve diğer masraflar:"
 msgid "How do I add shipping and customs to the product cost (landed cost)?"
 msgstr "Nakliye ve gümrüğü ürün maliyetine nasıl eklerim (varış maliyeti)?"
 
-#: src/Admin/Screens.php:629
+#: src/Admin/Screens.php:762
 msgid "Landed value:"
 msgstr "Masraflar dahil değer:"
 
 #. translators: %s: the unit cost with its share of freight and duty, as money.
-#: src/Admin/Screens.php:560
+#: src/Admin/Screens.php:680
 msgid "Landed: %s"
 msgstr "Masraflar dahil: %s"
 
-#: src/Admin/Screens.php:410
+#: src/Admin/Screens.php:527
 msgid "Left empty, it is filled in from the supplier's lead time when the order is placed."
 msgstr "Boş bırakırsanız, sipariş verildiğinde tedarikçinin teslim süresinden doldurulur."
 
-#: src/Admin/Screens.php:2784
+#: src/Admin/Screens.php:2908
 msgid "Nothing was added: that product is already on order, on a draft, or back in stock."
 msgstr "Hiçbir şey eklenmedi: bu ürün zaten siparişte, bir taslakta ya da yeniden stokta."
 
-#: src/Admin/Screens.php:404
+#: src/Admin/Screens.php:520
 msgid "Receiving updates this by itself. If the rest of an order is not coming, lower the ordered quantity to what arrived."
 msgstr "Teslim alma bunu kendiliğinden günceller. Siparişin kalanı gelmeyecekse sipariş miktarını gelen miktara düşürün."
 
@@ -3370,11 +3377,83 @@ msgstr "%2$s geciken siparişten en eski %1$s tanesi."
 msgid "Type the total under the order lines, in \"Freight, duty and other costs\", before you receive. PurchaseDesk shares it over the lines by their value and adds each share to the unit cost: on an order worth 200 with 20 of freight, a product bought at 10 is booked at 11. The receipt history shows the landed figure, and your next order still starts from the price the supplier charges. Goods already received keep the cost they were booked at."
 msgstr "Teslim almadan önce toplam tutarı sipariş satırlarının altındaki \"Nakliye, gümrük ve diğer masraflar\" alanına yazın. PurchaseDesk bunu satırlara değerlerine göre paylaştırır ve her payı birim maliyete ekler: 200 tutarında ve 20 nakliyeli bir siparişte 10'a alınan ürün 11 olarak kaydedilir. Teslim alma geçmişi bu tutarı gösterir; bir sonraki siparişiniz yine tedarikçinin fiyatından başlar. Daha önce teslim alınan mallar kaydedildikleri maliyeti korur."
 
-#: src/Admin/Screens.php:631
+#: src/Admin/Screens.php:764
 msgid "One amount for the whole order. It is shared over the lines by value and added to each unit cost as you receive, so the product carries its landed cost. Enter it before you receive: goods already received keep their cost. The supplier does not see it."
 msgstr "Siparişin tamamı için tek tutar. Satırlara değerlerine göre paylaştırılır ve siz teslim aldıkça her birim maliyete eklenir; böylece ürün gerçek varış maliyetini taşır. Teslim almadan önce girin: daha önce teslim alınan mallar kendi maliyetini korur. Tedarikçi bunu görmez."
 
 #. translators: 1: the part the received goods carry, 2: the amount entered.
-#: src/Admin/Screens.php:644
+#: src/Admin/Screens.php:777
 msgid "The goods received carry %1$s of these costs, not %2$s. To correct that, undo the receipts and receive the goods again."
 msgstr "Teslim alınan mallar bu masrafların %1$s tutarını taşıyor, %2$s tutarını değil. Düzeltmek için teslim almaları geri alın ve malları yeniden teslim alın."
+
+#: src/Admin/Screens.php:462
+msgid "Nothing was sent, received, added or removed. What you typed is still on this page."
+msgstr "Hiçbir şey gönderilmedi, teslim alınmadı, eklenmedi veya kaldırılmadı. Yazdıklarınız hâlâ bu sayfada."
+
+#: src/Admin/Screens.php:2902
+msgid "Supplier saved. Another supplier has the same name: check that you are not keeping one company twice."
+msgstr "Tedarikçi kaydedildi. Aynı adda başka bir tedarikçi var: aynı şirketi iki kez tutmadığınızı kontrol edin."
+
+#: src/Admin/Screens.php:2926
+msgid "That is more than is still outstanding, so nothing was received. If more arrived, raise the ordered quantity first."
+msgstr "Bu, bekleyen miktardan fazla; bu yüzden hiçbir şey teslim alınmadı. Daha fazlası geldiyse önce sipariş edilen miktarı artırın."
+
+#: src/Admin/Screens.php:2940
+msgid "The product in the search box is not on this order yet. Press \"Add line\", or empty the box, and try again."
+msgstr "Arama kutusundaki ürün henüz bu siparişte değil. \"Satır ekle\" düğmesine basın ya da kutuyu boşaltın ve yeniden deneyin."
+
+#: src/Admin/Screens.php:2946 src/Stock/Adjuster.php:95
+msgid "That reason moves stock the other way: a customer return adds to stock; damaged, lost and returned to supplier take it out. Nothing was changed."
+msgstr "Bu neden stoğu ters yönde değiştirir: müşteri iadesi stoğa ekler; hasarlı, kayıp ve tedarikçiye iade stoktan çıkarır. Hiçbir şey değiştirilmedi."
+
+#: src/Admin/Screens.php:2955 src/Mail/OrderMail.php:44
+msgid "This purchase order was cancelled, so it was not sent. To send it, set its status back to Draft or Ordered first."
+msgstr "Bu satın alma siparişi iptal edildiği için gönderilmedi. Göndermek için önce durumunu yeniden Taslak veya Sipariş edildi yapın."
+
+#: src/Data/Document.php:201
+msgid "Total of the lines with a price"
+msgstr "Fiyatı olan satırların toplamı"
+
+#: src/Support/Number.php:113
+msgid "That number is too large. Enter 999,999,999 or less."
+msgstr "Bu sayı çok büyük. 999.999.999 veya daha küçük bir sayı girin."
+
+#: src/Support/Number.php:115
+msgid "This shop counts stock in whole units, so a quantity cannot have a fraction. Enter a whole number."
+msgstr "Bu mağaza stoğu tam birimlerle sayar, bu yüzden miktar kesirli olamaz. Tam sayı girin."
+
+#. translators: %s: product names, each with what was typed for it.
+#, php-format
+#: src/Admin/Screens.php:471
+msgid "No longer on this order, so not saved or received: %s"
+msgstr "Artık bu siparişte olmadığı için kaydedilmedi veya teslim alınmadı: %s"
+
+#: src/Admin/Screens.php:2927
+msgid "This page had already been used once, so nothing was done a second time. Below is how things stand now."
+msgstr "Bu sayfa daha önce bir kez kullanılmıştı, bu yüzden ikinci kez hiçbir şey yapılmadı. Güncel durum aşağıda."
+
+#. translators: %s: a number, the server's limit.
+#, php-format
+#: src/Admin/Screens.php:2932
+msgid "This page has more fields than your server accepts at once (max_input_vars is %s), so nothing was saved or done. Text typed near the end of the page may be missing. Work on a shorter list, or ask your host to raise the limit."
+msgstr "Bu sayfada sunucunuzun tek seferde kabul ettiğinden fazla alan var (max_input_vars: %s), bu yüzden hiçbir şey kaydedilmedi veya yapılmadı. Sayfanın sonuna doğru yazdıklarınız eksik olabilir. Daha kısa bir listeyle çalışın ya da barındırma sağlayıcınızdan sınırı yükseltmesini isteyin."
+
+#: src/Admin/Screens.php:2936
+msgid "A line you filled in has been removed from this order since you opened the page."
+msgstr "Doldurduğunuz bir satır, sayfayı açtığınızdan beri bu siparişten kaldırılmış."
+
+#: src/Admin/Screens.php:2937
+msgid "The line was not removed: goods have been received on it since you opened the page."
+msgstr "Satır kaldırılmadı: sayfayı açtığınızdan beri bu satırda mal teslim alındı."
+
+#: src/Admin/Screens.php:2938
+msgid "That is not a complete email address, so nothing was sent."
+msgstr "Bu tam bir e-posta adresi değil, bu yüzden hiçbir şey gönderilmedi."
+
+#: src/Admin/Screens.php:2939
+msgid "Choose whether this adds to stock or takes it out. Nothing was changed."
+msgstr "Bunun stoğa mı ekleyeceğini yoksa stoktan mı çıkaracağını seçin. Hiçbir şey değiştirilmedi."
+
+#: src/Admin/Screens.php:1585
+msgid "Choose…"
+msgstr "Seçin…"

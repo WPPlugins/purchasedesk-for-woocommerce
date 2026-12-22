@@ -28,9 +28,8 @@ final class Adjuster {
 	private const SLUG = 'purchasedesk-for-woocommerce';
 
 	/**
-	 * Why stock moved. The sign is NOT implied by the reason — a return can be
-	 * a customer bringing goods back (in) or us returning them to the supplier
-	 * (out), so the caller states the direction and the reason explains it.
+	 * Why stock moved. Some reasons say which way it went (see direction()); for
+	 * the others the caller states it.
 	 */
 	public static function reasons(): array {
 		return array(
@@ -41,6 +40,23 @@ final class Adjuster {
 			'found'      => __( 'Found / recount', 'purchasedesk-for-woocommerce' ),
 			'correction' => __( 'Manual correction', 'purchasedesk-for-woocommerce' ),
 		);
+	}
+
+	/**
+	 * Which way a reason moves stock: 'in', 'out', or null when it can be either.
+	 *
+	 * "Customer return (back into stock)" with the direction box left on "Remove"
+	 * took the returned goods out a second time.
+	 */
+	public static function direction( string $reason ): ?string {
+		$known = array(
+			'damage'     => 'out',
+			'loss'       => 'out',
+			'return_in'  => 'in',
+			'return_out' => 'out',
+		);
+
+		return $known[ $reason ] ?? null;
 	}
 
 	public static function sanitize_reason( $reason ): string {
@@ -74,6 +90,10 @@ final class Adjuster {
 		}
 
 		$reason = self::sanitize_reason( $reason );
+		$way    = self::direction( $reason );
+		if ( null !== $way && ( 'in' === $way ) !== ( $delta > 0 ) ) {
+			return new \WP_Error( 'pdwc_direction', __( 'That reason moves stock the other way: a customer return adds to stock; damaged, lost and returned to supplier take it out. Nothing was changed.', 'purchasedesk-for-woocommerce' ) );
+		}
 
 		// Stock lives on the parent when a variation defers to it — the same
 		// rule receiving follows.

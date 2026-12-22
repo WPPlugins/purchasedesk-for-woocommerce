@@ -336,11 +336,6 @@ final class Plugin {
 				'decimals'    => wc_get_price_decimals(),
 				'currency'    => get_woocommerce_currency_symbol(),
 				'priceFormat' => get_woocommerce_price_format(),
-				// Saving runs quantities through wc_stock_amount(): intval()
-				// unless the store filters it (some filter it to round() or to
-				// floatval for fractional stock). Probe the live rule so the
-				// running total rounds exactly the way the save will.
-				'qtyMode'     => self::stock_amount_mode(),
 				'i18n'        => array(
 					'confirmDelete'     => __( 'Remove this?', 'purchasedesk-for-woocommerce' ),
 					'searching'         => __( 'Searching…', 'purchasedesk-for-woocommerce' ),
@@ -364,23 +359,6 @@ final class Plugin {
 		if ( isset( $_GET['view'] ) && 'upgrade' === sanitize_key( wp_unslash( $_GET['view'] ) ) ) {
 			$assets->style( 'upgrade', 'assets/upgrade.css' );
 		}
-	}
-
-	/**
-	 * How wc_stock_amount() turns a fractional quantity into the stored one on
-	 * THIS store: 'float' (kept), 'round', 'ceil' or 'trunc' (core's intval).
-	 * Two probes tell them apart: 1.5 and 1.4.
-	 */
-	private static function stock_amount_mode(): string {
-		$half  = (float) wc_stock_amount( 1.5 );
-		$under = (float) wc_stock_amount( 1.4 );
-		if ( 1.5 === $half ) {
-			return 'float';
-		}
-		if ( 2.0 === $under ) {
-			return 'ceil';
-		}
-		return 2.0 === $half ? 'round' : 'trunc';
 	}
 
 	/**
